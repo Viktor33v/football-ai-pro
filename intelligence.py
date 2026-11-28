@@ -2,7 +2,7 @@ import os,json,math
 from collections import defaultdict
 from datetime import datetime,timezone,timedelta
 from bot import api,prob,send
-from backtest import LABELS
+from backtest import ACTIVE_LABELS
 
 def run():
     today=datetime.now(timezone.utc).date()
@@ -19,7 +19,7 @@ def run():
         days[m["utcDate"][:10]].append(m)
     teams=defaultdict(list); leagues=defaultdict(list); prior=[]; rows=[]
     def predictions(h,a,ht):
-        return [prob(ht,1),prob(ht,2),prob(h+a,3),prob(h,1)*prob(a,1),prob(max(0,h+a-ht),1)]
+        return [prob(ht,1),prob(h+a,3),prob(h,1)*prob(a,1)]
     def mean(xs,j,n,weighted=False):
         xs=xs[-n:]
         w=[0.92**(len(xs)-1-i) if weighted else 1 for i in range(len(xs))]
@@ -31,15 +31,15 @@ def run():
             f=m["score"]["fullTime"]; h=m["score"]["halfTime"]
             v=(f["home"],f["away"],h["home"],h["away"])
             ft=v[0]+v[1]; ht=v[2]+v[3]
-            y=[int(ht>=1),int(ht>=2),int(ft>=3),int(min(v[:2])>=1),int(ft-ht>=1)]
+            y=[int(ht>=1),int(ft>=3),int(min(v[:2])>=1)]
             def strength(team):
                 xs=teams[team][-20:]
                 return (sum(z[0]-z[1] for z in xs)/(len(xs)+8))
             sa,sb=strength(a),strength(b)
             pending.append((a,b,l,v,y,sa,sb))
             if min(len(teams[a]),len(teams[b]))<12 or len(leagues[l])<20: continue
-            base=[(sum(z[i] for z in prior)+2)/(len(prior)+4) for i in range(5)]
-            league=[(sum(z[4][i] for z in leagues[l])+30*base[i])/(len(leagues[l])+30) for i in range(5)]
+            base=[(sum(z[i] for z in prior)+2)/(len(prior)+4) for i in range(len(ACTIVE_LABELS))]
+            league=[(sum(z[4][i] for z in leagues[l])+30*base[i])/(len(leagues[l])+30) for i in range(len(ACTIVE_LABELS))]
             def av(t,side,j,n=20,w=False):
                 xs=teams[t]; spec=[z for z in xs if z[4]==side][-10:]
                 g=mean(xs,j,n,w)
@@ -59,7 +59,7 @@ def run():
             hh=(hh+(adj(a,0,1)+adj(b,1,-1))/2)/2
             aa=(aa+(adj(b,0,1)+adj(a,1,-1))/2)/2
             pstrength=predictions(hh,aa,th)
-            ensemble=[(p5[i]+p10[i]+pstrength[i]+2*league[i])/5 for i in range(5)]
+            ensemble=[(p5[i]+p10[i]+pstrength[i]+2*league[i])/5 for i in range(len(ACTIVE_LABELS))]
             rows.append({"date":day,"id":m["id"],"y":y,"p":{"global":base,"league":league,"v3_like":p20,"recent5":p5,"recent10":p10,"strength":pstrength,"ensemble":ensemble}})
         for a,b,l,v,y,sa,sb in pending:
             teams[a].append((*v,1,sb)); teams[b].append((v[1],v[0],v[3],v[2],0,sa))
@@ -72,7 +72,7 @@ def run():
     def brier(rs,i,fn): return sum((fn(r)-r["y"][i])**2 for r in rs)/len(rs)
     lines=["⚽ FOOTBALL AI PRO V5 • ДЕМО","История до 365 дней. Подбор на раннем периоде, проверка на позднем.",f"Подбор: {len(train)} | тест: {len(test)} | граница UTC: {cut}"]
     results=[]
-    for i,label in enumerate(LABELS):
+    for i,label in enumerate(ACTIVE_LABELS):
         candidates=[]
         for name in names:
             # Shrink calibration toward historical league prevalence; tune only on early period.
