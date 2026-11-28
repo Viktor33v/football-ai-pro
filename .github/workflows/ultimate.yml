@@ -14,8 +14,6 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,12 +29,11 @@ jobs:
         env:
           COMPACT_REPORT: '1'
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID: "0"
       - run: python snapshot.py
       - run: python form.py
       - name: Persist public journals and snapshot
-        if: ${{ success() && hashFiles('state/journal.json') != '' }}
+        if: ${{ github.ref == 'refs/heads/main' && success() && hashFiles('state/journal.json') != '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,6 +51,7 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Send filtered shortlist
+        if: github.ref == 'refs/heads/main'
         run: python -c 'import os; from commands import shortlist, telegram; telegram("sendMessage", chat_id=int(os.environ["TELEGRAM_CHAT_ID"]), text=shortlist())'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -66,5 +64,7 @@ jobs:
             ultimate.json
             corners.json
             cards.json
+            goal_metrics.json
+            history_coverage.json
             state/journal.json
           retention-days: 90
