@@ -1,7 +1,7 @@
 import os,json,math
 from collections import defaultdict
 from datetime import datetime,timezone,timedelta
-from bot import api,prob,send
+from bot import PRODUCT, api,prob,send
 from backtest import ACTIVE_LABELS
 
 def run():
@@ -70,7 +70,7 @@ def run():
     train=[r for r in rows if r["date"]<cut]; test=[r for r in rows if r["date"]>=cut]
     names=list(rows[0]["p"])
     def brier(rs,i,fn): return sum((fn(r)-r["y"][i])**2 for r in rs)/len(rs)
-    lines=["⚽ FOOTBALL AI PRO V5 • ДЕМО","История до 365 дней. Подбор на раннем периоде, проверка на позднем.",f"Подбор: {len(train)} | тест: {len(test)} | граница UTC: {cut}"]
+    lines=[f"⚽ {PRODUCT} • ДЕМО","История до 365 дней. Подбор на раннем периоде, проверка на позднем.",f"Подбор: {len(train)} | тест: {len(test)} | граница UTC: {cut}"]
     results=[]
     for i,label in enumerate(ACTIVE_LABELS):
         candidates=[]
@@ -89,7 +89,7 @@ def run():
                 wins=sum(r["y"][i] for r in g)
                 lines.append(f"  {lo:.0%}–{min(hi,1):.0%}: {wins}/{len(g)} ({wins/len(g):.0%}), прогноз {sum(fn(r) for r in g)/len(g):.0%}")
         results.append(dict(market=label,model=name,weight=w,brier=score,global_brier=base,league_brier=lg))
-    lines.append("Меньше Brier — лучше. Без коэффициентов прибыль неизвестна. V3 ежедневный прогноз не изменён.")
+    lines.append("Меньше Brier — лучше. Без коэффициентов прибыль неизвестна.")
     with open("intelligence.json","w",encoding="utf-8") as f: json.dump(dict(cut=cut,results=results,rows=rows),f,ensure_ascii=False,indent=2)
     send(os.environ["TELEGRAM_CHAT_ID"],"\n".join(lines))
 if __name__=="__main__": run()

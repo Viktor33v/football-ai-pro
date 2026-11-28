@@ -18,7 +18,7 @@ class FixtureSafetyTests(unittest.TestCase):
             ]
         }
 
-    def test_corners_show_one_market_per_fixture(self):
+    def test_corners_show_both_markets_in_separate_sections(self):
         kickoff=(datetime.now(timezone.utc)+timedelta(hours=2)).isoformat()
         self.snapshot["rows"]=[
             {"home":"SV Werder Bremen","away":"Hamburger SV",
@@ -29,11 +29,12 @@ class FixtureSafetyTests(unittest.TestCase):
              "market":"Угловые 1Т ТБ 3.5","p":.69,"selected":True,"group":"corners"}]
         with patch.object(commands,"load",return_value=self.snapshot):
             output=commands.answer("/corners")
-        self.assertEqual(output.count("Вердер — Гамбург"),1)
+        self.assertEqual(output.count("Вердер — Гамбург"),2)
         self.assertIn("Угловые ТБ 8.5",output)
-        self.assertNotIn("Угловые 1Т ТБ 3.5: 69.0%",output)
+        self.assertIn("Угловые 1Т ТБ 3.5\n", output)
+        self.assertIn("69.0%", output)
 
-    def test_corners_prefer_brier_evidence_over_raw_probability(self):
+    def test_corners_reports_each_market_with_its_own_probability(self):
         kickoff=(datetime.now(timezone.utc)+timedelta(hours=2)).isoformat()
         self.snapshot["rows"]=[
             {"home":"SV Werder Bremen","away":"Hamburger SV",
@@ -47,9 +48,9 @@ class FixtureSafetyTests(unittest.TestCase):
             "Угловые 1Т ТБ 3.5":{"n":120,"model":.23,"baseline":.25}}
         with patch.object(commands,"load",return_value=self.snapshot):
             output=commands.answer("/corners")
-        self.assertEqual(output.count("Вердер — Гамбург"),1)
-        self.assertIn("Угловые 1Т ТБ 3.5: 72.0%",output)
-        self.assertNotIn("Угловые ТБ 8.5: 81.0%",output)
+        self.assertEqual(output.count("Вердер — Гамбург"),2)
+        self.assertIn("72.0%", output)
+        self.assertIn("81.0%", output)
 
     def test_cards_show_one_market_per_fixture(self):
         kickoff=(datetime.now(timezone.utc)+timedelta(hours=2)).isoformat()

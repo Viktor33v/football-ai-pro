@@ -3,6 +3,7 @@ from datetime import datetime,timezone,timedelta
 import corners,cards
 from smart import LABELS, LIMITS
 from forward28 import archive,settle
+from schedule import csv_schedule_key
 
 def load(path,default):
     if not os.path.exists(path): return default
@@ -29,6 +30,7 @@ def run():
     now=datetime.now(timezone.utc); today=now.date().isoformat()
     os.makedirs("state",exist_ok=True)
     previous=load("state/snapshot.json",{})
+    blocked = {tuple(key) for key in load("schedule_blocks.json", [])}
     calibration = load("state/goal_calibration.json", {})
     calibration_markets = calibration.setdefault("markets", {})
     rows=[]; diagnostics=load('goal_metrics.json',{}); journal=load("state/extra_journal.json",{})
@@ -50,6 +52,7 @@ def run():
             i=int(i)
             if i not in mod.ACTIVE_MARKETS: continue
             for r in rs:
+                if csv_schedule_key(r) in blocked: continue
                 row=dict(r,group=group,market=mod.MARKETS[i][0],selected=r["p"]>=.65)
                 rows.append(row)
                 if row["selected"] and r["date"]>today:

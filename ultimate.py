@@ -3,7 +3,7 @@ from collections import defaultdict
 from datetime import datetime,timezone
 from functools import lru_cache
 import smart,corners,cards
-from bot import send
+from bot import PRODUCT, send
 
 def run():
     reports={}; errors=[]; data={}
@@ -20,7 +20,7 @@ def run():
                 with open(filename,encoding="utf-8") as f: data[name]=json.load(f)
         except Exception as e:
             errors.append(name+": "+type(e).__name__)
-    lines=["⚽ FOOTBALL AI PRO V10 ULTIMATE • ДЕМО",datetime.now(timezone.utc).isoformat(timespec="minutes"),"6 основных рынков и 4 форы. Вероятности отдельных моделей, не совместные. Тактика и судьи не учтены.","Модулей успешно: "+str(len(reports))+"/3"]
+    lines=[f"⚽ {PRODUCT} • ДЕМО",datetime.now(timezone.utc).isoformat(timespec="minutes"),"6 основных рынков и 4 форы. Вероятности отдельных моделей, не совместные. Тактика и судьи не учтены.","Модулей успешно: "+str(len(reports))+"/3"]
     if errors: lines.append("Ошибки: "+", ".join(errors))
     for name,report in reports.items():
         lines.extend(["","━━ "+name+" ━━"]+report[1:])

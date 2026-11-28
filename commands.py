@@ -21,14 +21,14 @@ def load(path, default):
     return visible_state(path, local_load(path, default))
 from smart import LABELS
 from handicaps import HANDICAPS
-from schedule import team_key
+from schedule import BLOCKED_VERIFICATION, csv_schedule_key, schedule_key, team_key
 
 REMOVED_MARKETS = {"ТБ 1.5 1Т", "ТБ 0.5 2Т", "Угловые ТБ 9.5", "ЖК ТБ 4.5", "ЖК ТБ 2.5", "ЖК хозяев ТБ 1.5", "ЖК гостей ТБ 1.5"}
 def visible_state(path, data):
     if path == "state/snapshot.json" and isinstance(data, dict):
         data = dict(data)
         data["rows"] = [r for r in data.get("rows", []) if r.get("market") not in REMOVED_MARKETS
-                        and (not r.get("schedule") or r["schedule"].get("status") not in {"status_mismatch", "time_mismatch", "ambiguous"})]
+                        and (not r.get("schedule") or r["schedule"].get("status") not in BLOCKED_VERIFICATION)]
         data["diagnostics"] = {k:v for k,v in data.get("diagnostics", {}).items() if k not in REMOVED_MARKETS}
     return data
 from reliability26 import calibration_summary, reliability, baseline_evidence
@@ -47,6 +47,29 @@ def norm(s):
     return "".join(c for c in unicodedata.normalize("NFKD",s.casefold()) if not unicodedata.combining(c))
 ALIASES={"бавария":"bayern","кёльн":"koln","кельн":"koln","барселона":"barcelona","реал мадрид":"real madrid","реал":"real","атлетико":"atletico","арсенал":"arsenal","челси":"chelsea","ливерпуль":"liverpool","манчестер сити":"manchester city","манчестер юнайтед":"manchester united","тоттенхэм":"tottenham","псж":"paris saint","боруссия":"borussia","дортмунд":"dortmund","ювентус":"juventus","интер":"inter","милан":"milan","наполи":"napoli","псв":"psv","аякс":"ajax","фейеноорд":"feyenoord","утрехт":"utrecht","вильярреал":"villarreal","бетис":"betis","гетафе":"getafe","валенсия":"valencia","севилья":"sevilla","лейпциг":"leipzig","байер":"leverkusen","штутгарт":"stuttgart","аугсбург":"augsburg","майнц":"mainz","эвертон":"everton","брентфорд":"brentford"}
 MENU={"Прогнозы сегодня":"/today","Сегодня":"/today","Завтра":"/tomorrow","Топ-10":"/top","Голы":"/goals","Фора":"/handicap","Обе забьют":"/btts","Надёжные прогнозы":"/reliable","Угловые":"/corners","Карточки":"/cards","Статистика":"/stats","Помощь":"/help","Форма":"/form","Тактика":"/tactic","Анализ матча":"/analyze","Лучшие сегодня":"/best","Все прогнозы":"/all","Лучшие прогнозы":"/best","Состояние":"/status"}
+from bot import PRODUCT
+GOAL_MARKETS = ("ТБ 0.5 1Т", "ТБ 2.5", "Обе забьют")
+CORNER_MARKETS = ("Угловые ТБ 8.5", "Угловые 1Т ТБ 3.5")
+HANDICAP_MARKETS = tuple(label for label, _, _ in HANDICAPS.values())
+MARKET_ORDER = (*GOAL_MARKETS, *CORNER_MARKETS, "ЖК ТБ 3.5", *HANDICAP_MARKETS)
+SECTION_MARKETS = {"/goals": GOAL_MARKETS[:2], "/corners": CORNER_MARKETS,
+                   "/handicap": HANDICAP_MARKETS}
+
+
+def fixture_key(row):
+    return team_key(row["home"]), team_key(row["away"]), row["kickoff"]
+
+
+def market_sections(rows, markets, limit):
+    for market in markets:
+        ranked = sorted((row for row in rows if row["market"] == market),
+                        key=lambda row: row["p"], reverse=True)
+        unique = {}
+        for row in ranked:
+            unique.setdefault(fixture_key(row), row)
+        yield market, list(unique.values())[:limit]
+
+
 def keyboard():
     return {"keyboard":[[{"text":x} for x in row] for row in [("Сегодня","Завтра"),("Голы","Обе забьют"),("Фора","Угловые"),("Карточки",)]],"resize_keyboard":True}
 def canonical(s):
@@ -59,24 +82,17 @@ def query_match(q,r):
     names = canonical(r["home"] + " — " + r["away"])
     translated = canonical(ru_team(r["home"]) + " — " + ru_team(r["away"]))
     return bool(parts) and all(x in translated or aliases.get(x, x) in names for x in parts)
-CSV_COMPETITIONS = {
-    "ENG_1": "PL", "ENG_2": "ELC", "ESP_1": "PD", "GER_1": "BL1",
-    "ITA_1": "SA", "FRA_1": "FL1", "NED_1": "DED", "POR_1": "PPL",
-}
-
-
 def reconcile(rows):
     index = {}
     for row in rows:
         if not row.get("kickoff") or (row.get("schedule") or {}).get("status") != "verified":
             continue
-        key = (row.get("competition"), row["date"], team_key(row["home"]), team_key(row["away"]))
+        key = schedule_key(row.get("competition"), row["date"], row["home"], row["away"])
         index.setdefault(key, {})[row["kickoff"], row.get("fixture_id")] = row
     result = []
     for row in rows:
         if not row.get("kickoff") and row.get("league"):
-            prefix = "_".join(row["league"].split("_")[:2])
-            key = (CSV_COMPETITIONS.get(prefix), row["date"], team_key(row["home"]), team_key(row["away"]))
+            key = csv_schedule_key(row)
             matches = index.get(key, {})
             if len(matches) == 1:
                 source = next(iter(matches.values()))
@@ -84,6 +100,15 @@ def reconcile(rows):
                            competition=source["competition"], matched=True)
         result.append(row)
     return result
+
+
+def future_kickoff(row, now):
+    try:
+        kickoff = datetime.fromisoformat(row["kickoff"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if kickoff.tzinfo is not None and kickoff > now:
+        return kickoff
 
 
 def schedule_description(rows):
@@ -94,14 +119,14 @@ def schedule_description(rows):
 
 def team_form(q):
     data=load("state/form.json",{})
-    if not data: return "База формы ещё не создана. Запусти V10."
+    if not data: return "База формы ещё не создана. Обнови данные."
     q,_,window=canonical(q).partition(";"); q=q.strip()
     q={canonical(k):v for k,v in ALIASES.items()}.get(q,q)
     if window.strip() not in ("","5","10","20"): return "Пример: /form Бавария; 10"
     limit=int(window.strip() or "5")
     if not q: return "Пример: /form Бавария"
     teams=[t for t in data["teams"] if q in canonical(t["name"])]
-    lines=["⚽ V13 • Форма команды","Источник: "+data["source"],"Данные на "+data["created"][:10]+" UTC. Только завершённые матчи лиги."]
+    lines=[f"⚽ {PRODUCT} • Форма команды","Источник: "+data["source"],"Данные на "+data["created"][:10]+" UTC. Только завершённые матчи лиги."]
     for t in teams[:5]:
         rs=t["matches"][-limit:]; n=len(rs)
         lines.append("\n"+t["name"]+" | "+t["league"])
@@ -117,8 +142,8 @@ def team_form(q):
     return "\n".join(lines)
 def tactic(q):
     data=load("state/tactical.json",{})
-    if not data: return "База тактики ещё не создана. Запусти V15."
-    lines=["⚽ V15 • История схем",f"Матчей в базе: {data['n']}","StatsBomb Open Data https://github.com/hudl/open-data","Частоты, не прогнозы. Порядок хозяева/гости."]
+    if not data: return "База тактики ещё не создана. Обнови историю схем."
+    lines=[f"⚽ {PRODUCT} • История схем",f"Матчей в базе: {data['n']}","StatsBomb Open Data https://github.com/hudl/open-data","Частоты, не прогнозы. Порядок хозяева/гости."]
     if not q:
         lines.append("Пример: /tactic 4-3-3 4-2-3-1")
         for r in sorted(data["pairs"],key=lambda r:r["n"],reverse=True)[:10]:
@@ -169,7 +194,7 @@ def half_report():
 def history_summary(a):
     hist=load("state/history.json",{})
     rows=hist.get("rows",[])
-    lines=["ИСТОРИЯ V20 • только результаты OpenFootball"]
+    lines=["ИСТОРИЯ • только результаты OpenFootball"]
     for side in ("home","away"):
         name=canonical(a[side])
         games=[]
@@ -198,23 +223,21 @@ def analyze(arg):
     q=q.strip(); schemes=schemes.strip()
     if not q: return "Пример: /analyze Бавария - Кёльн; 4-3-3 4-2-3-1"
     snap=load("state/snapshot.json",{})
-    if not snap: return "База отсутствует. Запусти V10."
+    if not snap: return "База отсутствует. Обнови данные."
     now=datetime.now(timezone.utc); local=timezone(timedelta(hours=6))
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000: return "Снимок старше 30 часов. Обнови базу."
     groups={}
     for r in reconcile(snap["rows"]):
         if not query_match(q,r): continue
-        k=r.get("kickoff")
-        if k and datetime.fromisoformat(k)<=now: continue
-        if not k and r["date"]<=now.date().isoformat(): continue
-        key=(team_key(r["home"]),team_key(r["away"]),k or r["date"])
+        if not future_kickoff(r, now): continue
+        key = fixture_key(r)
         groups.setdefault(key,[]).append(r)
     if not groups: return "Матч не найден среди доступных будущих встреч. Возможные причины: чемпионат не поддерживается источником, матч вне горизонта прогноза или название не распознано. /status — состояние базы."
     if len(groups)>1:
         return "Уточни матч:\n"+"\n".join(f"{ru_team(rs[0]['home'])} — {ru_team(rs[0]['away'])} | {key[2]}" for key,rs in list(groups.items())[:12])
     key,rs=next(iter(groups.items())); a=rs[0]
     stamp=datetime.fromisoformat(a["kickoff"]).astimezone(local).strftime("%d.%m %H:%M Бишкек") if a.get("kickoff") else a["date"]+" (время неизвестно)"
-    lines=["⚽ Football AI PRO • Подробный анализ • ДЕМО",ru_team(a["home"])+" — "+ru_team(a["away"]),stamp]
+    lines=[f"⚽ {PRODUCT} • Подробный анализ • ДЕМО",ru_team(a["home"])+" — "+ru_team(a["away"]),stamp]
     competition = a.get("competition") or a.get("league")
     if competition:
         lines.append(league_display(competition))
@@ -291,7 +314,9 @@ def status_report():
     s=load("state/snapshot.json",{}); f=load("state/form.json",{})
     if not s: return "База отсутствует."
     age=(datetime.now(timezone.utc)-datetime.fromisoformat(s["created"])).total_seconds()/3600
-    return "\n".join(["Football AI PRO • статус",f"Снимок: {s['created']}",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов","Даты матчей независимо не подтверждены. Демо."])
+    upcoming = {fixture_key(r): r for r in reconcile(s.get("rows", [])) if future_kickoff(r, datetime.now(timezone.utc))}
+    verified = sum((r.get("schedule") or {}).get("status") == "verified" for r in upcoming.values())
+    return "\n".join([f"{PRODUCT} • статус",f"Снимок: {s['created']}",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено ESPN у {verified}."])
 def h2h_local(q):
     if not q.strip(): return "Пример: /h2h Бавария - Кёльн"
     f=load("state/form.json",{}); found={}
@@ -319,7 +344,7 @@ def h2h(q):
     for r in hist["rows"]:
         h,v=canonical(r["home"]),canonical(r["away"])
         if (a in h and b in v) or (b in h and a in v): found.append(r)
-    lines=["V19 • Очные встречи OpenFootball (неполное покрытие)"]
+    lines=[f"{PRODUCT} • Очные встречи OpenFootball (неполное покрытие)"]
     for r in sorted(found,key=lambda x:x["date"],reverse=True)[:10]:
         lines.append("{} | {} — {} | {}:{}".format(r["date"],r["home"],r["away"],*r["ft"]))
     lines.append("Найдено: "+str(len(found))+". История не меняет прогнозы.")
@@ -378,9 +403,7 @@ def filter_predictions(arg, days=1, compact=False):
     period="сегодня" if days==1 else "ближайшие 7 дней"
     lines=[f"🔎 {market} | {lo}–{hi}% | {period}, Бишкек",
            "Все прогнозы; сортировка по вероятности.",
-           "Расписание независимо не подтверждено; оценка не гарантия."]
-    if market=="ТБ 0.5 2Т":
-        lines.append("⚠️ ТБ 0.5 2Т = минимум 1 гол во 2-м тайме; это НЕ ТБ 1.5 2Т (минимум 2 гола).")
+           "Статус сверки указан для каждого матча."]
     if market=="ТМ 2.5":
         lines.append("ТМ 2.5 = 1 − P(ТБ 2.5). Отдельного теста ТМ нет.")
     calibration=snap.get("calibration",{}).get("markets",{}).get("ТБ 2.5" if market=="ТМ 2.5" else market)
@@ -419,7 +442,7 @@ def filter_predictions(arg, days=1, compact=False):
         quality=reliability(summary,d,r.get("sample"),snap.get("created"),now) if market!="ТМ 2.5" else {"score":None,"status":"⚪ Недостаточно данных","reason":"отдельная оценка ТМ не валидирована"}
         quality_text=(f"{quality['score']}/100" if quality['score'] is not None else "н/д")
         evidence=baseline_evidence(d) if market!="ТМ 2.5" else {"status":"⚪ Нет отдельного теста","delta":None}
-        if quality["score"] is None or quality["status"].startswith(("⚪","🔴")):
+        if (r.get("schedule") and r["schedule"].get("status") != "verified") or quality["score"] is None or quality["status"].startswith(("⚪","🔴")):
             decision="⛔ Пропустить: качество прогноза не подтверждено"
         elif not quality["status"].startswith("🟢") or not evidence["status"].startswith("🟢"):
             decision="⏸ Пропустить: преимущество модели над базой не подтверждено"
@@ -427,18 +450,18 @@ def filter_predictions(arg, days=1, compact=False):
             decision="🔎 Кандидат для наблюдения; прибыльность не доказана"
         stamp=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
         if compact:
-            lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {p:.1%} | {decision}")
+            lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {p:.1%} | {decision} | {schedule_description([r])}")
             continue
         lines.append(f"\n{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])}\n"
-                     f"{market}: {p:.1%}\nПредварительный отбор: {status}\nПричина: {why}\n"
-                     f"Индекс V26.1: {quality_text} | {quality['status']}\nРешение V29: {decision}\nОснование: {quality['reason']}\nПреимущество над базой: {evidence['status']}\nИсторических тестов: {n if market!='ТМ 2.5' and n else 'нет отдельного теста'}"
+                     f"{market}: {p:.1%}\n{schedule_description([r])}\nПредварительный отбор: {status}\nПричина: {why}\n"
+                     f"Индекс качества: {quality_text} | {quality['status']}\nРешение: {decision}\nОснование: {quality['reason']}\nПреимущество над базой: {evidence['status']}\nИсторических тестов: {n if market!='ТМ 2.5' and n else 'нет отдельного теста'}"
                      + (f" | Brier модель/база: {d['model']:.4f}/{d['baseline']:.4f}"
                         if market!="ТМ 2.5" and isinstance(d.get("model"),(int,float)) and isinstance(d.get("baseline"),(int,float)) else ""))
-    if not ranked: lines.append("На сегодня подходящих матчей нет. Попробуй другой диапазон." if days==1 else "На ближайшие 7 дней нет предстоящих матчей с подтверждённым временем в базе.")
+    if not ranked: lines.append("На сегодня подходящих матчей нет. Попробуй другой диапазон." if days==1 else "На ближайшие 7 дней нет предстоящих матчей с известным временем в базе.")
     limit=10 if compact else 20
     if len(ranked)>limit: lines.append(f"Показано {limit} из {len(ranked)}. Подробности: /filter обе забьют 0-100" if compact else f"Показано 20 из {len(ranked)}.")
-    lines.append("V26.1: порог улучшения Brier 0.002 — эвристический, не проверка статистической значимости.")
-    lines.append("V26: индекс — эвристика качества данных и калибровки, не вероятность выигрыша. 95% интервал описывает частоту, не отдельный матч.")
+    lines.append("Порог улучшения Brier 0.002 — эвристический, не проверка статистической значимости.")
+    lines.append("Индекс — эвристика качества данных и калибровки, не вероятность выигрыша. 95% интервал описывает частоту, не отдельный матч.")
     lines.append("Brier — историческая ошибка вероятностей, не процент выигрышей и не ROI.")
     return "\n".join(lines)
 
@@ -451,20 +474,17 @@ def all_predictions(arg):
         return "Снимок старше 30 часов. Обнови базу."
     rows=[]
     for r in reconcile(snap["rows"]):
-        if r.get("kickoff"):
-            k=datetime.fromisoformat(r["kickoff"])
-            if not now<k<=now+timedelta(days=7): continue
-        else:
-            if not now.date().isoformat()<r["date"]<=(now+timedelta(days=7)).date().isoformat(): continue
+        kickoff = future_kickoff(r, now)
+        if kickoff is None or kickoff > now + timedelta(days=7): continue
         if arg.strip() and not query_match(arg,r): continue
         rows.append(r)
     groups={}
     for r in rows:
-        key=(canonical(r["home"]),canonical(r["away"]),r.get("kickoff") or r["date"])
+        key = fixture_key(r)
         groups.setdefault(key,[]).append(r)
     if not groups:
         return "Нет будущих матчей в базе для этого запроса. Пример: /all Бавария - Кёльн"
-    lines=["⚽ Все прогнозы • обзор, БЕЗ фильтра качества","Снимок: "+snap["created"],"⚠️ Низкие вероятности и непрошедшие тесты НЕ рекомендации.","Статус сверки расписания указан у каждого матча."]
+    lines=[f"⚽ {PRODUCT} • Все прогнозы • обзор, БЕЗ фильтра качества","Снимок: "+snap["created"],"⚠️ Низкие вероятности и непрошедшие тесты НЕ рекомендации.","Статус сверки расписания указан у каждого матча."]
     for key,rs in sorted(groups.items(),key=lambda item:item[0][2])[:(1 if arg.strip() else 3)]:
         a=rs[0]; stamp=datetime.fromisoformat(a["kickoff"]).astimezone(local).strftime("%d.%m %H:%M Бишкек") if a.get("kickoff") else a["date"]+" (время не проверено)"
         lines.append("\n"+ru_team(a["home"])+" — "+ru_team(a["away"])+" | "+stamp)
@@ -523,12 +543,12 @@ def reliable_predictions():
                 rejected["преимущество над базой не подтверждено"]=rejected.get("преимущество над базой не подтверждено",0)+1
             if r.get("selected") and min(r.get("sample") or [0])>=10 and d.get("n",0)>=100 and d.get("model",1)<d.get("baseline",0):
                 watch.append(r)
-    lines=["🛡 Надёжные прогнозы • 7 дней, Бишкек",
+    lines=[f"🛡 {PRODUCT} • Надёжные прогнозы • 7 дней, Бишкек",
            "🟢 Строгий отбор: только при подтверждённом качестве модели.",
-           "Расписание независимо не подтверждено; без коэффициентов доходность неизвестна."]
+           "Без коэффициентов доходность неизвестна."]
     for r in sorted(strict,key=lambda x:x["p"],reverse=True)[:10]:
         k=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
-        lines.append(f"🟢 {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%}")
+        lines.append(f"🟢 {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%} | {schedule_description([r])}")
     if not strict: lines.append("🟢 Сейчас нет прогнозов, прошедших строгий отбор.")
     lines.append("\n🔎 Перспективные • исследовательский список, НЕ ставки:")
     used=set()
@@ -537,7 +557,7 @@ def reliable_predictions():
         if fixture in used: continue
         used.add(fixture)
         k=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
-        lines.append(f"🟡 {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%}")
+        lines.append(f"🟡 {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%} | {schedule_description([r])}")
         if len(used)>=5: break
     if not used: lines.append("Нет даже предварительных кандидатов с достаточной выборкой.")
     if rejected:
@@ -589,35 +609,41 @@ def today_quality():
     pool=([x for x in candidates if now<x[1]<=now+timedelta(hours=24)] if fallback else today)
     strict=[r for r,k,level in pool if level=="strict"]
     research=[r for r,k,level in pool if level=="research"]
-    lines=["⚽ Прогнозы сегодня • Бишкек • "+target.strftime("%d.%m.%Y"),
-           "Только будущие матчи с известным временем. Расписание независимо не подтверждено.",
+    lines=[f"⚽ {PRODUCT} • Прогнозы сегодня • Бишкек • "+target.strftime("%d.%m.%Y"),
+           "Только будущие матчи с известным временем.",
            f"Снимок данных: {created.astimezone(local).strftime('%d.%m %H:%M')} Бишкек ({snapshot_age_hours:.1f} ч назад)."]
     if snapshot_age_hours>6:
         lines.append("⚠️ Снимок старше 6 часов: проверь обновление данных перед анализом.")
     if fallback:
         lines.append("Сегодня подходящих прогнозов нет. Проверяю ближайшие 24 часа от текущего момента (включая часть завтрашнего дня).")
-    lines.append("🟢 Строгий отбор (исторические метрики; расписание не подтверждено):")
-    def append_rows(rows,mark,limit):
-        fixtures=set(); count=0
-        for r in sorted(rows,key=lambda x:x["p"],reverse=True):
-            key=(canonical(r["home"]),canonical(r["away"]),r["kickoff"])
-            if key in fixtures: continue
-            fixtures.add(key)
-            k=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
-            lines.append(f"{mark} {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']}: {r['p']:.1%}")
-            count+=1
-            if count>=limit: break
+    lines.append("🟢 Строгий отбор по историческим метрикам")
+    def append_rows(rows, mark, limit):
+        fixtures = set()
+        count = 0
+        for market, ranked in market_sections(rows, MARKET_ORDER, limit):
+            # Reserve places for the main markets before considering handicaps.
+            for r in ranked:
+                key = fixture_key(r)
+                if key in fixtures:
+                    continue
+                fixtures.add(key)
+                k = datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
+                lines.append(f"{mark} {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {market}: {r['p']:.1%} | {schedule_description([r])}")
+                count += 1
+                break
+            if count >= limit:
+                break
         return count
-    if not append_rows(strict,"🟢",5): lines.append("Нет прогнозов, прошедших строгий отбор.")
+    if not append_rows(strict,"🟢",8): lines.append("Нет прогнозов, прошедших строгий отбор.")
     lines.append("\n🟡 Предварительный анализ (НЕ рекомендации для ставок):")
-    if not append_rows(research,"🟡",5): lines.append("Нет предварительных кандидатов.")
+    if not append_rows(research,"🟡",8): lines.append("Нет предварительных кандидатов.")
     if fallback and not pool: lines.append("На ближайшие 24 часа подходящих прогнозов также нет.")
-    lines.append("Вероятность — оценка модели, не гарантия. Без подтверждения матчей и коэффициентов доходность неизвестна.")
+    lines.append("Вероятность — оценка модели, не гарантия. Без коэффициентов доходность неизвестна.")
     return "\n".join(lines)
 
 def best_today():
     snap=load("state/snapshot.json",{})
-    if not snap: return "Нет снимка. Обнови V10."
+    if not snap: return "Нет снимка. Обнови данные."
     now=datetime.now(timezone.utc); local=timezone(timedelta(hours=6))
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000: return "Снимок старше 30 часов. Обнови базу."
     rows=[]
@@ -625,11 +651,11 @@ def best_today():
         if not r.get("kickoff"): continue
         k=datetime.fromisoformat(r["kickoff"])
         if k>now and k.astimezone(local).date()==now.astimezone(local).date() and eligible(r,snap): rows.append(r)
-    lines=["V18 • кандидаты сегодня (Бишкек) • ДЕМО","Снимок: "+snap["created"]]
+    lines=[f"{PRODUCT} • кандидаты сегодня (Бишкек) • ДЕМО","Снимок: "+snap["created"]]
     for r in sorted(rows,key=lambda x:x["p"],reverse=True)[:10]:
-        lines.append(f"{ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%}")
+        lines.append(f"{ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%} | {schedule_description([r])}")
     if not rows: lines.append("Нет кандидатов с известным временем, прошедших фильтр.")
-    lines.append("Ранжирование по p, не доходности. Расписание не проверено независимо.")
+    lines.append("Ранжирование по вероятности.")
     return "\n".join(lines)
 
 def shortlist():
@@ -638,7 +664,7 @@ def shortlist():
     now=datetime.now(timezone.utc)
     local=timezone(timedelta(hours=6))
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000:
-        return "V23: снимок устарел; кандидаты скрыты."
+        return "Снимок устарел; кандидаты скрыты."
     selected={}
     for r in reconcile(snap["rows"]):
         if not r.get("kickoff") or not eligible(r,snap): continue
@@ -646,20 +672,25 @@ def shortlist():
         if not now<k<=now+timedelta(days=7): continue
         key=(r["market"],canonical(r["home"]),canonical(r["away"]),k)
         if key not in selected or r["p"]>selected[key]["p"]: selected[key]=r
-    lines=["⚽ V23 • Кандидаты на 7 дней • ДЕМО","Статус сверки расписания указан у каждого матча."]
-    used=set(); chosen=[]; counts={}
-    for group,limit in (("goals",4),("corners",3),("cards",3)):
-        for r in sorted(selected.values(),key=lambda x:x["p"],reverse=True):
-            if r["group"]!=group: continue
-            key=(canonical(r["home"]),canonical(r["away"]),r["kickoff"])
-            if key in used or counts.get(r["market"],0)>=2: continue
-            chosen.append(r); used.add(key); counts[r["market"]]=counts.get(r["market"],0)+1
-            if sum(x["group"]==group for x in chosen)>=limit: break
-    for r in chosen:
-        stamp=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
-        lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']}: {r['p']:.1%} | 1/p {1/r['p']:.2f} | {schedule_description([r])}")
+    lines=[f"⚽ {PRODUCT} • Кандидаты на 7 дней • ДЕМО","Статус сверки расписания указан у каждого матча."]
+    used = set()
+    chosen = []
+    for market, rows in market_sections(selected.values(), MARKET_ORDER, 10):
+        limit = 1 if market in HANDICAP_MARKETS else 2
+        added = 0
+        for r in rows:
+            key = fixture_key(r)
+            if key in used:
+                continue
+            used.add(key)
+            chosen.append(r)
+            added += 1
+            stamp = datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
+            lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {market}: {r['p']:.1%} | {schedule_description([r])}")
+            if added >= limit:
+                break
     if not chosen: lines.append("Нет кандидатов, прошедших фильтр.")
-    lines.append("Время Бишкек. Один рынок на матч; до 4 голов, 3 угловых, 3 ЖК; до 2 на рынок. Сортировка по p внутри группы, не по доходности. 1/p не является котировкой букмекера.")
+    lines.append("Время Бишкек. Один прогноз на матч. До двух прогнозов на основной рынок и до одного на каждый вариант форы.")
     return "\n".join(lines)
 
 
@@ -669,7 +700,7 @@ def performance():
     for r in load("state/journal.json",{}).values():
         rows.append(dict(market=LABELS[r["market"]],date=r["kickoff"][:10],result=r["result"]))
     markets=list(dict.fromkeys(label for label in LABELS+[r["market"] for r in load("state/snapshot.json",{}).get("rows",[])] if label not in REMOVED_MARKETS))
-    lines=["V24 • Статистика демопрогнозов","Все сохранённые прогнозы, не только shortlist."]
+    lines=[f"{PRODUCT} • Статистика демопрогнозов","Все сохранённые прогнозы, не только shortlist."]
     for days in (7,30,90):
         start=(now.date()-timedelta(days=days-1)).isoformat()
         lines.append(f"За {days} дней (UTC):")
@@ -733,9 +764,9 @@ def paper_commands(cmd,arg):
             return f"Рассчитано: {n}. Только однозначные записи угловых и ЖК. Источник независимо не проверен. Голы пока не рассчитываются."
         if cmd=="/paper_list":
             rows=sorted(paper_candidates().items(),key=lambda x:x[1]["p"],reverse=True)[:15]
-            lines=["Учебные кандидаты; расписание не проверено."]
+            lines=["Учебные кандидаты"]
             for key,r in rows:
-                lines.append(f"{key} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%}")
+                lines.append(f"{key} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%} | {schedule_description([r])}")
             return "\n".join(lines+["Запись: /paper_add ID коэффициент. Только виртуальные $10."])
         if cmd=="/paper_open":
             return "\n".join(["Открытые учебные записи:"]+[f"{e['id']} | {e['home']} — {e['away']} | {e['market']} | {e['odds']}" for e in bank["entries"] if e["result"] is None]) if any(e["result"] is None for e in bank["entries"]) else "Открытых записей нет."
@@ -751,7 +782,7 @@ def paper_commands(cmd,arg):
         if datetime.now(timezone.utc)>=datetime.fromisoformat(r["kickoff"]): return "Матч уже начался."
         bank["entries"].append(dict(id=key,home=r["home"],away=r["away"],kickoff=r["kickoff"],market=r["market"],group=r["group"],date=r["date"],p=r["p"],odds=str(odds),result=None,created=datetime.now(timezone.utc).isoformat(),odds_source="manual_unverified"))
         save_bank(path,bank)
-        return f"Учебная запись {key} сохранена: $10, коэффициент {odds}. Расписание и коэффициент не проверены. Расчёт угловых и ЖК: /paper_settle; голы пока отключены."
+        return f"Учебная запись {key} сохранена: $10, коэффициент {odds}. {schedule_description([r])} Коэффициент введён вручную. Расчёт угловых и ЖК: /paper_settle; голы пока отключены."
     except (OSError,ValueError,KeyError,TypeError,ArithmeticError):
         return "Ошибка данных или хранилища; проверьте /paper_open."
 
@@ -759,7 +790,7 @@ def bank_report():
     from paper24 import calculate, load_bank, save_bank, new_bank
     path=os.environ.get("FOOTBALL_BANK_PATH")
     if not path:
-        return "💰 V24 • Демобанк\nСтартовый капитал: $1000.00\nПостоянное хранилище не настроено. Учёт операций отключён."
+        return f"💰 {PRODUCT} • Демобанк\nСтартовый капитал: $1000.00\nПостоянное хранилище не настроено. Учёт операций отключён."
     try:
         bank=load_bank(path)
         if "storage_marker" not in bank:
@@ -770,7 +801,7 @@ def bank_report():
     except (OSError,ValueError,KeyError,TypeError):
         return "Ошибка хранилища демобанка. Баланс не сброшен."
     roi="—" if s["roi"] is None else f"{s['roi']:.2f}%"
-    return "\n".join(["💰 V24 • Демобанк",f"Цикл: {bank['cycle']}",f"Метка хранения: {bank['storage_marker']}",f"Баланс: ${s['balance']:.2f}",f"Свободно: ${s['available']:.2f}",f"Прибыль: ${s['profit']:.2f}",f"ROI: {roi}",f"Открыто: {s['pending']} | Рассчитано: {s['settled']}","Файл банка доступен. Сохранность при Redeploy ещё не проверена.","Учебные записи: /paper_list, /paper_open, /paper_settle. Автоматический расчёт ещё отключён."])
+    return "\n".join([f"💰 {PRODUCT} • Демобанк",f"Цикл: {bank['cycle']}",f"Метка хранения: {bank['storage_marker']}",f"Баланс: ${s['balance']:.2f}",f"Свободно: ${s['available']:.2f}",f"Прибыль: ${s['profit']:.2f}",f"ROI: {roi}",f"Открыто: {s['pending']} | Рассчитано: {s['settled']}","Файл банка доступен. Сохранность при Redeploy ещё не проверена.","Учебные записи: /paper_list, /paper_open, /paper_settle. Автоматический расчёт ещё отключён."])
 def bank_admin(cmd,arg):
     from paper24 import load_bank,save_bank,calculate,reset_bank
     path=os.environ.get("FOOTBALL_BANK_PATH")
@@ -800,7 +831,7 @@ def answer(msg):
     msg=MENU.get(msg.strip(),msg)
     local=timezone(timedelta(hours=6)); now=datetime.now(timezone.utc)
     cmd,_,arg=msg.strip().partition(" "); cmd=cmd.split("@")[0].lower()
-    helptext="⚽ Football AI PRO V24 • ДЕМО\n/today — сегодня\n/tomorrow — завтра\n/top — 10 по вероятности\n/goals — голы\n/btts — обе забьют\n/handicap — фора\n/corners — угловые\n/cards — ЖК\n/stats — журнал\n/match Arsenal — поиск по названию (русский или латиница)\nРежим ДЕМО. /bank — виртуальный банк.\n/bank_reset — новый цикл\n/bank_history — история циклов"
+    helptext=f"⚽ {PRODUCT} • ДЕМО\n/today — сегодня\n/tomorrow — завтра\n/top — 10 по вероятности\n/goals — голы\n/btts — обе забьют\n/handicap — фора\n/corners — угловые\n/cards — ЖК\n/stats — журнал\n/match Arsenal — поиск по названию (русский или латиница)\nРежим ДЕМО. /bank — виртуальный банк.\n/bank_reset — новый цикл\n/bank_history — история циклов"
     if cmd in ("/start","/help"): return helptext+"\n/form Бавария — последние 5 матчей\n/tactic 4-3-3 4-2-3-1 — история схем\n/analyze Бавария - Кёльн — полный анализ\n/performance — проходимость 7/30/90 дней\n/shortlist — кандидаты на 7 дней\n/best — фильтр на сегодня\n/status — состояние базы\n/h2h Бавария - Кёльн — доступные очные встречи\n/form Бавария; 20 — форма до 20 матчей\n/half — тест 1Т\n/odds 73.5 1.50 — демо расчёт"
     if cmd=="/today": return today_quality()
     if cmd=="/bank": return bank_report()
@@ -835,28 +866,19 @@ def answer(msg):
                 lines.append(f"{market}: {sum(r['result'] for r in done)}/{len(done)}; ожидают {len(rs)-len(done)}")
         return "\n".join(lines)
     snap=load("state/snapshot.json",{})
-    if not snap: return "База ещё не создана. Запусти V10 для обновления."
+    if not snap: return "База ещё не создана. Обнови данные."
     def day(r):
         return datetime.fromisoformat(r["kickoff"]).astimezone(local).date().isoformat() if r.get("kickoff") else r["date"]
     # Do not advertise CSV-only future dates as actionable fixtures.
     # Only dated API-linked fixtures with a timezone-aware future kickoff enter
-    # the main prediction commands. /all remains an exploratory overview.
+    # all prediction commands.
     try:
         created=datetime.fromisoformat(snap["created"])
         if created.tzinfo is None or not 0 <= (now-created).total_seconds() <= 108000:
             return "База прогнозов устарела или имеет некорректную дату. Обнови данные."
     except (ValueError,TypeError,KeyError):
         return "Дата базы прогнозов некорректна."
-    rs=[]
-    for r in reconcile(snap["rows"]):
-        if not r.get("kickoff"):
-            continue
-        try:
-            kickoff=datetime.fromisoformat(r["kickoff"])
-        except (ValueError,TypeError):
-            continue
-        if kickoff.tzinfo is not None and kickoff>now:
-            rs.append(r)
+    rs = [row for row in reconcile(snap["rows"]) if future_kickoff(row, now)]
     if cmd=="/match" or not cmd.startswith("/"):
         q=arg.strip() if cmd=="/match" else msg.strip()
         if not q: return "Пример: /match Bayern"
@@ -864,18 +886,18 @@ def answer(msg):
     elif cmd in ("/today","/tomorrow"):
         target=(now.astimezone(local).date()+timedelta(days=cmd=="/tomorrow")).isoformat()
         rs=[r for r in rs if r.get("kickoff") and day(r)==target and r["selected"]]
-    elif cmd=="/handicap":
-        rs=[r for r in rs if r["market"] in {v[0] for v in HANDICAPS.values()} and r["selected"]]
-    elif cmd in ("/goals","/corners","/cards"):
-        rs=[r for r in rs if r["group"]==cmd[1:] and r["selected"] and (cmd!="/goals" or r["market"] not in {v[0] for v in HANDICAPS.values()})]
+    elif cmd in SECTION_MARKETS:
+        rs = [r for r in rs if r["market"] in SECTION_MARKETS[cmd] and r["selected"]]
+    elif cmd == "/cards":
+        rs = [r for r in rs if r["group"] == "cards" and r["selected"]]
     elif cmd=="/top":
         rs=[r for r in rs if r["selected"]]
     else: return helptext
-    lines=["⚽ Football AI PRO V23 • ДЕМО","Снимок: "+snap["created"]+" UTC","Вероятности не являются доказательством прибыльности.","Время начала и статус сверки указаны для каждого матча.",
+    lines=[f"⚽ {PRODUCT} • ДЕМО","Снимок: "+snap["created"]+" UTC","Вероятности не являются доказательством прибыльности.","Время начала и статус сверки указаны для каждого матча.",
            "Рынки второго тайма исключены из основного бота."]
     # Prefer historically supported markets when choosing ONE forecast per fixture.
     # Raw probability alone is not a measure of prediction quality.
-    if cmd in ("/corners","/cards"):
+    if cmd == "/cards":
         diagnostics=snap.get("diagnostics",{})
         def market_rank(r):
             d=diagnostics.get(r["market"],{})
@@ -899,6 +921,16 @@ def answer(msg):
         rs=unique
         lines.append("Один рынок на матч. Приоритет — историческое преимущество по Brier (от 100 проверок), затем вероятность.")
         lines.append("Это исследовательский отбор: даже положительный исторический Brier не доказывает точность будущих прогнозов.")
+    if cmd in SECTION_MARKETS:
+        for market, rows in market_sections(rs, SECTION_MARKETS[cmd], 5):
+            lines.append(f"\n{market}")
+            if not rows:
+                lines.append("Нет подходящих будущих прогнозов.")
+            for r in rows:
+                stamp = datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
+                lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['p']:.1%}")
+                lines.append(schedule_description([r]))
+        return "\n".join(lines)
     for r in sorted(rs,key=lambda r:r["p"],reverse=True)[:(25 if cmd=="/match" else 10)]:
         stamp=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M") if r.get("kickoff") else r["date"]+" (время неизвестно)"
         lines.append(f'{stamp} | {ru_team(r["home"])} — {ru_team(r["away"])}\n{schedule_description([r])}\n{r["market"]}: {r["p"]:.1%}')
@@ -906,7 +938,7 @@ def answer(msg):
         lines.append("Нет подходящих будущих прогнозов в базе.")
         if cmd in ("/today","/tomorrow"):
             dates=sorted({day(r) for r in reconcile(snap["rows"]) if r.get("kickoff") and datetime.fromisoformat(r["kickoff"])>now and r["selected"] and day(r)>target})
-            if dates: lines.append("Ближайшая дата в базе: "+dates[0]+" (расписание независимо не проверено).")
+            if dates: lines.append("Ближайшая дата в базе: "+dates[0])
             lines.append("Используй /shortlist для обзора ближайших 7 дней.")
     return "\n".join(lines)
 def run():
@@ -936,7 +968,7 @@ def run():
     if offset is not None: telegram("getUpdates",offset=offset,timeout=0,limit=1,allowed_updates=["message"])
     print(f"Updates received={received}; authorized={accepted}; messages sent={sent}")
     if os.environ.get("TELEGRAM_DIAGNOSTIC")=="1":
-        telegram("sendMessage",chat_id=chat,text="Football AI PRO: проверка связи Telegram успешна.",reply_markup=keyboard())
+        telegram("sendMessage",chat_id=chat,text=f"{PRODUCT}: проверка связи Telegram успешна.",reply_markup=keyboard())
         print("Diagnostic message delivered to Telegram API")
 def serve():
     while True:

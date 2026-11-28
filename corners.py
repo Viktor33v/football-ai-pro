@@ -3,7 +3,7 @@ from collections import Counter
 from collections import defaultdict
 from datetime import datetime,timezone,timedelta
 from urllib.request import urlopen
-from bot import prob,send
+from bot import PRODUCT, prob,send
 from calibration import calibrate
 
 SOURCE="https://github.com/oladeeayo/open-matchday"
@@ -117,7 +117,7 @@ def run():
         adjust, metrics[i] = calibrate(historical)
         for row in picks[i]:
             row["p"] = adjust(row["p"])
-    lines=["⚽ FOOTBALL AI PRO V7 • CORNERS • ДЕМО","Источник: open-matchday "+SOURCE,"Сезон 2026/27; минимум 6 матчей каждой команды. Прогнозы со следующего UTC-дня. Время не публикуем: источник использует неоднозначный часовой пояс.","История (матч / 1Т): "+str(sum(int(x.split(": ")[1].split("/")[0]) for x in coverage))+"/"+str(sum(int(x.split("/")[1]) for x in coverage))]
+    lines=[f"⚽ {PRODUCT} • ДЕМО","Источник: open-matchday "+SOURCE,"Сезон 2026/27; минимум 6 матчей каждой команды. Прогнозы со следующего UTC-дня. Время не публикуем: источник использует неоднозначный часовой пояс.","История (матч / 1Т): "+str(sum(int(x.split(": ")[1].split("/")[0]) for x in coverage))+"/"+str(sum(int(x.split("/")[1]) for x in coverage))]
     for i,(label,k,half) in ACTIVE_MARKETS.items():
         rs=metrics.get(i, []); n=len(rs)
         lines.append("\n"+label)

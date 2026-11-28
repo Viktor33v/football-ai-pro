@@ -3,7 +3,7 @@ from urllib.request import urlopen
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 from datetime import datetime,timezone
-from bot import send
+from bot import PRODUCT, send
 from snapshot import save
 
 BASE="https://raw.githubusercontent.com/hudl/open-data/master/data/"
@@ -66,7 +66,7 @@ def run():
     metrics=[dict(n=len(es),model=sum(x[0] for x in es)/len(es),baseline=sum(x[1] for x in es)/len(es)) if es else dict(n=0) for es in errors]
     data=dict(created=datetime.now(timezone.utc).isoformat(),n=len(rows),attempted=len(jobs),sets=sets,labels=LABELS,metrics=metrics,pairs=[dict(home=a,away=b,n=len(rs),hits=[sum(z[i] for z in rs) for i in range(len(LABELS))]) for (a,b),rs in pairs.items()])
     os.makedirs("state",exist_ok=True); save("state/tactical.json",data)
-    lines=["⚽ V15 TACTICAL INTELLIGENCE • ИССЛЕДОВАНИЕ","StatsBomb Open Data https://github.com/hudl/open-data",f"Матчей {len(rows)}/{len(jobs)}; турниров/сезонов {len(sets)}.","Мужские турниры с 2015 года; доступные матчи, не обязательно полные сезоны.","Brier: схема / базовый по соревнованию"]
+    lines=[f"⚽ {PRODUCT} • Исследование","StatsBomb Open Data https://github.com/hudl/open-data",f"Матчей {len(rows)}/{len(jobs)}; турниров/сезонов {len(sets)}.","Мужские турниры с 2015 года; доступные матчи, не обязательно полные сезоны.","Brier: схема / базовый по соревнованию"]
     for label,m in zip(LABELS,metrics):
         lines.append(f"{label}: {m['model']:.3f} / {m['baseline']:.3f} | n={m['n']}" if m["n"] else label+": мало данных")
     for r in sorted(data["pairs"],key=lambda r:r["n"],reverse=True)[:10]:

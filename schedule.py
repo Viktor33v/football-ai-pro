@@ -4,6 +4,7 @@ import json
 import re
 import unicodedata
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
@@ -16,6 +17,23 @@ ESPN_LEAGUES = {
     "CL": "uefa.champions", "BSA": "bra.1", "CLI": "conmebol.libertadores",
     "WC": "fifa.world",
 }
+
+
+ACTIVE_PRIMARY = {"TIMED", "SCHEDULED"}
+BLOCKED_VERIFICATION = {"inactive", "status_mismatch", "time_mismatch", "ambiguous"}
+CSV_COMPETITIONS = {
+    "ENG_1": "PL", "ENG_2": "ELC", "ESP_1": "PD", "GER_1": "BL1",
+    "ITA_1": "SA", "FRA_1": "FL1", "NED_1": "DED", "POR_1": "PPL",
+}
+
+
+def schedule_key(competition, day, home, away):
+    return competition, day, team_key(home), team_key(away)
+
+
+def csv_schedule_key(row):
+    prefix = "_".join(row.get("league", "").split("_")[:2])
+    return schedule_key(CSV_COMPETITIONS.get(prefix), row["date"], row["home"], row["away"])
 
 
 def team_key(name, translate=True):
@@ -47,10 +65,18 @@ def verify(fixtures, reader=fetch):
             # ESPN's date window uses US Eastern time.
             day = kickoff.astimezone(ZoneInfo("America/New_York")).date()
             requests[league, day].append((match, kickoff))
-    for (league, day), matches in sorted(requests.items()):
+    def read(request):
         try:
-            events = reader(league, day)
+            return reader(*request)
         except (OSError, ValueError, KeyError, TypeError):
+            return None
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        scoreboards = dict(zip(requests, pool.map(read, requests)))
+
+    for request, matches in requests.items():
+        events = scoreboards[request]
+        if events is None:
             for match, _ in matches:
                 results[match["id"]] = {"status": "unavailable"}
             continue
@@ -68,7 +94,7 @@ def verify(fixtures, reader=fetch):
                     } for side in names):
                         continue
                     time = datetime.fromisoformat(competition["date"].replace("Z", "+00:00"))
-                    status = event["status"]["type"]["name"]
+                    status = event["status"]["type"]
                     found.append((time, status))
                 except (AttributeError, KeyError, TypeError, ValueError):
                     continue
@@ -77,7 +103,11 @@ def verify(fixtures, reader=fetch):
                 status = "ambiguous"
             elif found:
                 time, event_status = found[0]
-                if event_status != "STATUS_SCHEDULED":
+                if (event_status.get("completed") or event_status.get("state") in {"in", "post"}
+                        or event_status.get("name") in {"STATUS_CANCELED", "STATUS_CANCELLED",
+                                                       "STATUS_POSTPONED", "STATUS_ABANDONED"}):
+                    status = "inactive"
+                elif event_status.get("name") != "STATUS_SCHEDULED":
                     status = "status_mismatch"
                 elif time.tzinfo is None or abs(time - kickoff) >= timedelta(minutes=1):
                     status = "time_mismatch"
@@ -85,3 +115,29 @@ def verify(fixtures, reader=fetch):
                     status = "verified"
             results[match["id"]] = {"status": status, "source": "ESPN"}
     return results
+
+
+def screen_fixtures(matches, now, verifier=verify):
+    upcoming = []
+    blocked = set()
+    timestamps = {}
+    for match in matches:
+        try:
+            kickoff = datetime.fromisoformat(match["utcDate"].replace("Z", "+00:00"))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if kickoff.tzinfo is None:
+            continue
+        key = schedule_key(match["competition"]["code"], kickoff.date().isoformat(),
+                           match["homeTeam"]["name"], match["awayTeam"]["name"])
+        if match.get("status") not in ACTIVE_PRIMARY or kickoff <= now:
+            blocked.add(key)
+        else:
+            upcoming.append(match)
+            timestamps[match["id"]] = (kickoff, key)
+    evidence = verifier((match, timestamps[match["id"]][0]) for match in upcoming)
+    for match in upcoming:
+        if evidence[match["id"]]["status"] in BLOCKED_VERIFICATION:
+            blocked.add(timestamps[match["id"]][1])
+    active = [match for match in upcoming if timestamps[match["id"]][1] not in blocked]
+    return active, evidence, sorted(blocked)

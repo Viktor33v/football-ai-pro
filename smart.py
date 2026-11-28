@@ -1,11 +1,12 @@
 import os,json,math,tempfile
 from collections import Counter, defaultdict
 from datetime import datetime,timezone,timedelta
-from bot import api,prob,send
+from bot import PRODUCT, api,prob,send
 from backtest import LABELS as LEGACY_LABELS
 from handicaps import HANDICAPS, outcomes, probabilities
-from schedule import verify
+from schedule import screen_fixtures
 from calibration import calibrate
+from btts import evaluate
 
 LABELS = [*LEGACY_LABELS, *(market[0] for market in HANDICAPS.values())]
 
@@ -98,10 +99,16 @@ def goal_forecasts(history, upcoming, now):
         hh=(av(a,1,0)+av(b,0,1))/2; aa=(av(b,0,0)+av(a,1,1))/2
         hh=(hh+(adj(a,0,1)+adj(b,1,-1))/2)/2
         aa=(aa+(adj(b,0,1)+adj(a,1,-1))/2)/2
-        p={0:(base[0]+lg[0])/2, 2:(prob(hh+aa,3)+3*lg[2])/4,
-           3:lg[3]}
+        p={0:(base[0]+lg[0])/2, 2:(prob(hh+aa,3)+3*lg[2])/4}
         half = (av(a,1,2)+av(b,0,3)+av(a,1,3)+av(b,0,2))/2
         p[0] = (prob(half,1)+p[0])/2
+        def venue_btts(team, side):
+            games = teams[team][-20:]
+            venue = [match for match in games if match[4] == side]
+            overall = (sum(min(match[:2]) > 0 for match in games) + 8 * lg[3]) / (len(games) + 8)
+            return (sum(min(match[:2]) > 0 for match in venue) + 6 * overall) / (len(venue) + 6)
+
+        p[3] = (venue_btts(a, 1) + venue_btts(b, 0) + prob(hh, 1) * prob(aa, 1)) / 3
         p.update(probabilities(hh, aa))
         return p,lg
     goal_test={i: [] for i in LIMITS}
@@ -117,7 +124,12 @@ def goal_forecasts(history, upcoming, now):
         for a,b,l,v,y,sa,sb in pending:
             teams[a].append((*v,1,sb)); teams[b].append((v[1],v[0],v[3],v[2],0,sa))
             leagues[l].append(y); prior.append(y)
-    calibrated = {i: calibrate(rows) for i, rows in goal_test.items()}
+    btts = evaluate(goal_test[3])
+    weight = btts["weight"] if btts["enabled"] else 0
+    held_out = [row for row in goal_test[3] if row[0] >= btts.get("cutoff", "9999")]
+    calibrated = {i: calibrate(rows) for i, rows in goal_test.items() if i != 3}
+    calibrated[3] = (float, [(base + weight * (p - base), base, y)
+                             for _, p, base, y in held_out])
     candidates=[]
     for m in upcoming:
         if m["status"] not in ("TIMED","SCHEDULED"): continue
@@ -126,9 +138,10 @@ def goal_forecasts(history, upcoming, now):
         a=m["homeTeam"]["id"]; b=m["awayTeam"]["id"]; l=m["competition"]["id"]
         if min(len(teams[a]),len(teams[b]))<12 or len(leagues[l])<20: continue
         p,lg=forecast(a,b,l)
+        p[3] = lg[3] + weight * (p[3] - lg[3])
         p = {i: calibrated[i][0](value) for i, value in p.items()}
         candidates.append((m,k,p,[min(20,len(teams[a])),min(20,len(teams[b]))]))
-    return candidates, {i: result[1] for i, result in calibrated.items()}
+    return candidates, {i: result[1] for i, result in calibrated.items()}, btts
 
 def run():
     now=datetime.now(timezone.utc); today=now.date()
@@ -140,8 +153,12 @@ def run():
     archive, raw, coverage = collect_history(today, cached)
     print("История голов:", json.dumps(coverage, ensure_ascii=False))
     upcoming=api("matches?dateFrom="+str(today)+"&dateTo="+str(today+timedelta(days=6)))["matches"]
-    candidates, goal_test = goal_forecasts(raw.values(), upcoming, now)
-    verification = verify((match, kickoff) for match, kickoff, _, _ in candidates)
+    upcoming, verification, blocked = screen_fixtures(upcoming, now)
+    candidates, goal_test, btts = goal_forecasts(raw.values(), upcoming, now)
+    print("BTTS chronological holdout:", json.dumps(btts))
+    coverage["btts_holdout"] = btts
+    with open("schedule_blocks.json", "w", encoding="utf-8") as f:
+        json.dump(blocked, f, ensure_ascii=False)
     os.makedirs("state",exist_ok=True)
     save_archive(cache_path, archive)
     with open("history_coverage.json", "w", encoding="utf-8") as f:
@@ -168,7 +185,7 @@ def run():
         results.update(outcomes(fh, fa))
         r["kickoff"] = datetime.fromisoformat(match["utcDate"].replace("Z", "+00:00")).isoformat()
         r["result"] = int(results[r["market"]])
-    lines=["⚽ FOOTBALL AI PRO V6 • ДЕМО","Фиксированные модели V5; пороги экспериментальные. Коэффициент 1/p — расчётный, не букмекерский.",f"Матчей с выборкой: {len(candidates)}"]
+    lines=[f"⚽ {PRODUCT} • ДЕМО","Пороги экспериментальные. Коэффициент 1/p — расчётный, не букмекерский.",f"Матчей с выборкой: {len(candidates)}"]
     for i in LIMITS:
         label=LABELS[i]
         picks=sorted([r for r in candidates if r[2][i]>=LIMITS[i] and verification[r[0]["id"]]["status"] == "verified"],key=lambda r:r[2][i],reverse=True)[:5]
@@ -182,7 +199,7 @@ def run():
             lines.append(f"{name} | {local:%d.%m %H:%M} | {p[i]:.1%} | 1/p: {1/p[i]:.2f}")
             journal.setdefault(key,dict(id=str(m["id"]),market=i,p=p[i],kickoff=k.isoformat(),created=now.isoformat(),result=None))
     future=sum(r["result"] is None and datetime.fromisoformat(r["kickoff"])>now for r in journal.values())
-    lines.append(f"\nЖурнал V6: первый прогноз на матч/рынок. Предстоящих прогнозов: {future}")
+    lines.append(f"\nЖурнал: первый прогноз на матч/рынок. Предстоящих прогнозов: {future}")
     for n in (7,30,90):
         lines.append(f"За {n} дней:")
         for i in LIMITS:
