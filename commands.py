@@ -1,3 +1,4 @@
+from collections import Counter
 import os,json,unicodedata,html,time
 from urllib.request import urlopen,Request
 from datetime import datetime,timezone,timedelta
@@ -167,8 +168,6 @@ def tactic(q):
 def reasons(r,snap):
     d=snap.get("diagnostics",{}).get(r["market"],{})
     out=[]
-    if r.get("schedule") and r["schedule"].get("status") != "verified":
-        out.append("время начала не подтверждено независимым источником")
     if not r["selected"]: out.append("ниже порога p")
     if min(r.get("sample") or [0])<10: out.append("выборка <10 или неизвестна")
     if d.get("n",0)<100: out.append("мало тестов или нет метрик")
@@ -176,8 +175,34 @@ def reasons(r,snap):
     elif r["market"]=="Обе забьют" and d["baseline"]-d["model"]<0.002:
         out.append("ОЗ: улучшение Brier менее 0.002; преимущество не подтверждено")
     return out
-def eligible(r,snap):
-    return not reasons(r,snap) and current_quote(r, datetime.now(timezone.utc)) is not None
+
+REJECTION_LABELS = {
+    "schedule": "Расписание не подтверждено",
+    "quality": "Качество модели недостаточно",
+    "market": "Букмекерский рынок или коэффициент не подтверждён",
+}
+
+
+def rejection_reasons(row, snapshot, now, *, market=None, quality_failed=False):
+    failures = {}
+    if (row.get("schedule") or {}).get("status") != "verified":
+        failures["schedule"] = ["нет независимого подтверждения времени начала"]
+    details = reasons(row, snapshot)
+    if quality_failed:
+        details.append("калибровка или преимущество над базой не подтверждены")
+    if details:
+        failures["quality"] = details
+    if not current_quote(row, now, market):
+        failures["market"] = ["нет свежей котировки на точный исход"]
+    return failures
+
+
+def rejection_summary(counts):
+    return [f"• {label}: {counts[key]}" for key, label in REJECTION_LABELS.items()]
+
+
+def eligible(row, snapshot):
+    return not rejection_reasons(row, snapshot, datetime.now(timezone.utc))
 
 
 def line_description(row, market=None):
@@ -292,8 +317,8 @@ def analyze(arg):
             continue
         r=rr[0]; clean.append(r)
         sample=r.get("sample")
-        why=reasons(r,snap)
-        if not current_quote(r, now): why.append("нет подтверждённой букмекерской котировки")
+        failures = rejection_reasons(r, snap, now)
+        why = [REJECTION_LABELS[key] + " — " + ", ".join(details) for key, details in failures.items()]
         lines.append(f"{m} | {r['p']:.1%} | "+("нет" if why else "да"))
         if g=="goals" and m=="ТБ 2.5":
             under=1-r["p"]
@@ -452,14 +477,14 @@ def filter_predictions(arg, days=1, compact=False):
         quality=reliability(summary,d,r.get("sample"),snap.get("created"),now) if market!="ТМ 2.5" else {"score":None,"status":"⚪ Недостаточно данных","reason":"отдельная оценка ТМ не валидирована"}
         quality_text=(f"{quality['score']}/100" if quality['score'] is not None else "н/д")
         evidence=baseline_evidence(d) if market!="ТМ 2.5" else {"status":"⚪ Нет отдельного теста","delta":None}
-        if not current_quote(r, now, market):
-            decision="⛔ Пропустить: букмекерская линия и коэффициент не подтверждены"
-        elif (r.get("schedule") and r["schedule"].get("status") != "verified") or quality["score"] is None or quality["status"].startswith(("⚪","🔴")):
-            decision="⛔ Пропустить: качество прогноза не подтверждено"
-        elif not quality["status"].startswith("🟢") or not evidence["status"].startswith("🟢"):
-            decision="⏸ Пропустить: преимущество модели над базой не подтверждено"
+        failures = rejection_reasons(
+            r, snap, now, market=market,
+            quality_failed=not quality["status"].startswith("🟢") or not evidence["status"].startswith("🟢"),
+        )
+        if failures:
+            decision = "⛔ Пропустить. " + ". ".join(REJECTION_LABELS[key] for key in failures)
         else:
-            decision="🔎 Кандидат для наблюдения; прибыльность не доказана"
+            decision = "🔎 Кандидат для наблюдения; прибыльность не доказана"
         stamp=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
         if compact:
             lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {p:.1%} | {decision} | {schedule_description([r])} | {line_description(r, market)}")
@@ -528,7 +553,7 @@ def reliable_predictions():
         return "Не удалось проверить дату базы."
     strict=[]
     watch=[]
-    rejected={}
+    rejected=Counter()
     seen=set()
     for r in reconcile(snap.get("rows",[])):
         try:
@@ -540,20 +565,15 @@ def reliable_predictions():
             if key in seen: continue
             seen.add(key)
         except (ValueError,TypeError,KeyError): continue
-        problems=reasons(r,snap)
-        if not current_quote(r, now): problems.append(line_description(r))
         d=snap.get("diagnostics",{}).get(r["market"],{})
         q=reliability(calibration_summary(snap.get("calibration",{}).get("markets",{}).get(r["market"]),0,100),d,r.get("sample"),snap.get("created"),now)
         e=baseline_evidence(d)
-        if not problems and q["status"].startswith("🟢") and e["status"].startswith("🟢"):
+        failures = rejection_reasons(r, snap, now,
+                                     quality_failed=not q["status"].startswith("🟢") or not e["status"].startswith("🟢"))
+        if not failures:
             strict.append(r)
         else:
-            if problems:
-                for reason in problems: rejected[reason]=rejected.get(reason,0)+1
-            elif not q["status"].startswith("🟢"):
-                rejected["калибровка или качество не подтверждены"]=rejected.get("калибровка или качество не подтверждены",0)+1
-            elif not e["status"].startswith("🟢"):
-                rejected["преимущество над базой не подтверждено"]=rejected.get("преимущество над базой не подтверждено",0)+1
+            rejected.update(failures.keys())
             if r.get("selected") and min(r.get("sample") or [0])>=10 and d.get("n",0)>=100 and d.get("model",1)<d.get("baseline",0):
                 watch.append(r)
     lines=[f"🛡 {PRODUCT} • Надёжные прогнозы • 7 дней, Бишкек",
@@ -575,8 +595,7 @@ def reliable_predictions():
     if not used: lines.append("Нет даже предварительных кандидатов с достаточной выборкой.")
     if rejected:
         lines.append("\nПочему строгий список пуст или ограничен (число отклонённых прогнозов по причинам):")
-        for reason,count in sorted(rejected.items(),key=lambda x:-x[1])[:4]:
-            lines.append(f"• {reason}: {count}")
+        lines.extend(rejection_summary(rejected))
     lines.append("🟡 Не означает надёжную ставку. Проверь матч и коэффициенты; гарантии нет.")
     return "\n".join(lines)
 
@@ -598,6 +617,7 @@ def today_quality():
     target=now.astimezone(local).date()
     candidates=[]
     seen=set()
+    rejected = Counter()
     for r in reconcile(snap.get("rows",[])):
         try:
             k=datetime.fromisoformat(r["kickoff"])
@@ -612,7 +632,10 @@ def today_quality():
         q=reliability(calibration_summary(snap.get("calibration",{}).get("markets",{}).get(r["market"]),0,100),d,r.get("sample"),snap.get("created"),now)
         e=baseline_evidence(d)
         level=None
-        if eligible(r,snap) and q["status"].startswith("🟢") and e["status"].startswith("🟢"):
+        failures = rejection_reasons(r, snap, now,
+                                     quality_failed=not q["status"].startswith("🟢") or not e["status"].startswith("🟢"))
+        rejected.update(failures.keys())
+        if not failures:
             level="strict"
         elif r.get("selected") and min(r.get("sample") or [0])>=10 and d.get("n",0)>=100 and d.get("model",1)<d.get("baseline",0):
             level="research"
@@ -651,6 +674,9 @@ def today_quality():
     lines.append("\n🟡 Предварительный анализ (НЕ рекомендации для ставок):")
     if not append_rows(research,"🟡",8): lines.append("Нет предварительных кандидатов.")
     if fallback and not pool: lines.append("На ближайшие 24 часа подходящих прогнозов также нет.")
+    if rejected:
+        lines.append("Причины отклонения в проверенном периоде")
+        lines.extend(rejection_summary(rejected))
     lines.append("Вероятность — оценка модели, не гарантия. Без коэффициентов доходность неизвестна.")
     return "\n".join(lines)
 
@@ -679,10 +705,14 @@ def shortlist():
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000:
         return "Снимок устарел; кандидаты скрыты."
     selected={}
+    rejected = Counter()
     for r in reconcile(snap["rows"]):
-        if not r.get("kickoff") or not eligible(r,snap): continue
-        k=datetime.fromisoformat(r["kickoff"])
-        if not now<k<=now+timedelta(days=7): continue
+        k = future_kickoff(r, now)
+        if not k or k > now + timedelta(days=7): continue
+        failures = rejection_reasons(r, snap, now)
+        if failures:
+            rejected.update(failures.keys())
+            continue
         key=(r["market"],canonical(r["home"]),canonical(r["away"]),k)
         if key not in selected or r["p"]>selected[key]["p"]: selected[key]=r
     lines=[f"⚽ {PRODUCT} • Кандидаты на 7 дней • ДЕМО","Статус сверки расписания указан у каждого матча."]
@@ -702,7 +732,10 @@ def shortlist():
             lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {market}: {r['p']:.1%} | {schedule_description([r])} | {line_description(r)}")
             if added >= limit:
                 break
-    if not chosen: lines.append("Нет кандидатов, прошедших проверку качества и букмекерской линии.")
+    if not chosen: lines.append("Нет кандидатов, прошедших строгий отбор.")
+    if rejected:
+        lines.append("Причины отклонения")
+        lines.extend(rejection_summary(rejected))
     lines.append("Время Бишкек. Один прогноз на матч. До двух прогнозов на основной рынок и до одного на каждый вариант форы.")
     return "\n".join(lines)
 

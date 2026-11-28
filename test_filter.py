@@ -107,6 +107,7 @@ class FilterTests(unittest.TestCase):
             report.assert_called_once_with("обе забьют 0-100",days=7,compact=True)
     def test_btts_requires_meaningful_brier_gain(self):
         row=dict(self.snap["rows"][0]); row["sample"]=[20,20]; row["selected"]=True
+        row["schedule"] = {"status": "verified"}
         row["bookmaker_quote"] = dict(source="The Odds API", bookmaker="Test Book", market=row["market"],
                                      price=1.8, kickoff=row["kickoff"], updated_at=self.snap["created"])
         self.snap["diagnostics"]["Обе забьют"]={"n":814,"model":0.2447,"baseline":0.2448}

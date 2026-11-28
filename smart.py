@@ -6,7 +6,7 @@ from backtest import LABELS as LEGACY_LABELS
 from handicaps import HANDICAPS, outcomes, probabilities
 from schedule import screen_fixtures
 from calibration import calibrate, holdout_audit
-from btts import evaluate, individual_model
+from btts import apply_model, compare_models, evaluate, individual_model, matchup_rates
 
 LABELS = [*LEGACY_LABELS, *(market[0] for market in HANDICAPS.values())]
 
@@ -116,16 +116,18 @@ def goal_forecasts(history, upcoming, now):
         )
         p[3] = individual_model(teams[a], teams[b], home_rate, away_rate, prob)
         p.update(probabilities(hh, aa))
-        return p,lg,legacy
+        return p,lg,legacy,matchup_rates(teams[a], teams[b], home_rate, away_rate)
     goal_test={i: [] for i in LIMITS}
     legacy_btts = []
+    btts_records = []
     for day,ms in sorted(days.items()):
         pending=[]
         for m,v,y in sorted(ms,key=lambda item:(item[0]["utcDate"],item[0]["id"])):
             a=m["homeTeam"]["id"]; b=m["awayTeam"]["id"]
             l=m["competition"]["id"]
             if min(len(teams[a]),len(teams[b]))>=12 and len(leagues[l])>=20:
-                pp,bb,legacy=forecast(a,b,l)
+                pp,bb,legacy,rates=forecast(a,b,l)
+                btts_records.append((day,rates,bb[3],v[0],v[1]))
                 legacy_btts.append((day,legacy,bb[3],y[3]))
                 for i in LIMITS: goal_test[i].append((day,pp[i],bb[i],y[i]))
             pending.append((a,b,l,v,y,strength(a),strength(b)))
@@ -134,13 +136,14 @@ def goal_forecasts(history, upcoming, now):
             leagues[l].append(y); prior.append(y)
             league_goals[l][0] += v[0]
             league_goals[l][1] += v[1]
-    btts = evaluate(goal_test[3])
+    btts = compare_models(btts_records)
+    btts["v30_previous"] = evaluate(goal_test[3])
     btts["v29"] = evaluate(legacy_btts)
-    weight = btts["weight"] if btts["enabled"] else 0
-    held_out = [row for row in goal_test[3] if row[0] >= btts.get("cutoff", "9999")]
+    chosen = btts["models"][btts["selected"]] if btts["enabled"] else None
+    held_out = [row for row in btts_records if row[0] >= btts.get("cutoff", "9999")]
     calibrated = {i: calibrate(rows) for i, rows in goal_test.items() if i != 3}
-    calibrated[3] = (float, [(base + weight * (p - base), base, y)
-                             for _, p, base, y in held_out])
+    calibrated[3] = (float, [(apply_model(rates, base, chosen), base, int(min(h, a) > 0))
+                             for _, rates, base, h, a in held_out])
     candidates=[]
     for m in upcoming:
         if m["status"] not in ("TIMED","SCHEDULED"): continue
@@ -148,13 +151,13 @@ def goal_forecasts(history, upcoming, now):
         if k<=now: continue
         a=m["homeTeam"]["id"]; b=m["awayTeam"]["id"]; l=m["competition"]["id"]
         if min(len(teams[a]),len(teams[b]))<12 or len(leagues[l])<20: continue
-        p,lg,_=forecast(a,b,l)
-        p[3] = lg[3] + weight * (p[3] - lg[3])
+        p,lg,_,rates=forecast(a,b,l)
+        p[3] = apply_model(rates, lg[3], chosen)
         p = {i: calibrated[i][0](value) for i, value in p.items()}
         candidates.append((m,k,p,[min(20,len(teams[a])),min(20,len(teams[b]))]))
     audit = {LABELS[i]: holdout_audit(records if i != 3 else
-                                    [(day, base + weight * (p - base), base, y)
-                                     for day, p, base, y in records])
+                                    [(day, apply_model(rates, base, chosen), base, int(min(h, a) > 0))
+                                     for day, rates, base, h, a in btts_records])
              for i, records in goal_test.items()}
     return candidates, {i: result[1] for i, result in calibrated.items()}, btts, audit
 
