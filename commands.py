@@ -137,13 +137,11 @@ def odds(arg):
     verdict=("⛔ Пропустить: расчётное ожидание не положительное" if edge<=0 else "⚪ Положительное ожидание по введённой вероятности, но преимущество не подтверждено")
     return f"ДЕМО: p={p:.1%}; коэффициент {k:.2f}\nМинимальная вероятность безубыточности: {threshold:.1%}\nБезубыточный коэффициент {1/p:.2f}\nРасчётное ожидание {edge:+.1%}\n{verdict}\nВероятность введена вручную. Без независимой проверки калибровки это не рекомендация ставки."
 def half_report():
-    d=load("state/half_shadow.json",{})
-    if not d: return "Запусти V10 для расчёта V17."
-    lines=["V17 • эксперимент первого тайма",d["created"]]
-    for label,m in zip(LABELS[:2],d["metrics"]):
-        lines.append(f"{label}: Brier {m['model']:.3f} / {m['baseline']:.3f}; n={m['n']}" if m["n"] else label+": нет теста")
-    lines.append("Исследовательский тест. Основная модель не изменена.")
-    return "\n".join(lines)
+    market = LABELS[0]
+    metrics = load("state/snapshot.json", {}).get("diagnostics", {}).get(market)
+    if not metrics or not metrics.get("n"):
+        return f"{market}: недостаточно данных для проверки."
+    return f"{market}: Brier {metrics['model']:.4f} / {metrics['baseline']:.4f}, n={metrics['n']}"
 
 def history_summary(a):
     hist=load("state/history.json",{})
@@ -221,7 +219,7 @@ def analyze(arg):
 
         ("cards","ЖК ТБ 3.5","4+ ЖК за матч"),
 
-        ("cards","ЖК гостей ТБ 1.5","2+ ЖК гостей")]
+        ]
     lines.append("Рынок | Вероятность | Фильтр")
     for g,m,meaning in descriptions:
         rr=by.get((g,m),[])
@@ -248,9 +246,6 @@ def analyze(arg):
     for r in clean:
         d=snap.get("diagnostics",{}).get(r["market"],{})
         if d: lines.append(f"{r['market']}: Brier {d['model']:.4f}/{d['baseline']:.4f}; n={d['n']}")
-    for row in load("state/half_shadow.json",{}).get("rows",[]):
-        if row["kickoff"]==a.get("kickoff") and canonical(row["home"])==canonical(a["home"]) and canonical(row["away"])==canonical(a["away"]):
-            lines.append(f"Эксперимент 1Т: {row['p'][0]:.1%} / {row['p'][1]:.1%}")
     lines.append("\nТАКТИКА")
     lines.append("Схемы введены вручную, не подтверждены." if schemes else "Составы не подключены. Добавь после точки с запятой две схемы хозяев/гостей.")
     if schemes: lines.append(tactic(schemes))
@@ -636,7 +631,7 @@ def performance():
     rows=list(load("state/extra_journal.json",{}).values())
     for r in load("state/journal.json",{}).values():
         rows.append(dict(market=LABELS[r["market"]],date=r["kickoff"][:10],result=r["result"]))
-    markets=list(dict.fromkeys(list(LABELS)+[r["market"] for r in load("state/snapshot.json",{}).get("rows",[])]))
+    markets=list(dict.fromkeys(label for label in LABELS+[r["market"] for r in load("state/snapshot.json",{}).get("rows",[])] if label not in REMOVED_MARKETS))
     lines=["V24 • Статистика демопрогнозов","Все сохранённые прогнозы, не только shortlist."]
     for days in (7,30,90):
         start=(now.date()-timedelta(days=days-1)).isoformat()

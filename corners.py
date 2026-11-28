@@ -9,6 +9,7 @@ SOURCE="https://github.com/oladeeayo/open-matchday"
 BASE="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/"
 LEAGUES=["ENG_1_premier-league","ESP_1_la-liga","GER_1_bundesliga","ITA_1_serie-a","FRA_1_ligue-1","NED_1_eredivisie","POR_1_primeira-liga","BEL_1_pro-league","TUR_1_super-lig","GRE_1_super-league","ENG_2_championship","GER_2_2-bundesliga","DEN_1_superliga","NOR_1_eliteserien","SWE_1_allsvenskan","SUI_1_super-league","AUT_1_bundesliga"]
 MARKETS=[("Угловые ТБ 8.5",9,0),("Угловые ТБ 9.5",10,0),("Угловые 1Т ТБ 3.5",4,1)]
+ACTIVE_MARKETS = {i: MARKETS[i] for i in (0, 2)}
 def read(league,kind):
     with urlopen(BASE+league+"/"+kind+"_2627.csv",timeout=30) as r:
         return list(csv.DictReader(io.StringIO(r.read().decode("utf-8-sig"))))
@@ -80,7 +81,7 @@ def run():
             return p,baseline,lam,len(aa),len(bb)
         for day,rs in sorted(days.items()):
             for r,v in rs:
-                for i,market in enumerate(MARKETS):
+                for i,market in ACTIVE_MARKETS.items():
                     k,half=market[1:]
                     pair=v[2:] if half else v[:2]
                     if None in pair: continue
@@ -101,13 +102,13 @@ def run():
             key=(r["date"],r["home"],r["away"])
             if key in used or not valid_future_fixture(r,today,seen): continue
             used.add(key)
-            for i,market in enumerate(MARKETS):
+            for i,market in ACTIVE_MARKETS.items():
                 f=forecast(r,market)
                 if f:
                     p,baseline,lam,na,nb=f
                     picks[i].append(dict(league=league,date=r["date"],home=r["home"],away=r["away"],p=p,baseline=baseline,expected=lam,sample=[na,nb]))
     lines=["⚽ FOOTBALL AI PRO V7 • CORNERS • ДЕМО","Источник: open-matchday "+SOURCE,"Сезон 2026/27; минимум 6 матчей каждой команды. Прогнозы со следующего UTC-дня. Время не публикуем: источник использует неоднозначный часовой пояс.","История (матч / 1Т): "+str(sum(int(x.split(": ")[1].split("/")[0]) for x in coverage))+"/"+str(sum(int(x.split("/")[1]) for x in coverage))]
-    for i,(label,k,half) in enumerate(MARKETS):
+    for i,(label,k,half) in ACTIVE_MARKETS.items():
         rs=metrics[i]; n=len(rs)
         lines.append("\n"+label)
         if n:

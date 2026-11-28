@@ -20,7 +20,7 @@ def run():
                 with open(filename,encoding="utf-8") as f: data[name]=json.load(f)
         except Exception as e:
             errors.append(name+": "+type(e).__name__)
-    lines=["⚽ FOOTBALL AI PRO V10 ULTIMATE • ДЕМО",datetime.now(timezone.utc).isoformat(timespec="minutes"),"13 рынков: 5 голов, 3 угловых, 5 ЖК. Вероятности отдельных моделей, не совместные. Тактика и судьи не учтены.","Модулей успешно: "+str(len(reports))+"/3"]
+    lines=["⚽ FOOTBALL AI PRO V10 ULTIMATE • ДЕМО",datetime.now(timezone.utc).isoformat(timespec="minutes"),"6 рынков: 3 по голам, 2 по угловым и 1 по ЖК. Вероятности отдельных моделей, не совместные. Тактика и судьи не учтены.","Модулей успешно: "+str(len(reports))+"/3"]
     if errors: lines.append("Ошибки: "+", ".join(errors))
     for name,report in reports.items():
         lines.extend(["","━━ "+name+" ━━"]+report[1:])

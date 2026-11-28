@@ -32,14 +32,16 @@ def run():
     previous=load("state/snapshot.json",{})
     rows=[]; diagnostics=load('goal_metrics.json',{}); journal=load("state/extra_journal.json",{})
     for r in load("goals.json",[]):
-        for i,p in enumerate(r["p"]):
+        for i in LIMITS:
+            p = r["p"][str(i)] if isinstance(r["p"], dict) else r["p"][i]
             rows.append(dict(fixture_id=r.get("fixture_id"),home=r["home"],away=r["away"],date=r["date"],kickoff=r["kickoff"],group="goals",sample=r.get("sample"),market=LABELS[i],p=p,selected=p>=LIMITS[i]))
     for group,mod in [("corners",corners),("cards",cards)]:
         d=load(group+".json",{})
         for i,rr in d.get("metrics",{}).items():
-            if rr: diagnostics[mod.MARKETS[int(i)][0]]=dict(n=len(rr),model=sum((p-y)**2 for p,b,y in rr)/len(rr),baseline=sum((b-y)**2 for p,b,y in rr)/len(rr))
+            if rr and int(i) in mod.ACTIVE_MARKETS: diagnostics[mod.MARKETS[int(i)][0]]=dict(n=len(rr),model=sum((p-y)**2 for p,b,y in rr)/len(rr),baseline=sum((b-y)**2 for p,b,y in rr)/len(rr))
         for i,rs in d.get("picks",{}).items():
             i=int(i)
+            if i not in mod.ACTIVE_MARKETS: continue
             for r in rs:
                 row=dict(r,group=group,market=mod.MARKETS[i][0],selected=r["p"]>=.65)
                 rows.append(row)
