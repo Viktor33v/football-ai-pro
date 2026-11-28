@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import datetime,timezone,timedelta
 from urllib.request import urlopen
 from bot import prob,send
+from calibration import calibrate
 
 SOURCE="https://github.com/oladeeayo/open-matchday"
 BASE="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/"
@@ -53,7 +54,7 @@ def counts(r):
 
 def run():
     today=datetime.now(timezone.utc).date()
-    metrics=defaultdict(list); picks=defaultdict(list); coverage=[]; errors=[]; unavailable_stats=[]; fixture_counts={}
+    dated_metrics=defaultdict(list); picks=defaultdict(list); coverage=[]; errors=[]; unavailable_stats=[]; fixture_counts={}
     for league in LEAGUES:
         try: history=read(league,"results"); fixtures=read(league,"fixtures")
         except Exception as e:
@@ -90,7 +91,7 @@ def run():
                     pair=v[2:] if half else v[:2]
                     if None in pair: continue
                     f=forecast(r,market)
-                    if f: metrics[i].append((f[0],f[1],int(sum(pair)>=k)))
+                    if f: dated_metrics[i].append((day,f[0],f[1],int(sum(pair)>=k)))
             for r,v in rs:
                 for half,pair in enumerate((v[:2],v[2:])):
                     if None in pair: continue
@@ -111,9 +112,14 @@ def run():
                 if f:
                     p,baseline,lam,na,nb=f
                     picks[i].append(dict(league=league,date=r["date"],home=r["home"],away=r["away"],p=p,baseline=baseline,expected=lam,sample=[na,nb]))
+    metrics = {}
+    for i, historical in dated_metrics.items():
+        adjust, metrics[i] = calibrate(historical)
+        for row in picks[i]:
+            row["p"] = adjust(row["p"])
     lines=["⚽ FOOTBALL AI PRO V7 • CORNERS • ДЕМО","Источник: open-matchday "+SOURCE,"Сезон 2026/27; минимум 6 матчей каждой команды. Прогнозы со следующего UTC-дня. Время не публикуем: источник использует неоднозначный часовой пояс.","История (матч / 1Т): "+str(sum(int(x.split(": ")[1].split("/")[0]) for x in coverage))+"/"+str(sum(int(x.split("/")[1]) for x in coverage))]
     for i,(label,k,half) in ACTIVE_MARKETS.items():
-        rs=metrics[i]; n=len(rs)
+        rs=metrics.get(i, []); n=len(rs)
         lines.append("\n"+label)
         if n:
             bs=sum((p-y)**2 for p,b,y in rs)/n; base=sum((b-y)**2 for p,b,y in rs)/n

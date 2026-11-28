@@ -5,6 +5,7 @@ from bot import api,prob,send
 from backtest import LABELS as LEGACY_LABELS
 from handicaps import HANDICAPS, outcomes, probabilities
 from schedule import verify
+from calibration import calibrate
 
 LABELS = [*LEGACY_LABELS, *(market[0] for market in HANDICAPS.values())]
 
@@ -111,11 +112,12 @@ def goal_forecasts(history, upcoming, now):
             l=m["competition"]["id"]
             if min(len(teams[a]),len(teams[b]))>=12 and len(leagues[l])>=20:
                 pp,bb=forecast(a,b,l)
-                for i in LIMITS: goal_test[i].append((pp[i],bb[i],y[i]))
+                for i in LIMITS: goal_test[i].append((day,pp[i],bb[i],y[i]))
             pending.append((a,b,l,v,y,strength(a),strength(b)))
         for a,b,l,v,y,sa,sb in pending:
             teams[a].append((*v,1,sb)); teams[b].append((v[1],v[0],v[3],v[2],0,sa))
             leagues[l].append(y); prior.append(y)
+    calibrated = {i: calibrate(rows) for i, rows in goal_test.items()}
     candidates=[]
     for m in upcoming:
         if m["status"] not in ("TIMED","SCHEDULED"): continue
@@ -124,8 +126,9 @@ def goal_forecasts(history, upcoming, now):
         a=m["homeTeam"]["id"]; b=m["awayTeam"]["id"]; l=m["competition"]["id"]
         if min(len(teams[a]),len(teams[b]))<12 or len(leagues[l])<20: continue
         p,lg=forecast(a,b,l)
+        p = {i: calibrated[i][0](value) for i, value in p.items()}
         candidates.append((m,k,p,[min(20,len(teams[a])),min(20,len(teams[b]))]))
-    return candidates, goal_test
+    return candidates, {i: result[1] for i, result in calibrated.items()}
 
 def run():
     now=datetime.now(timezone.utc); today=now.date()

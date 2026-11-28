@@ -3,6 +3,7 @@ from collections import defaultdict
 from datetime import datetime,timezone,timedelta
 from corners import read,LEAGUES,SOURCE,valid_future_fixture,unique_fixture_rows,unique_result_rows
 from bot import prob,send
+from calibration import calibrate
 
 MARKETS=[("ЖК ТБ 2.5",3,0),("ЖК ТБ 3.5",4,0),("ЖК ТБ 4.5",5,0),("ЖК хозяев ТБ 1.5",2,1),("ЖК гостей ТБ 1.5",2,2)]
 ACTIVE_MARKETS = {i: MARKETS[i] for i in (1,)}
@@ -13,7 +14,7 @@ def pair(r,field):
     except (ValueError,TypeError,KeyError): return None
 def run():
     today=datetime.now(timezone.utc).date()
-    metrics=defaultdict(list); picks=defaultdict(list); coverage={}; errors=[]; unavailable_stats=[]; fixture_counts={}
+    dated_metrics=defaultdict(list); picks=defaultdict(list); coverage={}; errors=[]; unavailable_stats=[]; fixture_counts={}
     for league in LEAGUES:
         try: history=read(league,"results"); fixtures=read(league,"fixtures")
         except Exception as e:
@@ -52,7 +53,7 @@ def run():
             for r,v,fou in rs:
                 for i,market in ACTIVE_MARKETS.items():
                     f=forecast(r,market)
-                    if f: metrics[i].append((f[0],f[1],int([sum(v),v[0],v[1]][market[2]]>=market[1])))
+                    if f: dated_metrics[i].append((day,f[0],f[1],int([sum(v),v[0],v[1]][market[2]]>=market[1])))
             for r,v,fou in rs:
                 a,b=v; h=r["home"]; t=r["away"]
                 stats[h].append((a,b)); stats[t].append((b,a))
@@ -72,9 +73,14 @@ def run():
                 if f:
                     p,base,lam,na,nb,fm=f
                     picks[i].append(dict(league=league,date=r["date"],home=r["home"],away=r["away"],p=p,baseline=base,expected=lam,sample=[na,nb],fouls=fm))
+    metrics = {}
+    for i, historical in dated_metrics.items():
+        adjust, metrics[i] = calibrate(historical)
+        for row in picks[i]:
+            row["p"] = adjust(row["p"])
     lines=["⚽ FOOTBALL AI PRO V8 • ЖК • ДЕМО","Источник: open-matchday "+SOURCE,"История ЖК / фолов: "+str(sum(v[0] for v in coverage.values()))+"/"+str(sum(v[1] for v in coverage.values())),"Минимум 6 матчей на команду. Только исходные жёлтые карточки; правила расчёта букмекеров могут отличаться."]
     for i,(label,k,side) in ACTIVE_MARKETS.items():
-        rs=metrics[i]; n=len(rs); lines.append("\n"+label)
+        rs=metrics.get(i, []); n=len(rs); lines.append("\n"+label)
         if n:
             bs=sum((p-y)**2 for p,b,y in rs)/n; base=sum((b-y)**2 for p,b,y in rs)/n
             lines.append(f"Тест: {n} | Brier {bs:.3f} / лига {base:.3f}")
