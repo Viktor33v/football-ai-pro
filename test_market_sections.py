@@ -19,6 +19,8 @@ class MarketSectionTests(TestCase):
                 date=kickoff.date().isoformat(), p=.96 if market in commands.HANDICAP_MARKETS else .74,
                 market=market, group=group, sample=[16, 16], selected=True,
                 schedule={"status": "verified"},
+                bookmaker_quote=dict(source="The Odds API", bookmaker="Test Book", market=market,
+                                     price=1.8, kickoff=kickoff.isoformat(), updated_at=now.isoformat()),
             ))
             self.snapshot["diagnostics"][market] = {"n": 200, "model": .22, "baseline": .25}
 

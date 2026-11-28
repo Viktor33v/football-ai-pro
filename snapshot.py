@@ -4,6 +4,7 @@ import corners,cards
 from smart import LABELS, LIMITS
 from forward28 import archive,settle
 from schedule import csv_schedule_key
+from bookmaker import attach_quotes
 
 def load(path,default):
     if not os.path.exists(path): return default
@@ -58,6 +59,7 @@ def run():
                 if row["selected"] and r["date"]>today:
                     key=json.dumps([group,r["league"],r["date"],r["home"],r["away"],i],ensure_ascii=False)
                     journal.setdefault(key,dict(row,index=i,created=now.isoformat(),result=None))
+    print(f"Confirmed bookmaker quotes: {attach_quotes(rows, now)}")
     pending={}
     for r in journal.values():
         if r["result"] is None and r["date"]<today: pending.setdefault(r["league"],[]).append(r)
