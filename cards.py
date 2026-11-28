@@ -43,10 +43,11 @@ def run():
                 avg=sum(league_fouls)/len(league_fouls)
                 ratio=max(.8,min(1.2,fm/avg)) if avg>0 else 1
                 h*=.8+.2*ratio; t*=.8+.2*ratio
-            h=.7*h+.3*lh; t=.7*t+.3*la
+            h = (h + lh) / 2
+            t = (t + la) / 2
             lam=[h+t,h,t][side]
             baseline=(sum([sum(z),z[0],z[1]][side]>=k for z in totals)+1)/(len(totals)+2)
-            return (prob(lam,k)+baseline)/2,baseline,lam,len(aa),len(bb),fm
+            return .75 * prob(lam, k) + .25 * baseline, baseline, lam, len(aa), len(bb), fm
         for day,rs in sorted(days.items()):
             for r,v,fou in rs:
                 for i,market in ACTIVE_MARKETS.items():
