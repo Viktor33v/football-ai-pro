@@ -67,7 +67,8 @@ class FilterTests(unittest.TestCase):
             self.assertNotIn("Обе забьют: 72.0%",daily)
     def test_reliable_button_and_strict_rejection(self):
         labels=[button["text"] for row in commands.keyboard()["keyboard"] for button in row]
-        self.assertIn("Надёжные прогнозы",labels)
+        self.assertEqual(labels, ["Сегодня","Завтра","Голы","Обе забьют","Фора","Угловые","Карточки"])
+        self.assertEqual(commands.MENU["Фора"],"/handicap")
         self.assertEqual(commands.MENU["Надёжные прогнозы"],"/reliable")
         self.snap["diagnostics"]["Обе забьют"]={"n":1015,"model":0.2429,"baseline":0.2439}
         with patch.object(commands,"load",return_value=self.snap):
