@@ -132,6 +132,7 @@ def tactic(q):
     lines.append(f"{q} | n={n}")
     if n<30: lines.append("Малая выборка: менее 30 матчей.")
     for l,h in zip(data["labels"],r["hits"]):
+        if l in REMOVED_MARKETS: continue
         lines.append(f"{l}: {h}/{n} ({h/n:.0%})")
     return "\n".join(lines)
 def reasons(r,snap):
@@ -463,10 +464,11 @@ def all_predictions(arg):
         groups.setdefault(key,[]).append(r)
     if not groups:
         return "Нет будущих матчей в базе для этого запроса. Пример: /all Бавария - Кёльн"
-    lines=["⚽ Все прогнозы • обзор, БЕЗ фильтра качества","Снимок: "+snap["created"],"⚠️ Низкие вероятности и непрошедшие тесты НЕ рекомендации.","Расписание независимо не подтверждено."]
+    lines=["⚽ Все прогнозы • обзор, БЕЗ фильтра качества","Снимок: "+snap["created"],"⚠️ Низкие вероятности и непрошедшие тесты НЕ рекомендации.","Статус сверки расписания указан у каждого матча."]
     for key,rs in sorted(groups.items(),key=lambda item:item[0][2])[:(1 if arg.strip() else 3)]:
         a=rs[0]; stamp=datetime.fromisoformat(a["kickoff"]).astimezone(local).strftime("%d.%m %H:%M Бишкек") if a.get("kickoff") else a["date"]+" (время не проверено)"
         lines.append("\n"+ru_team(a["home"])+" — "+ru_team(a["away"])+" | "+stamp)
+        lines.append(schedule_description(rs))
         markets={}
         for r in rs:
             if r["market"] not in markets or r["p"]>markets[r["market"]]["p"]: markets[r["market"]]=r
@@ -644,7 +646,7 @@ def shortlist():
         if not now<k<=now+timedelta(days=7): continue
         key=(r["market"],canonical(r["home"]),canonical(r["away"]),k)
         if key not in selected or r["p"]>selected[key]["p"]: selected[key]=r
-    lines=["⚽ V23 • Кандидаты на 7 дней • ДЕМО","Расписание независимо не проверено."]
+    lines=["⚽ V23 • Кандидаты на 7 дней • ДЕМО","Статус сверки расписания указан у каждого матча."]
     used=set(); chosen=[]; counts={}
     for group,limit in (("goals",4),("corners",3),("cards",3)):
         for r in sorted(selected.values(),key=lambda x:x["p"],reverse=True):
@@ -655,7 +657,7 @@ def shortlist():
             if sum(x["group"]==group for x in chosen)>=limit: break
     for r in chosen:
         stamp=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
-        lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']}: {r['p']:.1%} | 1/p {1/r['p']:.2f}")
+        lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']}: {r['p']:.1%} | 1/p {1/r['p']:.2f} | {schedule_description([r])}")
     if not chosen: lines.append("Нет кандидатов, прошедших фильтр.")
     lines.append("Время Бишкек. Один рынок на матч; до 4 голов, 3 угловых, 3 ЖК; до 2 на рынок. Сортировка по p внутри группы, не по доходности. 1/p не является котировкой букмекера.")
     return "\n".join(lines)
