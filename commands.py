@@ -815,7 +815,7 @@ def answer(msg):
     if cmd=="/status": return status_report()
     if cmd=="/h2h": return h2h(arg)
     if cmd=="/odds": return odds(arg)
-    if cmd=="/half": return "ТБ 1.5 первого тайма перенесён в ГОЛ PRO."
+    if cmd=="/half": return half_report()
     if cmd=="/analyze": return analyze(arg)
     if cmd=="/tactic": return tactic(arg.strip())
     if cmd=="/form": return team_form(arg.strip())
