@@ -29,6 +29,8 @@ def run():
     now=datetime.now(timezone.utc); today=now.date().isoformat()
     os.makedirs("state",exist_ok=True)
     previous=load("state/snapshot.json",{})
+    calibration = load("state/goal_calibration.json", {})
+    calibration_markets = calibration.setdefault("markets", {})
     rows=[]; diagnostics=load('goal_metrics.json',{}); journal=load("state/extra_journal.json",{})
     for r in load("goals.json",[]):
         for i in LIMITS:
@@ -39,7 +41,11 @@ def run():
     for group,mod in [("corners",corners),("cards",cards)]:
         d=load(group+".json",{})
         for i,rr in d.get("metrics",{}).items():
-            if rr and int(i) in mod.ACTIVE_MARKETS: diagnostics[mod.MARKETS[int(i)][0]]=dict(n=len(rr),model=sum((p-y)**2 for p,b,y in rr)/len(rr),baseline=sum((b-y)**2 for p,b,y in rr)/len(rr))
+            if rr and int(i) in mod.ACTIVE_MARKETS:
+                label = mod.MARKETS[int(i)][0]
+                diagnostics[label] = dict(n=len(rr), model=sum((p-y)**2 for p,b,y in rr)/len(rr),
+                                          baseline=sum((b-y)**2 for p,b,y in rr)/len(rr))
+                calibration_markets[label] = [[round(p, 6), y] for p, _, y in rr]
         for i,rs in d.get("picks",{}).items():
             i=int(i)
             if i not in mod.ACTIVE_MARKETS: continue
@@ -102,5 +108,5 @@ def run():
         old=previous.get("diagnostics",{}).get(market,{})
         if isinstance(d,dict) and isinstance(old,dict) and type(d.get("n")) is int and type(old.get("n")) is int and d["n"]!=old["n"]:
             changes[market]={"previous":old["n"],"current":d["n"]}
-    save("state/snapshot.json",dict(created=now.isoformat(),rows=rows,diagnostics=diagnostics,calibration=load("state/goal_calibration.json",{}),history_coverage=load("history_coverage.json",{}),history_comparison={"previous_created":previous.get("created"),"markets":changes}))
+    save("state/snapshot.json",dict(created=now.isoformat(),rows=rows,diagnostics=diagnostics,calibration=calibration,history_coverage=load("history_coverage.json",{}),history_comparison={"previous_created":previous.get("created"),"markets":changes}))
 if __name__=="__main__": run()

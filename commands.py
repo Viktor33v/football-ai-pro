@@ -21,6 +21,7 @@ def load(path, default):
     return visible_state(path, local_load(path, default))
 from smart import LABELS
 from handicaps import HANDICAPS
+from schedule import team_key
 
 REMOVED_MARKETS = {"ТБ 1.5 1Т", "ТБ 0.5 2Т", "Угловые ТБ 9.5", "ЖК ТБ 4.5", "ЖК ТБ 2.5", "ЖК хозяев ТБ 1.5", "ЖК гостей ТБ 1.5"}
 def visible_state(path, data):
@@ -58,23 +59,39 @@ def query_match(q,r):
     names = canonical(r["home"] + " — " + r["away"])
     translated = canonical(ru_team(r["home"]) + " — " + ru_team(r["away"]))
     return bool(parts) and all(x in translated or aliases.get(x, x) in names for x in parts)
+CSV_COMPETITIONS = {
+    "ENG_1": "PL", "ENG_2": "ELC", "ESP_1": "PD", "GER_1": "BL1",
+    "ITA_1": "SA", "FRA_1": "FL1", "NED_1": "DED", "POR_1": "PPL",
+}
+
+
 def reconcile(rows):
-    # Exact ordered team names only. A unique nearby goal fixture supplies kickoff.
-    index={}
-    for r in rows:
-        if r.get("kickoff"):
-            key=(canonical(r["home"]),canonical(r["away"]))
-            index.setdefault(key,set()).add(r["kickoff"])
-    result=[]
+    index = {}
     for row in rows:
-        r=dict(row)
-        if not r.get("kickoff"):
-            key=(canonical(r["home"]),canonical(r["away"]))
-            options=[k for k in index.get(key,set()) if abs((datetime.fromisoformat(k).date()-datetime.fromisoformat(r["date"]).date()).days)<=1]
-            if len(options)==1:
-                r["kickoff"]=options[0]; r["matched"]=True
-        result.append(r)
+        if not row.get("kickoff") or (row.get("schedule") or {}).get("status") != "verified":
+            continue
+        key = (row.get("competition"), row["date"], team_key(row["home"]), team_key(row["away"]))
+        index.setdefault(key, {})[row["kickoff"], row.get("fixture_id")] = row
+    result = []
+    for row in rows:
+        if not row.get("kickoff") and row.get("league"):
+            prefix = "_".join(row["league"].split("_")[:2])
+            key = (CSV_COMPETITIONS.get(prefix), row["date"], team_key(row["home"]), team_key(row["away"]))
+            matches = index.get(key, {})
+            if len(matches) == 1:
+                source = next(iter(matches.values()))
+                row = dict(row, kickoff=source["kickoff"], schedule=source["schedule"],
+                           competition=source["competition"], matched=True)
+        result.append(row)
     return result
+
+
+def schedule_description(rows):
+    if any((row.get("schedule") or {}).get("status") == "verified" for row in rows):
+        return "Время начала подтверждено ESPN."
+    return "Независимого подтверждения времени начала пока нет."
+
+
 def team_form(q):
     data=load("state/form.json",{})
     if not data: return "База формы ещё не создана. Запусти V10."
@@ -120,6 +137,8 @@ def tactic(q):
 def reasons(r,snap):
     d=snap.get("diagnostics",{}).get(r["market"],{})
     out=[]
+    if r.get("schedule") and r["schedule"].get("status") != "verified":
+        out.append("время начала не подтверждено независимым источником")
     if not r["selected"]: out.append("ниже порога p")
     if min(r.get("sample") or [0])<10: out.append("выборка <10 или неизвестна")
     if d.get("n",0)<100: out.append("мало тестов или нет метрик")
@@ -187,17 +206,22 @@ def analyze(arg):
         k=r.get("kickoff")
         if k and datetime.fromisoformat(k)<=now: continue
         if not k and r["date"]<=now.date().isoformat(): continue
-        key=(canonical(r["home"]),canonical(r["away"]),k or r["date"])
+        key=(team_key(r["home"]),team_key(r["away"]),k or r["date"])
         groups.setdefault(key,[]).append(r)
     if not groups: return "Матч не найден среди доступных будущих встреч. Возможные причины: чемпионат не поддерживается источником, матч вне горизонта прогноза или название не распознано. /status — состояние базы."
     if len(groups)>1:
         return "Уточни матч:\n"+"\n".join(f"{ru_team(rs[0]['home'])} — {ru_team(rs[0]['away'])} | {key[2]}" for key,rs in list(groups.items())[:12])
     key,rs=next(iter(groups.items())); a=rs[0]
     stamp=datetime.fromisoformat(a["kickoff"]).astimezone(local).strftime("%d.%m %H:%M Бишкек") if a.get("kickoff") else a["date"]+" (время неизвестно)"
-    lines=["⚽ Football AI PRO • Подробный анализ • ДЕМО",ru_team(a["home"])+" — "+ru_team(a["away"]),stamp,"Снимок: "+snap["created"],"Расписание независимо не проверено.","","ФОРМА: последние 5 матчей лиги"]
+    lines=["⚽ Football AI PRO • Подробный анализ • ДЕМО",ru_team(a["home"])+" — "+ru_team(a["away"]),stamp]
+    competition = a.get("competition") or a.get("league")
+    if competition:
+        lines.append(league_display(competition))
+    lines.extend(["Снимок: " + snap["created"], schedule_description(rs),
+                  "", "ФОРМА: последние 5 матчей лиги"])
     form=load("state/form.json",{})
     for side in ("home","away"):
-        teams=[t for t in form.get("teams",[]) if canonical(t["name"])==canonical(a[side])]
+        teams=[t for t in form.get("teams",[]) if team_key(t["name"])==team_key(a[side])]
         leagues={r["league"] for r in rs if r.get("league")}
         if leagues: teams=[t for t in teams if t["league"] in leagues]
         lines.append(ru_team(a[side]))
@@ -243,7 +267,11 @@ def analyze(arg):
             lines.append(f"ТМ 2.5 | {under:.1%} | обзор (0–2 гола)")
             side="ТБ 2.5" if r["p"]>0.5 else "ТМ 2.5" if under>0.5 else "равные вероятности"
             lines.append(f"Более вероятный исход модели: {side}; не сигнал доходности.")
-        lines.append("↳ "+meaning+(f"; выборка {sample}" if sample else ""))
+        lines.append(meaning)
+        if sample:
+            lines.append(f"Матчей в выборке, хозяева / гости — {sample[0]} / {sample[1]}")
+        if r.get("expected") is not None:
+            lines.append(f"Среднее по модели — {r['expected']:.2f}")
         if why: lines.append("Причина: "+"; ".join(why))
     lines.append(f"Покрытие: {len(clean)}/{len(descriptions)}. Это полнота данных, не гарантия точности.")
     lines.append("\nФИЛЬТР ДЕМО: 10 матчей каждой команды, 100 тестовых, Brier лучше базы")
@@ -771,7 +799,7 @@ def answer(msg):
     local=timezone(timedelta(hours=6)); now=datetime.now(timezone.utc)
     cmd,_,arg=msg.strip().partition(" "); cmd=cmd.split("@")[0].lower()
     helptext="⚽ Football AI PRO V24 • ДЕМО\n/today — сегодня\n/tomorrow — завтра\n/top — 10 по вероятности\n/goals — голы\n/btts — обе забьют\n/corners — угловые\n/cards — ЖК\n/stats — журнал\n/match Arsenal — поиск по названию (русский или латиница)\nРежим ДЕМО. /bank — виртуальный банк.\n/bank_reset — новый цикл\n/bank_history — история циклов"
-    if cmd in ("/start","/help"): return helptext+"\n⚠️ ТБ 0.5 2Т = 1+ гол во втором тайме. ТБ 1.5 2Т = 2+ гола; модель его не прогнозирует."+"\n/form Бавария — последние 5 матчей\n/tactic 4-3-3 4-2-3-1 — история схем\n/analyze Бавария - Кёльн — полный анализ\n/performance — проходимость 7/30/60 дней\n/shortlist — кандидаты на 7 дней\n/best — фильтр на сегодня\n/status — состояние базы\n/h2h Бавария - Кёльн — доступные очные встречи\n/form Бавария; 20 — форма до 20 матчей\n/half — тест 1Т\n/odds 73.5 1.50 — демо расчёт"
+    if cmd in ("/start","/help"): return helptext+"\n/form Бавария — последние 5 матчей\n/tactic 4-3-3 4-2-3-1 — история схем\n/analyze Бавария - Кёльн — полный анализ\n/performance — проходимость 7/30/90 дней\n/shortlist — кандидаты на 7 дней\n/best — фильтр на сегодня\n/status — состояние базы\n/h2h Бавария - Кёльн — доступные очные встречи\n/form Бавария; 20 — форма до 20 матчей\n/half — тест 1Т\n/odds 73.5 1.50 — демо расчёт"
     if cmd=="/today": return today_quality()
     if cmd=="/bank": return bank_report()
     if cmd in ("/paper_list","/paper_add","/paper_open","/paper_settle"): return paper_commands(cmd,arg)
@@ -839,7 +867,7 @@ def answer(msg):
     elif cmd=="/top":
         rs=[r for r in rs if r["selected"]]
     else: return helptext
-    lines=["⚽ Football AI PRO V23 • ДЕМО","Снимок: "+snap["created"]+" UTC","Вероятности не являются доказательством прибыльности.","Только будущие матчи с известным временем; расписание независимо не подтверждено.",
+    lines=["⚽ Football AI PRO V23 • ДЕМО","Снимок: "+snap["created"]+" UTC","Вероятности не являются доказательством прибыльности.","Время начала и статус сверки указаны для каждого матча.",
            "Рынки второго тайма исключены из основного бота."]
     # Prefer historically supported markets when choosing ONE forecast per fixture.
     # Raw probability alone is not a measure of prediction quality.
@@ -869,7 +897,7 @@ def answer(msg):
         lines.append("Это исследовательский отбор: даже положительный исторический Brier не доказывает точность будущих прогнозов.")
     for r in sorted(rs,key=lambda r:r["p"],reverse=True)[:(25 if cmd=="/match" else 10)]:
         stamp=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M") if r.get("kickoff") else r["date"]+" (время неизвестно)"
-        lines.append(f'{stamp} | {ru_team(r["home"])} — {ru_team(r["away"])}\n{r["market"]}: {r["p"]:.1%}')
+        lines.append(f'{stamp} | {ru_team(r["home"])} — {ru_team(r["away"])}\n{schedule_description([r])}\n{r["market"]}: {r["p"]:.1%}')
     if not rs:
         lines.append("Нет подходящих будущих прогнозов в базе.")
         if cmd in ("/today","/tomorrow"):
