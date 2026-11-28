@@ -8,7 +8,7 @@ from snapshot import save
 
 BASE="https://raw.githubusercontent.com/hudl/open-data/master/data/"
 SETS=[(9,281),(43,106),(43,3),(55,282),(55,43)]
-LABELS=["Гол 1Т","ТБ 1.5 1Т","ТБ 2.5","Угловые ТБ 8.5","Угловые ТБ 9.5","Угловые 1Т ТБ 3.5","ЖК ТБ 2.5","ЖК ТБ 3.5"]
+LABELS=["ТБ 0.5 1Т","ТБ 2.5","Обе забьют","Угловые ТБ 8.5","Угловые 1Т ТБ 3.5","ЖК ТБ 3.5"]
 def get(path):
     with urlopen(BASE+path,timeout=45) as r: return json.load(r)
 def match(item):
@@ -19,6 +19,7 @@ def match(item):
         formations={e["team"]["id"]:str(e["tactics"]["formation"]) for e in ev if e["type"]["name"]=="Starting XI" and e.get("tactics",{}).get("formation")}
         if home not in formations or away not in formations: return None
         g=h=c=ch=y=0
+        scoring_teams=set()
         periods=set()
         for e in ev:
             p=e.get("period")
@@ -26,6 +27,8 @@ def match(item):
             periods.add(p); t=e["type"]["name"]
             if (t=="Shot" and e.get("shot",{}).get("outcome",{}).get("name")=="Goal") or t=="Own Goal Against":
                 g+=1; h+=p==1
+                team = e.get("team", {}).get("id")
+                scoring_teams.add((away if team == home else home) if t == "Own Goal Against" else team)
             if t=="Pass" and e.get("pass",{}).get("type",{}).get("name")=="Corner":
                 c+=1; ch+=p==1
             if t in ("Foul Committed","Bad Behaviour"):
@@ -33,7 +36,7 @@ def match(item):
                 y+=card.get("name") in ("Yellow Card","Second Yellow")
         if periods!={1,2}: return None
         if not m.get("match_status")=="available": return None
-        return group,m["match_date"],formations[home],formations[away],[int(x) for x in (h>=1,h>=2,g>=3,c>=9,c>=10,ch>=4,y>=3,y>=4)]
+        return group,m["match_date"],formations[home],formations[away],[int(x) for x in (h>=1,g>=3,{home, away} <= scoring_teams,c>=9,ch>=4,y>=4)]
     except Exception: return None
 def run():
     jobs=[]; seen=set(); sets=[]

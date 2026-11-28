@@ -61,11 +61,11 @@ def report():
         home=(avg(a,"home",0)+avg(b,"away",1))/2
         away=(avg(b,"away",0)+avg(a,"home",1))/2
         half=(avg(a,"home",2)+avg(b,"away",3)+avg(a,"home",3)+avg(b,"away",2))/2
-        p=[prob(half,1),prob(half,2),prob(home+away,3),prob(home,1)*prob(away,1),prob(max(0,home+away-half),1)]
+        p=[prob(half,1),prob(home+away,3),prob(home,1)*prob(away,1)]
         rows.append((m,kickoff,p,min(MAX_GAMES,len(stats[a])),min(MAX_GAMES,len(stats[b])),home,away))
     rows.sort(key=lambda r:r[2][0],reverse=True)
     lines=["⚽ FOOTBALL AI PRO V3 • ДЕМО","Горизонт: 7 календарных дней UTC. История: 210 дней; до 20 матчей на команду, минимум 12. Сортировка по ТБ 0.5 1Т. Вероятности модели не откалиброваны; это не гарантия.",f"Матчей от API: {len(upcoming)} | с достаточной выборкой: {len(rows)}"]
-    labels=["ТБ 0.5 1Т","ТБ 1.5 1Т","ТБ 2.5","Обе забьют","ТБ 0.5 2Т"]
+    labels=["ТБ 0.5 1Т","ТБ 2.5","Обе забьют"]
     records=[]
     for m,k,p,na,nb,h,a in rows:
         records.append({"id":m["id"],"kickoff":m["utcDate"],"home":m["homeTeam"]["name"],"away":m["awayTeam"]["name"],"p":dict(zip(labels,p)),"generated":now.isoformat(),"sample_home":na,"sample_away":nb,"model":"V3"})

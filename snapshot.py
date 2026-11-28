@@ -1,8 +1,7 @@
 import json,os
 from datetime import datetime,timezone,timedelta
 import corners,cards
-from backtest import LABELS
-from smart import LIMITS
+from smart import LABELS, LIMITS
 from forward28 import archive,settle
 
 def load(path,default):
@@ -30,16 +29,26 @@ def run():
     now=datetime.now(timezone.utc); today=now.date().isoformat()
     os.makedirs("state",exist_ok=True)
     previous=load("state/snapshot.json",{})
+    calibration = load("state/goal_calibration.json", {})
+    calibration_markets = calibration.setdefault("markets", {})
     rows=[]; diagnostics=load('goal_metrics.json',{}); journal=load("state/extra_journal.json",{})
     for r in load("goals.json",[]):
-        for i,p in enumerate(r["p"]):
-            rows.append(dict(fixture_id=r.get("fixture_id"),home=r["home"],away=r["away"],date=r["date"],kickoff=r["kickoff"],group="goals",sample=r.get("sample"),market=LABELS[i],p=p,selected=p>=LIMITS[i]))
+        for i in LIMITS:
+            probabilities = r["p"]
+            p = probabilities.get(str(i)) if isinstance(probabilities, dict) else probabilities[i] if i < len(probabilities) else None
+            if p is None: continue
+            rows.append(dict(fixture_id=r.get("fixture_id"),home=r["home"],away=r["away"],date=r["date"],kickoff=r["kickoff"],competition=r.get("competition"),schedule=r.get("schedule"),group="goals",sample=r.get("sample"),market=LABELS[i],p=p,selected=p>=LIMITS[i]))
     for group,mod in [("corners",corners),("cards",cards)]:
         d=load(group+".json",{})
         for i,rr in d.get("metrics",{}).items():
-            if rr: diagnostics[mod.MARKETS[int(i)][0]]=dict(n=len(rr),model=sum((p-y)**2 for p,b,y in rr)/len(rr),baseline=sum((b-y)**2 for p,b,y in rr)/len(rr))
+            if rr and int(i) in mod.ACTIVE_MARKETS:
+                label = mod.MARKETS[int(i)][0]
+                diagnostics[label] = dict(n=len(rr), model=sum((p-y)**2 for p,b,y in rr)/len(rr),
+                                          baseline=sum((b-y)**2 for p,b,y in rr)/len(rr))
+                calibration_markets[label] = [[round(p, 6), y] for p, _, y in rr]
         for i,rs in d.get("picks",{}).items():
             i=int(i)
+            if i not in mod.ACTIVE_MARKETS: continue
             for r in rs:
                 row=dict(r,group=group,market=mod.MARKETS[i][0],selected=r["p"]>=.65)
                 rows.append(row)
@@ -99,5 +108,5 @@ def run():
         old=previous.get("diagnostics",{}).get(market,{})
         if isinstance(d,dict) and isinstance(old,dict) and type(d.get("n")) is int and type(old.get("n")) is int and d["n"]!=old["n"]:
             changes[market]={"previous":old["n"],"current":d["n"]}
-    save("state/snapshot.json",dict(created=now.isoformat(),rows=rows,diagnostics=diagnostics,calibration=load("state/goal_calibration.json",{}),history_comparison={"previous_created":previous.get("created"),"markets":changes}))
+    save("state/snapshot.json",dict(created=now.isoformat(),rows=rows,diagnostics=diagnostics,calibration=calibration,history_coverage=load("history_coverage.json",{}),history_comparison={"previous_created":previous.get("created"),"markets":changes}))
 if __name__=="__main__": run()
