@@ -11,9 +11,9 @@ class FixtureSafetyTests(unittest.TestCase):
             "created":now.isoformat(),
             "rows":[
                 {"home":"Unverified FC","away":"Other FC","date":(now+timedelta(days=3)).date().isoformat(),
-                 "kickoff":None,"market":"ТБ 0.5 2Т","p":.99,"selected":True,"group":"goals"},
+                 "kickoff":None,"market":"ТБ 2.5","p":.99,"selected":True,"group":"goals"},
                 {"home":"SV Werder Bremen","away":"Hamburger SV","date":now.date().isoformat(),
-                 "kickoff":(now+timedelta(hours=2)).isoformat(),"market":"ТБ 0.5 2Т",
+                 "kickoff":(now+timedelta(hours=2)).isoformat(),"market":"ТБ 2.5",
                  "p":.75,"selected":True,"group":"goals"},
             ]
         }
@@ -60,10 +60,11 @@ class FixtureSafetyTests(unittest.TestCase):
             {"home":"SV Werder Bremen","away":"Hamburger SV",
              "date":kickoff[:10],"kickoff":kickoff,
              "market":"ЖК ТБ 3.5","p":.65,"selected":True,"group":"cards"}]
-        with patch.object(commands,"load",return_value=self.snapshot):
+        with patch.object(commands,"local_load",return_value=self.snapshot):
             output=commands.answer("/cards")
         self.assertEqual(output.count("Вердер — Гамбург"),1)
-        self.assertIn("ЖК ТБ 2.5",output)
+        self.assertIn("ЖК ТБ 3.5",output)
+        self.assertNotIn("ЖК ТБ 2.5",output)
 
     def test_top_omits_unverified_future_csv_rows(self):
         with patch.object(commands,"load",return_value=self.snapshot):
@@ -71,12 +72,13 @@ class FixtureSafetyTests(unittest.TestCase):
         self.assertNotIn("Unverified FC",output)
         self.assertIn("Вердер — Гамбург",output)
 
-    def test_second_half_market_is_not_confused(self):
-        with patch.object(commands,"load",return_value=self.snapshot):
-            output=commands.answer("/top")
-        self.assertIn("ТБ 0.5 2Т",output)
-        self.assertIn("НЕ 2 гола",output)
-        self.assertIn("модель не выдаёт",output)
+    def test_top_excludes_second_half_from_legacy_snapshot(self):
+        excluded = dict(self.snapshot["rows"][1], market="ТБ 0.5 2Т")
+        self.snapshot["rows"].append(excluded)
+        with patch.object(commands, "local_load", return_value=self.snapshot):
+            output = commands.answer("/top")
+        self.assertIn("ТБ 2.5: 75.0%", output)
+        self.assertNotIn("ТБ 0.5 2Т", output)
 
     def test_stale_snapshot_is_rejected(self):
         self.snapshot["created"]=(datetime.now(timezone.utc)-timedelta(hours=32)).isoformat()
