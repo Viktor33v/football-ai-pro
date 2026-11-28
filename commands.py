@@ -1,4 +1,5 @@
 from collections import Counter
+from math import isfinite
 import os,json,unicodedata,html,time
 from urllib.request import urlopen,Request
 from datetime import datetime,timezone,timedelta
@@ -170,9 +171,15 @@ def reasons(r,snap):
     out=[]
     if not r["selected"]: out.append("ниже порога p")
     if min(r.get("sample") or [0])<10: out.append("выборка <10 или неизвестна")
-    if d.get("n",0)<100: out.append("мало тестов или нет метрик")
-    elif d["model"]>=d["baseline"]: out.append("Brier не лучше базы")
-    elif r["market"]=="Обе забьют" and d["baseline"]-d["model"]<0.002:
+    n = d.get("n")
+    model, baseline = d.get("model"), d.get("baseline")
+    if (type(n) is not int or n < 100 or
+            not all(type(value) in (int, float) and 0 <= value <= 1 and isfinite(value)
+                    for value in (model, baseline))):
+        out.append("мало тестов или нет корректных метрик")
+    elif model >= baseline:
+        out.append("Brier не лучше базы")
+    elif r["market"] == "Обе забьют" and baseline - model < .002:
         out.append("ОЗ: улучшение Brier менее 0.002; преимущество не подтверждено")
     return out
 
@@ -574,7 +581,7 @@ def reliable_predictions():
             strict.append(r)
         else:
             rejected.update(failures.keys())
-            if r.get("selected") and min(r.get("sample") or [0])>=10 and d.get("n",0)>=100 and d.get("model",1)<d.get("baseline",0):
+            if r.get("selected") and min(r.get("sample") or [0])>=10 and baseline_evidence(d)["delta"] is not None and baseline_evidence(d)["delta"] > 0:
                 watch.append(r)
     lines=[f"🛡 {PRODUCT} • Надёжные прогнозы • 7 дней, Бишкек",
            "🟢 Строгий отбор: только при подтверждённом качестве модели.",
@@ -637,7 +644,7 @@ def today_quality():
         rejected.update(failures.keys())
         if not failures:
             level="strict"
-        elif r.get("selected") and min(r.get("sample") or [0])>=10 and d.get("n",0)>=100 and d.get("model",1)<d.get("baseline",0):
+        elif r.get("selected") and min(r.get("sample") or [0])>=10 and baseline_evidence(d)["delta"] is not None and baseline_evidence(d)["delta"] > 0:
             level="research"
         if level: candidates.append((r,k,level))
     today=[x for x in candidates if x[1].astimezone(local).date()==target]

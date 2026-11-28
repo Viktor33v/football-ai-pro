@@ -116,7 +116,9 @@ def goal_forecasts(history, upcoming, now):
         )
         p[3] = individual_model(teams[a], teams[b], home_rate, away_rate, prob)
         p.update(probabilities(hh, aa))
-        return p,lg,legacy,matchup_rates(teams[a], teams[b], home_rate, away_rate)
+        rates = matchup_rates(teams[a], teams[b], home_rate, away_rate)
+        rates["v30_previous"] = p[3]
+        return p, lg, legacy, rates
     goal_test={i: [] for i in LIMITS}
     legacy_btts = []
     btts_records = []

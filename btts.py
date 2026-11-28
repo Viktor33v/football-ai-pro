@@ -106,7 +106,8 @@ def fit_rho(rows, window):
 def apply_model(rates, baseline, model):
     if not model:
         return baseline
-    p = btts_probability(rates[model["window"]], model["rho"])
+    value = rates[model["window"]]
+    p = value if model["rho"] is None else btts_probability(value, model["rho"])
     p = baseline + model["weight"] * (p - baseline)
     if model["bias"] is not None:
         offset = model["bias"][min(int(p * 5), 4)]
@@ -145,27 +146,31 @@ def compare_models(records):
     base_p = predicted(holdout, None)
     baseline = score(base_p, holdout_y)
     models = {}
-    for family in ("poisson", "dixon_coles"):
-        for window in (*FORM_WINDOWS, "ensemble"):
-            rho = fit_rho(train, window) if family == "dixon_coles" else 0
-            best = None
-            for weight in (.25, .5, .75, 1):
-                model = dict(window=window, rho=rho, weight=weight, bias=None)
-                bias = calibration(predicted(train, model), train_y)
-                for correction in (None, bias):
-                    candidate = dict(model, bias=correction)
-                    value = score(predicted(tune, candidate), tune_y)
-                    if best is None or value < best["tune_brier"]:
-                        best = dict(candidate, tune_brier=value)
-            raw = predicted(holdout, dict(best, bias=None))
-            calibrated = predicted(holdout, dict(best, bias=calibration(
-                predicted(train, dict(best, bias=None)), train_y)))
-            used = predicted(holdout, best)
-            models[f"{family}_{window}"] = dict(
-                best, brier=score(used, holdout_y), raw_brier=score(raw, holdout_y),
-                calibrated_brier=score(calibrated, holdout_y),
-                raw_gap=mean(raw)-mean(holdout_y), calibrated_gap=mean(calibrated)-mean(holdout_y),
-            )
+    configurations = [
+        (f"{family}_{window}", window, fit_rho(train, window) if family == "dixon_coles" else 0)
+        for family in ("poisson", "dixon_coles") for window in (*FORM_WINDOWS, "ensemble")
+    ]
+    if all("v30_previous" in row[1] for row in records):
+        configurations.append(("v30_previous", "v30_previous", None))
+    for name, window, rho in configurations:
+        best = None
+        for weight in (.25, .5, .75, 1):
+            model = dict(window=window, rho=rho, weight=weight, bias=None)
+            bias = calibration(predicted(train, model), train_y)
+            for correction in (None, bias):
+                candidate = dict(model, bias=correction)
+                value = score(predicted(tune, candidate), tune_y)
+                if best is None or value < best["tune_brier"]:
+                    best = dict(candidate, tune_brier=value)
+        raw = predicted(holdout, dict(best, bias=None))
+        calibrated = predicted(holdout, dict(best, bias=calibration(
+            predicted(train, dict(best, bias=None)), train_y)))
+        used = predicted(holdout, best)
+        models[name] = dict(
+            best, brier=score(used, holdout_y), raw_brier=score(raw, holdout_y),
+            calibrated_brier=score(calibrated, holdout_y),
+            raw_gap=mean(raw)-mean(holdout_y), calibrated_gap=mean(calibrated)-mean(holdout_y),
+        )
     selected = min(models, key=lambda name: models[name]["tune_brier"])
     best = models[selected]
     return dict(fit_before=midpoint, cutoff=cutoff, train_n=len(train), tune_n=len(tune),
