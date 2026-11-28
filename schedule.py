@@ -18,8 +18,9 @@ ESPN_LEAGUES = {
 }
 
 
-def team_key(name):
-    name = unicodedata.normalize("NFKD", display(name).casefold())
+def team_key(name, translate=True):
+    name = display(name) if translate else name
+    name = unicodedata.normalize("NFKD", name.casefold())
     name = "".join(char for char in name if not unicodedata.combining(char))
     words = re.findall(r"[^\W_]+", name)
     return " ".join(word for word in words if word not in {"fc", "cf", "sc", "afc", "sv", "bc"})
@@ -54,15 +55,16 @@ def verify(fixtures, reader=fetch):
                 results[match["id"]] = {"status": "unavailable"}
             continue
         for match, kickoff in matches:
-            names = {side: team_key(match[side + "Team"]["name"]) for side in ("home", "away")}
+            names = {side: {team_key(match[side + "Team"]["name"], translate) for translate in (True, False)}
+                     for side in ("home", "away")}
             found = []
             for event in events:
                 try:
                     competition, = event["competitions"]
                     teams = {item["homeAway"]: item["team"] for item in competition["competitors"]}
-                    if not all(names[side] in {
-                        team_key(value) for field in ("displayName", "shortDisplayName", "name")
-                        if isinstance(value := teams[side].get(field), str)
+                    if not all(names[side] & {
+                        team_key(value, translate) for field in ("displayName", "shortDisplayName", "name")
+                        if isinstance(value := teams[side].get(field), str) for translate in (True, False)
                     } for side in names):
                         continue
                     time = datetime.fromisoformat(competition["date"].replace("Z", "+00:00"))
