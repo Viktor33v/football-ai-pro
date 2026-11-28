@@ -63,3 +63,11 @@ class BttsEvaluationTests(unittest.TestCase):
         self.assertGreater(rates[5][0], rates[20][0])
         strong_opponents = [(*game[:5], 2) for game in home]
         self.assertGreater(matchup_rates(strong_opponents, away, 1.5, 1.2)[20][0], rates[20][0])
+
+    def test_previous_candidate_remains_eligible_for_early_selection(self):
+        from btts import compare_models
+
+        rates = dict({key: (.1, .1) for key in (5, 10, 20, "ensemble")}, v30_previous=.9)
+        results = compare_models([(f"{day:03}", rates, .5, 1, 1) for day in range(300)])
+        self.assertEqual(results["selected"], "v30_previous")
+        self.assertTrue(results["enabled"])

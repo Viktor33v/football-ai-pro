@@ -92,3 +92,29 @@ class BookmakerTests(TestCase):
         self.row["schedule"] = {"status": "verified"}
         self.row["sample"] = [20, 20]
         self.assertEqual(set(commands.rejection_reasons(self.row, snapshot, self.now)), {"market"})
+
+    def test_strict_rejection_categories_individually_block_valid_rows(self):
+        self.response["bookmakers"][0]["markets"][0]["outcomes"].append(
+            dict(name=self.row["home"], point=1.5, price=1.17))
+        self.assertEqual(self.attach(), 1)
+        stats = {"n": 200, "model": .18, "baseline": .20}
+        snapshot = {"created": self.now.isoformat(), "rows": [self.row],
+                    "diagnostics": {"Ф1 +1.5": stats}}
+        with patch.object(commands, "local_load", return_value=snapshot):
+            self.assertIn("ПСЖ", commands.shortlist())
+            for expected, changes in (
+                ("schedule", {"schedule": None}),
+                ("quality", {"sample": [2, 20]}),
+                ("market", {"bookmaker_quote": None}),
+            ):
+                with self.subTest(category=expected), patch.dict(self.row, changes):
+                    self.assertEqual(set(commands.rejection_reasons(self.row, snapshot, self.now)),
+                                     {expected})
+                    output = commands.shortlist()
+                    self.assertNotIn("ПСЖ", output)
+                    self.assertIn(f"{commands.REJECTION_LABELS[expected]}: 1", output)
+            for invalid in (None, float("nan"), -0.1, 1.1, "0.18"):
+                with self.subTest(metric=invalid), patch.dict(stats, model=invalid):
+                    self.assertEqual(set(commands.rejection_reasons(self.row, snapshot, self.now)),
+                                     {"quality"})
+                    self.assertNotIn("ПСЖ", commands.shortlist())
