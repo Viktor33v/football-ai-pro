@@ -2,9 +2,12 @@ import os,json,math,tempfile
 from collections import Counter, defaultdict
 from datetime import datetime,timezone,timedelta
 from bot import api,prob,send
-from backtest import LABELS
+from backtest import LABELS as LEGACY_LABELS
+from handicaps import HANDICAPS, outcomes, probabilities
 
-LIMITS={0:.70, 2:.60, 3:.60}
+LABELS = [*LEGACY_LABELS, *(market[0] for market in HANDICAPS.values())]
+
+LIMITS={0:.70, 2:.60, 3:.60, **dict.fromkeys(HANDICAPS, .65)}
 def completed_score(match):
     score = match.get("score") or {}
     if match.get("status") != "FINISHED" or score.get("duration") not in (None, "REGULAR"):
@@ -73,7 +76,7 @@ def goal_forecasts(history, upcoming, now):
         v=completed_score(m)
         if v is None: continue
         ft=v[0]+v[1]; ht=v[2]+v[3]
-        y={0:int(ht>=1), 2:int(ft>=3), 3:int(min(v[:2])>=1)}
+        y={0:int(ht>=1), 2:int(ft>=3), 3:int(min(v[:2])>=1), **outcomes(*v[:2])}
         if m["utcDate"][:10]<str(now.date()): days[m["utcDate"][:10]].append((m,v,y))
     teams=defaultdict(list); leagues=defaultdict(list); prior=[]
     def strength(t):
@@ -97,6 +100,7 @@ def goal_forecasts(history, upcoming, now):
            3:lg[3]}
         half = (av(a,1,2)+av(b,0,3)+av(a,1,3)+av(b,0,2))/2
         p[0] = (prob(half,1)+p[0])/2
+        p.update(probabilities(hh, aa))
         return p,lg
     goal_test={i: [] for i in LIMITS}
     for day,ms in sorted(days.items()):
@@ -154,10 +158,11 @@ def run():
         if values is None:
             continue
         fh, fa, hh, ha = values
-        outcomes = (hh + ha >= 1, hh + ha >= 2, fh + fa >= 3,
-                    min(fh, fa) >= 1, fh + fa - hh - ha >= 1)
+        results = dict(enumerate((hh + ha >= 1, hh + ha >= 2, fh + fa >= 3,
+                                  min(fh, fa) >= 1, fh + fa - hh - ha >= 1)))
+        results.update(outcomes(fh, fa))
         r["kickoff"] = datetime.fromisoformat(match["utcDate"].replace("Z", "+00:00")).isoformat()
-        r["result"] = int(outcomes[r["market"]])
+        r["result"] = int(results[r["market"]])
     lines=["⚽ FOOTBALL AI PRO V6 • ДЕМО","Фиксированные модели V5; пороги экспериментальные. Коэффициент 1/p — расчётный, не букмекерский.",f"Матчей с выборкой: {len(candidates)}"]
     for i in LIMITS:
         label=LABELS[i]

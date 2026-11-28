@@ -1,8 +1,7 @@
 import json,os
 from datetime import datetime,timezone,timedelta
 import corners,cards
-from backtest import LABELS
-from smart import LIMITS
+from smart import LABELS, LIMITS
 from forward28 import archive,settle
 
 def load(path,default):
@@ -33,7 +32,9 @@ def run():
     rows=[]; diagnostics=load('goal_metrics.json',{}); journal=load("state/extra_journal.json",{})
     for r in load("goals.json",[]):
         for i in LIMITS:
-            p = r["p"][str(i)] if isinstance(r["p"], dict) else r["p"][i]
+            probabilities = r["p"]
+            p = probabilities.get(str(i)) if isinstance(probabilities, dict) else probabilities[i] if i < len(probabilities) else None
+            if p is None: continue
             rows.append(dict(fixture_id=r.get("fixture_id"),home=r["home"],away=r["away"],date=r["date"],kickoff=r["kickoff"],group="goals",sample=r.get("sample"),market=LABELS[i],p=p,selected=p>=LIMITS[i]))
     for group,mod in [("corners",corners),("cards",cards)]:
         d=load(group+".json",{})

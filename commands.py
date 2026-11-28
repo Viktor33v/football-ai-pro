@@ -19,7 +19,8 @@ def load(path, default):
         except (OSError, ValueError, KeyError, TypeError):
             pass
     return visible_state(path, local_load(path, default))
-from backtest import LABELS
+from smart import LABELS
+from handicaps import HANDICAPS
 
 REMOVED_MARKETS = {"ТБ 1.5 1Т", "ТБ 0.5 2Т", "Угловые ТБ 9.5", "ЖК ТБ 4.5", "ЖК ТБ 2.5", "ЖК хозяев ТБ 1.5", "ЖК гостей ТБ 1.5"}
 def visible_state(path, data):
@@ -220,6 +221,10 @@ def analyze(arg):
         ("cards","ЖК ТБ 3.5","4+ ЖК за матч"),
 
         ]
+    for label, side, handicap in HANDICAPS.values():
+        team = "Хозяева" if side == 1 else "Гости"
+        meaning = f"{team} выигрывают минимум в два гола" if handicap < 0 else f"{team} не проигрывают в два гола или больше"
+        descriptions.append(("goals", label, meaning))
     lines.append("Рынок | Вероятность | Фильтр")
     for g,m,meaning in descriptions:
         rr=by.get((g,m),[])
@@ -238,7 +243,7 @@ def analyze(arg):
             lines.append(f"Более вероятный исход модели: {side}; не сигнал доходности.")
         lines.append("↳ "+meaning+(f"; выборка {sample}" if sample else ""))
         if why: lines.append("Причина: "+"; ".join(why))
-    lines.append(f"Покрытие: {len(clean)}/6. Это полнота данных, не гарантия точности.")
+    lines.append(f"Покрытие: {len(clean)}/{len(descriptions)}. Это полнота данных, не гарантия точности.")
     lines.append("\nФИЛЬТР ДЕМО: 10 матчей каждой команды, 100 тестовых, Brier лучше базы")
     for r in sorted([r for r in clean if eligible(r,snap)],key=lambda r:r["p"],reverse=True)[:3]:
         lines.append(f"{r['market']}: {r['p']:.1%}")
@@ -255,7 +260,7 @@ def status_report():
     s=load("state/snapshot.json",{}); f=load("state/form.json",{})
     if not s: return "База отсутствует."
     age=(datetime.now(timezone.utc)-datetime.fromisoformat(s["created"])).total_seconds()/3600
-    return "\n".join(["Football AI PRO • статус",f"Снимок: {s['created']}",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/6",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов","Даты матчей независимо не подтверждены. Демо."])
+    return "\n".join(["Football AI PRO • статус",f"Снимок: {s['created']}",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов","Даты матчей независимо не подтверждены. Демо."])
 def h2h_local(q):
     if not q.strip(): return "Пример: /h2h Бавария - Кёльн"
     f=load("state/form.json",{}); found={}
@@ -440,7 +445,7 @@ def all_predictions(arg):
             lines.append(f"{r['market']}: {r['p']:.1%} ({status})")
             if r["group"]=="goals" and r["market"]=="ТБ 2.5":
                 lines.append(f"ТМ 2.5: {1-r['p']:.1%} (дополнение, не тестировалось отдельно)")
-        lines.append(f"Рынков в базе: {len(markets)}/6")
+        lines.append(f"Рынков в базе: {len(markets)}/{6+len(HANDICAPS)}")
     if len(groups)>(1 if arg.strip() else 3): lines.append("Другие матчи: /all НАЗВАНИЕ КОМАНДЫ")
     return "\n".join(lines)
 

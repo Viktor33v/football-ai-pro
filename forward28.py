@@ -1,6 +1,7 @@
 """V28 forward-only forecast audit. Never backfill outcomes for predictions not archived before kickoff."""
 import hashlib,json,math
 from datetime import datetime,timezone,timedelta
+from handicaps import HANDICAP_LABELS
 
 GOAL_MARKETS={"ТБ 0.5 1Т":lambda ht,ft:ht>=1,
               "ТБ 1.5 1Т":lambda ht,ft:ht>=2,
@@ -14,7 +15,7 @@ def key(row):
 def archive(journal,rows,now):
     """First prediction only; no editing archived probability."""
     for r in rows:
-        if r.get("group")!="goals" or r.get("market") not in GOAL_MARKETS:continue
+        if r.get("group")!="goals" or r.get("market") not in GOAL_MARKETS and r.get("market") not in HANDICAP_LABELS:continue
         fixture=r.get("fixture_id")
         if type(fixture) is not int or type(r.get("p")) not in (int,float) or not math.isfinite(r["p"]) or not 0<=r["p"]<=1:continue
         try:kickoff=datetime.fromisoformat(r["kickoff"])
@@ -46,8 +47,11 @@ def settle(journal,results,now):
         if any(x.tzinfo is None for x in (created,kickoff,actual_kickoff)) or created>=kickoff or created>=actual_kickoff or actual_kickoff>now:continue
         if abs((actual_kickoff-kickoff).total_seconds())>3600*12:continue
         market=r["market"]
-        if market not in GOAL_MARKETS:continue
-        if market=="Обе забьют":y=int(nums[0]>0 and nums[1]>0)
+        if market in HANDICAP_LABELS:
+            side, line = HANDICAP_LABELS[market]
+            y = int(side * (nums[0] - nums[1]) + line > 0)
+        elif market not in GOAL_MARKETS:continue
+        elif market=="Обе забьют":y=int(nums[0]>0 and nums[1]>0)
         else:y=int(GOAL_MARKETS[market](nums[2]+nums[3],nums[0]+nums[1]))
         r["result"]=y;r["result_source"]="football-data.org/v4";r["settled_at"]=now.isoformat()
         count+=1
