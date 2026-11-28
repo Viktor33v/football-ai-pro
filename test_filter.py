@@ -21,7 +21,7 @@ class FilterTests(unittest.TestCase):
             if self.same_day:
                 self.assertNotIn("🟢 Прошёл фильтр",out)
                 self.assertIn("Предварительный отбор:",out)
-                self.assertIn("Индекс V26.1:",out)
+                self.assertIn("Индекс качества:",out)
                 self.assertIn("Калибровка согласуется",out)
 
     def test_parse(self):
@@ -45,7 +45,7 @@ class FilterTests(unittest.TestCase):
         self.assertIn("преимущество не подтверждено",commands.odds("95 1.07"))
     def test_forward_command_dispatch(self):
         with patch.object(commands,"load",return_value={}):
-            self.assertIn("V28",commands.answer("/forward"))
+            self.assertIn("V29",commands.answer("/forward"))
     def test_russian_team_display(self):
         from team_ru import display
         self.assertEqual(display('Feyenoord Rotterdam'),'Фейеноорд')

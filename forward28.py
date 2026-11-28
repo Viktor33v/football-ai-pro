@@ -2,6 +2,7 @@
 import hashlib,json,math
 from datetime import datetime,timezone,timedelta
 from handicaps import HANDICAP_LABELS
+from bot import PRODUCT
 
 GOAL_MARKETS={"ТБ 0.5 1Т":lambda ht,ft:ht>=1,
               "ТБ 1.5 1Т":lambda ht,ft:ht>=2,
@@ -58,7 +59,7 @@ def settle(journal,results,now):
     return count
 
 def report(journal,now):
-    lines=["📊 V28 • Проверка новых прогнозов (демо)","Только прогнозы, сохранённые ДО начала матча. Не ретроспективный бэктест."]
+    lines=[f"📊 {PRODUCT} • Проверка новых прогнозов (демо)","Только прогнозы, сохранённые ДО начала матча. Не ретроспективный бэктест."]
     for days in (7,30,90):
         start=now-timedelta(days=days)
         rs=[]

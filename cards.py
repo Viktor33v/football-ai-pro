@@ -2,7 +2,7 @@ import os,json
 from collections import defaultdict
 from datetime import datetime,timezone,timedelta
 from corners import read,LEAGUES,SOURCE,valid_future_fixture,unique_fixture_rows,unique_result_rows
-from bot import prob,send
+from bot import PRODUCT, prob,send
 from calibration import calibrate
 
 MARKETS=[("ЖК ТБ 2.5",3,0),("ЖК ТБ 3.5",4,0),("ЖК ТБ 4.5",5,0),("ЖК хозяев ТБ 1.5",2,1),("ЖК гостей ТБ 1.5",2,2)]
@@ -78,7 +78,7 @@ def run():
         adjust, metrics[i] = calibrate(historical)
         for row in picks[i]:
             row["p"] = adjust(row["p"])
-    lines=["⚽ FOOTBALL AI PRO V8 • ЖК • ДЕМО","Источник: open-matchday "+SOURCE,"История ЖК / фолов: "+str(sum(v[0] for v in coverage.values()))+"/"+str(sum(v[1] for v in coverage.values())),"Минимум 6 матчей на команду. Только исходные жёлтые карточки; правила расчёта букмекеров могут отличаться."]
+    lines=[f"⚽ {PRODUCT} • ДЕМО","Источник: open-matchday "+SOURCE,"История ЖК / фолов: "+str(sum(v[0] for v in coverage.values()))+"/"+str(sum(v[1] for v in coverage.values())),"Минимум 6 матчей на команду. Только исходные жёлтые карточки; правила расчёта букмекеров могут отличаться."]
     for i,(label,k,side) in ACTIVE_MARKETS.items():
         rs=metrics.get(i, []); n=len(rs); lines.append("\n"+label)
         if n:

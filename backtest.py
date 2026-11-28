@@ -1,7 +1,7 @@
 import json, os
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
-from bot import api, prob, send, MAX_GAMES, MIN_GAMES
+from bot import PRODUCT, api, prob, send, MAX_GAMES, MIN_GAMES
 
 LABELS=["ТБ 0.5 1Т","ТБ 1.5 1Т","ТБ 2.5","Обе забьют","ТБ 0.5 2Т"]
 ACTIVE_LABELS = [LABELS[index] for index in (0, 2, 3)]
@@ -45,7 +45,7 @@ def run():
                 team=m[side+"Team"]["id"]; v=(f[side],f[opp],h[side],h[opp])
                 stats[team].append(v); venue[team,side].append(v)
         prior.extend(outcomes)
-    lines=["⚽ FOOTBALL AI PRO V4 • BACKTEST","Историческая проверка V3. Только результаты предыдущих UTC-дней используются для расчёта.","Матчей с прогнозом: "+str(len(records))]
+    lines=[f"⚽ {PRODUCT} • ДЕМО","Только результаты предыдущих UTC-дней используются для расчёта.","Матчей с прогнозом: "+str(len(records))]
     for i,label in enumerate(ACTIVE_LABELS):
         n=len(records)
         if not n: break

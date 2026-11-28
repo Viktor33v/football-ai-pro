@@ -3,7 +3,7 @@ from urllib.request import urlopen
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 from datetime import datetime,timezone
-from bot import send
+from bot import PRODUCT, send
 
 BASE="https://raw.githubusercontent.com/hudl/open-data/master/data/"
 SETS=[(9,281),(43,106),(43,3),(55,282),(55,43)]
@@ -54,7 +54,7 @@ def run():
                     p=(sum(z[i] for z in hist)+20*q)/(len(hist)+20)
                     errors[0].append((p-v)**2); errors[1].append((q-v)**2)
         for group,a,b,y in rs: pairs[a,b].append(y); baseline[group].append(y)
-    lines=["⚽ V14 TACTICAL MASTER • ИССЛЕДОВАНИЕ","Источник: StatsBomb Open Data https://github.com/hudl/open-data","Исторические турниры и Бундеслига 2023/24; не текущие составы.",f"Матчей: {len(rows)}/{len(jobs)}; пропущено {len(jobs)-len(rows)}"]
+    lines=[f"⚽ {PRODUCT} • Исследование","Источник: StatsBomb Open Data https://github.com/hudl/open-data","Исторические турниры и Бундеслига 2023/24; не текущие составы.",f"Матчей: {len(rows)}/{len(jobs)}; пропущено {len(jobs)-len(rows)}"]
     if errors[0]: lines.append(f"Хронологический тест: {len(errors[0])//len(LABELS)} матчей; Brier {sum(errors[0])/len(errors[0]):.3f} / базовый {sum(errors[1])/len(errors[1]):.3f}")
     def fmt(s): return "-".join(s)
     for (a,b),rs in sorted(pairs.items(),key=lambda kv:len(kv[1]),reverse=True)[:10]:
