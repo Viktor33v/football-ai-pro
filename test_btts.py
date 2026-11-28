@@ -15,3 +15,13 @@ class BttsEvaluationTests(unittest.TestCase):
     def test_late_gain_must_clear_existing_threshold(self):
         records = [(f"{day:03}", .5001, .5, 1) for day in range(300)]
         self.assertFalse(evaluate(records)["enabled"])
+
+    def test_individual_forecast_responds_to_venue_defence(self):
+        from bot import prob
+        from btts import individual_model
+
+        home = [(2, 1, 0, 0, 1)] * 20
+        strong_away_defence = [(1, 0, 0, 0, 0)] * 20
+        weak_away_defence = [(1, 3, 0, 0, 0)] * 20
+        self.assertLess(individual_model(home, strong_away_defence, 1.5, 1.2, prob),
+                        individual_model(home, weak_away_defence, 1.5, 1.2, prob))

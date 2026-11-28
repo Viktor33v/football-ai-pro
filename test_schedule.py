@@ -86,3 +86,30 @@ class ScheduleTests(unittest.TestCase):
 
         for reader in (truncated, lambda *_: {"invalid": "shape"}):
             self.assertEqual(verify([(match, kickoff)], reader)[1]["status"], "unavailable")
+
+    def test_openliga_confirms_and_can_veto_espn(self):
+        from schedule import verify_independently, verify_openliga
+
+        kickoff = datetime(2026, 11, 29, 14, 30, tzinfo=timezone.utc)
+        match = {"id": 9, "competition": {"code": "BL1"},
+                 "homeTeam": {"name": "SC Freiburg"}, "awayTeam": {"name": "RB Leipzig"}}
+        event = {"matchDateTimeUTC": kickoff.isoformat(), "matchIsFinished": False,
+                 "team1": {"teamName": "SC Freiburg"}, "team2": {"teamName": "RB Leipzig"}}
+        fixtures = [(match, kickoff)]
+
+        def reader(league, season):
+            self.assertEqual((league, season), ("bl1", 2026))
+            return [event]
+
+        def openliga(items):
+            return verify_openliga(items, reader)
+
+        for espn_status, expected in (("not_found", "OpenLigaDB"), ("verified", "ESPN и OpenLigaDB")):
+            result = verify_independently(fixtures, lambda _: {9: {"status": espn_status}}, openliga)
+            self.assertEqual(result[9], {"status": "verified", "source": expected})
+        event["matchIsFinished"] = True
+        result = verify_independently(fixtures, lambda _: {9: {"status": "verified"}}, openliga)
+        self.assertEqual(result[9]["status"], "inactive")
+        event["matchIsFinished"] = False
+        result = verify_independently(fixtures, lambda _: {9: {"status": "time_mismatch"}}, openliga)
+        self.assertEqual(result[9]["status"], "time_mismatch")
