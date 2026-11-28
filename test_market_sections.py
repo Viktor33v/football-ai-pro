@@ -19,6 +19,8 @@ class MarketSectionTests(TestCase):
                 date=kickoff.date().isoformat(), p=.96 if market in commands.HANDICAP_MARKETS else .74,
                 market=market, group=group, sample=[16, 16], selected=True,
                 schedule={"status": "verified"},
+                bookmaker_quote=dict(source="The Odds API", bookmaker="Test Book", market=market,
+                                     price=1.8, kickoff=kickoff.isoformat(), updated_at=now.isoformat()),
             ))
             self.snapshot["diagnostics"][market] = {"n": 200, "model": .22, "baseline": .25}
 
@@ -28,7 +30,7 @@ class MarketSectionTests(TestCase):
                                     ("Угловые", commands.CORNER_MARKETS),
                                     ("Фора", commands.HANDICAP_MARKETS)):
                 output = commands.answer(button)
-                self.assertIn("Football AI PRO V29", output)
+                self.assertIn("Football AI PRO V30", output)
                 for market in markets:
                     self.assertIn(f"\n{market}\n", output)
                 self.assertEqual(output.count("Время начала подтверждено ESPN."), len(markets))
@@ -46,3 +48,18 @@ class MarketSectionTests(TestCase):
         with patch.object(commands, "local_load", return_value=self.snapshot):
             for cmd in ("/goals", "/all", "/analyze Home 0", "/shortlist", "/today"):
                 self.assertNotIn("Home 0", commands.answer(cmd))
+
+    def test_tomorrow_reserves_space_for_every_market(self):
+        tomorrow = datetime.now(timezone(timedelta(hours=6))) + timedelta(days=1)
+        kickoff = tomorrow.replace(hour=21, minute=0, second=0, microsecond=0)
+        for row in self.snapshot["rows"]:
+            row["kickoff"] = kickoff.isoformat()
+        for i in range(12):
+            self.snapshot["rows"].append(dict(self.snapshot["rows"][-1], home=f"High {i}", p=.99))
+        with patch.object(commands, "local_load", return_value=self.snapshot):
+            output = commands.answer("Завтра")
+        for market in commands.MARKET_ORDER:
+            self.assertIn(f"\n{market}\n", output)
+        self.assertIn("Home 0", output)
+        self.assertLess(output.index("ЖК ТБ 3.5"), output.index("Ф1 +1.5"))
+        self.assertEqual(output.count("High "), 2)

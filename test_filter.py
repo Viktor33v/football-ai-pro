@@ -45,7 +45,7 @@ class FilterTests(unittest.TestCase):
         self.assertIn("преимущество не подтверждено",commands.odds("95 1.07"))
     def test_forward_command_dispatch(self):
         with patch.object(commands,"load",return_value={}):
-            self.assertIn("V29",commands.answer("/forward"))
+            self.assertIn("V30",commands.answer("/forward"))
     def test_russian_team_display(self):
         from team_ru import display
         self.assertEqual(display('Feyenoord Rotterdam'),'Фейеноорд')
@@ -84,7 +84,7 @@ class FilterTests(unittest.TestCase):
             out=commands.reliable_predictions()
         self.assertIn("Перспективные",out)
         self.assertIn("🟡",out)
-        self.assertIn("улучшение Brier менее 0.002",out)
+        self.assertIn("Качество модели недостаточно: 1",out)
         self.assertNotIn("🟢 "+self.snap["rows"][0]["home"],out)
 
     def test_today_quality_rejects_weak_brier(self):
@@ -107,6 +107,9 @@ class FilterTests(unittest.TestCase):
             report.assert_called_once_with("обе забьют 0-100",days=7,compact=True)
     def test_btts_requires_meaningful_brier_gain(self):
         row=dict(self.snap["rows"][0]); row["sample"]=[20,20]; row["selected"]=True
+        row["schedule"] = {"status": "verified"}
+        row["bookmaker_quote"] = dict(source="The Odds API", bookmaker="Test Book", market=row["market"],
+                                     price=1.8, kickoff=row["kickoff"], updated_at=self.snap["created"])
         self.snap["diagnostics"]["Обе забьют"]={"n":814,"model":0.2447,"baseline":0.2448}
         self.assertFalse(commands.eligible(row,self.snap))
         self.assertIn("преимущество не подтверждено"," ".join(commands.reasons(row,self.snap)))

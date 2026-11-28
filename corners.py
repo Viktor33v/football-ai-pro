@@ -4,7 +4,7 @@ from collections import defaultdict
 from datetime import datetime,timezone,timedelta
 from urllib.request import urlopen
 from bot import PRODUCT, prob,send
-from calibration import calibrate
+from calibration import calibrate, holdout_audit
 
 SOURCE="https://github.com/oladeeayo/open-matchday"
 BASE="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/"
@@ -133,6 +133,6 @@ def run():
     if unavailable_stats: lines.append("Нет достаточной статистики угловых (не активны для прогнозов): "+", ".join(unavailable_stats))
     if errors: lines.append("Недоступные лиги: "+", ".join(errors))
     lines.append("Не независимый финальный тест. Вероятности экспериментальные; пропуски не заменяются нулями.")
-    with open("corners.json","w",encoding="utf-8") as f: json.dump(dict(source=SOURCE,coverage=coverage,errors=errors,unavailable_stats=unavailable_stats,fixture_counts=fixture_counts,picks=picks,metrics=metrics),f,ensure_ascii=False,indent=2)
+    with open("corners.json","w",encoding="utf-8") as f: json.dump(dict(source=SOURCE,coverage=coverage,errors=errors,unavailable_stats=unavailable_stats,fixture_counts=fixture_counts,picks=picks,metrics=metrics,calibration_audit={MARKETS[i][0]:holdout_audit(records) for i,records in dated_metrics.items()}),f,ensure_ascii=False,indent=2)
     send(os.environ["TELEGRAM_CHAT_ID"],"\n".join(lines))
 if __name__=="__main__": run()
