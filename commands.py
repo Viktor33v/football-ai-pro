@@ -26,7 +26,8 @@ REMOVED_MARKETS = {"ТБ 1.5 1Т", "ТБ 0.5 2Т", "Угловые ТБ 9.5", "�
 def visible_state(path, data):
     if path == "state/snapshot.json" and isinstance(data, dict):
         data = dict(data)
-        data["rows"] = [r for r in data.get("rows", []) if r.get("market") not in REMOVED_MARKETS]
+        data["rows"] = [r for r in data.get("rows", []) if r.get("market") not in REMOVED_MARKETS
+                        and (not r.get("schedule") or r["schedule"].get("status") not in {"status_mismatch", "time_mismatch", "ambiguous"})]
         data["diagnostics"] = {k:v for k,v in data.get("diagnostics", {}).items() if k not in REMOVED_MARKETS}
     return data
 from reliability26 import calibration_summary, reliability, baseline_evidence

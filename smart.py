@@ -4,6 +4,7 @@ from datetime import datetime,timezone,timedelta
 from bot import api,prob,send
 from backtest import LABELS as LEGACY_LABELS
 from handicaps import HANDICAPS, outcomes, probabilities
+from schedule import verify
 
 LABELS = [*LEGACY_LABELS, *(market[0] for market in HANDICAPS.values())]
 
@@ -137,12 +138,13 @@ def run():
     print("История голов:", json.dumps(coverage, ensure_ascii=False))
     upcoming=api("matches?dateFrom="+str(today)+"&dateTo="+str(today+timedelta(days=6)))["matches"]
     candidates, goal_test = goal_forecasts(raw.values(), upcoming, now)
+    verification = verify((match, kickoff) for match, kickoff, _, _ in candidates)
     os.makedirs("state",exist_ok=True)
     save_archive(cache_path, archive)
     with open("history_coverage.json", "w", encoding="utf-8") as f:
         json.dump(coverage, f, ensure_ascii=False)
     with open("goals.json","w",encoding="utf-8") as f:
-        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],date=k.date().isoformat(),kickoff=k.isoformat(),p=p,sample=sample) for m,k,p,sample in candidates],f,ensure_ascii=False)
+        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],date=k.date().isoformat(),kickoff=k.isoformat(),p=p,sample=sample,competition=m["competition"]["code"],schedule=verification[m["id"]]) for m,k,p,sample in candidates],f,ensure_ascii=False)
     with open("state/goal_calibration.json","w",encoding="utf-8") as f:
         json.dump({"created":now.isoformat(),"markets":{LABELS[i]:[[round(p,6),y] for p,b,y in rs] for i,rs in goal_test.items()}},f,ensure_ascii=False)
     with open("goal_metrics.json","w",encoding="utf-8") as f: json.dump({LABELS[i]:dict(n=len(rs),model=sum((p-y)**2 for p,b,y in rs)/len(rs),baseline=sum((b-y)**2 for p,b,y in rs)/len(rs)) for i,rs in goal_test.items() if rs},f)
@@ -166,7 +168,7 @@ def run():
     lines=["⚽ FOOTBALL AI PRO V6 • ДЕМО","Фиксированные модели V5; пороги экспериментальные. Коэффициент 1/p — расчётный, не букмекерский.",f"Матчей с выборкой: {len(candidates)}"]
     for i in LIMITS:
         label=LABELS[i]
-        picks=sorted([r for r in candidates if r[2][i]>=LIMITS[i]],key=lambda r:r[2][i],reverse=True)[:5]
+        picks=sorted([r for r in candidates if r[2][i]>=LIMITS[i] and verification[r[0]["id"]]["status"] == "verified"],key=lambda r:r[2][i],reverse=True)[:5]
         lines.append(f"\n{label} | порог {LIMITS[i]:.0%}")
         if not picks: lines.append("Нет кандидатов")
         for m,k,p,_ in picks:
