@@ -31,6 +31,10 @@ jobs:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
           TELEGRAM_CHAT_ID: "0"
       - run: python snapshot.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_BOOKMAKER_KEY: ${{ vars.ODDS_BOOKMAKER_KEY }}
+          ODDS_MAX_EVENTS: ${{ vars.ODDS_MAX_EVENTS || '1' }}
       - run: python form.py
       - name: Validate branch forecast output
         if: github.ref != 'refs/heads/main'
