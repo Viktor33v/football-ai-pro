@@ -101,5 +101,5 @@ def run():
         old=previous.get("diagnostics",{}).get(market,{})
         if isinstance(d,dict) and isinstance(old,dict) and type(d.get("n")) is int and type(old.get("n")) is int and d["n"]!=old["n"]:
             changes[market]={"previous":old["n"],"current":d["n"]}
-    save("state/snapshot.json",dict(created=now.isoformat(),rows=rows,diagnostics=diagnostics,calibration=load("state/goal_calibration.json",{}),history_comparison={"previous_created":previous.get("created"),"markets":changes}))
+    save("state/snapshot.json",dict(created=now.isoformat(),rows=rows,diagnostics=diagnostics,calibration=load("state/goal_calibration.json",{}),history_coverage=load("history_coverage.json",{}),history_comparison={"previous_created":previous.get("created"),"markets":changes}))
 if __name__=="__main__": run()

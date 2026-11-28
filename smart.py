@@ -1,39 +1,87 @@
-import os,json,math
-from collections import defaultdict
+import os,json,math,tempfile
+from collections import Counter, defaultdict
 from datetime import datetime,timezone,timedelta
 from bot import api,prob,send
 from backtest import LABELS
 
 LIMITS={0:.70, 2:.60, 3:.60}
+def completed_score(match):
+    score = match.get("score") or {}
+    if match.get("status") != "FINISHED" or score.get("duration") not in (None, "REGULAR"):
+        return None
+    full = score.get("fullTime") or {}
+    half = score.get("halfTime") or {}
+    values = (full.get("home"), full.get("away"), half.get("home"), half.get("away"))
+    if any(type(value) is not int or value < 0 for value in values):
+        return None
+    if values[0] >= values[2] and values[1] >= values[3]:
+        return values
+
+
+def collect_history(today, cached):
+    start = today - timedelta(days=365)
+    archive = {int(key): match for key, match in cached.items()}
+    fresh = set()
+    window_counts = {}
+    for offset in range(1, 366, 7):
+        end = today - timedelta(days=offset)
+        begin = max(start, end - timedelta(days=6))
+        matches = api(f"matches?dateFrom={begin}&dateTo={end}")["matches"]
+        valid_count = 0
+        for match in matches:
+            day = match.get("utcDate", "")[:10]
+            if not str(begin) <= day <= str(end) or match.get("status") != "FINISHED":
+                continue
+            match_id = match["id"]
+            if completed_score(match) is not None:
+                fresh.add(match_id)
+                valid_count += 1
+                archive[match_id] = match
+            else:
+                archive.setdefault(match_id, match)
+        window_counts[str(begin)] = valid_count
+
+    training = {
+        match_id: match for match_id, match in archive.items()
+        if str(start) <= match.get("utcDate", "")[:10] < str(today)
+        and completed_score(match) is not None
+    }
+    coverage = dict(
+        start=str(start), end_exclusive=str(today),
+        usable_from_api=len(fresh), usable_from_archive=len(training.keys() - fresh),
+        archived=len(archive), by_week_from_api=window_counts,
+        by_competition=dict(Counter(m["competition"]["code"] for m in training.values())),
+    )
+    return archive, training, coverage
+
+
+def save_archive(path, archive):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir="state", delete=False) as f:
+        temporary = f.name
+        try:
+            json.dump(archive, f, ensure_ascii=False)
+            f.close()
+            os.replace(temporary, path)
+        finally:
+            if os.path.exists(temporary):
+                os.unlink(temporary)
+
+
 def run():
     now=datetime.now(timezone.utc); today=now.date()
-    raw={}
-    for offset in range(0,365,7):
-        end=today-timedelta(days=offset)
-        start=max(today-timedelta(days=364),end-timedelta(days=6))
-        for m in api("matches?dateFrom="+str(start)+"&dateTo="+str(end))["matches"]:
-            raw[m["id"]]=m
-    # Retain previously observed finished matches inside the rolling window.
-    fresh_count=len(raw)
-    cache_path="state/v28_results.json"
+    cache_path = "state/v28_results.json"
+    cached = {}
     if os.path.exists(cache_path):
-        with open(cache_path,encoding="utf-8") as f:
-            cached=json.load(f)
-        for m in cached.values():
-            if m.get("status")=="FINISHED" and str(today-timedelta(days=364))<=m.get("utcDate","")[:10]<str(today):
-                raw.setdefault(m["id"],m)
-    print(f"History: API={fresh_count}, merged={len(raw)}, recovered={len(raw)-fresh_count}")
+        with open(cache_path, encoding="utf-8") as f:
+            cached = json.load(f)
+    archive, raw, coverage = collect_history(today, cached)
+    print("История голов:", json.dumps(coverage, ensure_ascii=False))
     upcoming=api("matches?dateFrom="+str(today)+"&dateTo="+str(today+timedelta(days=6)))["matches"]
-    days=defaultdict(list); actual={}
+    days=defaultdict(list)
     for m in raw.values():
-        if m["status"]!="FINISHED" or m["score"].get("duration") not in (None,"REGULAR"): continue
-        f=m["score"]["fullTime"]; h=m["score"]["halfTime"]
-        if any(v is None for v in [f["home"],f["away"],h["home"],h["away"]]): continue
-        v=(f["home"],f["away"],h["home"],h["away"])
-        if v[0]<v[2] or v[1]<v[3]: continue
+        v=completed_score(m)
         ft=v[0]+v[1]; ht=v[2]+v[3]
-        y=[int(ht>=1),int(ht>=2),int(ft>=3),int(min(v[:2])>=1),int(ft-ht>=1)]
-        actual[str(m["id"])]=y
+        y={0:int(ht>=1), 2:int(ft>=3), 3:int(min(v[:2])>=1)}
         if m["utcDate"][:10]<str(today): days[m["utcDate"][:10]].append((m,v,y))
     teams=defaultdict(list); leagues=defaultdict(list); prior=[]
     def strength(t):
@@ -90,8 +138,9 @@ def run():
         p,lg=forecast(a,b,l)
         candidates.append((m,k,p))
     os.makedirs("state",exist_ok=True)
-    with open("state/v28_results.json","w",encoding="utf-8") as f:
-        json.dump({str(k):v for k,v in raw.items() if v.get("status")=="FINISHED"},f,ensure_ascii=False)
+    save_archive(cache_path, archive)
+    with open("history_coverage.json", "w", encoding="utf-8") as f:
+        json.dump(coverage, f, ensure_ascii=False)
     with open("goals.json","w",encoding="utf-8") as f:
         json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],date=k.date().isoformat(),kickoff=k.isoformat(),p=p,sample=[min(20,len(teams[m['homeTeam']['id']])),min(20,len(teams[m['awayTeam']['id']]))]) for m,k,p in candidates],f,ensure_ascii=False)
     with open("state/goal_calibration.json","w",encoding="utf-8") as f:
@@ -102,9 +151,17 @@ def run():
         with open(path,encoding="utf-8") as f: journal=json.load(f)
     else: journal={}
     for r in journal.values():
-        if int(r["id"]) in raw and raw[int(r["id"])].get("utcDate"):
-            r["kickoff"]=datetime.fromisoformat(raw[int(r["id"])]["utcDate"].replace("Z","+00:00")).isoformat()
-        if r["id"] in actual and r["result"] is None: r["result"]=actual[r["id"]][r["market"]]
+        if r["result"] is not None:
+            continue
+        match = archive.get(int(r["id"]))
+        values = completed_score(match) if match else None
+        if values is None:
+            continue
+        fh, fa, hh, ha = values
+        outcomes = (hh + ha >= 1, hh + ha >= 2, fh + fa >= 3,
+                    min(fh, fa) >= 1, fh + fa - hh - ha >= 1)
+        r["kickoff"] = datetime.fromisoformat(match["utcDate"].replace("Z", "+00:00")).isoformat()
+        r["result"] = int(outcomes[r["market"]])
     lines=["⚽ FOOTBALL AI PRO V6 • ДЕМО","Фиксированные модели V5; пороги экспериментальные. Коэффициент 1/p — расчётный, не букмекерский.",f"Матчей с выборкой: {len(candidates)}"]
     for i in LIMITS:
         label=LABELS[i]
