@@ -1,4 +1,4 @@
-import os,json
+import os,json,sys,traceback
 from collections import defaultdict
 from datetime import datetime,timezone
 from functools import lru_cache
@@ -19,7 +19,10 @@ def run():
             if filename:
                 with open(filename,encoding="utf-8") as f: data[name]=json.load(f)
         except Exception as e:
-            errors.append(name+": "+type(e).__name__)
+            error = name + ": " + type(e).__name__
+            errors.append(error)
+            print(error, file=sys.stderr)
+            traceback.print_tb(e.__traceback__, file=sys.stderr)
     lines=[f"⚽ {PRODUCT} • ДЕМО",datetime.now(timezone.utc).isoformat(timespec="minutes"),"6 основных рынков и 4 форы. Вероятности отдельных моделей, не совместные. Тактика и судьи не учтены.","Модулей успешно: "+str(len(reports))+"/3"]
     if errors: lines.append("Ошибки: "+", ".join(errors))
     for name,report in reports.items():
@@ -48,5 +51,5 @@ def run():
             chunk=""
         chunk+=line+"\n"
     if chunk and os.environ.get("COMPACT_REPORT")!="1": send(os.environ["TELEGRAM_CHAT_ID"],chunk)
-    if errors: raise RuntimeError("One or more modules failed")
+    if errors: raise RuntimeError("One or more modules failed: " + ", ".join(errors))
 if __name__=="__main__": run()

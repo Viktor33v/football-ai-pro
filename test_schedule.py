@@ -57,3 +57,32 @@ class ScheduleTests(unittest.TestCase):
                                                          for match, _ in fixtures})
             self.assertEqual(active, [])
             self.assertEqual(blocked, [csv_schedule_key(csv_row)])
+
+    def test_undetermined_cup_participant_does_not_abort_schedule(self):
+        from schedule import screen_fixtures
+
+        now = datetime(2026, 11, 28, 14, tzinfo=timezone.utc)
+        match = {"id": 1, "competition": {"code": "PL"}, "status": "TIMED",
+                 "utcDate": "2026-11-28T15:00Z", "homeTeam": {"name": "Arsenal"},
+                 "awayTeam": {"name": "Chelsea"}}
+        incomplete = dict(match, id=2, awayTeam={"id": None, "name": None})
+        active, evidence, blocked = screen_fixtures(
+            [incomplete, match], now,
+            verifier=lambda fixtures: {fixture["id"]: {"status": "verified"} for fixture, _ in fixtures},
+        )
+        self.assertEqual(active, [match])
+        self.assertEqual(evidence, {1: {"status": "verified"}})
+        self.assertEqual(blocked, [])
+
+    def test_broken_espn_response_keeps_fixture_unverified(self):
+        from http.client import IncompleteRead
+
+        match = {"id": 1, "competition": {"code": "PL"},
+                 "homeTeam": {"name": "Arsenal"}, "awayTeam": {"name": "Chelsea"}}
+        kickoff = datetime(2026, 11, 28, 15, tzinfo=timezone.utc)
+
+        def truncated(*_):
+            raise IncompleteRead(b"partial")
+
+        for reader in (truncated, lambda *_: {"invalid": "shape"}):
+            self.assertEqual(verify([(match, kickoff)], reader)[1]["status"], "unavailable")

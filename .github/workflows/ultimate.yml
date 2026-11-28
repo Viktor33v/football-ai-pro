@@ -14,8 +14,6 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,12 +29,39 @@ jobs:
         env:
           COMPACT_REPORT: '1'
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID: "0"
       - run: python snapshot.py
       - run: python form.py
+      - name: Validate branch forecast output
+        if: github.ref != 'refs/heads/main'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+
+          import cards
+          import corners
+          from commands import shortlist
+          from smart import LABELS, LIMITS
+
+          snapshot = json.loads(Path("state/snapshot.json").read_text())
+          active_markets = {LABELS[index] for index in LIMITS}
+          active_markets.update(market[0] for market in corners.ACTIVE_MARKETS.values())
+          active_markets.update(market[0] for market in cards.ACTIVE_MARKETS.values())
+          assert len(active_markets) == 10
+          assert set(snapshot["diagnostics"]) == active_markets, sorted(snapshot["diagnostics"])
+          archive_path = "state/v28_results.json"
+          before = json.loads(subprocess.check_output(["git", "show", f"HEAD:{archive_path}"]))
+          after = json.loads(Path(archive_path).read_text())
+          assert before.keys() <= after.keys()
+          report = shortlist()
+          assert 0 < len(report) <= 4096
+          print(f"Markets: {len(active_markets)}. Historical records: {len(before)} -> {len(after)}.")
+          print(f"Shortlist: {len(report)} characters.")
+          PY
       - name: Persist public journals and snapshot
-        if: ${{ success() && hashFiles('state/journal.json') != '' }}
+        if: ${{ github.ref == 'refs/heads/main' && success() && hashFiles('state/journal.json') != '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,6 +79,7 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Send filtered shortlist
+        if: github.ref == 'refs/heads/main'
         run: python -c 'import os; from commands import shortlist, telegram; telegram("sendMessage", chat_id=int(os.environ["TELEGRAM_CHAT_ID"]), text=shortlist())'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -66,5 +92,7 @@ jobs:
             ultimate.json
             corners.json
             cards.json
+            goal_metrics.json
+            history_coverage.json
             state/journal.json
           retention-days: 90

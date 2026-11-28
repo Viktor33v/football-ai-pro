@@ -6,8 +6,10 @@ import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
+from http.client import HTTPException
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
+from zlib import error as ZlibError
 
 from team_ru import display
 
@@ -37,6 +39,8 @@ def csv_schedule_key(row):
 
 
 def team_key(name, translate=True):
+    if not isinstance(name, str):
+        return ""
     name = display(name) if translate else name
     name = unicodedata.normalize("NFKD", name.casefold())
     name = "".join(char for char in name if not unicodedata.combining(char))
@@ -61,14 +65,16 @@ def verify(fixtures, reader=fetch):
         fixture_id = match["id"]
         league = ESPN_LEAGUES.get(match["competition"]["code"])
         results[fixture_id] = {"status": "unsupported"}
-        if league:
+        if league and all(team_key((match.get(side + "Team") or {}).get("name"))
+                          for side in ("home", "away")):
             # ESPN's date window uses US Eastern time.
             day = kickoff.astimezone(ZoneInfo("America/New_York")).date()
             requests[league, day].append((match, kickoff))
     def read(request):
         try:
-            return reader(*request)
-        except (OSError, ValueError, KeyError, TypeError):
+            events = reader(*request)
+            return events if isinstance(events, list) else None
+        except (OSError, HTTPException, EOFError, ZlibError, ValueError, KeyError, TypeError):
             return None
 
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -95,6 +101,8 @@ def verify(fixtures, reader=fetch):
                         continue
                     time = datetime.fromisoformat(competition["date"].replace("Z", "+00:00"))
                     status = event["status"]["type"]
+                    if not isinstance(status, dict):
+                        status = {}
                     found.append((time, status))
                 except (AttributeError, KeyError, TypeError, ValueError):
                     continue
@@ -128,8 +136,15 @@ def screen_fixtures(matches, now, verifier=verify):
             continue
         if kickoff.tzinfo is None:
             continue
-        key = schedule_key(match["competition"]["code"], kickoff.date().isoformat(),
-                           match["homeTeam"]["name"], match["awayTeam"]["name"])
+        code = (match.get("competition") or {}).get("code")
+        home = (match.get("homeTeam") or {}).get("name")
+        away = (match.get("awayTeam") or {}).get("name")
+        if not isinstance(code, str) or type(match.get("id")) is not int:
+            continue
+        key = schedule_key(code, kickoff.date().isoformat(), home, away)
+        if not all(key[2:]):
+            # Cup fixtures can be scheduled before either participant is known.
+            continue
         if match.get("status") not in ACTIVE_PRIMARY or kickoff <= now:
             blocked.add(key)
         else:
