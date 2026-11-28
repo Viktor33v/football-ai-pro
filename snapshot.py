@@ -1,4 +1,5 @@
-import json,os
+import json,os,tempfile
+from pathlib import Path
 from datetime import datetime,timezone,timedelta
 import corners,cards
 from smart import LABELS, LIMITS
@@ -9,7 +10,16 @@ def load(path,default):
     if not os.path.exists(path): return default
     with open(path,encoding="utf-8") as f: return json.load(f)
 def save(path,obj):
-    with open(path,"w",encoding="utf-8") as f: json.dump(obj,f,ensure_ascii=False,indent=2)
+    destination = Path(path)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent,
+                                     delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            json.dump(obj, stream, ensure_ascii=False, indent=2)
+            stream.close()
+            os.replace(temporary, destination)
+        finally:
+            temporary.unlink(missing_ok=True)
 def completed_result_index(history,today):
     """Index only unambiguous completed CSV matches; return duplicate keys."""
     actual={}
@@ -33,6 +43,7 @@ def run():
     blocked = {tuple(key) for key in load("schedule_blocks.json", [])}
     calibration = load("state/goal_calibration.json", {})
     calibration_markets = calibration.setdefault("markets", {})
+    calibration_audit = load("goal_calibration_audit.json", {})
     rows=[]; diagnostics=load('goal_metrics.json',{}); journal=load("state/extra_journal.json",{})
     for r in load("goals.json",[]):
         for i in LIMITS:
@@ -42,6 +53,7 @@ def run():
             rows.append(dict(fixture_id=r.get("fixture_id"),home=r["home"],away=r["away"],date=r["date"],kickoff=r["kickoff"],competition=r.get("competition"),schedule=r.get("schedule"),group="goals",sample=r.get("sample"),market=LABELS[i],p=p,selected=p>=LIMITS[i]))
     for group,mod in [("corners",corners),("cards",cards)]:
         d=load(group+".json",{})
+        calibration_audit.update(d.get("calibration_audit", {}))
         for i,rr in d.get("metrics",{}).items():
             if rr and int(i) in mod.ACTIVE_MARKETS:
                 label = mod.MARKETS[int(i)][0]
@@ -111,5 +123,6 @@ def run():
         old=previous.get("diagnostics",{}).get(market,{})
         if isinstance(d,dict) and isinstance(old,dict) and type(d.get("n")) is int and type(old.get("n")) is int and d["n"]!=old["n"]:
             changes[market]={"previous":old["n"],"current":d["n"]}
+    save("state/calibration_audit.json", dict(created=now.isoformat(), markets=calibration_audit))
     save("state/snapshot.json",dict(created=now.isoformat(),rows=rows,diagnostics=diagnostics,calibration=calibration,history_coverage=load("history_coverage.json",{}),history_comparison={"previous_created":previous.get("created"),"markets":changes}))
 if __name__=="__main__": run()

@@ -112,8 +112,11 @@ def future_kickoff(row, now):
 
 
 def schedule_description(rows):
-    if any((row.get("schedule") or {}).get("status") == "verified" for row in rows):
-        return "Время начала подтверждено ESPN."
+    for row in rows:
+        evidence = row.get("schedule") or {}
+        if evidence.get("status") == "verified":
+            source = evidence.get("source", "ESPN")
+            return f"Время начала подтверждено {source}."
     return "Независимого подтверждения времени начала пока нет."
 
 
@@ -316,7 +319,7 @@ def status_report():
     age=(datetime.now(timezone.utc)-datetime.fromisoformat(s["created"])).total_seconds()/3600
     upcoming = {fixture_key(r): r for r in reconcile(s.get("rows", [])) if future_kickoff(r, datetime.now(timezone.utc))}
     verified = sum((r.get("schedule") or {}).get("status") == "verified" for r in upcoming.values())
-    return "\n".join([f"{PRODUCT} • статус",f"Снимок: {s['created']}",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено ESPN у {verified}."])
+    return "\n".join([f"{PRODUCT} • статус",f"Снимок: {s['created']}",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено независимыми источниками у {verified}."])
 def h2h_local(q):
     if not q.strip(): return "Пример: /h2h Бавария - Кёльн"
     f=load("state/form.json",{}); found={}
@@ -921,8 +924,10 @@ def answer(msg):
         rs=unique
         lines.append("Один рынок на матч. Приоритет — историческое преимущество по Brier (от 100 проверок), затем вероятность.")
         lines.append("Это исследовательский отбор: даже положительный исторический Brier не доказывает точность будущих прогнозов.")
-    if cmd in SECTION_MARKETS:
-        for market, rows in market_sections(rs, SECTION_MARKETS[cmd], 5):
+    if cmd in SECTION_MARKETS or cmd == "/tomorrow":
+        markets = MARKET_ORDER if cmd == "/tomorrow" else SECTION_MARKETS[cmd]
+        limit = 2 if cmd == "/tomorrow" else 5
+        for market, rows in market_sections(rs, markets, limit):
             lines.append(f"\n{market}")
             if not rows:
                 lines.append("Нет подходящих будущих прогнозов.")

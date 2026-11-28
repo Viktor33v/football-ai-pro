@@ -38,3 +38,36 @@ def calibrate(records, prior_weight=40, minimum=100):
     if enabled:
         return adjust, evaluated
     return float, original
+
+
+def holdout_audit(records):
+    """Compare raw and calibrated forecasts on a later, untouched date block."""
+    dates = sorted({day for day, _, _, _ in records})
+    if len(dates) < 2:
+        return {"n": 0}
+    cutoff = dates[len(dates) * 2 // 3]
+    bins = [[0, 0.0] for _ in range(5)]
+    later = []
+    train_n = 0
+    for day, p, baseline, actual in records:
+        index = min(int(p * 5), 4)
+        if day < cutoff:
+            bins[index][0] += 1
+            bins[index][1] += actual - p
+            train_n += 1
+        else:
+            later.append((p, baseline, actual, index))
+    n = len(later)
+    squared = [0.0, 0.0, 0.0]
+    raw_total = adjusted_total = outcomes = 0.0
+    for p, baseline, actual, index in later:
+        count, residual = bins[index]
+        adjusted = min(.999, max(.001, p + residual / (count + 40))) if train_n >= 100 else p
+        for i, value in enumerate((p, adjusted, baseline)):
+            squared[i] += (value - actual) ** 2
+        raw_total += p
+        adjusted_total += adjusted
+        outcomes += actual
+    return dict(cutoff=cutoff, train_n=train_n, n=n, raw_brier=squared[0]/n,
+                calibrated_brier=squared[1]/n, baseline_brier=squared[2]/n,
+                raw_gap=(raw_total-outcomes)/n, calibrated_gap=(adjusted_total-outcomes)/n)

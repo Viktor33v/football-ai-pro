@@ -125,7 +125,76 @@ def verify(fixtures, reader=fetch):
     return results
 
 
-def screen_fixtures(matches, now, verifier=verify):
+OPENLIGA_LEAGUES = {"BL1": "bl1", "BL2": "bl2"}
+ESPN_LEAGUES["BL2"] = "ger.2"
+
+
+def fetch_openliga(league, season):
+    url = f"https://api.openligadb.de/getmatchdata/{league}/{season}"
+    with urlopen(url, timeout=8) as response:
+        return json.load(response)
+
+
+def verify_openliga(fixtures, reader=fetch_openliga):
+    schedules = {}
+    results = {}
+    for match, kickoff in fixtures:
+        league = OPENLIGA_LEAGUES.get(match["competition"]["code"])
+        if not league:
+            continue
+        season = kickoff.year - int(kickoff.month < 7)
+        request = league, season
+        if request not in schedules:
+            try:
+                payload = reader(*request)
+                schedules[request] = payload if isinstance(payload, list) else []
+            except (OSError, HTTPException, EOFError, ValueError, TypeError):
+                schedules[request] = []
+        teams = tuple(team_key(match[side + "Team"]["name"]) for side in ("home", "away"))
+        found = []
+        for event in schedules[request]:
+            try:
+                names = tuple({team_key(event[f"team{i}"].get(field))
+                               for field in ("teamName", "shortName")} for i in (1, 2))
+                if not all(team in names[i] for i, team in enumerate(teams)):
+                    continue
+                time = datetime.fromisoformat(event["matchDateTimeUTC"].replace("Z", "+00:00"))
+                if time.tzinfo is not None and abs(time - kickoff) <= timedelta(days=2):
+                    found.append((time, event.get("matchIsFinished")))
+            except (AttributeError, KeyError, TypeError, ValueError):
+                continue
+        if not found:
+            continue
+        status = "ambiguous"
+        if len(found) == 1:
+            time, finished = found[0]
+            if finished is True:
+                status = "inactive"
+            elif abs(time - kickoff) >= timedelta(minutes=1):
+                status = "time_mismatch"
+            elif finished is False:
+                status = "verified"
+            else:
+                continue
+        results[match["id"]] = {"status": status, "source": "OpenLigaDB"}
+    return results
+
+
+def verify_independently(fixtures, espn=verify, openliga=verify_openliga):
+    fixtures = list(fixtures)
+    result = espn(fixtures)
+    for fixture_id, extra in openliga(fixtures).items():
+        first = result[fixture_id]
+        if first["status"] in BLOCKED_VERIFICATION:
+            continue
+        if extra["status"] in BLOCKED_VERIFICATION or first["status"] != "verified":
+            result[fixture_id] = extra
+        else:
+            result[fixture_id] = {"status": "verified", "source": "ESPN и OpenLigaDB"}
+    return result
+
+
+def screen_fixtures(matches, now, verifier=verify_independently):
     upcoming = []
     blocked = set()
     timestamps = {}

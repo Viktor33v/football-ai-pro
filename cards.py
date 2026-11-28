@@ -3,7 +3,7 @@ from collections import defaultdict
 from datetime import datetime,timezone,timedelta
 from corners import read,LEAGUES,SOURCE,valid_future_fixture,unique_fixture_rows,unique_result_rows
 from bot import PRODUCT, prob,send
-from calibration import calibrate
+from calibration import calibrate, holdout_audit
 
 MARKETS=[("ЖК ТБ 2.5",3,0),("ЖК ТБ 3.5",4,0),("ЖК ТБ 4.5",5,0),("ЖК хозяев ТБ 1.5",2,1),("ЖК гостей ТБ 1.5",2,2)]
 ACTIVE_MARKETS = {i: MARKETS[i] for i in (1,)}
@@ -94,7 +94,7 @@ def run():
     if unavailable_stats: lines.append("Нет достаточной статистики ЖК (не активны для прогнозов): "+", ".join(unavailable_stats))
     if errors: lines.append("Недоступные лиги: "+", ".join(errors))
     lines.append("Исторический последовательный тест, не независимый финальный тест. Судьи не учтены. Демо.")
-    with open("cards.json","w",encoding="utf-8") as f: json.dump(dict(source=SOURCE,coverage=coverage,errors=errors,unavailable_stats=unavailable_stats,fixture_counts=fixture_counts,picks=picks,metrics=metrics),f,ensure_ascii=False,indent=2)
+    with open("cards.json","w",encoding="utf-8") as f: json.dump(dict(source=SOURCE,coverage=coverage,errors=errors,unavailable_stats=unavailable_stats,fixture_counts=fixture_counts,picks=picks,metrics=metrics,calibration_audit={MARKETS[i][0]:holdout_audit(records) for i,records in dated_metrics.items()}),f,ensure_ascii=False,indent=2)
     chunk=""
     for line in lines:
         if len(chunk)+len(line)>3500:

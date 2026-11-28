@@ -21,3 +21,23 @@ def evaluate(records):
     return dict(cutoff=cutoff, train_n=len(train), n=len(holdout), weight=weight,
                 model=model, baseline=baseline,
                 enabled=len(holdout) >= 100 and baseline-model >= .002)
+
+
+def team_rates(games, side, league_goal_rate):
+    """Recent attack and defence, with stronger weight for the relevant venue."""
+    games = games[-20:]
+    weights = [.91 ** (len(games) - 1 - i) * (1.6 if game[4] == side else 1)
+               for i, game in enumerate(games)]
+    total = sum(weights) + 5
+    return tuple((sum(w * game[field] for w, game in zip(weights, games)) + 5 * league_goal_rate) / total
+                 for field in (0, 1))
+
+
+def individual_model(home, away, home_rate, away_rate, poisson):
+    home_attack, home_defence = team_rates(home, 1, (home_rate + away_rate) / 2)
+    away_attack, away_defence = team_rates(away, 0, (home_rate + away_rate) / 2)
+    league_rate = max(.1, (home_rate + away_rate) / 2)
+    # Multiplicative matchup: a weak attack facing a strong defence scores less.
+    home_expected = home_rate * home_attack * away_defence / league_rate ** 2
+    away_expected = away_rate * away_attack * home_defence / league_rate ** 2
+    return poisson(home_expected, 1) * poisson(away_expected, 1)

@@ -1,4 +1,4 @@
-name: Football AI PRO V29 Ultimate
+name: Football AI PRO V30 Ultimate
 on:
   workflow_dispatch:
   schedule:
@@ -51,6 +51,11 @@ jobs:
           active_markets.update(market[0] for market in cards.ACTIVE_MARKETS.values())
           assert len(active_markets) == 10
           assert set(snapshot["diagnostics"]) == active_markets, sorted(snapshot["diagnostics"])
+          audit = json.loads(Path("state/calibration_audit.json").read_text())["markets"]
+          assert set(audit) == active_markets
+          assert all(item["n"] > 0 for item in audit.values())
+          for name, item in audit.items():
+              print(f"Calibration {name}: n={item['n']}, raw={item['raw_brier']:.6f}, calibrated={item['calibrated_brier']:.6f}")
           archive_path = "state/v28_results.json"
           before = json.loads(subprocess.check_output(["git", "show", f"HEAD:{archive_path}"]))
           after = json.loads(Path(archive_path).read_text())
@@ -66,7 +71,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/journal.json
-          for f in state/half_shadow.json state/snapshot.json state/extra_journal.json state/form.json state/forward28.json state/v28_results.json; do
+          for f in state/half_shadow.json state/snapshot.json state/extra_journal.json state/form.json state/forward28.json state/v28_results.json state/calibration_audit.json state/settlement_diagnostics.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
@@ -95,4 +100,6 @@ jobs:
             goal_metrics.json
             history_coverage.json
             state/journal.json
+            state/calibration_audit.json
+            state/settlement_diagnostics.json
           retention-days: 90
