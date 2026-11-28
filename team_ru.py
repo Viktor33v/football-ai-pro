@@ -83,3 +83,61 @@ def display(name):
     for original,russian in NAMES.items():
         if name.casefold()==original.casefold():return russian
     return name
+
+
+LEAGUES_RU = {
+    "PL": "Английская Премьер-лига", "ELC": "Чемпионшип",
+    "PD": "Ла Лига", "BL1": "Бундеслига", "SA": "Серия А",
+    "FL1": "Лига 1", "DED": "Эредивизи", "PPL": "Примейра-лига",
+    "CL": "Лига чемпионов УЕФА", "BSA": "Серия А Бразилии",
+    "CLI": "Кубок Либертадорес", "WC": "Чемпионат мира",
+    "ENG_1": "Английская Премьер-лига", "ENG_2": "Чемпионшип",
+    "ESP_1": "Ла Лига", "GER_1": "Бундеслига", "GER_2": "Вторая Бундеслига",
+    "ITA_1": "Серия А", "FRA_1": "Лига 1", "NED_1": "Эредивизи",
+    "POR_1": "Примейра-лига", "BEL_1": "Про-лига Бельгии",
+    "TUR_1": "Суперлига Турции", "GRE_1": "Суперлига Греции",
+    "DEN_1": "Суперлига Дании", "NOR_1": "Элитсерия Норвегии",
+    "SWE_1": "Алльсвенскан", "SUI_1": "Суперлига Швейцарии", "AUT_1": "Бундеслига Австрии",
+}
+
+
+def league_display(code):
+    prefix = "_".join(code.split("_")[:2])
+    return LEAGUES_RU.get(prefix, code)
+
+
+NAMES.update({
+    "Ipswich Town FC": "Ипсвич Таун", "Ipswich Town": "Ипсвич Таун", "Ipswich": "Ипсвич Таун",
+    "Aston Villa": "Астон Вилла", "Brentford": "Брентфорд",
+    "Leeds United FC": "Лидс Юнайтед", "Leeds United": "Лидс Юнайтед", "Leeds": "Лидс Юнайтед",
+    "Coventry City FC": "Ковентри Сити", "Coventry City": "Ковентри Сити", "Coventry": "Ковентри Сити",
+    "Hull City AFC": "Халл Сити", "Hull City": "Халл Сити", "Hull": "Халл Сити",
+    "Burnley FC": "Бернли", "Burnley": "Бернли",
+    "Wolverhampton Wanderers FC": "Вулверхэмптон", "Wolverhampton Wanderers": "Вулверхэмптон",
+    "Manchester United": "Манчестер Юнайтед", "Man Utd": "Манчестер Юнайтед",
+    "Manchester City": "Манчестер Сити", "Man City": "Манчестер Сити",
+    "Arsenal": "Арсенал", "Chelsea": "Челси", "Liverpool": "Ливерпуль",
+    "Everton": "Эвертон", "Newcastle United": "Ньюкасл", "Newcastle": "Ньюкасл",
+    "Spurs": "Тоттенхэм", "Tottenham Hotspur": "Тоттенхэм",
+    "Brighton": "Брайтон", "Brighton & Hove Albion": "Брайтон",
+    "Fulham": "Фулхэм", "FC St. Pauli 1910": "Санкт-Паули", "SV 07 Elversberg": "Эльферсберг",
+    "AC Monza": "Монца", "AC Pisa 1909": "Пиза", "Cagliari Calcio": "Кальяри",
+    "Como 1907": "Комо", "Frosinone Calcio": "Фрозиноне", "Genoa CFC": "Дженоа",
+    "Hellas Verona FC": "Верона", "Parma Calcio 1913": "Парма",
+    "US Cremonese": "Кремонезе", "US Lecce": "Лечче", "US Sassuolo Calcio": "Сассуоло",
+    "Venezia FC": "Венеция", "AJ Auxerre": "Осер", "Angers SCO": "Анже",
+    "ES Troyes AC": "Труа", "FC Lorient": "Лорьян", "FC Metz": "Мец", "FC Nantes": "Нант",
+    "Le Havre AC": "Гавр", "Le Mans FC": "Ле-Ман", "Paris FC": "Париж",
+    "RC Strasbourg Alsace": "Страсбур", "Stade Brestois 29": "Брест", "Toulouse FC": "Тулуза",
+    "Elche CF": "Эльче", "Girona FC": "Жирона", "Levante UD": "Леванте",
+    "RC Deportivo La Coruña": "Депортиво Ла-Корунья", "Real Oviedo": "Реал Овьедо",
+    "Real Racing Club de Santander": "Расинг Сантандер",
+    "Club Brugge KV": "Брюгге", "FC København": "Копенгаген", "FK Bodø/Glimt": "Будё-Глимт",
+    "FK Kairat": "Кайрат", "FK Shakhtar Donetsk": "Шахтёр Донецк",
+    "Fenerbahçe SK": "Фенербахче", "Galatasaray SK": "Галатасарай",
+    "PAE AEK": "АЕК Афины", "PAE Olympiakos SFP": "Олимпиакос",
+    "Paphos FC": "Пафос", "Qarabağ Ağdam FK": "Карабах",
+    "Royale Union Saint-Gilloise": "Юнион Сент-Жиллуаз", "SK Slavia Praha": "Славия Прага",
+    "ŠK Slovan Bratislava": "Слован Братислава", "Sport Lisboa e Benfica": "Бенфика",
+    "Sporting Clube de Braga": "Брага",
+})

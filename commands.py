@@ -32,7 +32,7 @@ def visible_state(path, data):
     return data
 from reliability26 import calibration_summary, reliability, baseline_evidence
 from forward28 import report as forward_report, extra_market_report
-from team_ru import display as ru_team
+from team_ru import display as ru_team, league_display
 
 def telegram(method,**params):
     try:
@@ -55,8 +55,9 @@ def query_match(q,r):
     q=canonical(q)
     parts=[x.strip() for x in re.split(r"\s*[-‐‑‒–—−]\s*",q) if x.strip()]
     aliases={canonical(k):canonical(v) for k,v in ALIASES.items()}
-    names=canonical(r["home"]+" — "+r["away"])
-    return bool(parts) and all(aliases.get(x,x) in names for x in parts)
+    names = canonical(r["home"] + " — " + r["away"])
+    translated = canonical(ru_team(r["home"]) + " — " + ru_team(r["away"]))
+    return bool(parts) and all(x in translated or aliases.get(x, x) in names for x in parts)
 def reconcile(rows):
     # Exact ordered team names only. A unique nearby goal fixture supplies kickoff.
     index={}
@@ -157,7 +158,7 @@ def history_summary(a):
             if h==name: games.append((r["date"],"home",*r["ft"]))
             elif v==name: games.append((r["date"],"away",*reversed(r["ft"])))
         games.sort()
-        lines.append(a[side])
+        lines.append(ru_team(a[side]))
         for n in (5,10,20):
             ms=games[-n:]
             if ms: lines.append(f"Последние {len(ms)}/{n}: голы {sum(m[2] for m in ms)/len(ms):.2f}, пропущено {sum(m[3] for m in ms)/len(ms):.2f}")
@@ -190,16 +191,16 @@ def analyze(arg):
         groups.setdefault(key,[]).append(r)
     if not groups: return "Матч не найден среди доступных будущих встреч. Возможные причины: чемпионат не поддерживается источником, матч вне горизонта прогноза или название не распознано. /status — состояние базы."
     if len(groups)>1:
-        return "Уточни матч:\n"+"\n".join(f"{rs[0]['home']} — {rs[0]['away']} | {key[2]}" for key,rs in list(groups.items())[:12])
+        return "Уточни матч:\n"+"\n".join(f"{ru_team(rs[0]['home'])} — {ru_team(rs[0]['away'])} | {key[2]}" for key,rs in list(groups.items())[:12])
     key,rs=next(iter(groups.items())); a=rs[0]
     stamp=datetime.fromisoformat(a["kickoff"]).astimezone(local).strftime("%d.%m %H:%M Бишкек") if a.get("kickoff") else a["date"]+" (время неизвестно)"
-    lines=["⚽ Football AI PRO • Подробный анализ • ДЕМО",a["home"]+" — "+a["away"],stamp,"Снимок: "+snap["created"],"Расписание независимо не проверено.","","ФОРМА: последние 5 матчей лиги"]
+    lines=["⚽ Football AI PRO • Подробный анализ • ДЕМО",ru_team(a["home"])+" — "+ru_team(a["away"]),stamp,"Снимок: "+snap["created"],"Расписание независимо не проверено.","","ФОРМА: последние 5 матчей лиги"]
     form=load("state/form.json",{})
     for side in ("home","away"):
         teams=[t for t in form.get("teams",[]) if canonical(t["name"])==canonical(a[side])]
         leagues={r["league"] for r in rs if r.get("league")}
         if leagues: teams=[t for t in teams if t["league"] in leagues]
-        lines.append(a[side])
+        lines.append(ru_team(a[side]))
         if len(teams)!=1:
             lines.append("Нет однозначных данных"); continue
         ms=teams[0]["matches"][-5:]; n=len(ms)
@@ -437,7 +438,7 @@ def all_predictions(arg):
     lines=["⚽ Все прогнозы • обзор, БЕЗ фильтра качества","Снимок: "+snap["created"],"⚠️ Низкие вероятности и непрошедшие тесты НЕ рекомендации.","Расписание независимо не подтверждено."]
     for key,rs in sorted(groups.items(),key=lambda item:item[0][2])[:(1 if arg.strip() else 3)]:
         a=rs[0]; stamp=datetime.fromisoformat(a["kickoff"]).astimezone(local).strftime("%d.%m %H:%M Бишкек") if a.get("kickoff") else a["date"]+" (время не проверено)"
-        lines.append("\n"+a["home"]+" — "+a["away"]+" | "+stamp)
+        lines.append("\n"+ru_team(a["home"])+" — "+ru_team(a["away"])+" | "+stamp)
         markets={}
         for r in rs:
             if r["market"] not in markets or r["p"]>markets[r["market"]]["p"]: markets[r["market"]]=r
