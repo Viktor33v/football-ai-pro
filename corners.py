@@ -77,7 +77,11 @@ def run():
                 return (sum(z[j] for z in vs)+5*mean)/(len(vs)+5)
             lam=(av(a,1,0)+av(b,0,1)+av(b,0,0)+av(a,1,1))/2
             baseline=(sum(z>=k for z in totals[half])+1)/(len(totals[half])+2)
-            p=(prob(.7*lam+.3*base,k)+baseline)/2
+            if half:
+                # First-half counts are sparse, so shrink the probability to the league rate.
+                p = .25 * prob(.85 * lam + .15 * base, k) + .75 * baseline
+            else:
+                p = .75 * prob(.5 * lam + .5 * base, k) + .25 * baseline
             return p,baseline,lam,len(aa),len(bb)
         for day,rs in sorted(days.items()):
             for r,v in rs:
