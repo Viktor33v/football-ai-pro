@@ -84,7 +84,7 @@ class FilterTests(unittest.TestCase):
             out=commands.reliable_predictions()
         self.assertIn("Перспективные",out)
         self.assertIn("🟡",out)
-        self.assertIn("улучшение Brier менее 0.002",out)
+        self.assertIn("Качество модели недостаточно: 1",out)
         self.assertNotIn("🟢 "+self.snap["rows"][0]["home"],out)
 
     def test_today_quality_rejects_weak_brier(self):

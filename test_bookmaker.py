@@ -82,3 +82,13 @@ class BookmakerTests(TestCase):
         offer["key"] = "totals_h1"
         offer["outcomes"].append(dict(name="Over", point=.5, price=1.65))
         self.assertEqual(self.attach(), 0)
+
+    def test_schedule_quality_and_market_rejections_are_independent(self):
+        snapshot = {"diagnostics": {"Ф1 +1.5": {"n": 200, "model": .18, "baseline": .2}}}
+        self.row["schedule"] = {"status": "unavailable"}
+        self.row["sample"] = [2, 20]
+        self.assertEqual(set(commands.rejection_reasons(self.row, snapshot, self.now)),
+                         {"schedule", "quality", "market"})
+        self.row["schedule"] = {"status": "verified"}
+        self.row["sample"] = [20, 20]
+        self.assertEqual(set(commands.rejection_reasons(self.row, snapshot, self.now)), {"market"})
