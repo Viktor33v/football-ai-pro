@@ -67,22 +67,14 @@ def save_archive(path, archive):
                 os.unlink(temporary)
 
 
-def run():
-    now=datetime.now(timezone.utc); today=now.date()
-    cache_path = "state/v28_results.json"
-    cached = {}
-    if os.path.exists(cache_path):
-        with open(cache_path, encoding="utf-8") as f:
-            cached = json.load(f)
-    archive, raw, coverage = collect_history(today, cached)
-    print("История голов:", json.dumps(coverage, ensure_ascii=False))
-    upcoming=api("matches?dateFrom="+str(today)+"&dateTo="+str(today+timedelta(days=6)))["matches"]
+def goal_forecasts(history, upcoming, now):
     days=defaultdict(list)
-    for m in raw.values():
+    for m in history:
         v=completed_score(m)
+        if v is None: continue
         ft=v[0]+v[1]; ht=v[2]+v[3]
         y={0:int(ht>=1), 2:int(ft>=3), 3:int(min(v[:2])>=1)}
-        if m["utcDate"][:10]<str(today): days[m["utcDate"][:10]].append((m,v,y))
+        if m["utcDate"][:10]<str(now.date()): days[m["utcDate"][:10]].append((m,v,y))
     teams=defaultdict(list); leagues=defaultdict(list); prior=[]
     def strength(t):
         xs=teams[t][-20:]
@@ -101,19 +93,10 @@ def run():
         hh=(av(a,1,0)+av(b,0,1))/2; aa=(av(b,0,0)+av(a,1,1))/2
         hh=(hh+(adj(a,0,1)+adj(b,1,-1))/2)/2
         aa=(aa+(adj(b,0,1)+adj(a,1,-1))/2)/2
-        p={0:(base[0]+lg[0])/2, 2:(prob(hh+aa,3)+lg[2])/2,
-           3:(prob(hh,1)*prob(aa,1)+lg[3])/2}
-        # BTTS: venue-specific observed scoring and conceding, shrunk to league prior.
-        def rate(t,side,kind):
-            xs=teams[t][-20:]
-            vs=[z for z in xs if z[4]==side][-10:]
-            def hit(z):
-                return int(min(z[:2])>0) if kind==2 else int(z[kind]>0)
-            overall=(sum(hit(z) for z in xs)+2)/(len(xs)+4)
-            return (sum(hit(z) for z in vs)+6*overall)/(len(vs)+6)
-        empirical=(rate(a,1,2)+rate(b,0,2))/2
-        scoring=((rate(a,1,0)+rate(b,0,1))/2)*((rate(b,0,0)+rate(a,1,1))/2)
-        p[3]=.4*p[3]+.4*empirical+.2*scoring
+        p={0:(base[0]+lg[0])/2, 2:(prob(hh+aa,3)+3*lg[2])/4,
+           3:lg[3]}
+        half = (av(a,1,2)+av(b,0,3)+av(a,1,3)+av(b,0,2))/2
+        p[0] = (prob(half,1)+p[0])/2
         return p,lg
     goal_test={i: [] for i in LIMITS}
     for day,ms in sorted(days.items()):
@@ -136,13 +119,26 @@ def run():
         a=m["homeTeam"]["id"]; b=m["awayTeam"]["id"]; l=m["competition"]["id"]
         if min(len(teams[a]),len(teams[b]))<12 or len(leagues[l])<20: continue
         p,lg=forecast(a,b,l)
-        candidates.append((m,k,p))
+        candidates.append((m,k,p,[min(20,len(teams[a])),min(20,len(teams[b]))]))
+    return candidates, goal_test
+
+def run():
+    now=datetime.now(timezone.utc); today=now.date()
+    cache_path = "state/v28_results.json"
+    cached = {}
+    if os.path.exists(cache_path):
+        with open(cache_path, encoding="utf-8") as f:
+            cached = json.load(f)
+    archive, raw, coverage = collect_history(today, cached)
+    print("История голов:", json.dumps(coverage, ensure_ascii=False))
+    upcoming=api("matches?dateFrom="+str(today)+"&dateTo="+str(today+timedelta(days=6)))["matches"]
+    candidates, goal_test = goal_forecasts(raw.values(), upcoming, now)
     os.makedirs("state",exist_ok=True)
     save_archive(cache_path, archive)
     with open("history_coverage.json", "w", encoding="utf-8") as f:
         json.dump(coverage, f, ensure_ascii=False)
     with open("goals.json","w",encoding="utf-8") as f:
-        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],date=k.date().isoformat(),kickoff=k.isoformat(),p=p,sample=[min(20,len(teams[m['homeTeam']['id']])),min(20,len(teams[m['awayTeam']['id']]))]) for m,k,p in candidates],f,ensure_ascii=False)
+        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],date=k.date().isoformat(),kickoff=k.isoformat(),p=p,sample=sample) for m,k,p,sample in candidates],f,ensure_ascii=False)
     with open("state/goal_calibration.json","w",encoding="utf-8") as f:
         json.dump({"created":now.isoformat(),"markets":{LABELS[i]:[[round(p,6),y] for p,b,y in rs] for i,rs in goal_test.items()}},f,ensure_ascii=False)
     with open("goal_metrics.json","w",encoding="utf-8") as f: json.dump({LABELS[i]:dict(n=len(rs),model=sum((p-y)**2 for p,b,y in rs)/len(rs),baseline=sum((b-y)**2 for p,b,y in rs)/len(rs)) for i,rs in goal_test.items() if rs},f)
@@ -168,7 +164,7 @@ def run():
         picks=sorted([r for r in candidates if r[2][i]>=LIMITS[i]],key=lambda r:r[2][i],reverse=True)[:5]
         lines.append(f"\n{label} | порог {LIMITS[i]:.0%}")
         if not picks: lines.append("Нет кандидатов")
-        for m,k,p in picks:
+        for m,k,p,_ in picks:
             if k<=datetime.now(timezone.utc): continue
             key=str(m["id"])+":"+str(i)
             name=m["homeTeam"]["name"]+" — "+m["awayTeam"]["name"]
