@@ -25,6 +25,8 @@ from smart import LABELS
 from handicaps import HANDICAPS
 from schedule import BLOCKED_VERIFICATION, csv_schedule_key, schedule_key, team_key
 from bookmaker import current_quote, quote_description
+from model_versions import VERSIONS, tag_legacy
+from priced_audit import minimum_profitable, report as priced_report
 
 REMOVED_MARKETS = {"ТБ 1.5 1Т", "ТБ 0.5 2Т", "Угловые ТБ 9.5", "ЖК ТБ 4.5", "ЖК ТБ 2.5", "ЖК хозяев ТБ 1.5", "ЖК гостей ТБ 1.5"}
 def visible_state(path, data):
@@ -100,7 +102,7 @@ def reconcile(rows):
             if len(matches) == 1:
                 source = next(iter(matches.values()))
                 row = dict(row, kickoff=source["kickoff"], schedule=source["schedule"],
-                           competition=source["competition"], matched=True)
+                           competition=source["competition"], fixture_id=source.get("fixture_id"), matched=True)
         result.append(row)
     return result
 
@@ -220,10 +222,12 @@ def odds(arg):
         if not (0<p<=100 and 1<k<=1000): raise ValueError()
     except ValueError: return "Пример: /odds 73.5 1.50"
     p/=100
+    if p == 0:
+        return "Вероятность слишком мала для расчёта."
     edge=p*k-1
     threshold=1/k
     verdict=("⛔ Пропустить: расчётное ожидание не положительное" if edge<=0 else "⚪ Положительное ожидание по введённой вероятности, но преимущество не подтверждено")
-    return f"ДЕМО: p={p:.1%}; коэффициент {k:.2f}\nМинимальная вероятность безубыточности: {threshold:.1%}\nБезубыточный коэффициент {1/p:.2f}\nРасчётное ожидание {edge:+.1%}\n{verdict}\nВероятность введена вручную. Без независимой проверки калибровки это не рекомендация ставки."
+    return f"ДЕМО: p={p:.1%}; коэффициент {k:.2f}\nМинимальная вероятность безубыточности: {threshold:.1%}\nБезубыточный коэффициент {1/p:.2f}; минимальный с положительным ожиданием {minimum_profitable(p):.2f}\nРасчётное ожидание {edge:+.1%}\n{verdict}\nВероятность введена вручную. Без независимой проверки калибровки это не рекомендация ставки."
 def half_report():
     market = LABELS[0]
     metrics = load("state/snapshot.json", {}).get("diagnostics", {}).get(market)
@@ -358,7 +362,25 @@ def status_report():
     age=(datetime.now(timezone.utc)-datetime.fromisoformat(s["created"])).total_seconds()/3600
     upcoming = {fixture_key(r): r for r in reconcile(s.get("rows", [])) if future_kickoff(r, datetime.now(timezone.utc))}
     verified = sum((r.get("schedule") or {}).get("status") == "verified" for r in upcoming.values())
-    return "\n".join([f"{PRODUCT} • статус",f"Снимок: {s['created']}",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено независимыми источниками у {verified}."])
+    lines = [f"{PRODUCT} • статус",f"Снимок: {s['created']}",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено независимыми источниками у {verified}."]
+    if s.get("odds_audit"):
+        audit = s["odds_audit"]
+        quotes = sum(audit.get("quotes_by_market", {}).values())
+        lines.append(f"Котировок в последнем обновлении: {quotes}. Проверено событий: {audit['events_checked']}.")
+        if "credits_charged" in audit:
+            charged = audit["credits_charged"]
+            lines.append("Кредиты The Odds API за цикл: " + (str(charged) if charged is not None else "нет подтверждения") + ".")
+            if "provider_remaining" in audit:
+                lines.append(f"Остаток по данным поставщика: {audit['provider_remaining']} из 500.")
+
+    if s.get("handicap_settlement"):
+        labels = {"upcoming":"будущие", "fixture_absent":"нет матча в архиве", "result_not_final":"матч не завершён",
+                  "kickoff_conflict":"расхождение времени", "missing_regular_score":"нет счёта основного времени",
+                  "invalid_forecast_time":"некорректное время прогноза"}
+        lines.append("Открытые записи форы: " + ", ".join(
+            f"{labels.get(key, key)} {count}" for key, count in sorted(s["handicap_settlement"].items())
+        ))
+    return "\n".join(lines)
 def h2h_local(q):
     if not q.strip(): return "Пример: /h2h Бавария - Кёльн"
     f=load("state/form.json",{}); found={}
@@ -885,12 +907,39 @@ def answer(msg):
     local=timezone(timedelta(hours=6)); now=datetime.now(timezone.utc)
     cmd,_,arg=msg.strip().partition(" "); cmd=cmd.split("@")[0].lower()
     helptext=f"⚽ {PRODUCT} • ДЕМО\n/today — сегодня\n/tomorrow — завтра\n/top — 10 по вероятности\n/goals — голы\n/btts — обе забьют\n/handicap — фора\n/corners — угловые\n/cards — ЖК\n/stats — журнал\n/match Arsenal — поиск по названию (русский или латиница)\nРежим ДЕМО. /bank — виртуальный банк.\n/bank_reset — новый цикл\n/bank_history — история циклов"
-    if cmd in ("/start","/help"): return helptext+"\n/form Бавария — последние 5 матчей\n/tactic 4-3-3 4-2-3-1 — история схем\n/analyze Бавария - Кёльн — полный анализ\n/performance — проходимость 7/30/90 дней\n/shortlist — кандидаты на 7 дней\n/best — фильтр на сегодня\n/status — состояние базы\n/h2h Бавария - Кёльн — доступные очные встречи\n/form Бавария; 20 — форма до 20 матчей\n/half — тест 1Т\n/odds 73.5 1.50 — демо расчёт"
+    if cmd in ("/start","/help"): return helptext+"\n/form Бавария — последние 5 матчей\n/tactic 4-3-3 4-2-3-1 — история схем\n/analyze Бавария - Кёльн — полный анализ\n/performance — проходимость 7/30/90 дней\n/shortlist — кандидаты на 7 дней\n/best — фильтр на сегодня\n/status — состояние базы\n/h2h Бавария - Кёльн — доступные очные встречи\n/form Бавария; 20 — форма до 20 матчей\n/half — тест 1Т\n/odds 73.5 1.50 — демо расчёт\n/forward V32 — статистика версии\n/roi V32 — доходность по версии"
     if cmd=="/today": return today_quality()
     if cmd=="/bank": return bank_report()
     if cmd in ("/paper_list","/paper_add","/paper_open","/paper_settle"): return paper_commands(cmd,arg)
     if cmd in ("/bank_reset","/bank_confirm","/bank_history"): return bank_admin(cmd,arg)
-    if cmd=="/forward": return forward_report(load("state/forward28.json",{}),now)+"\n"+extra_market_report(load("state/extra_journal.json",{}),now)
+    if cmd == "/forward":
+        version = arg.strip().upper()
+        if version == "LEGACY":
+            version = "legacy"
+        if version and version not in VERSIONS:
+            return "Пример: /forward V32"
+        goals = load("state/forward28.json", {})
+        extra = load("state/extra_journal.json", {})
+        tag_legacy(goals)
+        tag_legacy(extra)
+        if version:
+            extra = {key: row for key, row in extra.items() if row["model_version"] == version}
+        report = forward_report(goals, now, version)+"\n"+extra_market_report(extra, now)
+        if version:
+            selected = load("state/journal.json", {})
+            tag_legacy(selected)
+            selected = {key: dict(row, market=LABELS[row["market"]])
+                        for key, row in selected.items() if row["model_version"] == version}
+            report += "\n\nОтдельный журнал опубликованных демо-прогнозов\n" + forward_report(selected, now, version)
+        return report
+    if cmd == "/roi":
+        version = arg.strip().upper()
+        if version == "LEGACY":
+            version = "legacy"
+        if version and version not in VERSIONS:
+            return "Пример: /roi V32"
+        return priced_report(load("state/snapshot.json", {}).get("priced_audit", {}), version)
+
     if cmd=="/performance": return performance()
     if cmd=="/shortlist": return shortlist()
     if cmd=="/best": return best_today()

@@ -1,6 +1,11 @@
-name: Football AI PRO V31 Ultimate
+name: Football AI PRO V32 Ultimate
 on:
   workflow_dispatch:
+    inputs:
+      odds_probe_only:
+        description: Verify The Odds API quota using only the zero-credit sports endpoint
+        type: boolean
+        default: false
   schedule:
     - cron: '0 */6 * * *'
 permissions:
@@ -9,7 +14,42 @@ concurrency:
   group: football-v6-journal
   cancel-in-progress: false
 jobs:
+  odds-quota-probe:
+    if: ${{ inputs.odds_probe_only }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect quota without requesting odds
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          from bookmaker import fetch
+
+          key = os.environ.get("ODDS_API_KEY", "").strip()
+          if not key:
+              print("Odds API probe: key not configured. Requests sent: 0.")
+          else:
+              try:
+                  _, usage = fetch("", key)
+              except (OSError, ValueError):
+                  print("Error contacting provider. No odds endpoint was called.")
+                  raise SystemExit(1) from None
+              if not usage or usage[2] != 0:
+                  print("500-credit plan and zero-cost receipt not verified. No odds endpoint was called.")
+                  raise SystemExit(1)
+              used, remaining, charged = usage
+              print(f"Free quota verified: used={used}, remaining={remaining}, probe charge={charged}.")
+          PY
   ultimate:
+    if: ${{ !inputs.odds_probe_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -29,11 +69,14 @@ jobs:
         env:
           COMPACT_REPORT: '1'
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+          ESPN_SCOREBOARD_AUTHORIZED: ${{ vars.ESPN_SCOREBOARD_AUTHORIZED }}
           TELEGRAM_CHAT_ID: "0"
       - run: python snapshot.py
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.ODDS_API_KEY || '' }}
           ODDS_BOOKMAKER_KEY: ${{ vars.ODDS_BOOKMAKER_KEY }}
+          ODDS_FREE_TIER_CONFIRMED: ${{ vars.ODDS_FREE_TIER_CONFIRMED }}
+          ODDS_LEDGER_TOKEN: ${{ github.ref == 'refs/heads/main' && github.token || '' }}
           ODDS_MAX_EVENTS: ${{ vars.ODDS_MAX_EVENTS || '1' }}
       - run: python form.py
       - name: Validate branch forecast output

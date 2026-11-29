@@ -3,6 +3,8 @@ import hashlib,json,math
 from datetime import datetime,timezone,timedelta
 from handicaps import HANDICAP_LABELS
 from bot import PRODUCT
+from bookmaker import timestamp
+from model_versions import VERSION
 
 GOAL_MARKETS={"ТБ 0.5 1Т":lambda ht,ft:ht>=1,
               "ТБ 1.5 1Т":lambda ht,ft:ht>=2,
@@ -11,7 +13,8 @@ GOAL_MARKETS={"ТБ 0.5 1Т":lambda ht,ft:ht>=1,
               "ТБ 0.5 2Т":lambda ht,ft:ft-ht>=1}
 
 def key(row):
-    return hashlib.sha256(json.dumps([row.get("fixture_id"),row.get("market")],ensure_ascii=False).encode()).hexdigest()[:20]
+    identity = [row.get("fixture_id"), row.get("market"), row.get("model_version", VERSION)]
+    return hashlib.sha256(json.dumps(identity, ensure_ascii=False).encode()).hexdigest()[:20]
 
 def archive(journal,rows,now):
     """First prediction only; no editing archived probability."""
@@ -24,42 +27,86 @@ def archive(journal,rows,now):
         if kickoff.tzinfo is None or kickoff<=now:continue
         k=key(r)
         if k not in journal:
-            journal[k]=dict(fixture_id=fixture,market=r["market"],home=r["home"],away=r["away"],kickoff=r["kickoff"],p=r["p"],created=now.isoformat(),result=None,result_source=None)
+            journal[k]=dict(fixture_id=fixture,market=r["market"],home=r["home"],away=r["away"],kickoff=r["kickoff"],p=r["p"],created=now.isoformat(),result=None,result_source=None,
+                            model_version=r.get("model_version", VERSION))
     return journal
 
-def settle(journal,results,now):
-    """Only FINISHED regular-time API results, unique fixture id, archived pre-kickoff."""
-    count=0
-    for r in journal.values():
-        if r.get("result") is not None:continue
-        fixture=results.get(str(r.get("fixture_id")))
-        if not isinstance(fixture,dict) or fixture.get("status")!="FINISHED":continue
-        score=fixture.get("score") or {}
-        if score.get("duration") not in (None,"REGULAR"):continue
-        ft=score.get("fullTime") or {};ht=score.get("halfTime") or {}
-        nums=[ft.get("home"),ft.get("away"),ht.get("home"),ht.get("away")]
-        if any(type(x) is not int or x<0 for x in nums):continue
-        if nums[0]<nums[2] or nums[1]<nums[3]:continue
-        try:
-            created=datetime.fromisoformat(r["created"])
-            kickoff=datetime.fromisoformat(r["kickoff"])
-            actual_kickoff=datetime.fromisoformat(fixture["utcDate"].replace("Z","+00:00"))
-        except (ValueError,TypeError,KeyError,AttributeError):continue
-        if any(x.tzinfo is None for x in (created,kickoff,actual_kickoff)) or created>=kickoff or created>=actual_kickoff or actual_kickoff>now:continue
-        if abs((actual_kickoff-kickoff).total_seconds())>3600*12:continue
-        market=r["market"]
+def regular_full_score(match):
+    score = match.get("score") or {}
+    if match.get("status") != "FINISHED" or score.get("duration") not in (None, "REGULAR"):
+        return None
+    full = score.get("fullTime") or {}
+    values = full.get("home"), full.get("away")
+    if not all(type(value) is int and value >= 0 for value in values):
+        return None
+    half = score.get("halfTime") or {}
+    if any(type(half.get(side)) is int and not 0 <= half[side] <= value
+           for side, value in zip(("home", "away"), values)):
+        return None
+    return values
+
+
+def settlement_issue(row, fixture, now):
+    kickoff = timestamp(row.get("kickoff"))
+    created = timestamp(row.get("created"))
+    if not (created and kickoff and created < kickoff):
+        return "invalid_forecast_time"
+    if kickoff > now:
+        return "upcoming"
+    if not isinstance(fixture, dict):
+        return "fixture_absent"
+    if fixture.get("status") != "FINISHED":
+        return "result_not_final"
+    actual = timestamp(fixture.get("utcDate"))
+    if not actual or not created < actual <= now or abs(actual - kickoff) > timedelta(hours=12):
+        return "kickoff_conflict"
+    if not regular_full_score(fixture):
+        return "missing_regular_score"
+    return None
+
+
+def settle(journal, results, now):
+    """Use regulation full-time score for handicap, BTTS and full-time totals."""
+    count = 0
+    for row in journal.values():
+        if row.get("result") is not None:
+            continue
+        fixture = results.get(str(row.get("fixture_id")))
+        issue = settlement_issue(row, fixture, now)
+        if issue:
+            row["settlement_issue"] = issue
+            continue
+        home, away = regular_full_score(fixture)
+        market = row["market"]
         if market in HANDICAP_LABELS:
             side, line = HANDICAP_LABELS[market]
-            y = int(side * (nums[0] - nums[1]) + line > 0)
-        elif market not in GOAL_MARKETS:continue
-        elif market=="Обе забьют":y=int(nums[0]>0 and nums[1]>0)
-        else:y=int(GOAL_MARKETS[market](nums[2]+nums[3],nums[0]+nums[1]))
-        r["result"]=y;r["result_source"]="football-data.org/v4";r["settled_at"]=now.isoformat()
-        count+=1
+            y = side * (home - away) + line > 0
+        elif market == "Обе забьют":
+            y = min(home, away) > 0
+        elif market == "ТБ 2.5":
+            y = home + away >= 3
+        elif market in GOAL_MARKETS:
+            half = (fixture["score"].get("halfTime") or {})
+            hh, ha = half.get("home"), half.get("away")
+            if (type(hh) is not int or type(ha) is not int
+                    or not 0 <= hh <= home or not 0 <= ha <= away):
+                row["settlement_issue"] = "missing_half_score"
+                continue
+            y = GOAL_MARKETS[market](hh + ha, home + away)
+        else:
+            continue
+        row.update(result=int(y), result_source="football-data.org/v4", settled_at=now.isoformat(),
+                   actual_kickoff=timestamp(fixture["utcDate"]).isoformat())
+        row.pop("settlement_issue", None)
+        count += 1
     return count
 
-def report(journal,now):
+
+def report(journal,now,version=None):
     lines=[f"📊 {PRODUCT} • Проверка новых прогнозов (демо)","Только прогнозы, сохранённые ДО начала матча. Не ретроспективный бэктест."]
+    if version:
+        journal = {key: row for key, row in journal.items() if row.get("model_version") == version}
+        lines.append(f"Версия прогноза: {version}")
     for days in (7,30,90):
         start=now-timedelta(days=days)
         rs=[]
@@ -87,7 +134,7 @@ def report(journal,now):
                     lines.append(f"  {low:.0%}–{min(high,1):.0%}: {len(bucket)} прогнозов, ожидалось {expected:.1%}, произошло {observed:.1%}")
             else:
                 lines.append("  Калибровка: недостаточно завершённых прогнозов (минимум 30).")
-    lines.append("Без коэффициентов букмекеров: ROI не рассчитывается. Неподтверждённые исходы остаются открытыми.")
+    lines.append("ROI по архивным котировкам: /roi. Неподтверждённые исходы остаются открытыми.")
     return "\n".join(lines)
 
 def extra_market_report(journal,now):

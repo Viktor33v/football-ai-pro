@@ -105,11 +105,11 @@ class ScheduleTests(unittest.TestCase):
             return verify_openliga(items, reader)
 
         for espn_status, expected in (("not_found", "OpenLigaDB"), ("verified", "ESPN и OpenLigaDB")):
-            result = verify_independently(fixtures, lambda _: {9: {"status": espn_status}}, openliga)
+            result = verify_independently(fixtures, lambda _: {9: {"status": espn_status}}, openliga, lambda _: {})
             self.assertEqual(result[9], {"status": "verified", "source": expected})
         event["matchIsFinished"] = True
-        result = verify_independently(fixtures, lambda _: {9: {"status": "verified"}}, openliga)
+        result = verify_independently(fixtures, lambda _: {9: {"status": "verified"}}, openliga, lambda _: {})
         self.assertEqual(result[9]["status"], "inactive")
         event["matchIsFinished"] = False
-        result = verify_independently(fixtures, lambda _: {9: {"status": "time_mismatch"}}, openliga)
+        result = verify_independently(fixtures, lambda _: {9: {"status": "time_mismatch"}}, openliga, lambda _: {})
         self.assertEqual(result[9]["status"], "time_mismatch")
