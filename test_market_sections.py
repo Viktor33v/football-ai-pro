@@ -30,7 +30,7 @@ class MarketSectionTests(TestCase):
                                     ("Угловые", commands.CORNER_MARKETS),
                                     ("Фора", commands.HANDICAP_MARKETS)):
                 output = commands.answer(button)
-                self.assertIn("Football AI PRO V30", output)
+                self.assertIn("Football AI PRO V31", output)
                 for market in markets:
                     self.assertIn(f"\n{market}\n", output)
                 self.assertEqual(output.count("Время начала подтверждено ESPN."), len(markets))
