@@ -7,9 +7,10 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from http.client import HTTPException
 from urllib.parse import urlencode
-from urllib.request import urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from schedule import csv_schedule_key, league_team_key, schedule_key
+from odds_quota import GithubLedger, LIMIT, PER_CYCLE, plan, receipt, reserve
 
 SPORTS = {
     "PL": "soccer_epl", "ELC": "soccer_efl_champ", "PD": "soccer_spain_la_liga",
@@ -119,28 +120,42 @@ def extract_quote(event, market, bookmaker, now, requested=None):
                 provider_market_key=min(key for updated, _, key in offers if updated == newest))
 
 
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def fetch(path, token, **params):
-    query = urlencode(dict(params, apiKey=token))
-    with urlopen(f"https://api.the-odds-api.com/v4/sports/{path}?{query}", timeout=10) as response:
-        return json.load(response)
+    query = "?" + urlencode(params) if params else ""
+    request = Request(f"https://api.the-odds-api.com/v4/sports/{path}{query}")
+    request.add_unredirected_header("x-api-key", token)
+    with build_opener(NoRedirect()).open(request, timeout=10) as response:
+        return json.load(response), receipt(response.headers)
 
 
-def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None):
-    clock = clock or ((lambda: datetime.now(timezone.utc)) if reader is fetch else lambda: now)
+def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=None):
+    production = reader is fetch
+    clock = clock or ((lambda: datetime.now(timezone.utc)) if production else lambda: now)
     audit = diagnostics if diagnostics is not None else {}
-    audit.update(status="not_configured", events_checked=0, credits_requested=0, quotes_by_market={})
+    audit.update(status="not_configured", events_checked=0, credits_requested=0,
+                 credits_charged=0, quotes_by_market={})
     token = os.environ.get("ODDS_API_KEY", "").strip()
     bookmaker = os.environ.get("ODDS_BOOKMAKER_KEY", "").strip()
     if not token or not re.fullmatch(r"[a-z0-9_]+", bookmaker):
         return 0
     try:
         limit = min(5, max(0, int(os.environ.get("ODDS_MAX_EVENTS", "1"))))
+        if production:
+            if os.environ.get("ODDS_FREE_TIER_CONFIRMED") != "1":
+                audit["status"] = "free_tier_not_confirmed"
+                return 0
+            if ledger is None:
+                ledger = GithubLedger.configured()
     except ValueError:
+        audit["status"] = "invalid_configuration"
         return 0
 
-    # Four credits per cycle fit the documented 500-credit free monthly tier
-    # at four scheduled runs a day, including a 31-day month.
-    budget = 4
+    budget = PER_CYCLE
     audit["status"] = "no_matching_events"
     kickoffs = {}
     grouped = defaultdict(list)
@@ -163,6 +178,9 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None):
             grouped[key].append(row)
     events_by_sport = {}
     checked = attached = 0
+    account_used = 0
+    charged = 0
+    pending_charge = False
     for key in sorted(grouped, key=lambda key: timestamp(next(iter(kickoffs[key].values()))["kickoff"])):
         if checked >= limit or budget <= 0:
             break
@@ -171,28 +189,81 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None):
         if not sport:
             continue
         try:
+            offers = grouped[key]
+            keys = sorted({item for row in offers for item in MARKETS[row["market"]][0]})
+            # Rotate market keys over successive six-hour cycles.
+            offset = int(now.timestamp() // 21600) * PER_CYCLE % len(keys)
+            keys = (keys[offset:] + keys[:offset])[:budget]
+            if ledger:
+                fixture_id = fixture.get("fixture_id")
+                if type(fixture_id) is not int:
+                    continue
+                identity = (sport, fixture_id, bookmaker)
+                before = clock()
+                if before >= timestamp(fixture["kickoff"]):
+                    continue
+                record = ledger.read()
+                preview, reason, _ = plan(record, before, account_used, identity, keys)
+                if not preview:
+                    audit["status"] = reason
+                    if reason != "already_requested":
+                        break
+                    continue
             if sport not in events_by_sport:
-                events_by_sport[sport] = reader(f"{sport}/events", token)
+                result = reader(f"{sport}/events", token)
+                if ledger:
+                    result, usage = result
+                    if usage is None or usage[2] != 0:
+                        audit["status"] = "unverified_free_quota"
+                        break
+                    account_used = max(account_used, usage[0])
+                    audit.update(provider_used=usage[0], provider_remaining=usage[1])
+                    if account_used >= LIMIT:
+                        audit["status"] = "monthly_limit"
+                        break
+                events_by_sport[sport] = result
             event = match_event(fixture, events_by_sport[sport])
             event_id = event.get("id") if event else None
             if not isinstance(event_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", event_id):
                 continue
-            offers = grouped[key]
-            keys = sorted({item for row in offers for item in MARKETS[row["market"]][0]})
-            # Rotate the requested market keys over successive six-hour cycles.
-            offset = int(now.timestamp() // 21600) * 4 % len(keys)
-            keys = (keys[offset:] + keys[:offset])[:budget]
+            if ledger:
+                before = clock()
+                if before >= min(timestamp(fixture["kickoff"]), timestamp(event["commence_time"])):
+                    continue
+                keys, reason = reserve(ledger, record, before, account_used, identity, keys)
+                if not keys:
+                    audit["status"] = reason
+                    if reason != "already_requested":
+                        break
+                    continue
+                after = clock()
+                if (int(before.timestamp()) // 21600 != int(after.timestamp()) // 21600
+                        or after >= min(timestamp(fixture["kickoff"]), timestamp(event["commence_time"]))):
+                    audit["status"] = "request_window_closed"
+                    break
             checked += 1
             budget -= len(keys)
             audit["events_checked"] = checked
             audit["credits_requested"] += len(keys)
             audit["status"] = "no_exact_quotes"
+            pending_charge = True
             response = reader(f"{sport}/events/{event['id']}/odds", token,
                               bookmakers=bookmaker, markets=",".join(keys), oddsFormat="decimal")
+            received = clock()
+            if ledger:
+                response, usage = response
+                if (usage is None or usage[2] > len(keys) or usage[0] < account_used + usage[2]
+                        or usage[0] > LIMIT):
+                    audit["status"] = "unverified_charge"
+                    audit["credits_charged"] = None
+                    break
+                pending_charge = False
+                account_used = usage[0]
+                charged += usage[2]
+                audit.update(credits_charged=charged, provider_used=usage[0], provider_remaining=usage[1])
             if (response.get("id") != event["id"] or response.get("sport_key", sport) != sport
                     or not match_event(fixture, [response])):
                 continue
-            received = clock()
             if received >= timestamp(fixture["kickoff"]) or received >= timestamp(response["commence_time"]):
                 continue
             for row in offers:
@@ -209,6 +280,8 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None):
         except (OSError, HTTPException, AttributeError, ValueError, TypeError, KeyError):
             # Do not print provider exception URLs, which may contain the API key.
             audit["provider_error"] = "request_failed"
+            if ledger and pending_charge:
+                audit["credits_charged"] = None
             break
     return attached
 

@@ -367,6 +367,12 @@ def status_report():
         audit = s["odds_audit"]
         quotes = sum(audit.get("quotes_by_market", {}).values())
         lines.append(f"Котировок в последнем обновлении: {quotes}. Проверено событий: {audit['events_checked']}.")
+        if "credits_charged" in audit:
+            charged = audit["credits_charged"]
+            lines.append("Кредиты The Odds API за цикл: " + (str(charged) if charged is not None else "нет подтверждения") + ".")
+            if "provider_remaining" in audit:
+                lines.append(f"Остаток по данным поставщика: {audit['provider_remaining']} из 500.")
+
     if s.get("handicap_settlement"):
         labels = {"upcoming":"будущие", "fixture_absent":"нет матча в архиве", "result_not_final":"матч не завершён",
                   "kickoff_conflict":"расхождение времени", "missing_regular_score":"нет счёта основного времени",
