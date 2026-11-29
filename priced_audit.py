@@ -1,10 +1,9 @@
 """First observed pre-match quote per forecast and flat-unit demo returns."""
 from collections import defaultdict
-from datetime import timedelta
 from decimal import Decimal
 from math import isfinite
 
-from bookmaker import FRESHNESS, SOURCE, current_quote, decimal_price, timestamp
+from bookmaker import FRESHNESS, SOURCE, current_quote, decimal_price, same_kickoff_minute, timestamp
 
 MIN_PRICED = 30
 
@@ -48,7 +47,7 @@ def summary(*journals):
             result = row.get("result")
             actual = timestamp(row.get("actual_kickoff"))
             settled = (type(result) is int and result in (0, 1) and actual
-                       and received < actual and abs(kickoff - actual) < timedelta(minutes=1))
+                       and received < actual and same_kickoff_minute(kickoff, actual))
             groups[row.get("model_version", "legacy"), row["market"]].append(
                 (p, odds, result if settled else None, price.get("qualified") is True))
     output = {}

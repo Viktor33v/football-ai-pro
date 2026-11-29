@@ -45,6 +45,12 @@ def timestamp(value):
         return None
 
 
+def same_kickoff_minute(first, second):
+    return (first is not None and second is not None
+            and first.astimezone(timezone.utc).replace(second=0, microsecond=0)
+            == second.astimezone(timezone.utc).replace(second=0, microsecond=0))
+
+
 def recent(value, now):
     time = timestamp(value)
     return time is not None and timedelta(0) <= now - time <= FRESHNESS
@@ -82,7 +88,7 @@ def match_event(fixture, events):
     matches = []
     for event in events:
         time = timestamp(event.get("commence_time"))
-        if (time and abs(kickoff - time) < timedelta(minutes=1)
+        if (same_kickoff_minute(kickoff, time)
                 and all(names(fixture[side]) & names(event.get(side + "_team"))
                         for side in ("home", "away"))):
             matches.append(event)
@@ -224,7 +230,8 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                 events_by_sport[sport] = result
             event = match_event(fixture, events_by_sport[sport])
             event_id = event.get("id") if event else None
-            if not isinstance(event_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", event_id):
+            if (not isinstance(event_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", event_id)
+                    or (ledger and event.get("sport_key") != sport)):
                 continue
             if ledger:
                 before = clock()
@@ -261,7 +268,8 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                 account_used = usage[0]
                 charged += usage[2]
                 audit.update(credits_charged=charged, provider_used=usage[0], provider_remaining=usage[1])
-            if (response.get("id") != event["id"] or response.get("sport_key", sport) != sport
+            if (response.get("id") != event["id"]
+                    or response.get("sport_key", None if ledger else sport) != sport
                     or not match_event(fixture, [response])):
                 continue
             if received >= timestamp(fixture["kickoff"]) or received >= timestamp(response["commence_time"]):

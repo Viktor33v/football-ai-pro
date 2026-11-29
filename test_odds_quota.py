@@ -110,3 +110,11 @@ class OddsQuotaTests(TestCase):
         self.assertEqual(self.ledger.state["ceiling"], 2)
         self.assertEqual(self.run_attach(reader)["status"], "already_requested")
         self.assertEqual(len(calls), 2)
+
+    def test_quote_rejects_adjacent_utc_minute_even_within_sixty_seconds(self):
+        from bookmaker import match_event
+
+        fixture = dict(self.row, kickoff=self.kickoff.replace(second=59).isoformat())
+        next_minute = self.kickoff + timedelta(minutes=1)
+        event = dict(self.event, commence_time=next_minute.isoformat())
+        self.assertIsNone(match_event(fixture, [event]))

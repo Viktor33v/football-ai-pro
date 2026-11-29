@@ -10,7 +10,7 @@ jobs:
   deploy:
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check FadeHost deployment configuration
         env:
@@ -22,6 +22,18 @@ jobs:
           else
             echo "CONFIGURED=true" >> "$GITHUB_ENV"
           fi
+      - uses: actions/checkout@v4
+        if: env.CONFIGURED == 'true'
+      - uses: actions/setup-python@v5
+        if: env.CONFIGURED == 'true'
+        with:
+          python-version: '3.12'
+      - name: Validate the requested commit
+        if: env.CONFIGURED == 'true'
+        run: |
+          python -m compileall -q -x '/[.]git/' .
+          python -m unittest discover -v
+          python paper24.py
       - name: Trigger configured FadeHost deploy webhook
         if: env.CONFIGURED == 'true'
         env:
