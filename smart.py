@@ -7,6 +7,8 @@ from handicaps import HANDICAPS, outcomes, probabilities
 from schedule import screen_fixtures
 from calibration import calibrate, holdout_audit
 from btts import individual_model, matchup_rates
+from forward28 import regular_full_score
+from model_versions import VERSION, tag_legacy
 from btts_v31 import MatchHistory, assess, predict
 
 LABELS = [*LEGACY_LABELS, *(market[0] for market in HANDICAPS.values())]
@@ -45,7 +47,10 @@ def collect_history(today, cached):
                 valid_count += 1
                 archive[match_id] = match
             else:
-                archive.setdefault(match_id, match)
+                if regular_full_score(match) and (match_id not in archive or completed_score(archive[match_id]) is None):
+                    archive[match_id] = match
+                else:
+                    archive.setdefault(match_id, match)
         window_counts[str(begin)] = valid_count
 
     training = {
@@ -60,6 +65,37 @@ def collect_history(today, cached):
         by_competition=dict(Counter(m["competition"]["code"] for m in training.values())),
     )
     return archive, training, coverage
+
+
+def reconcile_pending_results(now, archive, pending, reader=api):
+    """Bounded ID lookup when a completed fixture was missing from a date feed."""
+    from bookmaker import timestamp
+    ids = set()
+    for row in pending:
+        fixture = row.get("fixture_id")
+        kickoff = timestamp(row.get("kickoff"))
+        if (type(fixture) is int and row.get("result") is None and kickoff
+                and now - timedelta(days=90) <= kickoff <= now - timedelta(hours=3)
+                and not regular_full_score(archive.get(fixture, {}))):
+            ids.add(fixture)
+    ids = sorted(ids)
+    if not ids:
+        return
+    offset = int(now.timestamp() // 21600) * 8 % len(ids)
+    for fixture in (ids[offset:] + ids[:offset])[:8]:
+        try:
+            result = reader(f"matches/{fixture}")
+        except RuntimeError as error:
+            if str(error) == "Football API HTTP 404":
+                continue
+            # A key or service error will affect the remainder of the batch.
+            break
+        except (OSError, ValueError):
+            break
+        if not isinstance(result, dict) or result.get("id") != fixture:
+            continue
+        if regular_full_score(result) or not regular_full_score(archive.get(fixture, {})):
+            archive[fixture] = result
 
 
 def save_archive(path, archive):
@@ -187,6 +223,16 @@ def run():
     archive, raw, coverage = collect_history(today, cached)
     print("История голов:", json.dumps(coverage, ensure_ascii=False))
     upcoming=api("matches?dateFrom="+str(today)+"&dateTo="+str(today+timedelta(days=6)))["matches"]
+    for match in upcoming:
+        if regular_full_score(match) and (match["id"] not in archive or completed_score(match) is not None
+                                         or completed_score(archive[match["id"]]) is None):
+            archive[match["id"]] = match
+    pending = []
+    for path in ("state/forward28.json", "state/extra_journal.json"):
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                pending.extend(json.load(f).values())
+    reconcile_pending_results(now, archive, pending)
     upcoming, verification, blocked = screen_fixtures(upcoming, now)
     candidates, goal_test, btts, audit = goal_forecasts(raw.values(), upcoming, now)
     print("BTTS chronological holdout:", json.dumps(btts))
@@ -195,6 +241,7 @@ def run():
         evidence.get("source", "unknown") for evidence in verification.values()
         if evidence["status"] == "verified"
     ))
+    coverage["schedule_status"] = dict(Counter(item["status"] for item in verification.values()))
     print("Schedule confirmations:", json.dumps(coverage["schedule_confirmation"], ensure_ascii=False))
     with open("schedule_blocks.json", "w", encoding="utf-8") as f:
         json.dump(blocked, f, ensure_ascii=False)
@@ -213,17 +260,22 @@ def run():
     if os.path.exists(path):
         with open(path,encoding="utf-8") as f: journal=json.load(f)
     else: journal={}
+    tag_legacy(journal)
     for r in journal.values():
         if r["result"] is not None:
             continue
         match = archive.get(int(r["id"]))
-        values = completed_score(match) if match else None
-        if values is None:
+        full = regular_full_score(match) if match else None
+        if full is None:
             continue
-        fh, fa, hh, ha = values
-        results = dict(enumerate((hh + ha >= 1, hh + ha >= 2, fh + fa >= 3,
-                                  min(fh, fa) >= 1, fh + fa - hh - ha >= 1)))
-        results.update(outcomes(fh, fa))
+        fh, fa = full
+        results = {2: fh + fa >= 3, 3: min(fh, fa) >= 1, **outcomes(fh, fa)}
+        values = completed_score(match)
+        if values is not None:
+            _, _, hh, ha = values
+            results.update({0: hh + ha >= 1, 1: hh + ha >= 2, 4: fh + fa - hh - ha >= 1})
+        if r["market"] not in results:
+            continue
         r["kickoff"] = datetime.fromisoformat(match["utcDate"].replace("Z", "+00:00")).isoformat()
         r["result"] = int(results[r["market"]])
     lines=[f"⚽ {PRODUCT} • ДЕМО","Пороги экспериментальные. Коэффициент 1/p — расчётный, не букмекерский.",f"Матчей с выборкой: {len(candidates)}"]
@@ -238,7 +290,7 @@ def run():
             name=m["homeTeam"]["name"]+" — "+m["awayTeam"]["name"]
             local=k.astimezone(timezone(timedelta(hours=6)))
             lines.append(f"{name} | {local:%d.%m %H:%M} | {p[i]:.1%} | 1/p: {1/p[i]:.2f}")
-            journal.setdefault(key,dict(id=str(m["id"]),market=i,p=p[i],kickoff=k.isoformat(),created=now.isoformat(),result=None))
+            journal.setdefault(key,dict(id=str(m["id"]),market=i,p=p[i],kickoff=k.isoformat(),created=now.isoformat(),result=None,model_version=VERSION))
     future=sum(r["result"] is None and datetime.fromisoformat(r["kickoff"])>now for r in journal.values())
     lines.append(f"\nЖурнал: первый прогноз на матч/рынок. Предстоящих прогнозов: {future}")
     for n in (7,30,90):

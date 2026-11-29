@@ -1,11 +1,15 @@
 import json,os,tempfile
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
+from collections import Counter
 import corners,cards
 from smart import LABELS, LIMITS
-from forward28 import archive,settle
+from forward28 import archive, key as forward_key, regular_full_score, settle
 from schedule import csv_schedule_key
-from bookmaker import attach_quotes
+from bookmaker import attach_quotes, timestamp
+from handicaps import HANDICAP_LABELS
+from model_versions import VERSION, tag_legacy
+from priced_audit import capture, summary
 
 def load(path,default):
     if not os.path.exists(path): return default
@@ -37,6 +41,11 @@ def completed_result_index(history,today):
                and key not in ambiguous}
     return completed,ambiguous
 
+def csv_journal_key(row):
+    return json.dumps([row["group"], row["league"], row["date"], row["home"], row["away"],
+                       row["index"], VERSION], ensure_ascii=False)
+
+
 def run():
     now=datetime.now(timezone.utc); today=now.date().isoformat()
     os.makedirs("state",exist_ok=True)
@@ -46,6 +55,7 @@ def run():
     calibration_markets = calibration.setdefault("markets", {})
     calibration_audit = load("goal_calibration_audit.json", {})
     rows=[]; diagnostics=load('goal_metrics.json',{}); journal=load("state/extra_journal.json",{})
+    tag_legacy(journal)
     for r in load("goals.json",[]):
         for i in LIMITS:
             probabilities = r["p"]
@@ -69,9 +79,44 @@ def run():
                 row=dict(r,group=group,market=mod.MARKETS[i][0],selected=r["p"]>=.65)
                 rows.append(row)
                 if row["selected"] and r["date"]>today:
-                    key=json.dumps([group,r["league"],r["date"],r["home"],r["away"],i],ensure_ascii=False)
-                    journal.setdefault(key,dict(row,index=i,created=now.isoformat(),result=None))
-    print(f"Confirmed bookmaker quotes: {attach_quotes(rows, now)}")
+                    key = csv_journal_key(dict(row, index=i))
+                    journal.setdefault(key, dict(row, index=i, created=now.isoformat(), result=None,
+                                                 model_version=VERSION))
+                row["index"] = i
+    odds_audit = {}
+    print(f"Confirmed bookmaker quotes: {attach_quotes(rows, now, diagnostics=odds_audit)}")
+    # Use the same exact CSV fixture association and gates as the Telegram views.
+    from commands import reconcile, rejection_reasons
+    from reliability26 import baseline_evidence, calibration_summary, reliability
+    checked_at = datetime.now(timezone.utc)
+    goal_audit = load("state/forward28.json", {})
+    tag_legacy(goal_audit)
+    archive(goal_audit, rows, now)
+    results = load("state/v28_results.json", {})
+    settle(goal_audit, results, checked_at)
+    context = {"diagnostics": diagnostics}
+    for row in reconcile(rows):
+        if not row.get("bookmaker_quote"):
+            continue
+        market = row["market"]
+        evidence = diagnostics.get(market, {})
+        quality = reliability(calibration_summary(calibration_markets.get(market), 0, 100),
+                              evidence, row.get("sample"), now.isoformat(), checked_at)
+        qualified = not rejection_reasons(row, context, checked_at, quality_failed=(
+            not quality["status"].startswith("🟢") or not baseline_evidence(evidence)["status"].startswith("🟢")
+        ))
+        if row["group"] == "goals":
+            entry = goal_audit.get(forward_key(row))
+        else:
+            entry = journal.setdefault(csv_journal_key(row), dict(
+                {key: value for key, value in row.items() if key != "bookmaker_quote"},
+                created=now.isoformat(), result=None, model_version=VERSION
+            ))
+        if entry is not None and "priced_forecast" not in entry:
+            capture(entry, row, checked_at, qualified)
+            if row["group"] != "goals" and "priced_forecast" in entry:
+                entry["fixture_id"] = row["fixture_id"]
+
     pending={}
     for r in journal.values():
         if r["result"] is None and r["date"]<today: pending.setdefault(r["league"],[]).append(r)
@@ -109,22 +154,34 @@ def run():
             r["result"]=int(value>=k)
             r.pop("settlement_issue",None)
             r["settled_at"]=now.isoformat()
+    for record in journal.values():
+        if record.get("result") is None or not record.get("priced_forecast"):
+            continue
+        fixture = results.get(str(record.get("fixture_id")))
+        if fixture and regular_full_score(fixture):
+            actual = timestamp(fixture.get("utcDate"))
+            if actual and actual <= checked_at:
+                record["actual_kickoff"] = actual.isoformat()
     save("state/extra_journal.json",journal)
     issues={}
     for r in journal.values():
         if r.get("result") is None and r.get("date","")<today:
             issue=r.get("settlement_issue","not_checked")
             issues[issue]=issues.get(issue,0)+1
-    save("state/settlement_diagnostics.json",dict(created=now.isoformat(),issues=issues))
-    audit=load("state/forward28.json",{})
-    settle(audit,load("state/v28_results.json",{}),now)
-    archive(audit,rows,now)
-    save("state/forward28.json",audit)
+    handicap = Counter(row.get("settlement_issue", "not_checked") for row in goal_audit.values()
+                       if row["market"] in HANDICAP_LABELS and row.get("result") is None)
+    save("state/settlement_diagnostics.json", dict(created=now.isoformat(), issues=issues,
+                                                  handicaps=dict(handicap)))
+    save("state/forward28.json", goal_audit)
     changes={}
     for market,d in diagnostics.items():
         old=previous.get("diagnostics",{}).get(market,{})
         if isinstance(d,dict) and isinstance(old,dict) and type(d.get("n")) is int and type(old.get("n")) is int and d["n"]!=old["n"]:
             changes[market]={"previous":old["n"],"current":d["n"]}
     save("state/calibration_audit.json", dict(created=now.isoformat(), markets=calibration_audit))
-    save("state/snapshot.json",dict(created=now.isoformat(),rows=rows,diagnostics=diagnostics,calibration=calibration,history_coverage=load("history_coverage.json",{}),history_comparison={"previous_created":previous.get("created"),"markets":changes}))
+    save("state/snapshot.json", dict(created=now.isoformat(), model_version=VERSION, rows=rows,
+         diagnostics=diagnostics, calibration=calibration, history_coverage=load("history_coverage.json", {}),
+         history_comparison={"previous_created":previous.get("created"),"markets":changes},
+         odds_audit=odds_audit, priced_audit=summary(goal_audit, journal),
+         handicap_settlement=dict(handicap)))
 if __name__=="__main__": run()

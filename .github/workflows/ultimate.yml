@@ -1,4 +1,4 @@
-name: Football AI PRO V31 Ultimate
+name: Football AI PRO V32 Ultimate
 on:
   workflow_dispatch:
   schedule:
@@ -29,10 +29,11 @@ jobs:
         env:
           COMPACT_REPORT: '1'
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+          ESPN_SCOREBOARD_AUTHORIZED: ${{ vars.ESPN_SCOREBOARD_AUTHORIZED }}
           TELEGRAM_CHAT_ID: "0"
       - run: python snapshot.py
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.ODDS_API_KEY || '' }}
           ODDS_BOOKMAKER_KEY: ${{ vars.ODDS_BOOKMAKER_KEY }}
           ODDS_MAX_EVENTS: ${{ vars.ODDS_MAX_EVENTS || '1' }}
       - run: python form.py
