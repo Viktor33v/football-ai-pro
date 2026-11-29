@@ -35,6 +35,9 @@ class MatchHistory:
             self.n += 1
             self.yes += int(min(h, a) > 0)
 
+    def eligible(self, home, away, league):
+        return min(len(self.teams[home]), len(self.teams[away])) >= 12 and self.leagues[league][0] >= 20
+
     def features(self, home, away, league):
         n, home_goals, away_goals, yes = self.leagues[league]
         home_rate = (home_goals + 10 * 1.5) / (n + 10)

@@ -48,6 +48,18 @@ class BttsV31Tests(unittest.TestCase):
         self.assertNotEqual(original[str(start + timedelta(days=23))],
                             altered[str(start + timedelta(days=23))])
 
+    def test_btts_eligibility_excludes_preceding_day(self):
+        start = date(2026, 1, 1)
+        history = [
+            dict(id=i, status="FINISHED", utcDate=f"{start + timedelta(days=i)}T23:50:00Z",
+                 homeTeam={"id": 1}, awayTeam={"id": 2}, competition={"id": 1},
+                 score={"fullTime": {"home": 1, "away": 1}, "halfTime": {"home": 0, "away": 0}})
+            for i in range(22)
+        ]
+        with patch("smart.assess", return_value=(None, {})) as assessment:
+            goal_forecasts(history, [], datetime(2026, 2, 1, tzinfo=timezone.utc))
+        self.assertEqual([row[0] for row in assessment.call_args.args[0]], ["2026-01-22"])
+
     def test_only_final_gate_can_change_after_final_labels_are_flipped(self):
         start = date(2025, 1, 1)
         records = []

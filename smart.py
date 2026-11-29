@@ -133,8 +133,9 @@ def goal_forecasts(history, upcoming, now):
             l=m["competition"]["id"]
             if min(len(teams[a]),len(teams[b]))>=12 and len(leagues[l])>=20:
                 pp,bb,rates=forecast(a,b,l)
-                btts_rates, baseline = btts_history.features(a, b, l)
-                btts_records.append((day, btts_rates, baseline, v[0], v[1], rates, bb[3]))
+                if btts_history.eligible(a, b, l):
+                    btts_rates, baseline = btts_history.features(a, b, l)
+                    btts_records.append((day, btts_rates, baseline, v[0], v[1], rates, bb[3]))
                 for i in LIMITS: goal_test[i].append((day,pp[i],bb[i],y[i]))
             pending.append((a,b,l,v,y,strength(a),strength(b)))
         for a,b,l,v,y,sa,sb in pending:
@@ -160,7 +161,7 @@ def goal_forecasts(history, upcoming, now):
         if min(len(teams[a]),len(teams[b]))<12 or len(leagues[l])<20: continue
         p,_,_=forecast(a,b,l)
         btts_rates, baseline = btts_history.features(a, b, l)
-        p[3] = predict(btts_rates, baseline, chosen)
+        p[3] = predict(btts_rates, baseline, chosen if btts_history.eligible(a, b, l) else None)
         p = {i: calibrated[i][0](value) for i, value in p.items()}
         candidates.append((m,k,p,[min(20,len(teams[a])),min(20,len(teams[b]))]))
     audit = {LABELS[i]: holdout_audit(records) for i, records in goal_test.items() if i != 3}
