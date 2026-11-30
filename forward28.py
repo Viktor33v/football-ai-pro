@@ -108,9 +108,11 @@ def report(journal,now,version=None):
         journal = {key: row for key, row in journal.items() if row.get("model_version") == version}
         lines.append(f"Версия прогноза: {version}")
     future = [row for row in journal.values() if (kickoff := timestamp(row.get("kickoff")))
-              and kickoff > now and (created := timestamp(row.get("created"))) and created < kickoff]
-    priced = sum(bool(row.get("priced_forecast")) for row in future)
-    qualified = sum((row.get("priced_forecast") or {}).get("qualified") is True for row in future)
+              and kickoff > now and (created := timestamp(row.get("created"))) and created <= now]
+    quotes = [quote for row in future if (quote := row.get("priced_forecast"))
+              and (received := timestamp(quote.get("received_at"))) and received <= now]
+    priced = len(quotes)
+    qualified = sum(quote.get("qualified") is True for quote in quotes)
     lines.append(f"Будущие прогнозы: {len(future)}. С котировками: {priced}, прошли фильтры: {qualified}.")
     for days in (7,30,90):
         start=now-timedelta(days=days)
@@ -174,6 +176,9 @@ def extra_market_report(journal,now):
                      "missing_corner_stats":"нет статистики угловых",
                      "missing_first_half_corners":"нет угловых 1Т",
                      "missing_card_stats":"нет статистики карточек",
+                     "conflicting_regular_score":"счёт основного времени расходится",
+                     "conflicting_stats":"источники статистики расходятся",
+                     "unconfirmed_result_fixture":"итог матча или время начала не подтверждены",
                      "not_checked":"причина ещё не определена"}
             counts={}
             leagues={}

@@ -76,6 +76,9 @@ def settle_extra(record, completed, ambiguous, results, soccer, now, source_issu
             record["settlement_issue"] = "unconfirmed_result_fixture"
             return
         record["actual_kickoff"] = actual.isoformat()
+        if csv and (int(csv["ft_home"]), int(csv["ft_away"])) != score:
+            record["settlement_issue"] = "conflicting_regular_score"
+            return
         if not half:
             independent = soccer.match_stats(record, actual, score).get(
                 "corners" if group == "corners" else "yellowcards")
@@ -148,6 +151,7 @@ def run():
     context = {"diagnostics": diagnostics}
     odds_audit = {}
     print(f"Confirmed bookmaker quotes: {attach_quotes(rows, now, diagnostics=odds_audit, quality=lambda row: not reasons(row, context))}")
+    print("Odds API audit:", json.dumps(odds_audit, ensure_ascii=False, sort_keys=True))
     checked_at = datetime.now(timezone.utc)
     goal_audit = load("state/forward28.json", {})
     tag_legacy(goal_audit)

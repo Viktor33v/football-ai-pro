@@ -6,6 +6,10 @@ on:
         description: Verify The Odds API quota using only the zero-credit sports endpoint
         type: boolean
         default: false
+      odds_live_audit:
+        description: Check real pre-match odds on a branch using the existing free quota and ledger
+        type: boolean
+        default: false
   schedule:
     - cron: '0 */6 * * *'
 permissions:
@@ -75,12 +79,12 @@ jobs:
           TELEGRAM_CHAT_ID: "0"
       - run: python snapshot.py
         env:
-          ODDS_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.ODDS_API_KEY || '' }}
+          ODDS_API_KEY: ${{ (github.ref == 'refs/heads/main' || inputs.odds_live_audit) && secrets.ODDS_API_KEY || '' }}
           SOCCERSAPI_FREE_KEY: ${{ github.ref == 'refs/heads/main' && secrets.SOCCERSAPI_FREE_KEY || '' }}
           SOCCERSAPI_LEAGUES: ${{ vars.SOCCERSAPI_LEAGUES }}
           ODDS_BOOKMAKER_KEY: ${{ vars.ODDS_BOOKMAKER_KEY }}
           ODDS_FREE_TIER_CONFIRMED: ${{ vars.ODDS_FREE_TIER_CONFIRMED }}
-          ODDS_LEDGER_TOKEN: ${{ github.ref == 'refs/heads/main' && github.token || '' }}
+          ODDS_LEDGER_TOKEN: ${{ (github.ref == 'refs/heads/main' || inputs.odds_live_audit) && github.token || '' }}
           ODDS_MAX_EVENTS: ${{ vars.ODDS_MAX_EVENTS || '1' }}
       - run: python form.py
       - name: Validate branch forecast output

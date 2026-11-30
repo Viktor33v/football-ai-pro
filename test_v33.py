@@ -50,7 +50,7 @@ class V33Tests(TestCase):
     def test_forward_shows_future_qualified_quote_without_faking_settlement(self):
         row = dict(kickoff=(self.now + timedelta(hours=1)).isoformat(),
                    created=self.now.isoformat(), model_version="V32", market="Ф1 +1.5",
-                   priced_forecast={"qualified": True}, result=None)
+                   priced_forecast={"qualified": True, "received_at": self.now.isoformat()}, result=None)
         output = report({"a": row}, self.now, "V32")
         self.assertIn("Будущие прогнозы: 1. С котировками: 1, прошли фильтры: 1.", output)
         self.assertIn("завершено 0", output)
@@ -95,7 +95,7 @@ class V33Tests(TestCase):
                      model_version="V33", competition="PL", group="corners", index=0)
         fixture = dict(status="FINISHED", utcDate=kickoff.isoformat(), score={
             "duration": "REGULAR", "fullTime": {"home": 2, "away": 0}})
-        csv = {(entry["date"], "Arsenal", "Chelsea"): dict(home_corners="5", away_corners="4")}
+        csv = {(entry["date"], "Arsenal", "Chelsea"): dict(home_corners="5", away_corners="4", ft_home="2", ft_away="0")}
         class Soccer:
             def match_stats(self, *_):
                 return {"corners": (4, 4)}
@@ -115,3 +115,24 @@ class V33Tests(TestCase):
         event = {"bookmakers": [{"key": "book", "last_update": self.now.isoformat(),
                  "markets": [{"key": "totals", "outcomes": [{"name": "Over", "point": 2.5, "price": 1.8}]}]}]}
         self.assertIsNone(extract_quote(event, "ТБ 2.5", "book", self.now, ["totals"]))
+
+    def test_forward_does_not_count_rows_or_quotes_from_after_requested_time(self):
+        future = (self.now+timedelta(hours=1)).isoformat()
+        base = dict(kickoff=future, created=self.now.isoformat(), model_version="V33", market="Ф1 +1.5",
+                    result=None, priced_forecast={"qualified":True, "received_at":future})
+        after = dict(base, created=future)
+        output = report({"known":base, "unknown":after}, self.now, "V33")
+        self.assertIn("Будущие прогнозы: 1. С котировками: 0, прошли фильтры: 0.", output)
+
+    def test_extra_csv_score_must_match_primary_result_before_settlement(self):
+        kickoff = self.now - timedelta(days=1)
+        record = dict(home="Arsenal", away="Chelsea", date=str(kickoff.date()), fixture_id=73, index=0,
+                      group="corners", model_version="V33", created=(kickoff-timedelta(hours=1)).isoformat(),
+                      kickoff=kickoff.isoformat())
+        fixture = dict(status="FINISHED", utcDate=kickoff.isoformat(), score={
+            "duration":"REGULAR", "fullTime":{"home":1, "away":0}})
+        csv = {(record["date"], "Arsenal", "Chelsea"): dict(ft_home="2", ft_away="0",
+                                                           home_corners="5", away_corners="4")}
+        settle_extra(record, csv, set(), {"73":fixture}, None, self.now, "fixture_not_found")
+        self.assertEqual(record["settlement_issue"], "conflicting_regular_score")
+        self.assertNotIn("result", record)

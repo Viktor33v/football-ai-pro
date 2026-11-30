@@ -258,7 +258,8 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
         if not batch and checked >= limit:
             continue
         if optimize:
-            fixtures = [(fixture, [row for row in offers if not current_quote(row, now)])
+            checked_at = clock()
+            fixtures = [(fixture, [row for row in offers if not current_quote(row, checked_at)])
                         for fixture, offers in fixtures]
             fixtures = [(fixture, offers) for fixture, offers in fixtures if offers]
             if not fixtures:
@@ -293,6 +294,7 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                 events_by_sport[sport] = result
             before = clock()
             matches = {}
+            ambiguous_ids = set()
             for row, offers in fixtures:
                 event = match_event(row, events_by_sport[sport])
                 event_id = event.get("id") if event else None
@@ -300,8 +302,13 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                         or (ledger and event.get("sport_key") != sport)):
                     continue
                 kickoff = min(timestamp(row["kickoff"]), timestamp(event["commence_time"]))
-                if before < kickoff and event_id not in matches:
-                    matches[event_id] = (row, offers, kickoff)
+                if before >= kickoff:
+                    continue
+                if event_id in matches:
+                    ambiguous_ids.add(event_id)
+                matches[event_id] = (row, offers, kickoff)
+            for event_id in ambiguous_ids:
+                matches.pop(event_id)
             if not matches:
                 continue
             if ledger:
