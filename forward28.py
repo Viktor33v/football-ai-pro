@@ -107,6 +107,11 @@ def report(journal,now,version=None):
     if version:
         journal = {key: row for key, row in journal.items() if row.get("model_version") == version}
         lines.append(f"Версия прогноза: {version}")
+    future = [row for row in journal.values() if (kickoff := timestamp(row.get("kickoff")))
+              and kickoff > now and (created := timestamp(row.get("created"))) and created < kickoff]
+    priced = sum(bool(row.get("priced_forecast")) for row in future)
+    qualified = sum((row.get("priced_forecast") or {}).get("qualified") is True for row in future)
+    lines.append(f"Будущие прогнозы: {len(future)}. С котировками: {priced}, прошли фильтры: {qualified}.")
     for days in (7,30,90):
         start=now-timedelta(days=days)
         rs=[]
@@ -140,7 +145,10 @@ def report(journal,now,version=None):
 def extra_market_report(journal,now):
     """CSV audit: distinguish pending by date; kickoff is not verified."""
     lines=["\n📐 Угловые и карточки • отдельный журнал",
-           "CSV содержит дату без подтверждённого времени начала. Это НЕ независимая forward-проверка до стартового свистка."]
+           "Для записей только с датой CSV это НЕ независимая forward-проверка до стартового свистка."]
+    timed = sum(bool(r.get("kickoff_verified_at")) for r in journal.values())
+    corroborated = sum("SoccersAPI" in (r.get("result_source") or "") for r in journal.values())
+    lines.append(f"С подтверждённым временем: {timed}. Исходы с данными SoccersAPI: {corroborated}.")
     for days in (7,30,90):
         start=(now-timedelta(days=days)).date()
         records=[]
@@ -189,5 +197,5 @@ def extra_market_report(journal,now):
                 lines.append(f"  Калибровка: прогноз {expected:.1%}, факт {actual:.1%}, разница {(actual-expected)*100:+.1f} п.п.")
             else:
                 lines.append("  Мало наблюдений для калибровки (минимум 30).")
-    lines.append("Результаты CSV не подтверждены независимым источником; время начала не проверено.")
+    lines.append("Записи только с CSV и без связи с расписанием не имеют независимого подтверждения.")
     return "\n".join(lines)

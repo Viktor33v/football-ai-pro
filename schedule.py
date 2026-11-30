@@ -61,7 +61,7 @@ CLUB_ALIASES = {
     "SA": {
         "Como 1907": "Como", "US Lecce": "Lecce", "Cagliari Calcio": "Cagliari",
         "Bologna FC 1909": "Bologna", "ACF Fiorentina": "Fiorentina",
-        "FC Internazionale Milano": "Inter Milan", "Genoa CFC": "Genoa",
+        "FC Internazionale Milano": "Inter Milan", "Genoa CFC": "Genoa", "Hellas Verona FC": "Hellas Verona", "US Sassuolo Calcio": "Sassuolo",
     },
 }
 
@@ -302,7 +302,8 @@ def verify_sportsdb(fixtures, reader=fetch_sportsdb):
     return result
 
 
-def verify_independently(fixtures, espn=None, openliga=verify_openliga, sportsdb=verify_sportsdb):
+def verify_independently(fixtures, espn=None, openliga=verify_openliga, sportsdb=verify_sportsdb,
+                         soccer=None, public=None):
     fixtures = list(fixtures)
     if espn is None and os.environ.get("ESPN_SCOREBOARD_AUTHORIZED") == "1":
         espn = verify
@@ -328,6 +329,22 @@ def verify_independently(fixtures, espn=None, openliga=verify_openliga, sportsdb
                                   if first["status"] == "verified" and first.get("source") else extra)
         else:
             result[fixture_id] = dict(first, fallback=extra)
+    if public is None:
+        from schedule_public import verify_public
+        public = verify_public
+    if soccer is None:
+        from soccersapi import FreeSoccer
+        soccer = FreeSoccer().verify
+    for verifier in (public, soccer):
+        candidates = [(match, kickoff) for match, kickoff in fixtures
+                      if result[match["id"]]["status"] not in BLOCKED_VERIFICATION]
+        for fixture_id, extra in verifier(candidates).items():
+            first = result[fixture_id]
+            if extra["status"] in BLOCKED_VERIFICATION:
+                result[fixture_id] = extra
+            elif extra["status"] == "verified":
+                result[fixture_id] = ({"status": "verified", "source": f"{first['source']} и {extra['source']}"}
+                                      if first["status"] == "verified" and first.get("source") else extra)
     return result
 
 

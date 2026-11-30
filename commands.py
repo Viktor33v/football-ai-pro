@@ -24,7 +24,7 @@ def load(path, default):
 from smart import LABELS
 from handicaps import HANDICAPS
 from schedule import BLOCKED_VERIFICATION, csv_schedule_key, schedule_key, team_key
-from bookmaker import current_quote, quote_description
+from bookmaker import current_quote, quote_description, timestamp
 from model_versions import VERSIONS, tag_legacy
 from priced_audit import minimum_profitable, report as priced_report
 
@@ -87,13 +87,15 @@ def query_match(q,r):
     names = canonical(r["home"] + " — " + r["away"])
     translated = canonical(ru_team(r["home"]) + " — " + ru_team(r["away"]))
     return bool(parts) and all(x in translated or aliases.get(x, x) in names for x in parts)
-def reconcile(rows):
+def reconcile(rows, fixture_index=()):
     index = {}
-    for row in rows:
+    for row in (*rows, *fixture_index):
         if not row.get("kickoff") or (row.get("schedule") or {}).get("status") != "verified":
             continue
         key = schedule_key(row.get("competition"), row["date"], row["home"], row["away"])
-        index.setdefault(key, {})[row["kickoff"], row.get("fixture_id")] = row
+        time = timestamp(row["kickoff"])
+        if time:
+            index.setdefault(key, {})[time, row.get("fixture_id")] = row
     result = []
     for row in rows:
         if not row.get("kickoff") and row.get("league"):
@@ -907,7 +909,7 @@ def answer(msg):
     local=timezone(timedelta(hours=6)); now=datetime.now(timezone.utc)
     cmd,_,arg=msg.strip().partition(" "); cmd=cmd.split("@")[0].lower()
     helptext=f"⚽ {PRODUCT} • ДЕМО\n/today — сегодня\n/tomorrow — завтра\n/top — 10 по вероятности\n/goals — голы\n/btts — обе забьют\n/handicap — фора\n/corners — угловые\n/cards — ЖК\n/stats — журнал\n/match Arsenal — поиск по названию (русский или латиница)\nРежим ДЕМО. /bank — виртуальный банк.\n/bank_reset — новый цикл\n/bank_history — история циклов"
-    if cmd in ("/start","/help"): return helptext+"\n/form Бавария — последние 5 матчей\n/tactic 4-3-3 4-2-3-1 — история схем\n/analyze Бавария - Кёльн — полный анализ\n/performance — проходимость 7/30/90 дней\n/shortlist — кандидаты на 7 дней\n/best — фильтр на сегодня\n/status — состояние базы\n/h2h Бавария - Кёльн — доступные очные встречи\n/form Бавария; 20 — форма до 20 матчей\n/half — тест 1Т\n/odds 73.5 1.50 — демо расчёт\n/forward V32 — статистика версии\n/roi V32 — доходность по версии"
+    if cmd in ("/start","/help"): return helptext+"\n/form Бавария — последние 5 матчей\n/tactic 4-3-3 4-2-3-1 — история схем\n/analyze Бавария - Кёльн — полный анализ\n/performance — проходимость 7/30/90 дней\n/shortlist — кандидаты на 7 дней\n/best — фильтр на сегодня\n/status — состояние базы\n/h2h Бавария - Кёльн — доступные очные встречи\n/form Бавария; 20 — форма до 20 матчей\n/half — тест 1Т\n/odds 73.5 1.50 — демо расчёт\n/forward V33 — статистика версии\n/roi V33 — доходность по версии"
     if cmd=="/today": return today_quality()
     if cmd=="/bank": return bank_report()
     if cmd in ("/paper_list","/paper_add","/paper_open","/paper_settle"): return paper_commands(cmd,arg)
@@ -917,7 +919,7 @@ def answer(msg):
         if version == "LEGACY":
             version = "legacy"
         if version and version not in VERSIONS:
-            return "Пример: /forward V32"
+            return "Пример: /forward V33"
         goals = load("state/forward28.json", {})
         extra = load("state/extra_journal.json", {})
         tag_legacy(goals)
@@ -937,7 +939,7 @@ def answer(msg):
         if version == "LEGACY":
             version = "legacy"
         if version and version not in VERSIONS:
-            return "Пример: /roi V32"
+            return "Пример: /roi V33"
         return priced_report(load("state/snapshot.json", {}).get("priced_audit", {}), version)
 
     if cmd=="/performance": return performance()

@@ -4,7 +4,7 @@ from collections import defaultdict
 from datetime import datetime,timezone,timedelta
 from urllib.request import urlopen
 from bot import PRODUCT, prob,send
-from calibration import calibrate, holdout_audit
+from calibration import available_days, validate_walk_forward
 
 SOURCE="https://github.com/oladeeayo/open-matchday"
 BASE="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/"
@@ -84,14 +84,7 @@ def run():
             else:
                 p = .75 * prob(.5 * lam + .5 * base, k) + .25 * baseline
             return p,baseline,lam,len(aa),len(bb)
-        for day,rs in sorted(days.items()):
-            for r,v in rs:
-                for i,market in ACTIVE_MARKETS.items():
-                    k,half=market[1:]
-                    pair=v[2:] if half else v[:2]
-                    if None in pair: continue
-                    f=forecast(r,market)
-                    if f: dated_metrics[i].append((day,f[0],f[1],int(sum(pair)>=k)))
+        def record(rs):
             for r,v in rs:
                 for half,pair in enumerate((v[:2],v[2:])):
                     if None in pair: continue
@@ -99,6 +92,14 @@ def run():
                     stats[h,half].append((a,b)); stats[t,half].append((b,a))
                     venue[h,1,half].append((a,b)); venue[t,0,half].append((b,a))
                     totals[half].append(a+b)
+        for day,rs in available_days(days, record, today):
+            for r,v in rs:
+                for i,market in ACTIVE_MARKETS.items():
+                    k,half=market[1:]
+                    pair=v[2:] if half else v[:2]
+                    if None in pair: continue
+                    f=forecast(r,market)
+                    if f: dated_metrics[i].append((day,f[0],f[1],int(sum(pair)>=k)))
         coverage.append(f"{league}: {len(totals[0])}/{len(totals[1])}")
         fixture_counts[league]=len(fixtures)
         if len(totals[0])<30: unavailable_stats.append(league+" (угловые: "+str(len(totals[0]))+")")
@@ -113,8 +114,9 @@ def run():
                     p,baseline,lam,na,nb=f
                     picks[i].append(dict(league=league,date=r["date"],home=r["home"],away=r["away"],p=p,baseline=baseline,expected=lam,sample=[na,nb]))
     metrics = {}
+    audits = {}
     for i, historical in dated_metrics.items():
-        adjust, metrics[i] = calibrate(historical)
+        adjust, metrics[i], audits[MARKETS[i][0]] = validate_walk_forward(historical)
         for row in picks[i]:
             row["p"] = adjust(row["p"])
     lines=[f"⚽ {PRODUCT} • ДЕМО","Источник: open-matchday "+SOURCE,"Сезон 2026/27; минимум 6 матчей каждой команды. Прогнозы со следующего UTC-дня. Время не публикуем: источник использует неоднозначный часовой пояс.","История (матч / 1Т): "+str(sum(int(x.split(": ")[1].split("/")[0]) for x in coverage))+"/"+str(sum(int(x.split("/")[1]) for x in coverage))]
@@ -133,6 +135,6 @@ def run():
     if unavailable_stats: lines.append("Нет достаточной статистики угловых (не активны для прогнозов): "+", ".join(unavailable_stats))
     if errors: lines.append("Недоступные лиги: "+", ".join(errors))
     lines.append("Не независимый финальный тест. Вероятности экспериментальные; пропуски не заменяются нулями.")
-    with open("corners.json","w",encoding="utf-8") as f: json.dump(dict(source=SOURCE,coverage=coverage,errors=errors,unavailable_stats=unavailable_stats,fixture_counts=fixture_counts,picks=picks,metrics=metrics,calibration_audit={MARKETS[i][0]:holdout_audit(records) for i,records in dated_metrics.items()}),f,ensure_ascii=False,indent=2)
+    with open("corners.json","w",encoding="utf-8") as f: json.dump(dict(source=SOURCE,coverage=coverage,errors=errors,unavailable_stats=unavailable_stats,fixture_counts=fixture_counts,picks=picks,metrics=metrics,calibration_audit=audits),f,ensure_ascii=False,indent=2)
     send(os.environ["TELEGRAM_CHAT_ID"],"\n".join(lines))
 if __name__=="__main__": run()

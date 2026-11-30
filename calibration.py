@@ -71,3 +71,63 @@ def holdout_audit(records):
     return dict(cutoff=cutoff, train_n=train_n, n=n, raw_brier=squared[0]/n,
                 calibrated_brier=squared[1]/n, baseline_brier=squared[2]/n,
                 raw_gap=(raw_total-outcomes)/n, calibrated_gap=(adjusted_total-outcomes)/n)
+
+
+def validate_walk_forward(records):
+    """Fit the calibrator early, choose on the middle block, report the locked final."""
+    from datetime import date, timedelta
+    from btts_v31 import metrics
+
+    rows = sorted(records, key=lambda row: row[0])
+    dates = sorted({row[0] for row in rows})
+    if len(dates) < 3:
+        return float, [], {"n": 0}
+    middle, final = dates[len(dates) // 3], dates[2 * len(dates) // 3]
+    train_end = (date.fromisoformat(middle) - timedelta(days=1)).isoformat()
+    tune_end = (date.fromisoformat(final) - timedelta(days=1)).isoformat()
+    train = [row for row in rows if row[0] < train_end]
+    tune = [row for row in rows if middle <= row[0] < tune_end]
+    held = [row for row in rows if row[0] >= final]
+    bins = [[0, 0.] for _ in range(5)]
+    for _, p, _, y in train:
+        cell = bins[min(int(p * 5), 4)]
+        cell[0] += 1
+        cell[1] += y - p
+
+    def adjust(p):
+        count, residual = bins[min(int(p * 5), 4)]
+        return min(.999, max(.001, p + residual / (count + 40)))
+
+    tune_gain = (sum((p-y)**2 - (adjust(p)-y)**2 for _, p, _, y in tune) / len(tune)
+                 if tune else 0.)
+    enabled = len(train) >= 100 and len(tune) >= 100 and tune_gain >= .002
+    applied = adjust if enabled else float
+    actual = [y for _, _, _, y in held]
+    raw = metrics([p for _, p, _, _ in held], actual)
+    model = metrics([applied(p) for _, p, _, _ in held], actual)
+    base = metrics([b for _, _, b, _ in held], actual)
+    return applied, [(applied(p), b, y) for _, p, b, y in held], {
+        "cutoff": final, "train_n": len(train), "tune_n": len(tune), "n": len(held),
+        "raw_brier": raw["brier"], "calibrated_brier": model["brier"], "baseline_brier": base["brier"],
+        "raw_gap": raw["gap"], "calibrated_gap": model["gap"], "tune_gain": tune_gain,
+        "calibration_enabled": enabled, "raw": raw, "model": model, "baseline": base,
+    }
+
+
+def available_days(days, record, through=None):
+    """Yield UTC-day batches, releasing each result after an intervening day."""
+    from datetime import date, timedelta
+
+    delayed_day = None
+    delayed = None
+    for day, batch in sorted(days.items()):
+        previous = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
+        if delayed_day is not None and delayed_day < previous:
+            record(delayed)
+            delayed_day = None
+        yield day, batch
+        if delayed_day is not None:
+            record(delayed)
+        delayed_day, delayed = day, batch
+    if through and delayed_day is not None and date.fromisoformat(delayed_day) < through - timedelta(days=1):
+        record(delayed)

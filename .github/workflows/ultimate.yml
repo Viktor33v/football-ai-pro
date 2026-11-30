@@ -1,4 +1,4 @@
-name: Football AI PRO V32 Ultimate
+name: Football AI PRO V33 Ultimate
 on:
   workflow_dispatch:
     inputs:
@@ -69,11 +69,15 @@ jobs:
         env:
           COMPACT_REPORT: '1'
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+          SOCCERSAPI_FREE_KEY: ${{ github.ref == 'refs/heads/main' && secrets.SOCCERSAPI_FREE_KEY || '' }}
+          SOCCERSAPI_LEAGUES: ${{ vars.SOCCERSAPI_LEAGUES }}
           ESPN_SCOREBOARD_AUTHORIZED: ${{ vars.ESPN_SCOREBOARD_AUTHORIZED }}
           TELEGRAM_CHAT_ID: "0"
       - run: python snapshot.py
         env:
           ODDS_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.ODDS_API_KEY || '' }}
+          SOCCERSAPI_FREE_KEY: ${{ github.ref == 'refs/heads/main' && secrets.SOCCERSAPI_FREE_KEY || '' }}
+          SOCCERSAPI_LEAGUES: ${{ vars.SOCCERSAPI_LEAGUES }}
           ODDS_BOOKMAKER_KEY: ${{ vars.ODDS_BOOKMAKER_KEY }}
           ODDS_FREE_TIER_CONFIRMED: ${{ vars.ODDS_FREE_TIER_CONFIRMED }}
           ODDS_LEDGER_TOKEN: ${{ github.ref == 'refs/heads/main' && github.token || '' }}

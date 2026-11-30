@@ -1,0 +1,109 @@
+from datetime import date, datetime, timedelta, timezone
+from unittest import TestCase
+from unittest.mock import patch
+
+from bookmaker import attach_quotes
+from calibration import available_days, validate_walk_forward
+from commands import reconcile
+from forward28 import report
+from schedule_public import verify_public
+from snapshot import settle_extra
+from test_odds_quota import Ledger
+
+
+class V33Tests(TestCase):
+    now = datetime(2026, 11, 30, 12, tzinfo=timezone.utc)
+
+    def test_one_featured_credit_covers_multiple_matches_and_exact_market_only(self):
+        kickoff = self.now + timedelta(hours=1)
+        rows = [dict(home=name, away="Chelsea", market="ТБ 2.5", competition="PL",
+                     fixture_id=i, kickoff=kickoff.isoformat(), date=str(kickoff.date()), selected=True,
+                     schedule={"status": "verified"}) for i, name in enumerate(("Arsenal", "Liverpool"), 1)]
+        events = [dict(id=str(row["fixture_id"]), sport_key="soccer_epl",
+                       home_team=row["home"], away_team=row["away"], commence_time=row["kickoff"]) for row in rows]
+        calls = []
+        ledger = Ledger()
+
+        def read(path, key, **params):
+            calls.append(path)
+            if not params:
+                return events, (0, 500, 0)
+            if "eventIds" not in params:
+                return dict(events[0], bookmakers=[]), (1, 499, 0)
+            self.assertEqual(params["eventIds"], "1,2")
+            self.assertEqual(params["markets"], "totals")
+            book = dict(key="book", last_update=self.now.isoformat(),
+                        markets=[dict(key="totals", outcomes=[dict(name="Over", point=2.5, price=1.8)])])
+            return [dict(event, bookmakers=[book]) for event in events], (1, 499, 1)
+
+        audit = {}
+        with patch.dict("os.environ", ODDS_API_KEY="example", ODDS_BOOKMAKER_KEY="book", ODDS_MAX_EVENTS="1"):
+            hits = attach_quotes(rows, self.now, reader=read, ledger=ledger, optimize=True, diagnostics=audit)
+        self.assertEqual(hits, 2)
+        self.assertEqual(audit["credits_charged"], 1)
+        self.assertEqual(audit["events_checked"], 2)
+        self.assertEqual([r["bookmaker_quote"]["source_event_id"] for r in rows], ["1", "2"])
+        self.assertTrue(all(r["bookmaker_quote"]["updated_at_scope"] == "bookmaker" for r in rows))
+        self.assertIn("soccer_epl/odds/", calls)
+
+    def test_forward_shows_future_qualified_quote_without_faking_settlement(self):
+        row = dict(kickoff=(self.now + timedelta(hours=1)).isoformat(),
+                   created=self.now.isoformat(), model_version="V32", market="Ф1 +1.5",
+                   priced_forecast={"qualified": True}, result=None)
+        output = report({"a": row}, self.now, "V32")
+        self.assertIn("Будущие прогнозы: 1. С котировками: 1, прошли фильтры: 1.", output)
+        self.assertIn("завершено 0", output)
+
+    def test_day_release_and_calibration_selection_are_frozen_before_final(self):
+        seen = []
+        days = {"2026-11-26": [1], "2026-11-27": [2], "2026-11-28": [3]}
+        at = [(day, list(seen)) for day, _ in available_days(days, seen.extend, date(2026, 11, 30))]
+        self.assertEqual(at, [("2026-11-26", []), ("2026-11-27", []), ("2026-11-28", [1])])
+        start = date(2025, 1, 1)
+        rows = [(str(start + timedelta(days=i)), .55, .7, 1) for i in range(360)]
+        transform, _, audit = validate_walk_forward(rows)
+        changed = [(day, p, b, 0 if day >= audit["cutoff"] else y) for day, p, b, y in rows]
+        new, _, after = validate_walk_forward(changed)
+        self.assertEqual(transform(.55), new(.55))
+        self.assertEqual(audit["tune_gain"], after["tune_gain"])
+        self.assertNotEqual(audit["model"]["brier"], after["model"]["brier"])
+
+    def test_independent_kickoff_can_link_csv_without_a_goal_forecast(self):
+        kickoff = self.now + timedelta(days=1)
+        fixture = dict(home="Arsenal", away="Chelsea", competition="PL", fixture_id=73,
+                       date=str(kickoff.date()), kickoff=kickoff.isoformat(), schedule={"status": "verified"})
+        row = dict(home="Arsenal", away="Chelsea", league="ENG_1_premier-league", date=str(kickoff.date()))
+        self.assertEqual(reconcile([row], [fixture])[0]["fixture_id"], 73)
+        self.assertNotIn("kickoff", reconcile([row], [fixture, dict(fixture, fixture_id=74)])[0])
+
+    def test_public_schedule_rejects_incomplete_and_conflicting_matches(self):
+        match = dict(id=5, competition={"code": "ELC"}, homeTeam={"name": "Coventry City"},
+                     awayTeam={"name": "Hull City"})
+        event = dict(tournamentId=190200, teamHome="Coventry City", teamAway="Hull City",
+                     category="upcoming", startsAt=self.now.isoformat())
+        fixtures = [(match, self.now)]
+        self.assertEqual(verify_public(fixtures, lambda *_: {"data": [event]})[5]["status"], "verified")
+        self.assertEqual(verify_public(fixtures, lambda *_: {"data": [event], "nextCursor": "x"}), {})
+        event["category"] = "postponed"
+        self.assertEqual(verify_public(fixtures, lambda *_: {"data": [event]})[5]["status"], "inactive")
+
+    def test_extra_settlement_checks_actual_kickoff_and_source_agreement(self):
+        kickoff = self.now - timedelta(days=1)
+        entry = dict(home="Arsenal", away="Chelsea", date=str(kickoff.date()), fixture_id=73,
+                     kickoff=kickoff.isoformat(), created=(kickoff-timedelta(hours=2)).isoformat(),
+                     model_version="V33", competition="PL", group="corners", index=0)
+        fixture = dict(status="FINISHED", utcDate=kickoff.isoformat(), score={
+            "duration": "REGULAR", "fullTime": {"home": 2, "away": 0}})
+        csv = {(entry["date"], "Arsenal", "Chelsea"): dict(home_corners="5", away_corners="4")}
+        class Soccer:
+            def match_stats(self, *_):
+                return {"corners": (4, 4)}
+        settler = Soccer()
+        settle_extra(entry, csv, set(), {"73": fixture}, settler, self.now, "fixture_not_found")
+        self.assertEqual(entry["settlement_issue"], "conflicting_stats")
+        settler.match_stats = lambda *_: {"corners": (5, 4)}
+        settle_extra(entry, {}, set(), {"73": fixture}, settler, self.now, "fixture_not_found")
+        self.assertEqual((entry["result"], entry["result_source"]), (1, "SoccersAPI"))
+        fixture["utcDate"] = (kickoff + timedelta(hours=1)).isoformat()
+        settle_extra(entry, csv, set(), {"73": fixture}, settler, self.now, "fixture_not_found")
+        self.assertEqual(entry["settlement_issue"], "unconfirmed_result_fixture")
