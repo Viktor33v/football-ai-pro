@@ -95,7 +95,7 @@ def match_event(fixture, events):
     return matches[0] if len(matches) == 1 else None
 
 
-def extract_quote(event, market, bookmaker, now, requested=None, allow_book_time=False):
+def extract_quote(event, market, bookmaker, now, requested=None):
     specification = MARKETS.get(market)
     if not specification:
         return None
@@ -107,26 +107,24 @@ def extract_quote(event, market, bookmaker, now, requested=None, allow_book_time
     book = books[0]
     offers = []
     for offer in book.get("markets", []):
-        market_updated = offer.get("last_update")
-        updated = market_updated or (book.get("last_update") if allow_book_time else None)
+        updated = offer.get("last_update")
         market_key = offer.get("key")
         if market_key not in keys or (requested is not None and market_key not in requested) or not recent(updated, now):
             continue
         for outcome in offer.get("outcomes", []):
             if (outcome.get("name") == name and outcome.get("point") == line
                     and decimal_price(outcome.get("price"))):
-                offers.append((timestamp(updated), outcome["price"], market_key,
-                               "market" if market_updated else "bookmaker"))
+                offers.append((timestamp(updated), outcome["price"], market_key))
     if not offers:
         return None
-    newest = max(updated for updated, _, _, _ in offers)
-    prices = {price for updated, price, _, _ in offers if updated == newest}
+    newest = max(updated for updated, _, _ in offers)
+    prices = {price for updated, price, _ in offers if updated == newest}
     if len(prices) != 1:
         return None
-    provider_key, freshness_source = min((key, scope) for updated, _, key, scope in offers if updated == newest)
     return dict(source=SOURCE, bookmaker=book.get("title") or bookmaker, market=market,
-                price=prices.pop(), updated_at=newest.isoformat(), provider_market_key=provider_key,
-                updated_at_scope=freshness_source)
+                price=prices.pop(), updated_at=newest.isoformat(),
+                provider_market_key=min(key for updated, _, key in offers if updated == newest),
+                updated_at_scope="market")
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -368,7 +366,7 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                         or received >= timestamp(event["commence_time"])):
                     continue
                 for offer in offers:
-                    quote = extract_quote(event, offer["market"], bookmaker, received, keys, allow_book_time=batch)
+                    quote = extract_quote(event, offer["market"], bookmaker, received, keys)
                     if not quote:
                         continue
                     previous = offer.get("bookmaker_quote")

@@ -33,7 +33,8 @@ class V33Tests(TestCase):
             self.assertEqual(params["eventIds"], "1,2")
             self.assertEqual(params["markets"], "totals")
             book = dict(key="book", last_update=self.now.isoformat(),
-                        markets=[dict(key="totals", outcomes=[dict(name="Over", point=2.5, price=1.8)])])
+                        markets=[dict(key="totals", last_update=self.now.isoformat(),
+                                      outcomes=[dict(name="Over", point=2.5, price=1.8)])])
             return [dict(event, bookmakers=[book]) for event in events], (1, 499, 1)
 
         audit = {}
@@ -43,7 +44,7 @@ class V33Tests(TestCase):
         self.assertEqual(audit["credits_charged"], 1)
         self.assertEqual(audit["events_checked"], 2)
         self.assertEqual([r["bookmaker_quote"]["source_event_id"] for r in rows], ["1", "2"])
-        self.assertTrue(all(r["bookmaker_quote"]["updated_at_scope"] == "bookmaker" for r in rows))
+        self.assertTrue(all(r["bookmaker_quote"]["updated_at_scope"] == "market" for r in rows))
         self.assertIn("soccer_epl/odds/", calls)
 
     def test_forward_shows_future_qualified_quote_without_faking_settlement(self):
@@ -107,3 +108,10 @@ class V33Tests(TestCase):
         fixture["utcDate"] = (kickoff + timedelta(hours=1)).isoformat()
         settle_extra(entry, csv, set(), {"73": fixture}, settler, self.now, "fixture_not_found")
         self.assertEqual(entry["settlement_issue"], "unconfirmed_result_fixture")
+
+
+    def test_deprecated_bookmaker_timestamp_cannot_replace_market_freshness(self):
+        from bookmaker import extract_quote
+        event = {"bookmakers": [{"key": "book", "last_update": self.now.isoformat(),
+                 "markets": [{"key": "totals", "outcomes": [{"name": "Over", "point": 2.5, "price": 1.8}]}]}]}
+        self.assertIsNone(extract_quote(event, "ТБ 2.5", "book", self.now, ["totals"]))
