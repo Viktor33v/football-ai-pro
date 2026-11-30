@@ -134,7 +134,7 @@ def run():
         if not picks[i]: lines.append("Нет кандидатов")
     if unavailable_stats: lines.append("Нет достаточной статистики угловых (не активны для прогнозов): "+", ".join(unavailable_stats))
     if errors: lines.append("Недоступные лиги: "+", ".join(errors))
-    lines.append("Не независимый финальный тест. Вероятности экспериментальные; пропуски не заменяются нулями.")
+    lines.append("Финальный хронологический блок независим от выбора калибровки. Пропуски не заменяются нулями.")
     with open("corners.json","w",encoding="utf-8") as f: json.dump(dict(source=SOURCE,coverage=coverage,errors=errors,unavailable_stats=unavailable_stats,fixture_counts=fixture_counts,picks=picks,metrics=metrics,calibration_audit=audits),f,ensure_ascii=False,indent=2)
     send(os.environ["TELEGRAM_CHAT_ID"],"\n".join(lines))
 if __name__=="__main__": run()

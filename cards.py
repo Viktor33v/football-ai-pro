@@ -95,7 +95,7 @@ def run():
         if not picks[i]: lines.append("Нет кандидатов")
     if unavailable_stats: lines.append("Нет достаточной статистики ЖК (не активны для прогнозов): "+", ".join(unavailable_stats))
     if errors: lines.append("Недоступные лиги: "+", ".join(errors))
-    lines.append("Исторический последовательный тест, не независимый финальный тест. Судьи не учтены. Демо.")
+    lines.append("Финальный хронологический блок независим от выбора калибровки. Судьи не учтены. Демо.")
     with open("cards.json","w",encoding="utf-8") as f: json.dump(dict(source=SOURCE,coverage=coverage,errors=errors,unavailable_stats=unavailable_stats,fixture_counts=fixture_counts,picks=picks,metrics=metrics,calibration_audit=audits),f,ensure_ascii=False,indent=2)
     chunk=""
     for line in lines:

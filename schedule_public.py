@@ -8,7 +8,7 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 SOURCE = "SportsEvents24"
-TOURNAMENTS = {"ELC": 190200, "SA": 131682}
+TOURNAMENTS = {"ELC": 190200, "SA": 131682, "FL1": 100}
 
 
 def fetch(tournament, day, limit):
