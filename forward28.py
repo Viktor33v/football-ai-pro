@@ -117,11 +117,16 @@ def report(journal,now,version=None):
     for days in (7,30,90):
         start=now-timedelta(days=days)
         rs=[]
-        for r in journal.values():
-            try:k=datetime.fromisoformat(r["kickoff"])
-            except (KeyError,TypeError,ValueError):continue
-            if k.tzinfo and start<=k<=now:rs.append(r)
-        done=[r for r in rs if r.get("result") in (0,1)]
+        done=[]
+        for row in journal.values():
+            kickoff = timestamp(row.get("kickoff"))
+            created = timestamp(row.get("created"))
+            settled = timestamp(row.get("settled_at"))
+            if not kickoff or not start <= kickoff <= now or (created and created >= kickoff):
+                continue
+            rs.append(row)
+            if row.get("result") in (0,1) and (settled is None or settled <= now):
+                done.append(row)
         lines.append(f"\nЗа {days} дней: завершено {len(done)}, ожидают {len(rs)-len(done)}")
         for market in sorted({r["market"] for r in rs}):
             m=[r for r in done if r["market"]==market]

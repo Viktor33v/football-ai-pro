@@ -123,6 +123,10 @@ class V33Tests(TestCase):
         after = dict(base, created=future)
         output = report({"known":base, "unknown":after}, self.now, "V33")
         self.assertIn("Будущие прогнозы: 1. С котировками: 0, прошли фильтры: 0.", output)
+        historical = dict(base, kickoff=(self.now-timedelta(hours=1)).isoformat(),
+                          created=(self.now-timedelta(hours=2)).isoformat(), result=1,
+                          settled_at=future, p=.8)
+        self.assertIn("завершено 0, ожидают 1", report({"past":historical}, self.now, "V33"))
 
     def test_extra_csv_score_must_match_primary_result_before_settlement(self):
         kickoff = self.now - timedelta(days=1)
