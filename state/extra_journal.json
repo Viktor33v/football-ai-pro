@@ -3925,9 +3925,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-20T07:08:27.224101+00:00",
-    "result": null,
-    "settlement_issue": "missing_card_stats",
-    "model_version": "legacy"
+    "result": 1,
+    "model_version": "legacy",
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-11-27\", \"Levante UD\", \"R. Racing Club\", 0]": {
     "league": "ESP_1_la-liga",
@@ -4123,9 +4123,9 @@
     "selected": true,
     "index": 4,
     "created": "2026-11-20T07:08:27.224101+00:00",
-    "result": null,
-    "settlement_issue": "missing_card_stats",
-    "model_version": "legacy"
+    "result": 1,
+    "model_version": "legacy",
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-11-27\", \"Levante UD\", \"R. Racing Club\", 4]": {
     "league": "ESP_1_la-liga",
@@ -4800,9 +4800,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-21T07:03:24.602690+00:00",
-    "result": null,
-    "settlement_issue": "missing_card_stats",
-    "model_version": "legacy"
+    "result": 0,
+    "model_version": "legacy",
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-28\", \"Man Utd\", \"Brentford\", 0]": {
     "league": "ENG_1_premier-league",
@@ -4822,9 +4822,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-21T07:03:24.602690+00:00",
-    "result": null,
-    "settlement_issue": "missing_card_stats",
-    "model_version": "legacy"
+    "result": 1,
+    "model_version": "legacy",
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-28\", \"Ipswich\", \"Aston Villa\", 0]": {
     "league": "ENG_1_premier-league",
@@ -4844,9 +4844,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-21T07:03:24.602690+00:00",
-    "result": null,
-    "settlement_issue": "missing_card_stats",
-    "model_version": "legacy"
+    "result": 1,
+    "model_version": "legacy",
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-11-28\", \"Real Betis\", \"Rayo Vallecano\", 0]": {
     "league": "ESP_1_la-liga",
@@ -5680,9 +5680,9 @@
     "selected": true,
     "index": 4,
     "created": "2026-11-21T07:03:24.602690+00:00",
-    "result": null,
-    "settlement_issue": "missing_card_stats",
-    "model_version": "legacy"
+    "result": 0,
+    "model_version": "legacy",
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-11-28\", \"Real Betis\", \"Rayo Vallecano\", 4]": {
     "league": "ESP_1_la-liga",
@@ -6551,9 +6551,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-29\", \"Brighton\", \"Newcastle\", 0]": {
     "league": "ENG_1_premier-league",
@@ -6573,9 +6573,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-29\", \"Crystal Palace\", \"Hull\", 0]": {
     "league": "ENG_1_premier-league",
@@ -6595,9 +6595,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-29\", \"Fulham\", \"Bournemouth\", 0]": {
     "league": "ENG_1_premier-league",
@@ -6617,9 +6617,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-29\", \"Sunderland\", \"Spurs\", 0]": {
     "league": "ENG_1_premier-league",
@@ -6639,9 +6639,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-29\", \"Arsenal\", \"Man City\", 0]": {
     "league": "ENG_1_premier-league",
@@ -6661,9 +6661,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-11-29\", \"Valencia CF\", \"CA Osasuna\", 0]": {
     "league": "ESP_1_la-liga",
@@ -7145,9 +7145,9 @@
     "selected": true,
     "index": 1,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-11-29\", \"Valencia CF\", \"CA Osasuna\", 1]": {
     "league": "ESP_1_la-liga",
@@ -7365,9 +7365,9 @@
     "selected": true,
     "index": 4,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 0,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-29\", \"Brighton\", \"Newcastle\", 4]": {
     "league": "ENG_1_premier-league",
@@ -7387,9 +7387,9 @@
     "selected": true,
     "index": 4,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-29\", \"Crystal Palace\", \"Hull\", 4]": {
     "league": "ENG_1_premier-league",
@@ -7409,9 +7409,9 @@
     "selected": true,
     "index": 4,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-29\", \"Fulham\", \"Bournemouth\", 4]": {
     "league": "ENG_1_premier-league",
@@ -7431,9 +7431,9 @@
     "selected": true,
     "index": 4,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-29\", \"Sunderland\", \"Spurs\", 4]": {
     "league": "ENG_1_premier-league",
@@ -7453,9 +7453,9 @@
     "selected": true,
     "index": 4,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ENG_1_premier-league\", \"2026-11-29\", \"Arsenal\", \"Man City\", 4]": {
     "league": "ENG_1_premier-league",
@@ -7475,9 +7475,9 @@
     "selected": true,
     "index": 4,
     "created": "2026-11-22T07:03:38.052052+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "missing_card_stats"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-11-29\", \"Valencia CF\", \"CA Osasuna\", 4]": {
     "league": "ESP_1_la-liga",
@@ -7844,7 +7844,7 @@
     "created": "2026-11-23T07:27:24.728193+00:00",
     "result": null,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settlement_issue": "missing_first_half_corners"
   },
   "[\"corners\", \"BEL_1_pro-league\", \"2026-11-29\", \"Union St.-Gilloise\", \"KAA Gent\", 2]": {
     "league": "BEL_1_pro-league",
@@ -7886,7 +7886,7 @@
     "created": "2026-11-23T07:27:24.728193+00:00",
     "result": null,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settlement_issue": "missing_first_half_corners"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-11-30\", \"RCD Espanyol de Barcelona\", \"Getafe CF\", 0]": {
     "league": "ESP_1_la-liga",
@@ -7906,9 +7906,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-23T07:27:24.728193+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ITA_1_serie-a\", \"2026-11-30\", \"Cagliari\", \"Milan\", 0]": {
     "league": "ITA_1_serie-a",
@@ -7928,9 +7928,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-23T07:27:24.728193+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"POR_1_primeira-liga\", \"2026-11-30\", \"Casa Pia AC\", \"SC Braga\", 0]": {
     "league": "POR_1_primeira-liga",
@@ -7950,9 +7950,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-23T07:27:24.728193+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"POR_1_primeira-liga\", \"2026-11-30\", \"SL Benfica\", \"FC Famalicão\", 0]": {
     "league": "POR_1_primeira-liga",
@@ -7972,9 +7972,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-23T07:27:24.728193+00:00",
-    "result": null,
+    "result": 0,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"TUR_1_super-lig\", \"2026-11-30\", \"Göztepe\", \"Trabzonspor\", 0]": {
     "league": "TUR_1_super-lig",
@@ -7994,9 +7994,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-23T07:27:24.728193+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"TUR_1_super-lig\", \"2026-11-30\", \"Besiktas\", \"Galatasaray\", 0]": {
     "league": "TUR_1_super-lig",
@@ -8016,9 +8016,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-23T07:27:24.728193+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-11-30\", \"RCD Espanyol de Barcelona\", \"Getafe CF\", 1]": {
     "league": "ESP_1_la-liga",
@@ -8038,9 +8038,9 @@
     "selected": true,
     "index": 1,
     "created": "2026-11-23T07:27:24.728193+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-11-30\", \"RCD Espanyol de Barcelona\", \"Getafe CF\", 3]": {
     "league": "ESP_1_la-liga",
@@ -8060,9 +8060,9 @@
     "selected": true,
     "index": 3,
     "created": "2026-11-23T07:27:24.728193+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-11-30\", \"RCD Espanyol de Barcelona\", \"Getafe CF\", 4]": {
     "league": "ESP_1_la-liga",
@@ -8082,9 +8082,9 @@
     "selected": true,
     "index": 4,
     "created": "2026-11-23T07:27:24.728193+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"POR_1_primeira-liga\", \"2026-11-30\", \"Casa Pia AC\", \"SC Braga\", 4]": {
     "league": "POR_1_primeira-liga",
@@ -8104,9 +8104,9 @@
     "selected": true,
     "index": 4,
     "created": "2026-11-23T07:27:24.728193+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"cards\", \"POR_1_primeira-liga\", \"2026-11-30\", \"SL Benfica\", \"FC Famalicão\", 4]": {
     "league": "POR_1_primeira-liga",
@@ -8126,9 +8126,9 @@
     "selected": true,
     "index": 4,
     "created": "2026-11-23T07:27:24.728193+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "legacy",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-11-25\", \"Bolton Wanderers\", \"West Bromwich Albion\", 0]": {
     "league": "ENG_2_championship",
@@ -14305,9 +14305,9 @@
     "selected": true,
     "index": 0,
     "created": "2026-11-29T07:04:26.020582+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V30",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-01T19:58:24.135366+00:00"
   },
   "[\"corners\", \"NED_1_eredivisie\", \"2026-12-06\", \"Go Ahead Eagles\", \"FC Twente\", 0]": {
     "league": "NED_1_eredivisie",
@@ -16867,6 +16867,47 @@
     "selected": true,
     "index": 2,
     "created": "2026-12-01T01:31:38.721700+00:00",
+    "result": null,
+    "model_version": "V32"
+  },
+  "[\"corners\", \"TUR_1_super-lig\", \"2026-12-06\", \"Besiktas\", \"Samsunspor\", 0, \"V32\"]": {
+    "league": "TUR_1_super-lig",
+    "date": "2026-12-06",
+    "home": "Besiktas",
+    "away": "Samsunspor",
+    "p": 0.6570702058544858,
+    "baseline": 0.5798319327731093,
+    "expected": 9.684149184149184,
+    "sample": [
+      13,
+      13
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-01T19:58:24.135366+00:00",
+    "result": null,
+    "model_version": "V32"
+  },
+  "[\"cards\", \"ENG_1_premier-league\", \"2026-12-02\", \"Bournemouth\", \"Brighton\", 1, \"V32\"]": {
+    "league": "ENG_1_premier-league",
+    "date": "2026-12-02",
+    "home": "Bournemouth",
+    "away": "Brighton",
+    "p": 0.662676267022723,
+    "baseline": 0.6065573770491803,
+    "expected": 4.64380582980724,
+    "sample": [
+      12,
+      12
+    ],
+    "fouls": 26.833333333333336,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-01T19:58:24.135366+00:00",
     "result": null,
     "model_version": "V32"
   }
