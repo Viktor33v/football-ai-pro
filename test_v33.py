@@ -165,3 +165,42 @@ class V33Tests(TestCase):
         self.assertEqual((jobs[0][0], jobs[0][2], jobs[0][3]),
                          ("soccer_italy_serie_a", ["alternate_spreads"], False))
         self.assertTrue(any(job[3] for job in jobs[1:]))
+
+    def test_discovery_preserves_order_unique_identity_and_utc_minute(self):
+        from bookmaker import discover_event
+        fixture = dict(competition="PL", home="Arsenal FC", away="Chelsea FC",
+                       kickoff="2026-12-02T01:00:00+00:00")
+        event = dict(id="event", home_team="Arsenal", away_team="Chelsea",
+                     commence_time="2026-12-02T07:00:42+06:00")
+        self.assertEqual(discover_event(fixture, [event]), (event, None))
+        self.assertEqual(discover_event(fixture, [event, dict(event, id="other")]),
+                         (None, "discovery_ambiguous_event"))
+        self.assertEqual(discover_event(fixture, [dict(event, commence_time="2026-12-02T07:01:00+06:00")]),
+                         (None, "discovery_kickoff_mismatch"))
+        self.assertEqual(discover_event(fixture, [dict(event, home_team="Chelsea", away_team="Arsenal")]),
+                         (None, "discovery_teams_not_found"))
+
+    def test_priority_budget_explores_both_alternate_line_families(self):
+        from bookmaker import request_jobs
+        fixtures = [(dict(competition="SA", fixture_id=123), [{"market": "Ф1 +1.5"}]),
+                    (dict(competition="PL", fixture_id=124), [{"market": "ТБ 0.5 1Т"}]),
+                    (dict(competition="PD", fixture_id=125), [{"market": "ТБ 2.5"}])]
+        jobs = list(request_jobs(fixtures, self.now, True, None))
+        self.assertEqual({job[2][0] for job in jobs[:3]},
+                         {"alternate_spreads", "alternate_totals_h1", "spreads"})
+        self.assertTrue(jobs[0][3])
+
+    def test_alternate_first_half_requires_exact_period_side_and_line(self):
+        from bookmaker import extract_quote
+        market = dict(key="alternate_totals_h1", last_update=self.now.isoformat(),
+                      outcomes=[{"name": "Over", "point": .5, "price": 1.9}])
+        event = {"bookmakers": [{"key": "pinnacle", "markets": [market]}]}
+        quote = extract_quote(event, "ТБ 0.5 1Т", "pinnacle", self.now,
+                              requested=["alternate_totals_h1"])
+        self.assertEqual(quote["price"], 1.9)
+        for changes in (dict(key="alternate_totals"),
+                        dict(outcomes=[{"name": "Under", "point": .5, "price": 1.9}]),
+                        dict(outcomes=[{"name": "Over", "point": 1.5, "price": 1.9}])):
+            event["bookmakers"][0]["markets"] = [dict(market, **changes)]
+            self.assertIsNone(extract_quote(event, "ТБ 0.5 1Т", "pinnacle", self.now,
+                                            requested=["alternate_totals_h1"]))

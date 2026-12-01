@@ -77,22 +77,34 @@ def current_quote(row, now, market=None):
     return None
 
 
-def match_event(fixture, events):
+def discover_event(fixture, events):
     kickoff = timestamp(fixture.get("kickoff"))
     if not kickoff:
-        return None
+        return None, "discovery_invalid_kickoff"
 
     def names(name):
-        return {league_team_key(fixture.get("competition"), name, translate) for translate in (True, False)} - {""}
+        return {league_team_key(fixture.get("competition"), name, translate)
+                for translate in (True, False)} - {""}
 
+    home = names(fixture.get("home"))
+    away = names(fixture.get("away"))
     matches = []
+    teams_found = False
     for event in events:
-        time = timestamp(event.get("commence_time"))
-        if (same_kickoff_minute(kickoff, time)
-                and all(names(fixture[side]) & names(event.get(side + "_team"))
-                        for side in ("home", "away"))):
+        if not (home & names(event.get("home_team")) and away & names(event.get("away_team"))):
+            continue
+        teams_found = True
+        if same_kickoff_minute(kickoff, timestamp(event.get("commence_time"))):
             matches.append(event)
-    return matches[0] if len(matches) == 1 else None
+    if len(matches) == 1:
+        return matches[0], None
+    if matches:
+        return None, "discovery_ambiguous_event"
+    return None, "discovery_kickoff_mismatch" if teams_found else "discovery_teams_not_found"
+
+
+def match_event(fixture, events):
+    return discover_event(fixture, events)[0]
 
 
 def extract_quote(event, market, bookmaker, now, requested=None, rejected=None):
@@ -228,11 +240,24 @@ def request_jobs(candidates, now, optimize, quality, market_history=()):
         ranked = sorted(special[sport, key], key=lambda item: -item[2])
         for fixture, offers, _ in ranked:
             event_jobs.append((sport, [(fixture, offers)], [key], False))
-    head = int(cycle % 2 == 0 and not (special_order and special_order[0] in history))
-    yield from batch_jobs[:head]
-    yield from event_jobs[:1]
-    yield from batch_jobs[head:]
-    yield from event_jobs[1:]
+    # Use at most one priority request per exact-line family before the remaining batches.
+    # A regular market can omit the required line even when the event is covered.
+    priority = []
+    for key in rotate(["alternate_spreads", "alternate_totals_h1"]):
+        job = next((job for job in event_jobs if job[2] == [key]), None)
+        if job:
+            priority.append(job)
+    priority.sort(key=lambda job: (job[0], job[2][0]) not in history)
+    if not priority:
+        priority = event_jobs[:1]
+
+    first = int(bool(priority and (priority[0][0], priority[0][2][0]) in history))
+    yield from priority[:first]
+    yield from batch_jobs[:1]
+    yield from priority[first:]
+    yield from batch_jobs[1:]
+    yield from (job for job in event_jobs if job not in priority)
+
 
 
 def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=None,
@@ -359,11 +384,11 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
             matches = {}
             ambiguous_ids = set()
             for row, offers in fixtures:
-                event = match_event(row, events_by_sport[sport])
+                event, reason = discover_event(row, events_by_sport[sport])
                 event_id = event.get("id") if event else None
                 if (not isinstance(event_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", event_id)
                         or (ledger and event.get("sport_key") != sport)):
-                    reject(row, offers, keys, endpoint, ["discovery_no_unique_match"])
+                    reject(row, offers, keys, endpoint, [reason or "discovery_invalid_event_identity"])
                     continue
                 kickoff = min(timestamp(row["kickoff"]), timestamp(event["commence_time"]))
                 if before >= kickoff:
@@ -371,9 +396,12 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                     continue
                 if event_id in matches:
                     ambiguous_ids.add(event_id)
+                    reject(row, offers, keys, endpoint, ["discovery_duplicate_event_id"])
+                    continue
                 matches[event_id] = (row, offers, kickoff)
             for event_id in ambiguous_ids:
-                matches.pop(event_id)
+                row, offers, _ = matches.pop(event_id)
+                reject(row, offers, keys, endpoint, ["discovery_duplicate_event_id"])
             if not matches:
                 continue
             if ledger:
