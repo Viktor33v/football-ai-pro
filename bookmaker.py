@@ -95,31 +95,62 @@ def match_event(fixture, events):
     return matches[0] if len(matches) == 1 else None
 
 
-def extract_quote(event, market, bookmaker, now, requested=None):
+def extract_quote(event, market, bookmaker, now, requested=None, rejected=None):
+    def reject(reason):
+        if rejected is not None:
+            rejected.append(reason)
+
     specification = MARKETS.get(market)
     if not specification:
+        reject("unsupported_market")
         return None
     keys, side, line = specification
     name = event.get(side) if side in {"home_team", "away_team"} else side
     books = [entry for entry in event.get("bookmakers", []) if entry.get("key") == bookmaker]
-    if len(books) != 1 or not name:
+    if not name:
+        reject("missing_team")
+        return None
+    if len(books) != 1:
+        reject("bookmaker_missing" if not books else "bookmaker_ambiguous")
         return None
     book = books[0]
     offers = []
+    market_found = False
     for offer in book.get("markets", []):
-        updated = offer.get("last_update")
         market_key = offer.get("key")
-        if market_key not in keys or (requested is not None and market_key not in requested) or not recent(updated, now):
+        if market_key not in keys or (requested is not None and market_key not in requested):
             continue
-        for outcome in offer.get("outcomes", []):
-            if (outcome.get("name") == name and outcome.get("point") == line
-                    and decimal_price(outcome.get("price"))):
-                offers.append((timestamp(updated), outcome["price"], market_key))
+        market_found = True
+        updated = timestamp(offer.get("last_update"))
+        if updated is None:
+            reject("missing_market_timestamp")
+            continue
+        if updated > now:
+            reject("market_timestamp_in_future")
+            continue
+        if now - updated > FRESHNESS:
+            reject("stale_market_timestamp")
+            continue
+        outcomes = offer.get("outcomes") or []
+        if not outcomes:
+            reject("outcomes_missing")
+        for outcome in outcomes:
+            if outcome.get("name") != name:
+                reject("wrong_side")
+            elif outcome.get("point") != line:
+                reject("wrong_line")
+            elif not decimal_price(outcome.get("price")):
+                reject("invalid_price")
+            else:
+                offers.append((updated, outcome["price"], market_key))
+    if not market_found:
+        reject("market_missing")
     if not offers:
         return None
     newest = max(updated for updated, _, _ in offers)
     prices = {price for updated, price, _ in offers if updated == newest}
     if len(prices) != 1:
+        reject("conflicting_prices")
         return None
     return dict(source=SOURCE, bookmaker=book.get("title") or bookmaker, market=market,
                 price=prices.pop(), updated_at=newest.isoformat(),
@@ -143,7 +174,7 @@ def fetch(path, token, **params):
 FEATURED = {"totals", "spreads"}
 
 
-def request_jobs(candidates, now, optimize, quality):
+def request_jobs(candidates, now, optimize, quality, market_history=()):
     """Rank batch coverage and rotate the priority window for long-tail markets."""
     cycle = int(now.timestamp()) // 21600
     if not optimize:
@@ -175,18 +206,29 @@ def request_jobs(candidates, now, optimize, quality):
         return values[cycle % len(values):] + values[:cycle % len(values)] if values else []
 
     batch_order = sorted(rotate(sorted(batches)), key=lambda pair: -sum(t[2] for t in batches[pair]))
-    special_order = rotate(sorted(special))
+    history = set(market_history)
+    special_order = sorted(rotate(sorted(special)), key=lambda pair: pair not in history)
     if cycle % 2:
         # Reserve a turn for lower-coverage leagues as well as the highest-yield ones.
         batch_order = list(dict.fromkeys(rotate(sorted(batches))[:1] + batch_order))
-    batch_jobs = [(sport, [(r, offers) for r, offers, _ in batches[sport, key]], [key], True)
-                  for sport, key in batch_order]
+    batch_jobs = []
+    covered = set()
+    while batch_order:
+        def marginal(pair):
+            return sum(weight for fixture, _, weight in batches[pair]
+                       if fixture.get("fixture_id") not in covered)
+        pair = batch_order.pop(0) if not batch_jobs else max(batch_order, key=marginal)
+        if pair in batch_order:
+            batch_order.remove(pair)
+        sport, key = pair
+        batch_jobs.append((sport, [(r, offers) for r, offers, _ in batches[pair]], [key], True))
+        covered.update(r.get("fixture_id") for r, _, _ in batches[pair])
     event_jobs = []
     for sport, key in special_order:
         ranked = sorted(special[sport, key], key=lambda item: -item[2])
         for fixture, offers, _ in ranked:
             event_jobs.append((sport, [(fixture, offers)], [key], False))
-    head = 1 if cycle % 2 == 0 else 0
+    head = int(cycle % 2 == 0 and not (special_order and special_order[0] in history))
     yield from batch_jobs[:head]
     yield from event_jobs[:1]
     yield from batch_jobs[head:]
@@ -194,7 +236,7 @@ def request_jobs(candidates, now, optimize, quality):
 
 
 def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=None,
-                  *, optimize=None, quality=None):
+                  *, optimize=None, quality=None, historical_rows=(), details=None):
     production = reader is fetch
     optimize = production if optimize is None else optimize
     clock = clock or ((lambda: datetime.now(timezone.utc)) if production else lambda: now)
@@ -247,7 +289,27 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
     audit["eligible_fixtures"] = len(candidates)
     if not limit:
         return 0
-    jobs = request_jobs(candidates, now, optimize, quality)
+    market_history = set()
+    for row in historical_rows:
+        quote = row.get("priced_forecast") or row.get("bookmaker_quote") or {}
+        received = timestamp(quote.get("received_at"))
+        if received and timedelta(0) <= now - received <= timedelta(days=14) and quote.get("bookmaker_key") == bookmaker:
+            sport = SPORTS.get(row.get("competition"))
+            if sport:
+                market_history.add((sport, quote.get("provider_market_key")))
+    jobs = request_jobs(candidates, now, optimize, quality, market_history)
+    audit["rejections"] = {}
+
+    def reject(fixture, offers, keys, endpoint, reasons):
+        for offer in offers:
+            codes = sorted(set(reasons))
+            for reason in codes:
+                counts = audit["rejections"]
+                counts[reason] = counts.get(reason, 0) + 1
+            if details is not None:
+                details.append(dict(fixture_id=fixture.get("fixture_id"), market=offer["market"],
+                                    endpoint=endpoint, keys=keys, reasons=codes))
+
     events_by_sport = {}
     checked = attached = account_used = charged = 0
     examined = set()
@@ -266,6 +328,7 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                 continue
         keys = keys[:budget]
         fixture = fixtures[0][0]
+        endpoint = "league" if batch else "event"
         identity = (sport, "league" if batch else fixture.get("fixture_id"), bookmaker)
         try:
             if ledger:
@@ -300,9 +363,11 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                 event_id = event.get("id") if event else None
                 if (not isinstance(event_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", event_id)
                         or (ledger and event.get("sport_key") != sport)):
+                    reject(row, offers, keys, endpoint, ["discovery_no_unique_match"])
                     continue
                 kickoff = min(timestamp(row["kickoff"]), timestamp(event["commence_time"]))
                 if before >= kickoff:
+                    reject(row, offers, keys, endpoint, ["kickoff_started"])
                     continue
                 if event_id in matches:
                     ambiguous_ids.add(event_id)
@@ -366,15 +431,21 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
             for eid, (row, offers, kickoff) in matches.items():
                 events = returned[eid]
                 if len(events) != 1:
+                    reject(row, offers, keys, endpoint,
+                           ["event_missing" if not events else "event_ambiguous"])
                     continue
                 event = events[0]
-                if (event.get("sport_key", None if ledger else sport) != sport
-                        or not match_event(row, [event]) or received >= kickoff
-                        or received >= timestamp(event["commence_time"])):
+                if event.get("sport_key", None if ledger else sport) != sport or not match_event(row, [event]):
+                    reject(row, offers, keys, endpoint, ["event_identity_mismatch"])
+                    continue
+                if received >= kickoff or received >= timestamp(event["commence_time"]):
+                    reject(row, offers, keys, endpoint, ["received_after_kickoff"])
                     continue
                 for offer in offers:
-                    quote = extract_quote(event, offer["market"], bookmaker, received, keys)
+                    rejected = []
+                    quote = extract_quote(event, offer["market"], bookmaker, received, keys, rejected)
                     if not quote:
+                        reject(row, [offer], keys, endpoint, rejected)
                         continue
                     previous = offer.get("bookmaker_quote")
                     if previous and timestamp(previous["updated_at"]) >= timestamp(quote["updated_at"]):

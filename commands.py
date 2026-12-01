@@ -375,6 +375,23 @@ def status_report():
             if "provider_remaining" in audit:
                 lines.append(f"Остаток по данным поставщика: {audit['provider_remaining']} из 500.")
 
+        rejection_counts = audit.get("rejections") or {}
+        labels = {"bookmaker_missing": "нет выбранного букмекера", "market_missing": "нет рынка",
+                  "wrong_side": "другая сторона", "wrong_line": "другая линия",
+                  "invalid_price": "некорректный коэффициент", "conflicting_prices": "расхождение цен",
+                  "missing_market_timestamp": "нет времени обновления рынка",
+                  "market_timestamp_in_future": "время обновления из будущего",
+                  "stale_market_timestamp": "котировка устарела", "outcomes_missing": "нет исходов",
+                  "missing_team": "нет команды", "unsupported_market": "рынок не поддерживается",
+                  "discovery_no_unique_match": "нет однозначного матча в API",
+                  "event_missing": "матч отсутствует в ответе", "event_ambiguous": "дубликат матча",
+                  "event_identity_mismatch": "матч не совпал", "kickoff_started": "матч уже начался",
+                  "received_after_kickoff": "ответ пришёл после начала"}
+        if rejection_counts:
+            top = sorted(rejection_counts.items(), key=lambda item: (-item[1], item[0]))[:4]
+            lines.append("Причины отклонения котировок: " + ", ".join(
+                f"{labels[key]} — {count}" for key, count in top if key in labels
+            ) + ".")
     if s.get("handicap_settlement"):
         labels = {"upcoming":"будущие", "fixture_absent":"нет матча в архиве", "result_not_final":"матч не завершён",
                   "kickoff_conflict":"расхождение времени", "missing_regular_score":"нет счёта основного времени",

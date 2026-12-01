@@ -140,3 +140,28 @@ class V33Tests(TestCase):
         settle_extra(record, csv, set(), {"73":fixture}, None, self.now, "fixture_not_found")
         self.assertEqual(record["settlement_issue"], "conflicting_regular_score")
         self.assertNotIn("result", record)
+
+    def test_diagnostics_distinguish_market_freshness_side_line_and_price(self):
+        from bookmaker import extract_quote
+        now = self.now
+        event = {"home_team":"A", "bookmakers":[{"key":"book","markets":[
+            {"key":"spreads","last_update":now.isoformat(),"outcomes":[
+                {"name":"B","point":1.5,"price":2},
+                {"name":"A","point":2.5,"price":2},
+                {"name":"A","point":1.5,"price":1},
+            ]},
+            {"key":"alternate_spreads","last_update":(now-timedelta(hours=1)).isoformat(),"outcomes":[]}
+        ]}]}
+        reasons = []
+        self.assertIsNone(extract_quote(event, "Ф1 +1.5", "book", now, rejected=reasons))
+        self.assertEqual(reasons, ["wrong_side", "wrong_line", "invalid_price", "stale_market_timestamp"])
+
+    def test_prior_observed_special_market_gets_one_attempt_before_batches(self):
+        from bookmaker import request_jobs
+        fixtures = [(dict(competition="SA", fixture_id=123), [{"market":"Ф1 +1.5"}]),
+                    (dict(competition="PL", fixture_id=124), [{"market":"ТБ 2.5"}])]
+        jobs = list(request_jobs(fixtures, self.now, True, None,
+                                 {("soccer_italy_serie_a", "alternate_spreads")}))
+        self.assertEqual((jobs[0][0], jobs[0][2], jobs[0][3]),
+                         ("soccer_italy_serie_a", ["alternate_spreads"], False))
+        self.assertTrue(any(job[3] for job in jobs[1:]))

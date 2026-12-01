@@ -150,13 +150,21 @@ def run():
                              competition=row["competition"], kickoff_verified_at=now.isoformat())
     context = {"diagnostics": diagnostics}
     odds_audit = {}
-    print(f"Confirmed bookmaker quotes: {attach_quotes(rows, now, diagnostics=odds_audit, quality=lambda row: not reasons(row, context))}")
-    print("Odds API audit:", json.dumps(odds_audit, ensure_ascii=False, sort_keys=True))
-    checked_at = datetime.now(timezone.utc)
+    quote_rejections = []
+    results = load("state/v28_results.json", {})
     goal_audit = load("state/forward28.json", {})
+    history = [
+        dict(row, competition=(results.get(str(row.get("fixture_id")), {}).get("competition") or {}).get("code"))
+        for row in goal_audit.values() if row.get("priced_forecast")
+    ]
+    captured = attach_quotes(rows, now, diagnostics=odds_audit, quality=lambda row: not reasons(row, context),
+                             historical_rows=[*history, *previous.get("rows", [])], details=quote_rejections)
+    print(f"Confirmed bookmaker quotes: {captured}")
+    print("Odds API audit:", json.dumps(odds_audit, ensure_ascii=False, sort_keys=True))
+    save("odds_diagnostics.json", {"summary": odds_audit, "rejected": quote_rejections})
+    checked_at = datetime.now(timezone.utc)
     tag_legacy(goal_audit)
     archive(goal_audit, rows, now)
-    results = load("state/v28_results.json", {})
     settle(goal_audit, results, checked_at)
     for row in rows:
         if not row.get("bookmaker_quote"):
