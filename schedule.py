@@ -47,7 +47,8 @@ CLUB_ALIASES = {
     },
     "DED": {"NEC": "NEC Nijmegen", "FC Twente '65": "FC Twente",
             "FC Twente Enschede": "FC Twente", "Telstar 1963": "Telstar"},
-    "PL": {"Brentford F.C.": "Brentford", "Brighton and Hove Albion": "Brighton & Hove Albion"},
+    "PL": {"Wolverhampton": "Wolverhampton Wanderers", "Wolves": "Wolverhampton Wanderers",
+           "Brighton and Hove Albion": "Brighton & Hove Albion"},
     "FL1": {"Olympique Lyonnais": "Lyon"},
     "PD": {
         "Real Sociedad de Fútbol": "Real Sociedad", "RCD Espanyol de Barcelona": "Espanyol",
@@ -55,13 +56,13 @@ CLUB_ALIASES = {
         "CA Osasuna": "Osasuna", "RC Celta de Vigo": "Celta Vigo",
     },
     "PPL": {
-        "Sporting Clube de Portugal": "Sporting CP", "Sport Lisboa e Benfica": "Benfica",
+        "Sporting Clube de Portugal": "Sporting CP", "Sporting Lisbon": "Sporting CP", "Sport Lisboa e Benfica": "Benfica",
         "Casa Pia AC": "Casa Pia", "Sporting Clube de Braga": "Braga",
     },
     "SA": {
         "Como 1907": "Como", "US Lecce": "Lecce", "Cagliari Calcio": "Cagliari",
         "Bologna FC 1909": "Bologna", "ACF Fiorentina": "Fiorentina",
-        "FC Internazionale Milano": "Inter Milan", "Genoa CFC": "Genoa", "Hellas Verona FC": "Hellas Verona", "US Sassuolo Calcio": "Sassuolo",
+        "FC Internazionale Milano": "Inter Milan", "Internazionale": "Inter Milan", "Genoa CFC": "Genoa", "Hellas Verona FC": "Hellas Verona", "US Sassuolo Calcio": "Sassuolo",
     },
 }
 
@@ -81,6 +82,9 @@ def team_key(name, translate=True):
     name = display(name) if translate else name
     name = unicodedata.normalize("NFKD", name.casefold())
     name = "".join(char for char in name if not unicodedata.combining(char))
+    # Collapse dotted forms of the same known club designators before tokenization.
+    name = re.sub(r"(?<!\w)(?:a\.f\.c|f\.c|c\.f|s\.c|s\.v|b\.c)\.?(?!\w)",
+                  lambda match: match[0].replace(".", ""), name)
     words = re.findall(r"[^\W_]+", name)
     return " ".join(word for word in words if word not in {"fc", "cf", "sc", "afc", "sv", "bc"})
 

@@ -67,15 +67,19 @@ class BttsV31Tests(unittest.TestCase):
             signal = i % 2
             rates = {key: (3., 3.) if signal else (.3, .3)
                      for key in (5, 10, 20, "ensemble")}
-            rates["inputs"] = [signal, .5]
+            rates["inputs"] = [.5, signal]
+            for family in ("team_scoring", "team_btts_frequency"):
+                for window in (5, 10, 20):
+                    rates[family, window] = .8 if signal else .2
             records.append((str(start + timedelta(days=i)), rates, .5, signal, signal, rates, .5))
-        model, report = assess(records)
+        model, report = assess(records, team_challengers=True)
         flipped = [(day, rates, base, 1-h, 1-a, old, old_base)
                    if day >= report["cutoff"] else row
                    for row in records for day, rates, base, h, a, old, old_base in (row,)]
-        rejected, other = assess(flipped)
+        rejected, other = assess(flipped, team_challengers=True)
         self.assertEqual((report["train_n"], report["tune_n"], report["n"], report["embargo_n"]),
                          (109, 109, 110, 2))
+        self.assertIn("team_ridge", report["models"])
         self.assertEqual(report["selected"], other["selected"])
         self.assertEqual(report["selection_brier"], other["selection_brier"])
         self.assertEqual(report["min_gain"], .002)

@@ -204,3 +204,13 @@ class V33Tests(TestCase):
             event["bookmakers"][0]["markets"] = [dict(market, **changes)]
             self.assertIsNone(extract_quote(event, "ТБ 0.5 1Т", "pinnacle", self.now,
                                             requested=["alternate_totals_h1"]))
+
+    def test_provider_team_aliases_are_league_scoped_and_keep_squad_suffix(self):
+        from bookmaker import discover_event
+        fixture = dict(competition="PL", home="Wolverhampton Wanderers FC", away="A.F.C. Bournemouth",
+                       kickoff="2026-12-02T01:00:00+00:00")
+        event = dict(id="event", home_team="Wolves", away_team="Bournemouth",
+                     commence_time=fixture["kickoff"])
+        self.assertEqual(discover_event(fixture, [event]), (event, None))
+        self.assertIsNone(discover_event(dict(fixture, competition="ELC"), [event])[0])
+        self.assertIsNone(discover_event(fixture, [dict(event, away_team="Bournemouth U21")])[0])

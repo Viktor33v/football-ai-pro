@@ -125,20 +125,21 @@ def _standardize(values, centers, scales):
             for x, center, scale in zip(values, centers, scales)]
 
 
-def _fit_logistic(inputs, actual):
+def _fit_logistic(inputs, actual, *, offsets=None, regularization=.05):
     columns = list(zip(*inputs))
     centers = [mean(column) for column in columns]
     scales = [stdev(column) or 1 for column in columns]
     normalized = [[1, *_standardize(row, centers, scales)] for row in inputs]
     coefficients = [0.] * len(normalized[0])
+    offsets = [0.] * len(actual) if offsets is None else offsets
     for _ in range(120):
         gradient = [0.] * len(coefficients)
-        for row, y in zip(normalized, actual):
-            error = _sigmoid(sum(w * x for w, x in zip(coefficients, row))) - y
+        for row, y, offset in zip(normalized, actual, offsets):
+            error = _sigmoid(offset + sum(w * x for w, x in zip(coefficients, row))) - y
             for i, x in enumerate(row):
                 gradient[i] += error * x
         for i, g in enumerate(gradient):
-            penalty = .05 * coefficients[i] if i else 0
+            penalty = regularization * coefficients[i] if i else 0
             coefficients[i] -= .12 * (g / len(inputs) + penalty)
     return dict(family="logistic_regression", centers=centers, scales=scales,
                 coefficients=coefficients)
@@ -186,11 +187,23 @@ def _fit_boosting(inputs, actual):
     return dict(family="gradient_boosting", intercept=intercept, stumps=stumps)
 
 
+def _ridge_inputs(rates):
+    # Include the existing venue, attack, defence and opponent-strength features.
+    return rates["inputs"][1:] + [rates[family, window]
+                                 for family in ("team_scoring", "team_btts_frequency")
+                                 for window in FORM_WINDOWS]
+
+
 def _raw(rates, model):
     family = model["family"]
-    if family == "logistic_regression":
-        values = [1, *_standardize(rates["inputs"], model["centers"], model["scales"])]
-        return _sigmoid(sum(w * x for w, x in zip(model["coefficients"], values)))
+    if family in {"logistic_regression", "team_ridge"}:
+        if family == "team_ridge":
+            baseline = rates["inputs"][0]
+            inputs, offset = _ridge_inputs(rates), log(baseline / (1 - baseline))
+        else:
+            inputs, offset = rates["inputs"], 0.
+        values = [1, *_standardize(inputs, model["centers"], model["scales"])]
+        return _sigmoid(offset + sum(w * x for w, x in zip(model["coefficients"], values)))
     if family == "gradient_boosting":
         values = rates["inputs"]
         return _sigmoid(model["intercept"] + sum(left if values[i] <= threshold else right
@@ -263,6 +276,11 @@ def assess(records, team_challengers=False):
         configurations.extend(dict(family=family, window=window)
                               for family in ("team_scoring", "team_btts_frequency")
                               for window in FORM_WINDOWS)
+        team_inputs = [_ridge_inputs(row[1]) for row in train]
+        offsets = [log(row[2] / (1 - row[2])) for row in train]
+        for penalty in (.1, .5, 2.):
+            model = _fit_logistic(team_inputs, train_y, offsets=offsets, regularization=penalty)
+            configurations.append(dict(model, family="team_ridge", regularization=penalty))
     winners = {}
     selection = {}
     for config in configurations:
@@ -276,13 +294,15 @@ def assess(records, team_challengers=False):
             if family not in winners or loss < winners[family][0]:
                 winners[family] = (loss, dict(config, weight=weight))
         key = f"{family}_{config['window']}" if "window" in config else family
+        if "regularization" in config:
+            key = f"{family}_{config['regularization']}"
         selection[key] = losses
     selected = min(winners, key=lambda family: winners[family][0])
     scores = {}
     for family, (loss, model) in winners.items():
         score = metrics([predict(row[1], row[2], model) for row in final], final_y)
         score.update(tune_brier=loss, weight=model["weight"])
-        score.update({key: model[key] for key in ("window", "rho") if key in model})
+        score.update({key: model[key] for key in ("window", "rho", "regularization") if key in model})
         scores[family] = score
 
     # Replay the V30 selection code on the shared date boundaries. Its
