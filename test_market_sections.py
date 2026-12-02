@@ -67,7 +67,8 @@ class MarketSectionTests(TestCase):
     def test_btts_displays_probability_source_and_keeps_baseline_out_of_strict_picks(self):
         row = next(row for row in self.snapshot["rows"] if row["market"] == "Обе забьют")
         row["btts_source"] = "league"
-        with patch.object(commands, "local_load", return_value=self.snapshot):
+        with (patch.object(commands, "local_load", return_value=self.snapshot),
+              patch.object(commands, "history_summary", return_value="История")):
             for command in ("/btts", "/all " + row["home"], "/analyze " + row["home"]):
                 self.assertIn("74.0% (средняя частота лиги)", commands.answer(command), command)
         self.assertFalse(commands.eligible(row, self.snapshot))

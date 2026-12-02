@@ -170,8 +170,9 @@ def tactic(q):
         if l in REMOVED_MARKETS: continue
         lines.append(f"{l}: {h}/{n} ({h/n:.0%})")
     return "\n".join(lines)
-def displayed_probability(row):
-    text = f"{row['p']:.1%}"
+def displayed_probability(row, probability=None):
+    value = row["p"] if probability is None else probability
+    text = f"{value:.1%}"
     if row["market"] != "Обе забьют":
         return text
     source = row.get("btts_source")
@@ -549,10 +550,10 @@ def filter_predictions(arg, days=1, compact=False):
             decision = "🔎 Кандидат для наблюдения; прибыльность не доказана"
         stamp=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
         if compact:
-            lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {displayed_probability(r)} | {decision} | {schedule_description([r])} | {line_description(r, market)}")
+            lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {displayed_probability(r, p)} | {decision} | {schedule_description([r])} | {line_description(r, market)}")
             continue
         lines.append(f"\n{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])}\n"
-                     f"{market}: {displayed_probability(r)}\n{schedule_description([r])}\n{line_description(r, market)}\nПредварительный отбор: {status}\nПричина: {why}\n"
+                     f"{market}: {displayed_probability(r, p)}\n{schedule_description([r])}\n{line_description(r, market)}\nПредварительный отбор: {status}\nПричина: {why}\n"
                      f"Индекс качества: {quality_text} | {quality['status']}\nРешение: {decision}\nОснование: {quality['reason']}\nПреимущество над базой: {evidence['status']}\nИсторических тестов: {n if market!='ТМ 2.5' and n else 'нет отдельного теста'}"
                      + (f" | Brier модель/база: {d['model']:.4f}/{d['baseline']:.4f}"
                         if market!="ТМ 2.5" and isinstance(d.get("model"),(int,float)) and isinstance(d.get("baseline"),(int,float)) else ""))
