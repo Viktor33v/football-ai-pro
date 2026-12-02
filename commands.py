@@ -170,9 +170,23 @@ def tactic(q):
         if l in REMOVED_MARKETS: continue
         lines.append(f"{l}: {h}/{n} ({h/n:.0%})")
     return "\n".join(lines)
+def displayed_probability(row):
+    text = f"{row['p']:.1%}"
+    if row["market"] != "Обе забьют":
+        return text
+    source = row.get("btts_source")
+    if source == "league":
+        return text + " (средняя частота лиги)"
+    if source == "individual":
+        return text + " (индивидуальная модель)"
+    return text + " (источник оценки не указан)"
+
+
 def reasons(r,snap):
     d=snap.get("diagnostics",{}).get(r["market"],{})
     out=[]
+    if r["market"] == "Обе забьют" and r.get("btts_source") == "league":
+        out.append("ОЗ: используется средняя частота лиги")
     if not r["selected"]: out.append("ниже порога p")
     if min(r.get("sample") or [0])<10: out.append("выборка <10 или неизвестна")
     n = d.get("n")
@@ -332,7 +346,7 @@ def analyze(arg):
         sample=r.get("sample")
         failures = rejection_reasons(r, snap, now)
         why = [REJECTION_LABELS[key] + " — " + ", ".join(details) for key, details in failures.items()]
-        lines.append(f"{m} | {r['p']:.1%} | "+("нет" if why else "да"))
+        lines.append(f"{m} | {displayed_probability(r)} | "+("нет" if why else "да"))
         if g=="goals" and m=="ТБ 2.5":
             under=1-r["p"]
             lines.append(f"ТМ 2.5 | {under:.1%} | обзор (0–2 гола) | {line_description(r, 'ТМ 2.5')}")
@@ -348,7 +362,7 @@ def analyze(arg):
     lines.append(f"Покрытие: {len(clean)}/{len(descriptions)}. Это полнота данных, не гарантия точности.")
     lines.append("\nФИЛЬТР ДЕМО: 10 матчей каждой команды, 100 тестовых, Brier лучше базы")
     for r in sorted([r for r in clean if eligible(r,snap)],key=lambda r:r["p"],reverse=True)[:3]:
-        lines.append(f"{r['market']}: {r['p']:.1%}")
+        lines.append(f"{r['market']}: {displayed_probability(r)}")
     if not any(eligible(r,snap) for r in clean): lines.append("Нет рынков, прошедших фильтр.")
     for r in clean:
         d=snap.get("diagnostics",{}).get(r["market"],{})
@@ -535,10 +549,10 @@ def filter_predictions(arg, days=1, compact=False):
             decision = "🔎 Кандидат для наблюдения; прибыльность не доказана"
         stamp=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
         if compact:
-            lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {p:.1%} | {decision} | {schedule_description([r])} | {line_description(r, market)}")
+            lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {displayed_probability(r)} | {decision} | {schedule_description([r])} | {line_description(r, market)}")
             continue
         lines.append(f"\n{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])}\n"
-                     f"{market}: {p:.1%} (модель)\n{schedule_description([r])}\n{line_description(r, market)}\nПредварительный отбор: {status}\nПричина: {why}\n"
+                     f"{market}: {displayed_probability(r)}\n{schedule_description([r])}\n{line_description(r, market)}\nПредварительный отбор: {status}\nПричина: {why}\n"
                      f"Индекс качества: {quality_text} | {quality['status']}\nРешение: {decision}\nОснование: {quality['reason']}\nПреимущество над базой: {evidence['status']}\nИсторических тестов: {n if market!='ТМ 2.5' and n else 'нет отдельного теста'}"
                      + (f" | Brier модель/база: {d['model']:.4f}/{d['baseline']:.4f}"
                         if market!="ТМ 2.5" and isinstance(d.get("model"),(int,float)) and isinstance(d.get("baseline"),(int,float)) else ""))
@@ -579,7 +593,7 @@ def all_predictions(arg):
             if r["market"] not in markets or r["p"]>markets[r["market"]]["p"]: markets[r["market"]]=r
         for r in sorted(markets.values(),key=lambda r:(("ТБ 0.5 1Т","ТБ 1.5 1Т","ТБ 2.5","Обе забьют","ТБ 0.5 2Т").index(r["market"]) if r["market"] in ("ТБ 0.5 1Т","ТБ 1.5 1Т","ТБ 2.5","Обе забьют","ТБ 0.5 2Т") else 20,r["market"])):
             status="фильтр пройден" if eligible(r,snap) else "не прошёл фильтр"
-            lines.append(f"{r['market']}: {r['p']:.1%} ({status}) | {line_description(r)}")
+            lines.append(f"{r['market']}: {displayed_probability(r)} ({status}) | {line_description(r)}")
             if r["group"]=="goals" and r["market"]=="ТБ 2.5":
                 lines.append(f"ТМ 2.5: {1-r['p']:.1%} (дополнение, не тестировалось отдельно) | {line_description(r, 'ТМ 2.5')}")
         lines.append(f"Рынков в базе: {len(markets)}/{6+len(HANDICAPS)}")
@@ -629,7 +643,7 @@ def reliable_predictions():
            "Без коэффициентов доходность неизвестна."]
     for r in sorted(strict,key=lambda x:x["p"],reverse=True)[:10]:
         k=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
-        lines.append(f"🟢 {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%} | {schedule_description([r])} | {line_description(r)}")
+        lines.append(f"🟢 {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {displayed_probability(r)} | {schedule_description([r])} | {line_description(r)}")
     if not strict: lines.append("🟢 Сейчас нет прогнозов, прошедших строгий отбор.")
     lines.append("\n🔎 Перспективные • исследовательский список, НЕ ставки:")
     used=set()
@@ -638,7 +652,7 @@ def reliable_predictions():
         if fixture in used: continue
         used.add(fixture)
         k=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
-        lines.append(f"🟡 {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%} | {schedule_description([r])} | {line_description(r)}")
+        lines.append(f"🟡 {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {displayed_probability(r)} | {schedule_description([r])} | {line_description(r)}")
         if len(used)>=5: break
     if not used: lines.append("Нет даже предварительных кандидатов с достаточной выборкой.")
     if rejected:
@@ -712,7 +726,7 @@ def today_quality():
                     continue
                 fixtures.add(key)
                 k = datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
-                lines.append(f"{mark} {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {market}: {r['p']:.1%} | {schedule_description([r])} | {line_description(r)}")
+                lines.append(f"{mark} {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {market}: {displayed_probability(r)} | {schedule_description([r])} | {line_description(r)}")
                 count += 1
                 break
             if count >= limit:
@@ -740,7 +754,7 @@ def best_today():
         if k>now and k.astimezone(local).date()==now.astimezone(local).date() and eligible(r,snap): rows.append(r)
     lines=[f"{PRODUCT} • кандидаты сегодня (Бишкек) • ДЕМО","Снимок: "+snap["created"]]
     for r in sorted(rows,key=lambda x:x["p"],reverse=True)[:10]:
-        lines.append(f"{ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%} | {schedule_description([r])} | {line_description(r)}")
+        lines.append(f"{ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {displayed_probability(r)} | {schedule_description([r])} | {line_description(r)}")
     if not rows: lines.append("Нет кандидатов с известным временем, прошедших фильтр.")
     lines.append("Ранжирование по вероятности.")
     return "\n".join(lines)
@@ -777,7 +791,7 @@ def shortlist():
             chosen.append(r)
             added += 1
             stamp = datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
-            lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {market}: {r['p']:.1%} | {schedule_description([r])} | {line_description(r)}")
+            lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {market}: {displayed_probability(r)} | {schedule_description([r])} | {line_description(r)}")
             if added >= limit:
                 break
     if not chosen: lines.append("Нет кандидатов, прошедших строгий отбор.")
@@ -860,7 +874,7 @@ def paper_commands(cmd,arg):
             rows=sorted(paper_candidates().items(),key=lambda x:x[1]["p"],reverse=True)[:15]
             lines=["Учебные кандидаты"]
             for key,r in rows:
-                lines.append(f"{key} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {r['p']:.1%} | {schedule_description([r])} | {line_description(r)}")
+                lines.append(f"{key} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {displayed_probability(r)} | {schedule_description([r])} | {line_description(r)}")
             return "\n".join(lines+["Запись: /paper_add ID коэффициент. Только виртуальные $10."])
         if cmd=="/paper_open":
             return "\n".join(["Открытые учебные записи:"]+[f"{e['id']} | {e['home']} — {e['away']} | {e['market']} | {e['odds']}" for e in bank["entries"] if e["result"] is None]) if any(e["result"] is None for e in bank["entries"]) else "Открытых записей нет."
@@ -1051,12 +1065,12 @@ def answer(msg):
                 lines.append("Нет подходящих будущих прогнозов.")
             for r in rows:
                 stamp = datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
-                lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {r['p']:.1%}")
+                lines.append(f"{stamp} | {ru_team(r['home'])} — {ru_team(r['away'])} | {displayed_probability(r)}")
                 lines.extend((schedule_description([r]), line_description(r)))
         return "\n".join(lines)
     for r in sorted(rs,key=lambda r:r["p"],reverse=True)[:(25 if cmd=="/match" else 10)]:
         stamp=datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M") if r.get("kickoff") else r["date"]+" (время неизвестно)"
-        lines.append(f'{stamp} | {ru_team(r["home"])} — {ru_team(r["away"])}\n{schedule_description([r])}\n{r["market"]}: {r["p"]:.1%} (модель)\n{line_description(r)}')
+        lines.append(f'{stamp} | {ru_team(r["home"])} — {ru_team(r["away"])}\n{schedule_description([r])}\n{r["market"]}: {displayed_probability(r)}\n{line_description(r)}')
     if not rs:
         lines.append("Нет подходящих будущих прогнозов в базе.")
         if cmd in ("/today","/tomorrow"):

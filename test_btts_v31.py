@@ -71,6 +71,8 @@ class BttsV31Tests(unittest.TestCase):
             for family in ("team_scoring", "team_btts_frequency"):
                 for window in (5, 10, 20):
                     rates[family, window] = .8 if signal else .2
+            for window in (5, 10, 20):
+                rates["venue_form", window] = (signal,) * 8
             records.append((str(start + timedelta(days=i)), rates, .5, signal, signal, rates, .5))
         model, report = assess(records, team_challengers=True)
         flipped = [(day, rates, base, 1-h, 1-a, old, old_base)

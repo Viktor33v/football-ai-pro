@@ -63,3 +63,14 @@ class MarketSectionTests(TestCase):
         self.assertIn("Home 0", output)
         self.assertLess(output.index("ЖК ТБ 3.5"), output.index("Ф1 +1.5"))
         self.assertEqual(output.count("High "), 2)
+
+    def test_btts_displays_probability_source_and_keeps_baseline_out_of_strict_picks(self):
+        row = next(row for row in self.snapshot["rows"] if row["market"] == "Обе забьют")
+        row["btts_source"] = "league"
+        with patch.object(commands, "local_load", return_value=self.snapshot):
+            for command in ("/btts", "/all " + row["home"], "/analyze " + row["home"]):
+                self.assertIn("74.0% (средняя частота лиги)", commands.answer(command), command)
+        self.assertFalse(commands.eligible(row, self.snapshot))
+        self.assertIn("индивидуальная модель", commands.displayed_probability(dict(row, btts_source="individual")))
+        row.pop("btts_source")
+        self.assertIn("источник оценки не указан", commands.displayed_probability(row))

@@ -101,7 +101,19 @@ class MatchHistory:
         def update(probability, factor):
             return probability * factor / (1 - probability + probability * factor)
 
+        home_games = [game for game in self.teams[home] if game[2] == 1][-20:]
+        away_games = [game for game in self.teams[away] if game[2] == 0][-20:]
+
+        def venue_form(games, window):
+            games = games[-window:]
+            n = len(games)
+            return (sum(gf for gf, _, _, _ in games) / (n + 6),
+                    sum(ga for _, ga, _, _ in games) / (n + 6),
+                    (sum(gf > 0 and ga > 0 for gf, ga, _, _ in games) + 6 * baseline) / (n + 6),
+                    sum(strength for _, _, _, strength in games) / (n + 6))
+
         for window in FORM_WINDOWS:
+            rates["venue_form", window] = (*venue_form(home_games, window), *venue_form(away_games, window))
             home_scores = mean((posterior(home, 1, window, home_prior, lambda gf, ga: gf > 0),
                                 posterior(away, 0, window, home_prior, lambda gf, ga: ga > 0)))
             away_scores = mean((posterior(away, 0, window, away_prior, lambda gf, ga: gf > 0),
@@ -190,7 +202,7 @@ def _fit_boosting(inputs, actual):
 def _compact_inputs(rates):
     return [value for window in FORM_WINDOWS for value in (
         *rates[window], rates["team_scoring", window] - rates["inputs"][0],
-        rates["team_btts_frequency", window] - rates["inputs"][0])]
+        rates["team_btts_frequency", window] - rates["inputs"][0], *rates["venue_form", window])]
 
 
 def _ridge_inputs(rates):

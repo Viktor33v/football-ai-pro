@@ -200,6 +200,7 @@ def goal_forecasts(history, upcoming, now, *, team_challengers=False):
     calibrated[3] = (float, [(predict(rates, base, chosen), base, int(min(h, a) > 0))
                              for _, rates, base, h, a, *_ in held_out])
     candidates=[]
+    individual_btts = []
     for m in upcoming:
         if m["status"] not in ("TIMED","SCHEDULED"): continue
         k=datetime.fromisoformat(m["utcDate"].replace("Z","+00:00"))
@@ -208,7 +209,10 @@ def goal_forecasts(history, upcoming, now, *, team_challengers=False):
         if min(len(teams[a]),len(teams[b]))<12 or len(leagues[l])<20: continue
         p,_,_=forecast(a,b,l)
         btts_rates, baseline = btts_history.features(a, b, l)
-        p[3] = predict(btts_rates, baseline, chosen if btts_history.eligible(a, b, l) else None)
+        individual = chosen if btts_history.eligible(a, b, l) else None
+        p[3] = predict(btts_rates, baseline, individual)
+        if individual is not None:
+            individual_btts.append(m["id"])
         p = {i: calibrated[i][0](value) for i, value in p.items()}
         candidates.append((m,k,p,[min(20,len(teams[a])),min(20,len(teams[b]))]))
     audit = {LABELS[i]: result[2] for i, result in scored.items()}
@@ -223,6 +227,7 @@ def goal_forecasts(history, upcoming, now, *, team_challengers=False):
             calibrated_gap=deployed["gap"], tune_n=btts["tune_n"],
             raw=deployed, model=deployed, baseline=models["league"],
         )
+    btts["individual_fixture_ids"] = individual_btts
     return candidates, {i: result[1] for i, result in calibrated.items()}, btts, audit
 
 def run():
@@ -247,6 +252,7 @@ def run():
     reconcile_pending_results(now, archive, pending)
     upcoming, verification, blocked = screen_fixtures(upcoming, now)
     candidates, goal_test, btts, audit = goal_forecasts(raw.values(), upcoming, now)
+    individual_btts = set(btts.pop("individual_fixture_ids", []))
     print("BTTS chronological holdout:", json.dumps(btts))
     coverage["btts_holdout"] = btts
     coverage["schedule_confirmation"] = dict(Counter(
@@ -269,7 +275,7 @@ def run():
     with open("history_coverage.json", "w", encoding="utf-8") as f:
         json.dump(coverage, f, ensure_ascii=False)
     with open("goals.json","w",encoding="utf-8") as f:
-        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],home_short=m["homeTeam"].get("shortName"),away_short=m["awayTeam"].get("shortName"),date=k.date().isoformat(),kickoff=k.isoformat(),p=p,sample=sample,competition=m["competition"]["code"],schedule=verification[m["id"]]) for m,k,p,sample in candidates],f,ensure_ascii=False)
+        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],home_short=m["homeTeam"].get("shortName"),away_short=m["awayTeam"].get("shortName"),date=k.date().isoformat(),kickoff=k.isoformat(),p=p,btts_source="individual" if m["id"] in individual_btts else "league",sample=sample,competition=m["competition"]["code"],schedule=verification[m["id"]]) for m,k,p,sample in candidates],f,ensure_ascii=False)
     with open("goal_calibration_audit.json", "w", encoding="utf-8") as f:
         json.dump(audit, f, ensure_ascii=False)
     with open("state/goal_calibration.json","w",encoding="utf-8") as f:
@@ -308,7 +314,8 @@ def run():
             key=str(m["id"])+":"+str(i)
             name=m["homeTeam"]["name"]+" — "+m["awayTeam"]["name"]
             local=k.astimezone(timezone(timedelta(hours=6)))
-            lines.append(f"{name} | {local:%d.%m %H:%M} | {p[i]:.1%} | 1/p: {1/p[i]:.2f}")
+            source = " (средняя частота лиги)" if i == 3 and m["id"] not in individual_btts else ""
+            lines.append(f"{name} | {local:%d.%m %H:%M} | {p[i]:.1%}{source} | 1/p: {1/p[i]:.2f}")
             journal.setdefault(key,dict(id=str(m["id"]),market=i,p=p[i],kickoff=k.isoformat(),created=now.isoformat(),result=None,model_version=VERSION))
     future=sum(r["result"] is None and datetime.fromisoformat(r["kickoff"])>now for r in journal.values())
     lines.append(f"\nЖурнал: первый прогноз на матч/рынок. Предстоящих прогнозов: {future}")
