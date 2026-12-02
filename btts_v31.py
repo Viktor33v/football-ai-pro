@@ -11,7 +11,9 @@ MIN_HOLDOUT = 100
 
 
 class MatchHistory:
-    def __init__(self):
+    def __init__(self, team_challengers=False):
+        self.team_challengers = team_challengers
+        self.scoring = defaultdict(lambda: [0, 0])
         self.teams = defaultdict(list)
         self.leagues = defaultdict(lambda: [0, 0, 0, 0])
         self.n = self.yes = 0
@@ -32,6 +34,9 @@ class MatchHistory:
             totals[1] += h
             totals[2] += a
             totals[3] += int(min(h, a) > 0)
+            if self.team_challengers:
+                self.scoring[league][0] += int(h > 0)
+                self.scoring[league][1] += int(a > 0)
             self.n += 1
             self.yes += int(min(h, a) > 0)
 
@@ -80,7 +85,34 @@ class MatchHistory:
                 inputs.extend(summarize([game for game in recent if game[2] == venue]))
         rates["ensemble"] = tuple(mean(pair[i] for pair in rates.values()) for i in (0, 1))
         rates["inputs"] = inputs
+        if self.team_challengers:
+            self._team_probabilities(rates, home, away, league, baseline, n)
         return rates, baseline
+
+    def _team_probabilities(self, rates, home, away, league, baseline, n):
+        home_prior, away_prior = [(count + 5) / (n + 8) for count in self.scoring[league]]
+
+        def posterior(team, venue, window, prior, observed):
+            games = self.teams[team][-window:]
+            weights = [2 if side == venue else 1 for _, _, side, _ in games]
+            return (12 * prior + sum(w * observed(gf, ga)
+                                     for w, (gf, ga, _, _) in zip(weights, games))) / (12 + sum(weights))
+
+        def update(probability, factor):
+            return probability * factor / (1 - probability + probability * factor)
+
+        for window in FORM_WINDOWS:
+            home_scores = mean((posterior(home, 1, window, home_prior, lambda gf, ga: gf > 0),
+                                posterior(away, 0, window, home_prior, lambda gf, ga: ga > 0)))
+            away_scores = mean((posterior(away, 0, window, away_prior, lambda gf, ga: gf > 0),
+                                posterior(home, 1, window, away_prior, lambda gf, ga: ga > 0)))
+            score_both = home_scores * away_scores
+            league_product = home_prior * away_prior
+            rates["team_scoring", window] = update(
+                baseline, score_both * (1 - league_product) / (league_product * (1 - score_both)))
+            rates["team_btts_frequency", window] = mean(
+                posterior(team, venue, window, baseline, lambda gf, ga: gf > 0 and ga > 0)
+                for team, venue in ((home, 1), (away, 0)))
 
 
 def _sigmoid(value):
@@ -163,6 +195,8 @@ def _raw(rates, model):
         values = rates["inputs"]
         return _sigmoid(model["intercept"] + sum(left if values[i] <= threshold else right
                                                 for i, threshold, left, right in model["stumps"]))
+    if family in {"team_scoring", "team_btts_frequency"}:
+        return rates[family, model["window"]]
     return btts_probability(rates[model["window"]], model["rho"])
 
 
@@ -190,7 +224,7 @@ def metrics(probabilities, actual):
                         for band in bins if band["n"]) / n, bins=bins)
 
 
-def assess(records):
+def assess(records, team_challengers=False):
     """Fit on early dates, select on middle dates, then test the locked choice.
 
     Records contain day, V31 rates, league prior, full-time goals, and the
@@ -225,6 +259,10 @@ def assess(records):
     ]
     inputs = [row[1]["inputs"] for row in train]
     configurations.extend((_fit_logistic(inputs, train_y), _fit_boosting(inputs, train_y)))
+    if team_challengers:
+        configurations.extend(dict(family=family, window=window)
+                              for family in ("team_scoring", "team_btts_frequency")
+                              for window in FORM_WINDOWS)
     winners = {}
     selection = {}
     for config in configurations:

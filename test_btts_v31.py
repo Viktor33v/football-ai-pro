@@ -37,7 +37,7 @@ class BttsV31Tests(unittest.TestCase):
 
         def records(matches):
             with patch("smart.assess", return_value=(None, {})) as assessment:
-                goal_forecasts(matches, [], now)
+                goal_forecasts(matches, [], now, team_challengers=True)
             return {row[0]: row[1:3] for row in assessment.call_args.args[0]}
 
         original = records(history)
@@ -83,6 +83,20 @@ class BttsV31Tests(unittest.TestCase):
         self.assertIsNotNone(model)
         self.assertFalse(other["enabled"])
         self.assertIsNone(rejected)
+
+    def test_team_challengers_separate_different_matches_with_same_prior(self):
+        history = MatchHistory(team_challengers=True)
+        for _ in range(20):
+            history.add_day([history.stage(1, 2, 1, 2, 2), history.stage(3, 4, 1, 0, 0)])
+        frequent, prior = history.features(1, 2, 1)
+        infrequent, same_prior = history.features(3, 4, 1)
+        self.assertEqual(prior, same_prior)
+        for family in ("team_scoring", "team_btts_frequency"):
+            for window in (5, 10, 20):
+                model = dict(family=family, window=window, weight=1)
+                self.assertGreater(predict(frequent, prior, model), prior)
+                self.assertLess(predict(infrequent, same_prior, model), same_prior)
+        self.assertEqual(predict(frequent, prior, None), predict(infrequent, same_prior, None))
 
     def test_metrics_report_sample_counts_and_calibration(self):
         report = metrics([.1, .9], [0, 1])

@@ -110,7 +110,7 @@ def save_archive(path, archive):
                 os.unlink(temporary)
 
 
-def goal_forecasts(history, upcoming, now):
+def goal_forecasts(history, upcoming, now, *, team_challengers=False):
     days=defaultdict(list)
     for m in history:
         v=completed_score(m)
@@ -151,7 +151,7 @@ def goal_forecasts(history, upcoming, now):
         return p, lg, rates
     goal_test={i: [] for i in LIMITS}
     btts_records = []
-    btts_history = MatchHistory()
+    btts_history = MatchHistory(team_challengers=team_challengers)
     delayed_results = deque()
 
     def advance_btts(day):
@@ -193,7 +193,7 @@ def goal_forecasts(history, upcoming, now):
         ]))
     advance_btts(str(now.date()))
     release_goals(str(now.date()))
-    chosen, btts = assess(btts_records)
+    chosen, btts = assess(btts_records, team_challengers=team_challengers)
     held_out = [row for row in btts_records if row[0] >= btts.get("cutoff", "9999")]
     scored = {i: validate_walk_forward(rows) for i, rows in goal_test.items() if i != 3}
     calibrated = {i: result[:2] for i, result in scored.items()}
