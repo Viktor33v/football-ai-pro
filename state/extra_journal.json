@@ -8778,7 +8778,8 @@
     "index": 2,
     "created": "2026-11-24T07:09:49.089288+00:00",
     "result": null,
-    "model_version": "legacy"
+    "model_version": "legacy",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-11-25\", \"Bolton Wanderers\", \"West Bromwich Albion\", 2]": {
     "league": "ENG_2_championship",
@@ -9030,7 +9031,8 @@
     "index": 0,
     "created": "2026-11-24T07:09:49.089288+00:00",
     "result": null,
-    "model_version": "legacy"
+    "model_version": "legacy",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"ENG_2_championship\", \"2026-11-25\", \"Bolton Wanderers\", \"West Bromwich Albion\", 0]": {
     "league": "ENG_2_championship",
@@ -9579,7 +9581,8 @@
     "index": 4,
     "created": "2026-11-24T07:09:49.089288+00:00",
     "result": null,
-    "model_version": "legacy"
+    "model_version": "legacy",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"ENG_2_championship\", \"2026-11-28\", \"Derby County\", \"Watford\", 4]": {
     "league": "ENG_2_championship",
@@ -15107,7 +15110,8 @@
     "index": 2,
     "created": "2026-11-30T01:06:03.572202+00:00",
     "result": null,
-    "model_version": "V32"
+    "model_version": "V32",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_1_premier-league\", \"2026-12-02\", \"Chelsea\", \"Crystal Palace\", 2, \"V32\"]": {
     "league": "ENG_1_premier-league",
@@ -16908,6 +16912,107 @@
     "selected": true,
     "index": 1,
     "created": "2026-12-01T19:58:24.135366+00:00",
+    "result": null,
+    "model_version": "V32"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Derby County\", \"Bristol City\", 0, \"V32\"]": {
+    "league": "ENG_2_championship",
+    "date": "2026-12-09",
+    "home": "Derby County",
+    "away": "Bristol City",
+    "p": 0.6965994044504984,
+    "baseline": 0.6743119266055045,
+    "expected": 11.192460317460316,
+    "sample": [
+      18,
+      18
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-02T01:53:21.164177+00:00",
+    "result": null,
+    "model_version": "V32"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Lincoln City\", \"Stoke City\", 0, \"V32\"]": {
+    "league": "ENG_2_championship",
+    "date": "2026-12-09",
+    "home": "Lincoln City",
+    "away": "Stoke City",
+    "p": 0.6600137642151642,
+    "baseline": 0.6743119266055045,
+    "expected": 10.198412698412698,
+    "sample": [
+      18,
+      18
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-02T01:53:21.164177+00:00",
+    "result": null,
+    "model_version": "V32"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Preston North End\", \"Portsmouth\", 0, \"V32\"]": {
+    "league": "ENG_2_championship",
+    "date": "2026-12-09",
+    "home": "Preston North End",
+    "away": "Portsmouth",
+    "p": 0.6637120736222226,
+    "baseline": 0.6743119266055045,
+    "expected": 10.293650793650793,
+    "sample": [
+      18,
+      18
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-02T01:53:21.164177+00:00",
+    "result": null,
+    "model_version": "V32"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Southampton\", \"Burnley\", 0, \"V32\"]": {
+    "league": "ENG_2_championship",
+    "date": "2026-12-09",
+    "home": "Southampton",
+    "away": "Burnley",
+    "p": 0.6575257645191352,
+    "baseline": 0.6743119266055045,
+    "expected": 10.134920634920634,
+    "sample": [
+      18,
+      18
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-02T01:53:21.164177+00:00",
+    "result": null,
+    "model_version": "V32"
+  },
+  "[\"cards\", \"ESP_1_la-liga\", \"2026-12-09\", \"Rayo Vallecano\", \"Athletic Club\", 1, \"V32\"]": {
+    "league": "ESP_1_la-liga",
+    "date": "2026-12-09",
+    "home": "Rayo Vallecano",
+    "away": "Athletic Club",
+    "p": 0.6736870234757737,
+    "baseline": 0.6879432624113475,
+    "expected": 4.567323285791863,
+    "sample": [
+      13,
+      13
+    ],
+    "fouls": 23.769230769230766,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-02T01:53:21.164177+00:00",
     "result": null,
     "model_version": "V32"
   }
