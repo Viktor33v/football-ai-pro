@@ -84,6 +84,7 @@ jobs:
           SOCCERSAPI_LEAGUES: ${{ vars.SOCCERSAPI_LEAGUES }}
           ODDS_BOOKMAKER_KEY: ${{ vars.ODDS_BOOKMAKER_KEY }}
           ODDS_FREE_TIER_CONFIRMED: ${{ vars.ODDS_FREE_TIER_CONFIRMED }}
+          ODDS_COMPARE_ALTERNATES: ${{ github.ref != 'refs/heads/main' && inputs.odds_live_audit && '1' || '0' }}
           ODDS_LEDGER_TOKEN: ${{ (github.ref == 'refs/heads/main' || inputs.odds_live_audit) && github.token || '' }}
           ODDS_MAX_EVENTS: ${{ (github.ref != 'refs/heads/main' && inputs.odds_live_audit && '2') || vars.ODDS_MAX_EVENTS || '1' }}
       - run: python form.py

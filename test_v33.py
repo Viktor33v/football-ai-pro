@@ -214,3 +214,50 @@ class V33Tests(TestCase):
         self.assertEqual(discover_event(fixture, [event]), (event, None))
         self.assertIsNone(discover_event(dict(fixture, competition="ELC"), [event])[0])
         self.assertIsNone(discover_event(fixture, [dict(event, away_team="Bournemouth U21")])[0])
+
+    def test_official_short_names_keep_ambiguity_and_time_checks(self):
+        from bookmaker import discover_event
+        fixture = dict(competition="BL1", home="Borussia Mönchengladbach", away="1. FC Köln",
+                       home_short="M'gladbach", away_short="Cologne",
+                       kickoff="2026-12-02T01:00:00+00:00")
+        event = dict(id="event", home_team="M'gladbach", away_team="Cologne",
+                     commence_time=fixture["kickoff"])
+        self.assertEqual(discover_event(fixture, [event]), (event, None))
+        self.assertEqual(discover_event(fixture, [event, dict(event, id="other")]),
+                         (None, "discovery_ambiguous_event"))
+        self.assertIsNone(discover_event(fixture, [dict(event, commence_time="2026-12-02T01:01:00Z")])[0])
+
+    def test_alternate_audit_retries_discovery_and_stays_in_one_credit_group(self):
+        kickoff = (self.now + timedelta(hours=1)).isoformat()
+        rows = [dict(fixture_id=i, home=home, away="Chelsea", competition="PL",
+                     kickoff=kickoff, date=kickoff[:10], selected=True, market="Ф1 +1.5",
+                     schedule={"status": "verified"}) for i, home in enumerate(("Absent", "Arsenal"), 1)]
+        event = dict(id="event", home_team="Arsenal", away_team="Chelsea",
+                     sport_key="soccer_epl", commence_time=kickoff)
+        calls = []
+        used = 0
+
+        def reader(path, token, **params):
+            nonlocal used
+            if not params:
+                return [event], (used, 500-used, 0)
+            calls.append(params)
+            used += 1
+            if params["markets"] == "spreads":
+                return [dict(event, bookmakers=[])], (used, 500-used, 1)
+            book = dict(key="marathonbet", markets=[
+                dict(key="alternate_spreads", last_update=self.now.isoformat(),
+                     outcomes=[dict(name="Arsenal", point=1.5, price=1.9)])])
+            return dict(event, bookmakers=[book]), (used, 500-used, 1)
+
+        details, audit = [], {}
+        with patch.dict("os.environ", ODDS_API_KEY="example", ODDS_BOOKMAKER_KEY="pinnacle",
+                        ODDS_COMPARE_ALTERNATES="1", ODDS_MAX_EVENTS="2"):
+            count = attach_quotes(rows, self.now, reader=reader, ledger=Ledger(), optimize=True,
+                                  diagnostics=audit, details=details)
+        self.assertEqual(count, 0)  # Comparison quotes do not enter the production archive.
+        self.assertEqual(used, 2)
+        self.assertLessEqual(len(calls[-1]["bookmakers"].split(",")), 10)
+        self.assertEqual([entry["bookmaker"] for entry in audit["alternate_bookmakers"] if entry["exact"]],
+                         ["marathonbet"])
+        self.assertTrue(any(r.get("provider_teams_at_kickoff") for r in details))

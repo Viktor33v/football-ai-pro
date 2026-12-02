@@ -80,6 +80,7 @@ class BttsV31Tests(unittest.TestCase):
         self.assertEqual((report["train_n"], report["tune_n"], report["n"], report["embargo_n"]),
                          (109, 109, 110, 2))
         self.assertIn("team_ridge", report["models"])
+        self.assertIn("team_compact_ridge", report["models"])
         self.assertEqual(report["selected"], other["selected"])
         self.assertEqual(report["selection_brier"], other["selection_brier"])
         self.assertEqual(report["min_gain"], .002)

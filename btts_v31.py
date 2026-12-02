@@ -187,6 +187,12 @@ def _fit_boosting(inputs, actual):
     return dict(family="gradient_boosting", intercept=intercept, stumps=stumps)
 
 
+def _compact_inputs(rates):
+    return [value for window in FORM_WINDOWS for value in (
+        *rates[window], rates["team_scoring", window] - rates["inputs"][0],
+        rates["team_btts_frequency", window] - rates["inputs"][0])]
+
+
 def _ridge_inputs(rates):
     # Include the existing venue, attack, defence and opponent-strength features.
     return rates["inputs"][1:] + [rates[family, window]
@@ -196,10 +202,11 @@ def _ridge_inputs(rates):
 
 def _raw(rates, model):
     family = model["family"]
-    if family in {"logistic_regression", "team_ridge"}:
-        if family == "team_ridge":
+    if family in {"logistic_regression", "team_ridge", "team_compact_ridge"}:
+        if family != "logistic_regression":
             baseline = rates["inputs"][0]
-            inputs, offset = _ridge_inputs(rates), log(baseline / (1 - baseline))
+            features = _ridge_inputs if family == "team_ridge" else _compact_inputs
+            inputs, offset = features(rates), log(baseline / (1 - baseline))
         else:
             inputs, offset = rates["inputs"], 0.
         values = [1, *_standardize(inputs, model["centers"], model["scales"])]
@@ -276,11 +283,13 @@ def assess(records, team_challengers=False):
         configurations.extend(dict(family=family, window=window)
                               for family in ("team_scoring", "team_btts_frequency")
                               for window in FORM_WINDOWS)
-        team_inputs = [_ridge_inputs(row[1]) for row in train]
         offsets = [log(row[2] / (1 - row[2])) for row in train]
-        for penalty in (.1, .5, 2.):
-            model = _fit_logistic(team_inputs, train_y, offsets=offsets, regularization=penalty)
-            configurations.append(dict(model, family="team_ridge", regularization=penalty))
+        families = (("team_ridge", _ridge_inputs), ("team_compact_ridge", _compact_inputs))
+        for family, features in families:
+            team_inputs = [features(row[1]) for row in train]
+            for penalty in (.1, .5, 2.):
+                model = _fit_logistic(team_inputs, train_y, offsets=offsets, regularization=penalty)
+                configurations.append(dict(model, family=family, regularization=penalty))
     winners = {}
     selection = {}
     for config in configurations:

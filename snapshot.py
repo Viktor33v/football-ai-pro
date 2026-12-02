@@ -115,7 +115,7 @@ def run():
             probabilities = r["p"]
             p = probabilities.get(str(i)) if isinstance(probabilities, dict) else probabilities[i] if i < len(probabilities) else None
             if p is None: continue
-            rows.append(dict(fixture_id=r.get("fixture_id"),home=r["home"],away=r["away"],date=r["date"],kickoff=r["kickoff"],competition=r.get("competition"),schedule=r.get("schedule"),group="goals",sample=r.get("sample"),market=LABELS[i],p=p,selected=p>=LIMITS[i]))
+            rows.append(dict(fixture_id=r.get("fixture_id"),home=r["home"],away=r["away"],home_short=r.get("home_short"),away_short=r.get("away_short"),date=r["date"],kickoff=r["kickoff"],competition=r.get("competition"),schedule=r.get("schedule"),group="goals",sample=r.get("sample"),market=LABELS[i],p=p,selected=p>=LIMITS[i]))
     for group,mod in [("corners",corners),("cards",cards)]:
         d=load(group+".json",{})
         calibration_audit.update(d.get("calibration_audit", {}))

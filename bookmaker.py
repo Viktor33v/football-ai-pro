@@ -35,6 +35,8 @@ MARKETS = {
 # Its generic cards total also does not establish yellow-only settlement.
 FRESHNESS = timedelta(minutes=30)
 SOURCE = "The Odds API"
+ALTERNATE_AUDIT_BOOKS = ("marathonbet", "onexbet", "betfair_sb_uk", "unibet_nl", "williamhill")
+AUDITED_ALTERNATES = {"alternate_spreads", "alternate_totals_h1"}
 
 
 def timestamp(value):
@@ -88,6 +90,9 @@ def discover_event(fixture, events):
 
     home = names(fixture.get("home"))
     away = names(fixture.get("away"))
+    if home and away:
+        home |= names(fixture.get("home_short"))
+        away |= names(fixture.get("away_short"))
     matches = []
     teams_found = False
     for event in events:
@@ -186,7 +191,7 @@ def fetch(path, token, **params):
 FEATURED = {"totals", "spreads"}
 
 
-def request_jobs(candidates, now, optimize, quality, market_history=()):
+def request_jobs(candidates, now, optimize, quality, market_history=(), *, audit_alternates=False):
     """Rank batch coverage and rotate the priority window for long-tail markets."""
     cycle = int(now.timestamp()) // 21600
     if not optimize:
@@ -255,8 +260,12 @@ def request_jobs(candidates, now, optimize, quality, market_history=()):
     yield from priority[:first]
     yield from batch_jobs[:1]
     yield from priority[first:]
+    remaining_events = [job for job in event_jobs if job not in priority]
+    if audit_alternates:
+        yield from (job for job in remaining_events if job[2][0] in AUDITED_ALTERNATES)
     yield from batch_jobs[1:]
-    yield from (job for job in event_jobs if job not in priority)
+    yield from (job for job in remaining_events
+                if not audit_alternates or job[2][0] not in AUDITED_ALTERNATES)
 
 
 
@@ -322,10 +331,13 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
             sport = SPORTS.get(row.get("competition"))
             if sport:
                 market_history.add((sport, quote.get("provider_market_key")))
-    jobs = request_jobs(candidates, now, optimize, quality, market_history)
+    audit_alternates = bool(ledger and os.environ.get("ODDS_COMPARE_ALTERNATES") == "1")
+    jobs = request_jobs(candidates, now, optimize, quality, market_history,
+                        audit_alternates=audit_alternates)
+    compared_markets = set()
     audit["rejections"] = {}
 
-    def reject(fixture, offers, keys, endpoint, reasons):
+    def reject(fixture, offers, keys, endpoint, reasons, **context):
         for offer in offers:
             codes = sorted(set(reasons))
             for reason in codes:
@@ -333,7 +345,7 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                 counts[reason] = counts.get(reason, 0) + 1
             if details is not None:
                 details.append(dict(fixture_id=fixture.get("fixture_id"), market=offer["market"],
-                                    endpoint=endpoint, keys=keys, reasons=codes))
+                                    endpoint=endpoint, keys=keys, reasons=codes, **context))
 
     events_by_sport = {}
     checked = attached = account_used = charged = 0
@@ -343,6 +355,9 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
         if budget <= 0 or (not optimize and checked >= limit):
             break
         if not batch and checked >= limit:
+            continue
+        comparison = audit_alternates and not batch and keys[0] in AUDITED_ALTERNATES
+        if comparison and keys[0] in compared_markets:
             continue
         if optimize:
             checked_at = clock()
@@ -388,7 +403,13 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                 event_id = event.get("id") if event else None
                 if (not isinstance(event_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", event_id)
                         or (ledger and event.get("sport_key") != sport)):
-                    reject(row, offers, keys, endpoint, [reason or "discovery_invalid_event_identity"])
+                    nearby = [(item.get("home_team"), item.get("away_team"))
+                              for item in events_by_sport[sport]
+                              if same_kickoff_minute(timestamp(row["kickoff"]),
+                                                     timestamp(item.get("commence_time")))]
+                    reject(row, offers, keys, endpoint, [reason or "discovery_invalid_event_identity"],
+                           sport=sport, kickoff=row["kickoff"], teams=[row["home"], row["away"]],
+                           provider_teams_at_kickoff=nearby[:12])
                     continue
                 kickoff = min(timestamp(row["kickoff"]), timestamp(event["commence_time"]))
                 if before >= kickoff:
@@ -434,8 +455,11 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
             endpoint = "league" if batch else "event"
             counts = audit["requests_by_endpoint"]
             counts[endpoint] = counts.get(endpoint, 0) + 1
+            books = tuple(dict.fromkeys((bookmaker, *ALTERNATE_AUDIT_BOOKS))) if comparison else (bookmaker,)
+            if comparison:
+                compared_markets.update(keys)
             pending_charge = True
-            response = reader(path, token, **params, bookmakers=bookmaker,
+            response = reader(path, token, **params, bookmakers=",".join(books),
                               markets=",".join(keys), oddsFormat="decimal")
             received = clock()
             if ledger:
@@ -472,6 +496,14 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                 for offer in offers:
                     rejected = []
                     quote = extract_quote(event, offer["market"], bookmaker, received, keys, rejected)
+                    if comparison and details is not None:
+                        comparisons = audit.setdefault("alternate_bookmakers", [])
+                        for key in books:
+                            reasons = []
+                            candidate = extract_quote(event, offer["market"], key, received, keys, reasons)
+                            comparisons.append(dict(fixture_id=row["fixture_id"], market=offer["market"],
+                                                    bookmaker=key, key=keys[0], exact=bool(candidate),
+                                                    reasons=[] if candidate else sorted(set(reasons))))
                     if not quote:
                         reject(row, [offer], keys, endpoint, rejected)
                         continue

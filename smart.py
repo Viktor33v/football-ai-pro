@@ -269,7 +269,7 @@ def run():
     with open("history_coverage.json", "w", encoding="utf-8") as f:
         json.dump(coverage, f, ensure_ascii=False)
     with open("goals.json","w",encoding="utf-8") as f:
-        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],date=k.date().isoformat(),kickoff=k.isoformat(),p=p,sample=sample,competition=m["competition"]["code"],schedule=verification[m["id"]]) for m,k,p,sample in candidates],f,ensure_ascii=False)
+        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],home_short=m["homeTeam"].get("shortName"),away_short=m["awayTeam"].get("shortName"),date=k.date().isoformat(),kickoff=k.isoformat(),p=p,sample=sample,competition=m["competition"]["code"],schedule=verification[m["id"]]) for m,k,p,sample in candidates],f,ensure_ascii=False)
     with open("goal_calibration_audit.json", "w", encoding="utf-8") as f:
         json.dump(audit, f, ensure_ascii=False)
     with open("state/goal_calibration.json","w",encoding="utf-8") as f:
