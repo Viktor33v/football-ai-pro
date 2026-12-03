@@ -84,6 +84,12 @@ class BttsV31Tests(unittest.TestCase):
         self.assertIn("team_ridge", report["models"])
         self.assertIn("team_compact_ridge", report["models"])
         self.assertIn("team_matchup_ridge", report["models"])
+        blend = report["models"]["model_blend"]["blend"]
+        self.assertEqual(sum(blend.values()), 1)
+        self.assertGreaterEqual(sum(weight > 0 for weight in blend.values()), 2)
+        self.assertEqual(blend, other["models"]["model_blend"]["blend"])
+        self.assertNotEqual(report["models"]["model_blend"]["brier"],
+                            other["models"]["model_blend"]["brier"])
         self.assertEqual(report["selected"], other["selected"])
         self.assertEqual(report["selection_brier"], other["selection_brier"])
         self.assertEqual(report["min_gain"], .002)

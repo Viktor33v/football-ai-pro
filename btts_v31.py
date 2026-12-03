@@ -1,6 +1,7 @@
 """Point-in-time features and chronological BTTS model selection."""
 from collections import defaultdict
 from datetime import date, timedelta
+from itertools import product
 from math import exp, log, log1p
 from statistics import mean, stdev
 
@@ -251,7 +252,31 @@ def _raw(rates, model):
 def predict(rates, baseline, model):
     if model is None:
         return baseline
+    if model["family"] == "model_blend":
+        return sum(weight * predict(rates, baseline, member)
+                   for weight, member in zip(model["blend"], model["members"]))
     return baseline + model["weight"] * (_raw(rates, model) - baseline)
+
+
+def _select_blend(winners, tune, actual):
+    # Fit individual members on training data. Only their locked tuning
+    # predictions are available when selecting mixture weights.
+    ridge = min(RIDGE_FEATURES, key=lambda family: winners[family][0])
+    families = ("poisson", "dixon_coles", ridge)
+    members = [winners[family][1] for family in families]
+    predictions = [[predict(rates, base, member) for member in members]
+                   for _, rates, base, *_ in tune]
+    losses = {}
+    for counts in product(range(4), repeat=len(members)):
+        if sum(counts) != 4:
+            continue
+        blend = tuple(count / 4 for count in counts)
+        losses[blend] = mean((sum(p * w for p, w in zip(row, blend)) - y) ** 2
+                             for row, y in zip(predictions, actual))
+    blend = min(losses, key=losses.get)
+    model = dict(family="model_blend", blend=blend, members=members, weight=1.)
+    return (losses[blend], model), {",".join(map(str, b)): loss for b, loss in losses.items()}
+
 
 
 def metrics(probabilities, actual):
@@ -333,12 +358,17 @@ def assess(records, team_challengers=False):
         if "regularization" in config:
             key = f"{family}_{config['regularization']}"
         selection[key] = losses
+    if team_challengers:
+        winners["model_blend"], selection["model_blend"] = _select_blend(winners, tune, tune_y)
     selected = min(winners, key=lambda family: winners[family][0])
     scores = {}
     for family, (loss, model) in winners.items():
         score = metrics([predict(row[1], row[2], model) for row in final], final_y)
         score.update(tune_brier=loss, weight=model["weight"])
         score.update({key: model[key] for key in ("window", "rho", "regularization") if key in model})
+        if family == "model_blend":
+            score["blend"] = {member["family"]: weight
+                              for member, weight in zip(model["members"], model["blend"])}
         scores[family] = score
 
     # Replay the V30 selection code on the shared date boundaries. Its
