@@ -1,6 +1,6 @@
 """Freeze BTTS candidates, replay archives and collect pre-match demo forecasts."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -10,6 +10,7 @@ import re
 
 from audit_btts_leagues import (FINAL, TRAIN, TUNE, interval, locked_probabilities, read_seasons,
                                 select_models, walk)
+from btts_demo_status import DEMO_LOCK, DEMO_STATUS, counts
 from btts_v31 import MIN_GAIN, MIN_HOLDOUT, _fit_logistic, _raw, metrics
 from schedule import league_team_key
 from forward28 import settle
@@ -173,11 +174,13 @@ def demo_predictions(archive, snapshot, manifest, journal, now, clock=None):
             seen.add(match["id"])
     pending = defaultdict(dict)
     cohort = sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
+    row_ids = Counter(row.get("fixture_id") for row in snapshot["rows"] if row.get("market") == "Обе забьют")
     for row in snapshot["rows"]:
         code, kickoff = row.get("competition"), timestamp(row.get("kickoff"))
         fixture = row.get("fixture_id")
         if (row.get("market") != "Обе забьют" or type(fixture) is not int
-                or str(fixture) in journal or fixture in seen or code not in manifest or not seasons[code]
+                or row_ids[fixture] != 1 or str(fixture) in journal or fixture in seen
+                or code not in manifest or not seasons[code]
                 or not kickoff or not now < kickoff <= now + timedelta(days=7)
                 or (row.get("schedule") or {}).get("status") != "verified"):
             continue
@@ -226,6 +229,23 @@ def demo_predictions(archive, snapshot, manifest, journal, now, clock=None):
     return count
 
 
+def settle_demo(journal, archive, now):
+    matched = {}
+    for key, row in journal.items():
+        if row["result"] is not None:
+            continue
+        fixture = archive.get(key) or {}
+        code = row["competition"]
+        if fixture.get("id") != row["fixture_id"] or (fixture.get("competition") or {}).get("code") != code:
+            continue
+        teams = [league_team_key(code, (fixture.get(side + "Team") or {}).get("name"), False)
+                 for side in ("home", "away")]
+        expected = [league_team_key(code, row.get(side), False) for side in ("home", "away")]
+        if all(teams) and teams == expected:
+            matched[key] = fixture
+    return settle(journal, matched, now)
+
+
 def confirm_demo(journal, manifest, now):
     # One prespecified look after the 2026/27 season. Early status checks
     # report counts only, to avoid repeatedly testing a growing sample.
@@ -264,6 +284,7 @@ def main():
     parser.add_argument("--manifest", type=Path, default=Path("btts_research_lock.json"))
     parser.add_argument("--snapshot", type=Path, default=Path("state/snapshot.json"))
     parser.add_argument("--journal", type=Path, default=Path("state/btts_demo.json"))
+    parser.add_argument("--status", type=Path, default=Path(DEMO_STATUS))
     args = parser.parse_args()
     if args.mode == "freeze":
         print(json.dumps(freeze(args.data), indent=2, sort_keys=True))
@@ -271,6 +292,8 @@ def main():
         print(json.dumps(replay(args.data, load_json(args.manifest)), indent=2))
     else:
         manifest = load_json(args.manifest)
+        if sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest() != DEMO_LOCK:
+            raise SystemExit("Frozen BTTS manifest mismatch")
         journal = load_json(args.journal, {})
         clock = lambda: datetime.now(timezone.utc)
         now = clock()
@@ -278,11 +301,13 @@ def main():
             print(json.dumps(confirm_demo(journal, manifest, now), indent=2))
         else:
             archive = load_json(args.data)
-            settled = settle(journal, archive, now)
+            settled = settle_demo(journal, archive, now)
             added = demo_predictions(archive, load_json(args.snapshot), manifest, journal, now, clock)
             if added or settled:
                 save_archive(args.journal, journal)
-            print(json.dumps({"added": added, "settled": settled, "total": len(journal)}))
+            status = dict(checked_at=clock().isoformat(), added=added, settled=settled, leagues=counts(journal))
+            save_archive(args.status, status)
+            print(json.dumps(status))
 
 
 if __name__ == "__main__":

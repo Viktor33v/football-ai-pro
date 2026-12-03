@@ -7,9 +7,12 @@ from snapshot import load as local_load
 
 def load(path, default):
     # Only the command handler reads published state remotely; calculation jobs stay local.
-    if os.environ.get('TELEGRAM_CONTINUOUS') == '1' and path in ('state/snapshot.json', 'state/form.json', 'state/journal.json', 'state/extra_journal.json', 'state/forward28.json'):
+    if os.environ.get('TELEGRAM_CONTINUOUS') == '1' and path in (
+            'state/snapshot.json', 'state/form.json', 'state/journal.json',
+            'state/extra_journal.json', 'state/forward28.json', DEMO_STATUS):
         try:
-            url = 'https://raw.githubusercontent.com/Viktor33v/football-ai-pro/main/' + path
+            ref = 'btts-demo-journal' if path == DEMO_STATUS else 'main'
+            url = f'https://raw.githubusercontent.com/Viktor33v/football-ai-pro/{ref}/{path}'
             with urlopen(Request(url, headers={'Cache-Control': 'no-cache'}), timeout=15) as response:
                 data = json.load(response)
             if isinstance(data, dict):
@@ -21,6 +24,7 @@ def load(path, default):
         except (OSError, ValueError, KeyError, TypeError):
             pass
     return visible_state(path, local_load(path, default))
+from btts_demo_status import DEMO_STATUS, status_lines
 from smart import LABELS
 from handicaps import HANDICAPS
 from schedule import BLOCKED_VERIFICATION, csv_schedule_key, schedule_key, team_key
@@ -870,6 +874,7 @@ def performance():
             lines.append(f"{market}: В {wins} / П {len(done)-wins}; {rate}; ждут {len(rs)-len(done)}")
     lines.append(f"Будущие прогнозы: {sum(r['date']>now.date().isoformat() and r['result'] is None for r in rows)}")
     lines.append("ROI не рассчитан: отсутствуют зафиксированные букмекерские коэффициенты. Источники результатов независимо не проверены.")
+    lines.extend(status_lines(load(DEMO_STATUS, {}), now))
     return "\n".join(lines)
 
 def paper_id(r):
