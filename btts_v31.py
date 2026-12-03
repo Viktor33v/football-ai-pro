@@ -230,7 +230,7 @@ RIDGE_FEATURES = {
 }
 
 
-def _raw(rates, model):
+def _raw(rates, model, *, intercept_offset=None):
     family = model["family"]
     if family == "logistic_regression" or family in RIDGE_FEATURES:
         if family != "logistic_regression":
@@ -239,7 +239,7 @@ def _raw(rates, model):
         else:
             inputs, offset = rates["inputs"], 0.
         values = [1, *_standardize(inputs, model["centers"], model["scales"])]
-        return _sigmoid(offset + sum(w * x for w, x in zip(model["coefficients"], values)))
+        return _sigmoid((offset if intercept_offset is None else intercept_offset) + sum(w * x for w, x in zip(model["coefficients"], values)))
     if family == "gradient_boosting":
         values = rates["inputs"]
         return _sigmoid(model["intercept"] + sum(left if values[i] <= threshold else right

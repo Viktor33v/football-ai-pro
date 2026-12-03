@@ -71,23 +71,28 @@ def roster(rows):
     return {r[key] for r in rows for key in ("team1", "team2")}
 
 
-def read_seasons(root, league):
+def read_seasons(root, league, *, split=(*TRAIN, *TUNE, FINAL), before=FINAL_BEFORE,
+                 excluded=EXCLUDED, tournament=False, missing_final=False):
     previous = set()
-    for season in (*TRAIN, *TUNE, FINAL):
+    for season in split:
         path = root / season / f"{league}.json"
         if not path.exists() and season in TRAIN:
             continue
         raw = season_rows(root, league, season)
-        if season == FINAL:
-            # Membership only from the excluded season. Its scores are unused.
-            previous &= roster(season_rows(root, league, EXCLUDED))
+        if excluded and season == split[-1]:
+            # Membership only. The excluded season's scores are unused.
+            previous &= roster(season_rows(root, league, excluded))
         teams = roster(raw)
         games = defaultdict(list)
         fixtures = set()
         unscored = []
         for r in raw:
             day = date.fromisoformat(r["date"])
-            if season == FINAL and day >= FINAL_BEFORE:
+            if before and day >= before:
+                continue
+            if league == "en.2" and not r.get("round", "").startswith(("Matchday", "Regular,")):
+                continue
+            if tournament and not r.get("round", "").startswith("Group,"):
                 continue
             home, away = r["team1"], r["team2"]
             if home == away or (home, away) in fixtures:
@@ -105,13 +110,14 @@ def read_seasons(root, league):
         # These two competitions were curtailed in 2019/20. The archive
         # includes cancelled fixtures and some earlier postponed games.
         cancelled = {"fr.1": 101, "nl.1": 74}.get(league) if season == "2019-20" else None
-        if not games or (unscored and len(unscored) != cancelled):
+        if not games or (unscored and len(unscored) != cancelled
+                         and not (missing_final and season == split[-1])):
             raise ValueError(f"Missing score inside research period in {path}")
         yield season, teams & previous, sorted(games.items()), len(unscored)
         previous = teams
 
 
-def walk(seasons, league, configs=CONFIGS):
+def walk(seasons, league, configs=CONFIGS, *, include_form=False):
     history = MatchHistory()
     strengths = [GammaStrength(c) for c in configs]
     previous_end = date.min
@@ -143,14 +149,29 @@ def walk(seasons, league, configs=CONFIGS):
                     # league scoring rates until both teams have enough history.
                     recent = dict.fromkeys((*FORM_WINDOWS, "ensemble"), rates)
                 indexed = {i: m.predict(home, away, rates) for i, m in enumerate(strengths)}
+                if include_form:
+                    indexed["form"] = scoring_form(history, home, away)
                 yield str(day), season, prior, recent, indexed, gh, ga
-            pending.append((day, games))
+            pending.append((day, [game for game in games if game[2] is not None]))
         while pending:
             release()
         previous_end = days[-1][0]
 
 
-def interval(days, errors, draws=4000):
+def scoring_form(history, home, away):
+    def summarize(team):
+        games = history.teams[team][-20:]
+        if not games:
+            return (0., 0., 0.)
+        goals = [scored for scored, *_ in games]
+        average = mean(goals)
+        return (mean(scored == 0 for scored in goals),
+                mean(conceded == 0 for _, conceded, *_ in games),
+                mean((scored-average)**2 for scored in goals))
+    return [*summarize(home), *summarize(away)]
+
+
+def interval(days, errors, draws=4000, comparisons=1):
     # Paired 14-day block bootstrap. All fixtures in a block move together.
     groups = defaultdict(list)
     start = date.fromisoformat(days[0])
@@ -165,15 +186,13 @@ def interval(days, errors, draws=4000):
         sample = random.choices(blocks, k=len(blocks))
         sampled.append(sum(a for a, _ in sample) / sum(n for _, n in sample))
     sampled.sort()
-    return sampled[draws//40], sampled[draws-draws//40-1]
+    tail = int(draws * .025 / comparisons)
+    return sampled[tail], sampled[draws-tail-1]
 
 
-def evaluate(rows, configs=CONFIGS):
-    train = [r for r in rows if r[1] in TRAIN]
-    tune = [r for r in rows if r[1] in TUNE]
-    final = [r for r in rows if r[1] == FINAL]
-    if not max(r[0] for r in train) < min(r[0] for r in tune) <= max(r[0] for r in tune) < min(r[0] for r in final):
-        raise ValueError("Overlapping evaluation periods")
+def select_models(train, tune, configs=CONFIGS):
+    if not max(r[0] for r in train) < min(r[0] for r in tune):
+        raise ValueError("Overlapping training and tuning periods")
     candidates = {"dixon_coles": [], "gamma": [], "hybrid": []}
     for w in (*FORM_WINDOWS, "ensemble"):
         rho = fit_rho([(r[0], r[3], r[2], *r[-2:]) for r in train], w)
@@ -195,13 +214,35 @@ def evaluate(rows, configs=CONFIGS):
         choices = [(mean((prediction(r, rates, rho, w)-actual(r))**2 for r in tune), params, rho, w, rates)
                    for params, rho, rates in options for w in (.25, .5, .75, 1.)]
         locked[name] = min(choices, key=lambda x: x[0])
+    return {name: choice[:4] for name, choice in locked.items()}
+
+
+def locked_probabilities(row, choices, configs=CONFIGS):
+    output = {}
+    for name, (_, params, rho, weight) in choices.items():
+        rates = row[3][params] if name == "dixon_coles" else row[4][configs.index(tuple(params))]
+        output[name] = row[2] + weight*(btts_probability(rates, rho) - row[2])
+    return output
+
+
+def evaluate(rows, configs=CONFIGS):
+    train = [r for r in rows if r[1] in TRAIN]
+    tune = [r for r in rows if r[1] in TUNE]
+    final = [r for r in rows if r[1] == FINAL]
+    if not max(r[0] for r in tune) < min(r[0] for r in final):
+        raise ValueError("Overlapping tuning and evaluation periods")
+    locked = select_models(train, tune, configs)
     selected = min(locked, key=lambda name: locked[name][0])
+    forecasts = [locked_probabilities(r, locked, configs) for r in final]
+
+    def actual(r):
+        return int(min(r[-2:]) > 0)
     outcomes = [actual(r) for r in final]
     days = [r[0] for r in final]
     base = [r[2] for r in final]
     scores = {"league": metrics(base, outcomes)}
-    for name, (_, params, rho, weight, rates) in locked.items():
-        forecast = [prediction(r, rates, rho, weight) for r in final]
+    for name, (_, params, rho, weight) in locked.items():
+        forecast = [p[name] for p in forecasts]
         gains = [(b-y)**2 - (p-y)**2 for b, p, y in zip(base, forecast, outcomes)]
         scores[name] = dict(metrics(forecast, outcomes), parameters=params, rho=rho, weight=weight,
                             gain=mean(gains), ci95=interval(days, gains))
@@ -209,7 +250,7 @@ def evaluate(rows, configs=CONFIGS):
     confirmed = (len(final) >= MIN_HOLDOUT and result["gain"] >= MIN_GAIN
                  and result["ci95"] is not None and result["ci95"][0] >= MIN_GAIN)
     return dict(train_n=len(train), tune_n=len(tune), final_n=len(final), selected=selected,
-                tune_choices={name: value[:4] for name, value in locked.items()},
+                tune_choices=locked,
                 confirmed=confirmed, scores=scores)
 
 
