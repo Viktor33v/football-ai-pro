@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-01T14:04:50.402484+00:00",
+  "created": "2026-12-03T08:25:34.003628+00:00",
   "source": "https://github.com/oladeeayo/open-matchday",
   "errors": [],
   "teams": [
@@ -134,10 +134,10 @@
           "venue": "home",
           "g": 2,
           "c": 2,
-          "shots": null,
-          "target": null,
+          "shots": 13,
+          "target": 5,
           "corners": 6,
-          "yellow": null
+          "yellow": 4
         }
       ]
     },
@@ -272,9 +272,20 @@
           "venue": "away",
           "g": 0,
           "c": 3,
+          "shots": 8,
+          "target": 3,
+          "corners": 3,
+          "yellow": 1
+        },
+        {
+          "date": "2026-12-01",
+          "opponent": "Ipswich",
+          "venue": "home",
+          "g": 2,
+          "c": 0,
           "shots": null,
           "target": null,
-          "corners": 3,
+          "corners": null,
           "yellow": null
         }
       ]
@@ -410,10 +421,10 @@
           "venue": "away",
           "g": 3,
           "c": 2,
-          "shots": null,
-          "target": null,
+          "shots": 11,
+          "target": 5,
           "corners": 5,
-          "yellow": null
+          "yellow": 4
         }
       ]
     },
@@ -548,10 +559,10 @@
           "venue": "home",
           "g": 0,
           "c": 4,
-          "shots": null,
-          "target": null,
+          "shots": 25,
+          "target": 8,
           "corners": 5,
-          "yellow": null
+          "yellow": 3
         }
       ]
     },
@@ -686,10 +697,10 @@
           "venue": "home",
           "g": 1,
           "c": 1,
-          "shots": null,
-          "target": null,
+          "shots": 14,
+          "target": 4,
           "corners": 5,
-          "yellow": null
+          "yellow": 2
         }
       ]
     },
@@ -824,10 +835,10 @@
           "venue": "home",
           "g": 2,
           "c": 3,
-          "shots": null,
-          "target": null,
+          "shots": 9,
+          "target": 4,
           "corners": 5,
-          "yellow": null
+          "yellow": 1
         }
       ]
     },
@@ -962,9 +973,20 @@
           "venue": "home",
           "g": 2,
           "c": 2,
+          "shots": 14,
+          "target": 5,
+          "corners": 4,
+          "yellow": 2
+        },
+        {
+          "date": "2026-12-01",
+          "opponent": "Coventry",
+          "venue": "away",
+          "g": 0,
+          "c": 2,
           "shots": null,
           "target": null,
-          "corners": 4,
+          "corners": null,
           "yellow": null
         }
       ]
@@ -1100,10 +1122,10 @@
           "venue": "home",
           "g": 0,
           "c": 2,
-          "shots": null,
-          "target": null,
+          "shots": 7,
+          "target": 1,
           "corners": 1,
-          "yellow": null
+          "yellow": 2
         }
       ]
     },
@@ -1238,10 +1260,10 @@
           "venue": "home",
           "g": 3,
           "c": 2,
-          "shots": null,
-          "target": null,
+          "shots": 10,
+          "target": 7,
           "corners": 1,
-          "yellow": null
+          "yellow": 2
         }
       ]
     },
@@ -1376,10 +1398,10 @@
           "venue": "home",
           "g": 3,
           "c": 0,
-          "shots": null,
-          "target": null,
+          "shots": 22,
+          "target": 6,
           "corners": 9,
-          "yellow": null
+          "yellow": 1
         }
       ]
     },
@@ -1514,10 +1536,10 @@
           "venue": "away",
           "g": 4,
           "c": 0,
-          "shots": null,
-          "target": null,
+          "shots": 12,
+          "target": 4,
           "corners": 5,
-          "yellow": null
+          "yellow": 1
         }
       ]
     },
@@ -1652,10 +1674,10 @@
           "venue": "away",
           "g": 2,
           "c": 0,
-          "shots": null,
-          "target": null,
+          "shots": 10,
+          "target": 4,
           "corners": 5,
-          "yellow": null
+          "yellow": 2
         }
       ]
     },
@@ -1790,10 +1812,10 @@
           "venue": "home",
           "g": 0,
           "c": 1,
-          "shots": null,
-          "target": null,
+          "shots": 26,
+          "target": 8,
           "corners": 3,
-          "yellow": null
+          "yellow": 3
         }
       ]
     },
@@ -1928,10 +1950,10 @@
           "venue": "away",
           "g": 2,
           "c": 2,
-          "shots": null,
-          "target": null,
+          "shots": 21,
+          "target": 8,
           "corners": 7,
-          "yellow": null
+          "yellow": 5
         }
       ]
     },
@@ -2066,10 +2088,10 @@
           "venue": "away",
           "g": 2,
           "c": 2,
-          "shots": null,
-          "target": null,
+          "shots": 15,
+          "target": 5,
           "corners": 3,
-          "yellow": null
+          "yellow": 4
         }
       ]
     },
@@ -2204,10 +2226,10 @@
           "venue": "away",
           "g": 2,
           "c": 1,
-          "shots": null,
-          "target": null,
+          "shots": 11,
+          "target": 6,
           "corners": 2,
-          "yellow": null
+          "yellow": 5
         }
       ]
     },
@@ -2342,10 +2364,10 @@
           "venue": "away",
           "g": 1,
           "c": 0,
-          "shots": null,
-          "target": null,
+          "shots": 6,
+          "target": 2,
           "corners": 5,
-          "yellow": null
+          "yellow": 4
         }
       ]
     },
@@ -2480,10 +2502,10 @@
           "venue": "away",
           "g": 1,
           "c": 1,
-          "shots": null,
-          "target": null,
+          "shots": 21,
+          "target": 3,
           "corners": 9,
-          "yellow": null
+          "yellow": 1
         }
       ]
     },
@@ -2618,10 +2640,10 @@
           "venue": "home",
           "g": 1,
           "c": 2,
-          "shots": null,
-          "target": null,
+          "shots": 8,
+          "target": 3,
           "corners": 3,
-          "yellow": null
+          "yellow": 2
         }
       ]
     },
@@ -2756,10 +2778,10 @@
           "venue": "away",
           "g": 2,
           "c": 3,
-          "shots": null,
-          "target": null,
+          "shots": 9,
+          "target": 3,
           "corners": 2,
-          "yellow": null
+          "yellow": 3
         }
       ]
     },
@@ -3069,6 +3091,17 @@
           "target": 1,
           "corners": 2,
           "yellow": 2
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "RCD Espanyol de Barcelona",
+          "venue": "away",
+          "g": 0,
+          "c": 0,
+          "shots": 11,
+          "target": 3,
+          "corners": 3,
+          "yellow": 3
         }
       ]
     },
@@ -3847,6 +3880,17 @@
           "target": 3,
           "corners": 2,
           "yellow": 1
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Getafe CF",
+          "venue": "home",
+          "g": 0,
+          "c": 0,
+          "shots": 12,
+          "target": 3,
+          "corners": 4,
+          "yellow": 2
         }
       ]
     },
@@ -4967,6 +5011,17 @@
           "target": 9,
           "corners": 2,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Real Madrid",
+          "venue": "home",
+          "g": 0,
+          "c": 4,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -5596,6 +5651,17 @@
           "target": 7,
           "corners": 13,
           "yellow": 4
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Real Sociedad",
+          "venue": "away",
+          "g": 4,
+          "c": 0,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -9383,6 +9449,17 @@
           "target": 1,
           "corners": 3,
           "yellow": 0
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Milan",
+          "venue": "home",
+          "g": 0,
+          "c": 1,
+          "shots": 13,
+          "target": 3,
+          "corners": 2,
+          "yellow": 2
         }
       ]
     },
@@ -9968,6 +10045,17 @@
           "target": 2,
           "corners": 3,
           "yellow": 2
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Atalanta",
+          "venue": "home",
+          "g": 1,
+          "c": 2,
+          "shots": 20,
+          "target": 8,
+          "corners": 10,
+          "yellow": 3
         }
       ]
     },
@@ -10106,6 +10194,17 @@
           "target": 10,
           "corners": 5,
           "yellow": 2
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Lecce",
+          "venue": "away",
+          "g": 2,
+          "c": 1,
+          "shots": 8,
+          "target": 4,
+          "corners": 2,
+          "yellow": 1
         }
       ]
     },
@@ -10541,6 +10640,17 @@
           "shots": 12,
           "target": 8,
           "corners": 2,
+          "yellow": 1
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Cagliari",
+          "venue": "away",
+          "g": 1,
+          "c": 0,
+          "shots": 14,
+          "target": 4,
+          "corners": 7,
           "yellow": 1
         }
       ]
@@ -16756,6 +16866,17 @@
           "target": 5,
           "corners": 9,
           "yellow": 2
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "SL Benfica",
+          "venue": "away",
+          "g": 0,
+          "c": 4,
+          "shots": 6,
+          "target": 1,
+          "corners": 3,
+          "yellow": 2
         }
       ]
     },
@@ -17010,6 +17131,17 @@
           "target": 4,
           "corners": 2,
           "yellow": 1
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "SC Braga",
+          "venue": "home",
+          "g": 1,
+          "c": 1,
+          "shots": 10,
+          "target": 4,
+          "corners": 2,
+          "yellow": 3
         }
       ]
     },
@@ -18379,6 +18511,17 @@
           "target": 2,
           "corners": 8,
           "yellow": 1
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Casa Pia AC",
+          "venue": "away",
+          "g": 1,
+          "c": 1,
+          "shots": 22,
+          "target": 4,
+          "corners": 12,
+          "yellow": 2
         }
       ]
     },
@@ -18505,6 +18648,17 @@
           "shots": 15,
           "target": 5,
           "corners": 10,
+          "yellow": 0
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "FC Famalicão",
+          "venue": "home",
+          "g": 4,
+          "c": 0,
+          "shots": 24,
+          "target": 8,
+          "corners": 9,
           "yellow": 0
         }
       ]
@@ -21740,6 +21894,17 @@
           "target": 5,
           "corners": 5,
           "yellow": 2
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Besiktas",
+          "venue": "away",
+          "g": 1,
+          "c": 1,
+          "shots": 11,
+          "target": 3,
+          "corners": 1,
+          "yellow": 3
         }
       ]
     },
@@ -22176,6 +22341,17 @@
           "target": 9,
           "corners": 11,
           "yellow": 0
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Göztepe",
+          "venue": "away",
+          "g": 1,
+          "c": 0,
+          "shots": 12,
+          "target": 6,
+          "corners": 5,
+          "yellow": 1
         }
       ]
     },
@@ -23804,6 +23980,17 @@
           "target": 7,
           "corners": 3,
           "yellow": 3
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Galatasaray",
+          "venue": "home",
+          "g": 1,
+          "c": 1,
+          "shots": 12,
+          "target": 5,
+          "corners": 3,
+          "yellow": 2
         }
       ]
     },
@@ -24240,6 +24427,17 @@
           "target": 4,
           "corners": 5,
           "yellow": 1
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Trabzonspor",
+          "venue": "home",
+          "g": 0,
+          "c": 1,
+          "shots": 17,
+          "target": 7,
+          "corners": 10,
+          "yellow": 2
         }
       ]
     },
@@ -24354,7 +24552,7 @@
           "c": 0,
           "shots": 17,
           "target": 3,
-          "corners": 9,
+          "corners": 8,
           "yellow": 1
         },
         {
@@ -24564,7 +24762,7 @@
           "c": 1,
           "shots": 13,
           "target": 4,
-          "corners": 2,
+          "corners": 3,
           "yellow": 3
         },
         {
@@ -25447,7 +25645,7 @@
           "c": 0,
           "shots": 21,
           "target": 9,
-          "corners": 9,
+          "corners": 8,
           "yellow": 1
         },
         {
@@ -27229,7 +27427,7 @@
           "c": 0,
           "shots": 12,
           "target": 5,
-          "corners": 4,
+          "corners": 3,
           "yellow": 0
         },
         {
@@ -28894,7 +29092,7 @@
           "c": 2,
           "shots": 30,
           "target": 6,
-          "corners": 10,
+          "corners": 9,
           "yellow": 2
         },
         {
@@ -29324,7 +29522,7 @@
           "c": 0,
           "shots": 14,
           "target": 2,
-          "corners": 2,
+          "corners": 1,
           "yellow": 2
         },
         {
@@ -34081,6 +34279,17 @@
           "target": null,
           "corners": null,
           "yellow": null
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Nordsjaelland",
+          "venue": "home",
+          "g": 2,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -35522,6 +35731,17 @@
           "venue": "home",
           "g": 5,
           "c": 0,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Odense",
+          "venue": "away",
+          "g": 1,
+          "c": 2,
           "shots": null,
           "target": null,
           "corners": null,
@@ -38158,6 +38378,17 @@
           "target": null,
           "corners": null,
           "yellow": null
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "HamKam",
+          "venue": "home",
+          "g": 2,
+          "c": 0,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -38292,6 +38523,17 @@
           "venue": "home",
           "g": 0,
           "c": 0,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
+        },
+        {
+          "date": "2026-11-30",
+          "opponent": "Lillestrom",
+          "venue": "away",
+          "g": 0,
+          "c": 2,
           "shots": null,
           "target": null,
           "corners": null,

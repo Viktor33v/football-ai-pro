@@ -49,6 +49,11 @@ CLUB_ALIASES = {
             "FC Twente Enschede": "FC Twente", "Telstar 1963": "Telstar"},
     "PL": {"Wolverhampton": "Wolverhampton Wanderers", "Wolves": "Wolverhampton Wanderers",
            "Brighton and Hove Albion": "Brighton & Hove Albion"},
+    "BL1": {
+        "1. FSV Mainz 05": "FSV Mainz 05",
+        "1. FC Union Berlin": "Union Berlin",
+        "Bayer 04 Leverkusen": "Bayer Leverkusen",
+    },
     "FL1": {"Olympique Lyonnais": "Lyon"},
     "PD": {
         "Real Sociedad de Fútbol": "Real Sociedad", "RCD Espanyol de Barcelona": "Espanyol",

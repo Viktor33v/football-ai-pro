@@ -261,3 +261,16 @@ class V33Tests(TestCase):
         self.assertEqual([entry["bookmaker"] for entry in audit["alternate_bookmakers"] if entry["exact"]],
                          ["marathonbet"])
         self.assertTrue(any(r.get("provider_teams_at_kickoff") for r in details))
+
+    def test_saved_bundesliga_team_variants_resolve_without_relaxing_time(self):
+        from bookmaker import discover_event
+        kickoff = "2026-12-05T14:30:00Z"
+        for primary, provider in (("1. FSV Mainz 05", "FSV Mainz 05"),
+                                  ("1. FC Union Berlin", "Union Berlin"),
+                                  ("Bayer 04 Leverkusen", "Bayer Leverkusen")):
+            with self.subTest(primary=primary):
+                fixture = dict(competition="BL1", home=primary, away="Hamburger SV", kickoff=kickoff)
+                event = dict(home_team=provider, away_team="Hamburger SV", commence_time=kickoff)
+                self.assertEqual(discover_event(fixture, [event]), (event, None))
+                self.assertIsNone(discover_event(fixture, [dict(event, commence_time="2026-12-05T14:31:00Z")])[0])
+                self.assertIsNone(discover_event(dict(fixture, competition="ELC"), [event])[0])
