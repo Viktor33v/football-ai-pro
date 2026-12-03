@@ -69,7 +69,11 @@ class MarketSectionTests(TestCase):
         row["btts_source"] = "league"
         with (patch.object(commands, "local_load", return_value=self.snapshot),
               patch.object(commands, "history_summary", return_value="История")):
-            for command in ("/btts", "/all " + row["home"], "/analyze " + row["home"]):
+            btts = commands.answer("/btts")
+            self.assertEqual(btts, commands.answer("Обе забьют"))
+            self.assertIn("Средняя частота лиги", btts)
+            self.assertIn("74.0%", btts)
+            for command in ("/all " + row["home"], "/analyze " + row["home"]):
                 self.assertIn("74.0% (средняя частота лиги)", commands.answer(command), command)
         self.assertFalse(commands.eligible(row, self.snapshot))
         self.assertIn("индивидуальная модель", commands.displayed_probability(dict(row, btts_source="individual")))

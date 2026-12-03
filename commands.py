@@ -448,6 +448,52 @@ def h2h(q):
     lines.append("Найдено: "+str(len(found))+". История не меняет прогнозы.")
     return "\n".join(lines)
 
+def btts_sections(ranked, snapshot, now, local):
+    """Show league rates once and reserve confirmed picks for validated individual rows."""
+    diag = snapshot.get("diagnostics", {}).get("Обе забьют", {})
+    model, baseline = diag.get("model"), diag.get("baseline")
+    legacy_league = (snapshot.get("model_version") == "V32" and type(diag.get("n")) is int
+                     and diag["n"] > 0 and type(model) in (int, float) and 0 <= model <= 1
+                     and model == baseline)
+    confirmed, research = [], []
+    rates = Counter()
+    rejected = Counter()
+    summary = calibration_summary(snapshot.get("calibration", {}).get("markets", {}).get("Обе забьют"),
+                                  0, 100)
+    evidence = baseline_evidence(diag)
+    for p, row in ranked:
+        source = row.get("btts_source")
+        quality = reliability(summary, diag, row.get("sample"), snapshot.get("created"), now)
+        failures = rejection_reasons(
+            row, snapshot, now, quality_failed=source != "individual"
+            or not quality["status"].startswith("🟢") or not evidence["status"].startswith("🟢"))
+        rejected.update(failures.keys())
+        if source == "league" or (source is None and legacy_league):
+            league = row.get("competition") or "лига не указана"
+            rates[league, p] += 1
+            continue
+        stamp = datetime.fromisoformat(row["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
+        teams = f"{ru_team(row['home'])} — {ru_team(row['away'])}"
+        if not failures:
+            confirmed.append(f"{stamp} | {teams} | {p:.1%}")
+        else:
+            reason = ", ".join(REJECTION_LABELS[key] for key in failures)
+            provenance = "индивидуальная оценка" if source == "individual" else "источник оценки не указан"
+            research.append(f"{stamp} | {teams} | {p:.1%} ({provenance}) | {reason}")
+    lines = ["Подтверждённые индивидуальные прогнозы"]
+    lines.extend(confirmed[:5] or ["Нет прогнозов, прошедших строгий отбор."])
+    if rejected:
+        lines.extend(rejection_summary(rejected))
+    lines.append("Средняя частота лиги")
+    lines.extend(f"{league_display(league)}: {p:.1%} • матчей с этой оценкой: {n}"
+                 for (league, p), n in sorted(rates.items()))
+    if not rates:
+        lines.append("Нет данных.")
+    lines.append("Исследовательские оценки • ДЕМО")
+    lines.extend(research[:5] or ["Отдельных оценок для показа нет."])
+    return lines
+
+
 def filter_predictions(arg, days=1, compact=False):
     import re,math
     from corners import MARKETS as CORNER_MARKETS
@@ -499,6 +545,9 @@ def filter_predictions(arg, days=1, compact=False):
         if key not in found or p>found[key][0]: found[key]=(p,r)
     ranked=sorted(found.values(),key=lambda t:t[0],reverse=True)
     period="сегодня" if days==1 else "ближайшие 7 дней"
+    if market == "Обе забьют" and compact:
+        return "\n".join([f"🔎 {market} | {lo}–{hi}% | {period}, Бишкек",
+                          *btts_sections(ranked, snap, now, local)])
     lines=[f"🔎 {market} | {lo}–{hi}% | {period}, Бишкек",
            "Все прогнозы; сортировка по вероятности.",
            "Статус сверки указан для каждого матча."]
