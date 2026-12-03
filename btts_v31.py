@@ -212,13 +212,29 @@ def _ridge_inputs(rates):
                                  for window in FORM_WINDOWS]
 
 
+def _matchup_inputs(rates):
+    # BTTS depends on both teams scoring, so distinguish low combined attack
+    # from a one-sided matchup with the same aggregate scoring rate.
+    return _compact_inputs(rates) + [
+        value for window in FORM_WINDOWS
+        for home, away in (rates[window],)
+        for value in (min(home, away), abs(home - away), btts_probability((home, away), 0))
+    ]
+
+
+RIDGE_FEATURES = {
+    "team_ridge": _ridge_inputs,
+    "team_compact_ridge": _compact_inputs,
+    "team_matchup_ridge": _matchup_inputs,
+}
+
+
 def _raw(rates, model):
     family = model["family"]
-    if family in {"logistic_regression", "team_ridge", "team_compact_ridge"}:
+    if family == "logistic_regression" or family in RIDGE_FEATURES:
         if family != "logistic_regression":
             baseline = rates["inputs"][0]
-            features = _ridge_inputs if family == "team_ridge" else _compact_inputs
-            inputs, offset = features(rates), log(baseline / (1 - baseline))
+            inputs, offset = RIDGE_FEATURES[family](rates), log(baseline / (1 - baseline))
         else:
             inputs, offset = rates["inputs"], 0.
         values = [1, *_standardize(inputs, model["centers"], model["scales"])]
@@ -296,8 +312,7 @@ def assess(records, team_challengers=False):
                               for family in ("team_scoring", "team_btts_frequency")
                               for window in FORM_WINDOWS)
         offsets = [log(row[2] / (1 - row[2])) for row in train]
-        families = (("team_ridge", _ridge_inputs), ("team_compact_ridge", _compact_inputs))
-        for family, features in families:
+        for family, features in RIDGE_FEATURES.items():
             team_inputs = [features(row[1]) for row in train]
             for penalty in (.1, .5, 2.):
                 model = _fit_logistic(team_inputs, train_y, offsets=offsets, regularization=penalty)
