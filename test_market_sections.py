@@ -63,3 +63,19 @@ class MarketSectionTests(TestCase):
         self.assertIn("Home 0", output)
         self.assertLess(output.index("ЖК ТБ 3.5"), output.index("Ф1 +1.5"))
         self.assertEqual(output.count("High "), 2)
+
+    def test_btts_button_groups_old_v32_league_baseline(self):
+        self.snapshot["model_version"] = "V32"
+        market = "Обе забьют"
+        self.snapshot["diagnostics"][market] = {"n": 777, "model": .244, "baseline": .244}
+        base = next(row for row in self.snapshot["rows"] if row["market"] == market)
+        self.snapshot["rows"] = [dict(base, home=f"Home {i}", competition="DED", p=.651)
+                                 for i in range(9)]
+        with patch.object(commands, "local_load", return_value=self.snapshot):
+            result = commands.answer("/btts")
+            self.assertEqual(result, commands.answer("Обе забьют"))
+        self.assertEqual(result.count("65.1%"), 1)
+        self.assertIn("матчей с этой оценкой: 9", result)
+        self.assertIn("Нет прогнозов, прошедших строгий отбор.", result)
+        self.assertIn("Качество модели недостаточно: 9", result)
+        self.assertIn("Исследовательские оценки", result)
