@@ -46,7 +46,8 @@ CLUB_ALIASES = {
         "SC Internacional": "Internacional",
     },
     "DED": {"NEC": "NEC Nijmegen", "FC Twente '65": "FC Twente",
-            "FC Twente Enschede": "FC Twente", "Telstar 1963": "Telstar"},
+            "FC Twente Enschede": "FC Twente", "Telstar 1963": "Telstar",
+            "AZ Alkmaar": "AZ", "PSV Eindhoven": "PSV", "FC Zwolle": "PEC Zwolle"},
     "PL": {"Wolverhampton": "Wolverhampton Wanderers", "Wolves": "Wolverhampton Wanderers",
            "Brighton and Hove Albion": "Brighton & Hove Albion"},
     "BL1": {

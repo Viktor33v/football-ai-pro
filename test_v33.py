@@ -274,3 +274,14 @@ class V33Tests(TestCase):
                 self.assertEqual(discover_event(fixture, [event]), (event, None))
                 self.assertIsNone(discover_event(fixture, [dict(event, commence_time="2026-12-05T14:31:00Z")])[0])
                 self.assertIsNone(discover_event(dict(fixture, competition="ELC"), [event])[0])
+
+    def test_saved_eredivisie_team_variants_keep_exact_event_identity(self):
+        from bookmaker import discover_event
+        kickoff = "2026-12-05T20:00:00Z"
+        for home, away, other_home, other_away in (
+                ("AZ", "PSV", "AZ Alkmaar", "PSV Eindhoven"),
+                ("Fortuna Sittard", "PEC Zwolle", "Fortuna Sittard", "FC Zwolle")):
+            fixture = dict(competition="DED", home=home, away=away, kickoff=kickoff)
+            event = dict(home_team=other_home, away_team=other_away, commence_time=kickoff)
+            self.assertEqual(discover_event(fixture, [event]), (event, None))
+            self.assertIsNone(discover_event(fixture, [event, dict(event, id="duplicate")])[0])
