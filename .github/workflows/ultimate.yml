@@ -87,8 +87,6 @@ jobs:
           ODDS_COMPARE_ALTERNATES: ${{ github.ref != 'refs/heads/main' && inputs.odds_live_audit && '1' || '0' }}
           ODDS_LEDGER_TOKEN: ${{ (github.ref == 'refs/heads/main' || inputs.odds_live_audit) && github.token || '' }}
           ODDS_MAX_EVENTS: ${{ (github.ref != 'refs/heads/main' && inputs.odds_live_audit && '2') || vars.ODDS_MAX_EVENTS || '1' }}
-      - name: Record prospective BTTS demo forecasts
-        run: python audit_btts_prospective.py collect state/v28_results.json
       - run: python form.py
       - name: Validate branch forecast output
         if: github.ref != 'refs/heads/main'
@@ -129,7 +127,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/journal.json
-          for f in state/half_shadow.json state/snapshot.json state/extra_journal.json state/form.json state/forward28.json state/v28_results.json state/calibration_audit.json state/settlement_diagnostics.json state/btts_demo.json; do
+          for f in state/half_shadow.json state/snapshot.json state/extra_journal.json state/form.json state/forward28.json state/v28_results.json state/calibration_audit.json state/settlement_diagnostics.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
@@ -161,5 +159,4 @@ jobs:
             state/journal.json
             state/calibration_audit.json
             state/settlement_diagnostics.json
-            state/btts_demo.json
           retention-days: 90
