@@ -10,7 +10,7 @@ import re
 
 from audit_btts_leagues import (FINAL, TRAIN, TUNE, interval, locked_probabilities, read_seasons,
                                 select_models, walk)
-from btts_demo_status import DEMO_LOCK, DEMO_STATUS, counts
+from btts_demo_status import DEMO_LOCK, counts
 from btts_v31 import MIN_GAIN, MIN_HOLDOUT, _fit_logistic, _raw, metrics
 from schedule import league_team_key
 from forward28 import settle
@@ -284,7 +284,6 @@ def main():
     parser.add_argument("--manifest", type=Path, default=Path("btts_research_lock.json"))
     parser.add_argument("--snapshot", type=Path, default=Path("state/snapshot.json"))
     parser.add_argument("--journal", type=Path, default=Path("state/btts_demo.json"))
-    parser.add_argument("--status", type=Path, default=Path(DEMO_STATUS))
     args = parser.parse_args()
     if args.mode == "freeze":
         print(json.dumps(freeze(args.data), indent=2, sort_keys=True))
@@ -294,7 +293,8 @@ def main():
         manifest = load_json(args.manifest)
         if sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest() != DEMO_LOCK:
             raise SystemExit("Frozen BTTS manifest mismatch")
-        journal = load_json(args.journal, {})
+        stored = load_json(args.journal, {})
+        journal = stored.get("rows", stored)
         clock = lambda: datetime.now(timezone.utc)
         now = clock()
         if args.mode == "confirm":
@@ -303,10 +303,8 @@ def main():
             archive = load_json(args.data)
             settled = settle_demo(journal, archive, now)
             added = demo_predictions(archive, load_json(args.snapshot), manifest, journal, now, clock)
-            if added or settled:
-                save_archive(args.journal, journal)
             status = dict(checked_at=clock().isoformat(), added=added, settled=settled, leagues=counts(journal))
-            save_archive(args.status, status)
+            save_archive(args.journal, {"status": status, "rows": journal})
             print(json.dumps(status))
 
 

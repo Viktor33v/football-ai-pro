@@ -12,10 +12,13 @@ def load(path, default):
             'state/extra_journal.json', 'state/forward28.json', DEMO_STATUS):
         try:
             ref = 'btts-demo-journal' if path == DEMO_STATUS else 'main'
-            url = f'https://raw.githubusercontent.com/Viktor33v/football-ai-pro/{ref}/{path}'
+            remote_path = 'state/btts_demo.json' if path == DEMO_STATUS else path
+            url = f'https://raw.githubusercontent.com/Viktor33v/football-ai-pro/{ref}/{remote_path}'
             with urlopen(Request(url, headers={'Cache-Control': 'no-cache'}), timeout=15) as response:
                 data = json.load(response)
             if isinstance(data, dict):
+                if path == DEMO_STATUS:
+                    return data.get('status', default)
                 if path == 'state/snapshot.json':
                     created = datetime.fromisoformat(data['created'])
                     if created.tzinfo is None or created > datetime.now(timezone.utc) or not isinstance(data.get('rows'), list):
