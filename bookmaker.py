@@ -270,7 +270,7 @@ def request_jobs(candidates, now, optimize, quality, market_history=(), *, audit
 
 
 def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=None,
-                  *, optimize=None, quality=None, historical_rows=(), details=None):
+                  *, optimize=None, quality=None, historical_rows=(), details=None, credit_limit=PER_CYCLE):
     production = reader is fetch
     optimize = production if optimize is None else optimize
     clock = clock or ((lambda: datetime.now(timezone.utc)) if production else lambda: now)
@@ -295,7 +295,7 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
 
     working_comparison = bool(ledger and os.environ.get("ODDS_WORKING_COMPARISON") == "1")
     fallback = "onexbet" if working_comparison else None
-    budget = PER_CYCLE
+    budget = min(PER_CYCLE, max(0, credit_limit))
     audit["status"] = "no_matching_events"
     kickoffs = {}
     grouped = defaultdict(list)

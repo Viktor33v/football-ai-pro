@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from bookmaker import attach_quotes, timestamp
+from commands import reasons, shortlist_candidates
 
 REPORT = Path("odds_diagnostics.json")
 
@@ -18,7 +19,22 @@ def main():
     created = timestamp(snapshot.get("created"))
     audit, details = {"status": "stale_snapshot", "credits_charged": 0}, []
     if created and timedelta(0) <= now-created <= timedelta(hours=12):
-        attach_quotes(snapshot["rows"], now, diagnostics=audit, details=details)
+        original = dict(snapshot, rows=[row.copy() for row in snapshot["rows"]])
+        previous_quotes = [row.get("bookmaker_quote") for row in snapshot["rows"]]
+        attach_quotes(snapshot["rows"], now, diagnostics=audit, details=details, credit_limit=1,
+                      quality=lambda row: not reasons(row, snapshot))
+        # Compare against the same clock after receipt, including expirations.
+        checked_at = datetime.now(timezone.utc)
+        before, _, markets = shortlist_candidates(original, checked_at)
+        after, _, _ = shortlist_candidates(snapshot, checked_at)
+        received = [row for row, previous in zip(snapshot["rows"], previous_quotes)
+                    if row.get("bookmaker_quote") and row["bookmaker_quote"] != previous]
+        audit["strict_selection"] = {
+            "before": len(before), "after": len(after),
+            "newly_qualified": len(after.keys()-before.keys()),
+            "quote_only_blockers_before": sum(counts["market_only"] for counts in markets.values()),
+            "fresh_quotes_attached": len(received),
+        }
     REPORT.write_text(json.dumps({"summary": audit, "rejected": details}, ensure_ascii=False),
                       encoding="utf-8")
 
