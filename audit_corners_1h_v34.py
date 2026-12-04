@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from itertools import groupby
 import json
 from math import exp, lgamma, log, log1p
@@ -11,7 +11,7 @@ from statistics import mean
 
 from audit_btts_leagues import interval
 from audit_impect_stats_v34 import load_impect
-from audit_stats_v34 import load_wyscout
+from audit_stats_v34 import Game, load_wyscout
 from bot import prob
 from btts import FORM_WINDOWS
 from btts_v31 import MIN_GAIN, MIN_HOLDOUT, _fit_logistic, _raw, metrics
@@ -43,6 +43,39 @@ def impect_first_half(events, teams):
         raise ValueError("duplicate or unassigned first-half corner")
     counts = Counter(e["squadId"] for e in corners)
     return tuple((counts[team],) for team in teams)
+
+
+def load_footystats(path):
+    """Read explicit half counts from the advertised historical demo only."""
+    items = json.loads(path.read_text())["data"]
+    fixtures = Counter(r.get("id") for r in items)
+    coverage = Counter(fixtures=len(items))
+    games = []
+    for row in items:
+        if row.get("season") != "2024/2025":
+            raise ValueError("expected the documented Premier League 2024/25 demo")
+        teams = row.get("homeID"), row.get("awayID")
+        if (row.get("status") != "complete" or type(row.get("id")) is not int
+                or fixtures[row["id"]] != 1 or any(type(t) is not int or t <= 0 for t in teams)
+                or teams[0] == teams[1] or type(row.get("date_unix")) is not int):
+            coverage["invalid_fixture"] += 1
+            continue
+        halves = []
+        for side in ("a", "b"):
+            first, second, full = (row.get(f"team_{side}_{field}")
+                                   for field in ("fh_corners", "2h_corners", "corners"))
+            if (any(type(value) is not int or value < 0 for value in (first, second, full))
+                    or first+second != full):
+                break
+            halves.append((first,))
+        if (len(halves) != 2 or type(row.get("corner_fh_count")) is not int
+                or sum(value[0] for value in halves) != row["corner_fh_count"]):
+            coverage["missing_or_conflicting_halves"] += 1
+            continue
+        day = datetime.fromtimestamp(row["date_unix"], timezone.utc).date()
+        games.append(Game(day, "Premier League", teams, (), tuple(halves)))
+        coverage["verified"] += 1
+    return games, coverage
 
 
 def rows_for(games, corner_index):
@@ -170,7 +203,7 @@ def score(rows, predictors, comparisons, *, league_gate=False):
     return results
 
 
-def run(matches, events, external_data=None, external_scores=None):
+def run(matches, events, external_data=None, external_scores=None, *, footystats=None):
     games, coverage = load_wyscout(matches, events)
     rows = list(rows_for(games, WYSCOUT_FIRST_HALF_CORNERS))
     train = [r for r in rows if r.day < TUNE_START-timedelta(days=1)]
@@ -178,7 +211,7 @@ def run(matches, events, external_data=None, external_scores=None):
     final = [r for r in rows if r.day >= FINAL_START]
     predictors, config = select(train, tune)
     leagues = sorted({r.league for r in final})
-    comparisons = 3*(len(leagues)+1+int(external_data is not None))
+    comparisons = 3*(len(leagues)+1+int(external_data is not None)+int(footystats is not None))
     report = dict(train=len(train), tune=len(tune), final=len(final), comparisons=comparisons,
                   parameters=config, coverage=coverage,
                   pooled=score(final, predictors, comparisons),
@@ -189,6 +222,11 @@ def run(matches, events, external_data=None, external_scores=None):
         final_external = [r for r in rows_for(games, 0) if r.day >= EXTERNAL_START]
         report["external"] = dict(coverage=verified,
                                   models=score(final_external, predictors, comparisons, league_gate=True))
+    if footystats is not None:
+        games, verified = load_footystats(footystats)
+        final_demo = [r for r in rows_for(games, 0) if r.day >= date(2025, 1, 1)]
+        report["footystats"] = dict(coverage=verified,
+                                   models=score(final_demo, predictors, comparisons, league_gate=True))
     return report
 
 
@@ -198,8 +236,9 @@ if __name__ == "__main__":
     parser.add_argument("events", type=Path)
     parser.add_argument("--impect", type=Path)
     parser.add_argument("--impect-scores", type=Path)
+    parser.add_argument("--footystats", type=Path, help="local 2024/25 demo response")
     args = parser.parse_args()
     if (args.impect is None) != (args.impect_scores is None):
         parser.error("--impect and --impect-scores must be used together")
-    print(json.dumps(run(args.matches, args.events, args.impect, args.impect_scores),
+    print(json.dumps(run(args.matches, args.events, args.impect, args.impect_scores, footystats=args.footystats),
                      ensure_ascii=False, indent=2))

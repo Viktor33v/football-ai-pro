@@ -1,7 +1,10 @@
 from datetime import date, timedelta
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from audit_corners_1h_v34 import WYSCOUT_FIRST_HALF_CORNERS, impect_first_half, negative_binomial, rows_for
+from audit_corners_1h_v34 import WYSCOUT_FIRST_HALF_CORNERS, impect_first_half, load_footystats, negative_binomial, rows_for
 from audit_stats_v34 import Game
 from bot import prob
 
@@ -20,6 +23,21 @@ class CornersFirstHalfResearchTests(TestCase):
         self.assertEqual(impect_first_half(events, (11, 22)), ((1,), (0,)))
         with self.assertRaisesRegex(ValueError, "duplicate"):
             impect_first_half([*events, events[0]], (11, 22))
+
+    def test_footystats_rejects_absent_or_inconsistent_first_half(self):
+        row = dict(id=1, season="2024/2025", status="complete", homeID=11, awayID=22,
+                   date_unix=1723834800, team_a_corners=5, team_b_corners=7,
+                   team_a_fh_corners=0, team_b_fh_corners=3,
+                   team_a_2h_corners=5, team_b_2h_corners=4, corner_fh_count=3)
+        missing = dict(row, id=2)
+        del missing["team_a_fh_corners"]
+        wrong = dict(row, id=3, team_b_fh_corners=4)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "demo.json"
+            path.write_text(json.dumps({"data": [row, missing, wrong]}))
+            games, counts = load_footystats(path)
+        self.assertEqual([game.extras for game in games], [((0,), (3,))])
+        self.assertEqual(counts["missing_or_conflicting_halves"], 2)
 
     def test_form_uses_first_half_history_and_enforces_embargo(self):
         start = date(2018, 1, 1)
