@@ -194,6 +194,12 @@ def fetch_openliga(league, season):
         return json.load(response)
 
 
+def primary_team_names(match, side):
+    team = match[side + "Team"]
+    code = match["competition"]["code"]
+    return {league_team_key(code, team.get(field)) for field in ("name", "shortName")} - {""}
+
+
 def verify_openliga(fixtures, reader=fetch_openliga):
     schedules = {}
     results = {}
@@ -212,13 +218,13 @@ def verify_openliga(fixtures, reader=fetch_openliga):
             except (OSError, HTTPException, EOFError, ValueError, TypeError):
                 schedules[request] = []
         code = match["competition"]["code"]
-        teams = tuple(league_team_key(code, match[side + "Team"]["name"]) for side in ("home", "away"))
+        teams = tuple(primary_team_names(match, side) for side in ("home", "away"))
         found = []
         for event in schedules[request]:
             try:
                 names = tuple({league_team_key(code, event[f"team{i}"].get(field))
                                for field in ("teamName", "shortName")} for i in (1, 2))
-                if not all(team in names[i] for i, team in enumerate(teams)):
+                if not all(team & names[i] for i, team in enumerate(teams)):
                     continue
                 time = datetime.fromisoformat(event["matchDateTimeUTC"].replace("Z", "+00:00"))
                 if time.tzinfo is not None and abs(time - kickoff) <= timedelta(days=2):
@@ -282,11 +288,11 @@ def verify_sportsdb(fixtures, reader=fetch_sportsdb):
             events = None
         for match, kickoff in matches:
             league = match["competition"]["code"]
-            teams = [league_team_key(league, match[side + "Team"]["name"]) for side in ("home", "away")]
+            teams = [primary_team_names(match, side) for side in ("home", "away")]
             found = [event for event in events or [] if isinstance(event, dict)
                      and str(event.get("idLeague")) == request[1]
-                     and [league_team_key(league, event.get(field))
-                          for field in ("strHomeTeam", "strAwayTeam")] == teams]
+                     and all(league_team_key(league, event.get(field)) in names
+                             for field, names in zip(("strHomeTeam", "strAwayTeam"), teams))]
             status = "unavailable" if events is None else "not_found"
             if len(found) > 1:
                 status = "ambiguous"

@@ -831,6 +831,8 @@ def shortlist_candidates(snapshot, now):
         if failures:
             rejected.update(failures.keys())
             counts.update(failures.keys())
+            if failures.keys() == {"market"}:
+                counts["market_only"] += 1
             continue
         key = (market, canonical(row["home"]), canonical(row["away"]), kickoff)
         if key not in selected:

@@ -285,3 +285,57 @@ class V33Tests(TestCase):
             event = dict(home_team=other_home, away_team=other_away, commence_time=kickoff)
             self.assertEqual(discover_event(fixture, [event]), (event, None))
             self.assertIsNone(discover_event(fixture, [event, dict(event, id="duplicate")])[0])
+
+    def test_working_quotes_use_exact_fallback_after_schedule_and_quality(self):
+        from commands import shortlist_candidates
+        kickoff = (self.now + timedelta(hours=1)).isoformat()
+        supported = dict(home="Arsenal", away="Chelsea", market="Ф1 +1.5", competition="PL",
+                         fixture_id=1, kickoff=kickoff, date=kickoff[:10], selected=True, p=.82,
+                         sample=[20, 20], schedule={"status": "verified"})
+        rows = [supported, dict(supported, fixture_id=2, home="Liverpool", p=.32),
+                dict(supported, fixture_id=3, home="Fulham", schedule={"status": "not_found"})]
+        event = dict(id="match", sport_key="soccer_epl", home_team="Arsenal",
+                     away_team="Chelsea", commence_time=kickoff)
+        calls = []
+
+        def reader(path, token, **params):
+            if not params:
+                return [event], (0, 500, 0)
+            calls.append(params)
+            self.assertEqual(params["eventIds"], "match")
+            self.assertLessEqual(len(params["bookmakers"].split(",")), 10)
+            self.assertIn("pinnacle", params["bookmakers"])
+            self.assertIn("onexbet", params["bookmakers"])
+            line = dict(key="spreads", last_update=self.now.isoformat(),
+                        outcomes=[dict(name="Arsenal", point=1.5, price=1.85)])
+            rejected = dict(line, outcomes=[dict(name="Arsenal", point=2.5, price=1.95)])
+            books = [dict(key="pinnacle", markets=[rejected]), dict(key="onexbet", markets=[line])]
+            return [dict(event, bookmakers=books)], (1, 499, 1)
+
+        snapshot = {"rows": rows, "diagnostics": {"Ф1 +1.5": {"n": 200, "model": .21, "baseline": .24}}}
+        before, _, market = shortlist_candidates(snapshot, self.now)
+        self.assertEqual(len(before), 0)
+        self.assertEqual(market["Ф1 +1.5"]["market_only"], 2)
+        details = []
+        with patch.dict("os.environ", ODDS_API_KEY="example", ODDS_BOOKMAKER_KEY="pinnacle",
+                        ODDS_WORKING_COMPARISON="1", ODDS_MAX_EVENTS="1"):
+            self.assertEqual(attach_quotes(rows, self.now, reader=reader, ledger=Ledger(), optimize=True,
+                                           quality=lambda row: row["p"] >= .65, details=details), 1)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(supported["bookmaker_quote"]["bookmaker_key"], "onexbet")
+        self.assertEqual(len(shortlist_candidates(snapshot, self.now)[0]), 1)
+
+    def test_schedule_short_names_keep_time_and_ambiguity_checks(self):
+        from schedule import verify_openliga
+        kickoff = self.now + timedelta(hours=1)
+        match = dict(id=8, competition={"code":"PL"},
+                     homeTeam={"name":"Wolverhampton Wanderers FC","shortName":"Wolves"},
+                     awayTeam={"name":"Newcastle United FC","shortName":"Newcastle"})
+        event = dict(team1={"teamName":"Wolves"}, team2={"teamName":"Newcastle"},
+                     matchIsFinished=False, matchDateTimeUTC=kickoff.isoformat())
+        def status(events):
+            return verify_openliga([(match, kickoff)], lambda *_: events)[8]["status"]
+        self.assertEqual(status([event]), "verified")
+        self.assertEqual(status([event, event]), "ambiguous")
+        self.assertEqual(status([dict(event, matchDateTimeUTC=(kickoff+timedelta(minutes=1)).isoformat())]),
+                         "time_mismatch")

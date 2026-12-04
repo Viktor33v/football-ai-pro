@@ -35,7 +35,7 @@ MARKETS = {
 # Its generic cards total also does not establish yellow-only settlement.
 FRESHNESS = timedelta(minutes=30)
 SOURCE = "The Odds API"
-ALTERNATE_AUDIT_BOOKS = ("marathonbet", "onexbet", "betfair_sb_uk", "unibet_nl", "williamhill")
+ALTERNATE_AUDIT_BOOKS = ("pinnacle", "marathonbet", "onexbet", "betfair_sb_uk", "unibet_nl", "williamhill")
 AUDITED_ALTERNATES = {"alternate_spreads", "alternate_totals_h1"}
 
 
@@ -293,6 +293,8 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
         audit["status"] = "invalid_configuration"
         return 0
 
+    working_comparison = bool(ledger and os.environ.get("ODDS_WORKING_COMPARISON") == "1")
+    fallback = "onexbet" if working_comparison else None
     budget = PER_CYCLE
     audit["status"] = "no_matching_events"
     kickoffs = {}
@@ -304,6 +306,8 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
             kickoffs.setdefault(key, {})[row.get("fixture_id"), kickoff] = row
     for row in rows:
         if not row.get("selected") or row["market"] not in MARKETS:
+            continue
+        if working_comparison and quality is not None and not quality(row):
             continue
         if row.get("kickoff"):
             key = schedule_key(row.get("competition"), row["date"], row["home"], row["away"])
@@ -321,13 +325,14 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
     candidates = [(next(iter(kickoffs[key].values())), offers) for key, offers in grouped.items()]
     candidates.sort(key=lambda item: timestamp(item[0]["kickoff"]))
     audit["eligible_fixtures"] = len(candidates)
+    audit["eligible_rows"] = sum(len(offers) for _, offers in candidates)
     if not limit:
         return 0
     market_history = set()
     for row in historical_rows:
         quote = row.get("priced_forecast") or row.get("bookmaker_quote") or {}
         received = timestamp(quote.get("received_at"))
-        if received and timedelta(0) <= now - received <= timedelta(days=14) and quote.get("bookmaker_key") == bookmaker:
+        if received and timedelta(0) <= now - received <= timedelta(days=14) and quote.get("bookmaker_key") in {bookmaker, fallback}:
             sport = SPORTS.get(row.get("competition"))
             if sport:
                 market_history.add((sport, quote.get("provider_market_key")))
@@ -455,7 +460,8 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
             endpoint = "league" if batch else "event"
             counts = audit["requests_by_endpoint"]
             counts[endpoint] = counts.get(endpoint, 0) + 1
-            books = tuple(dict.fromkeys((bookmaker, *ALTERNATE_AUDIT_BOOKS))) if comparison else (bookmaker,)
+            compare = comparison or working_comparison
+            books = tuple(dict.fromkeys((bookmaker, *ALTERNATE_AUDIT_BOOKS))) if compare else (bookmaker,)
             if comparison:
                 compared_markets.update(keys)
             pending_charge = True
@@ -494,16 +500,23 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                     reject(row, offers, keys, endpoint, ["received_after_kickoff"])
                     continue
                 for offer in offers:
+                    candidates_by_book = {}
                     rejected = []
-                    quote = extract_quote(event, offer["market"], bookmaker, received, keys, rejected)
-                    if comparison and details is not None:
-                        comparisons = audit.setdefault("alternate_bookmakers", [])
-                        for key in books:
-                            reasons = []
-                            candidate = extract_quote(event, offer["market"], key, received, keys, reasons)
+                    for key in books:
+                        reasons = []
+                        candidate = extract_quote(event, offer["market"], key, received, keys, reasons)
+                        candidates_by_book[key] = candidate
+                        if key == bookmaker or key == fallback:
+                            rejected.extend(reasons)
+                        if compare and details is not None:
+                            comparisons = audit.setdefault("alternate_bookmakers", [])
                             comparisons.append(dict(fixture_id=row["fixture_id"], market=offer["market"],
                                                     bookmaker=key, key=keys[0], exact=bool(candidate),
                                                     reasons=[] if candidate else sorted(set(reasons))))
+                    selected_book = bookmaker
+                    quote = candidates_by_book[bookmaker]
+                    if not quote and fallback and candidates_by_book.get(fallback):
+                        selected_book, quote = fallback, candidates_by_book[fallback]
                     if not quote:
                         reject(row, [offer], keys, endpoint, rejected)
                         continue
@@ -511,7 +524,7 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                     if previous and timestamp(previous["updated_at"]) >= timestamp(quote["updated_at"]):
                         continue
                     offer["bookmaker_quote"] = dict(quote, kickoff=row["kickoff"],
-                        received_at=received.isoformat(), source_event_id=eid, bookmaker_key=bookmaker)
+                        received_at=received.isoformat(), source_event_id=eid, bookmaker_key=selected_book)
                     audit["status"] = "quotes_received"
                     if not previous:
                         counts = audit["quotes_by_market"]
