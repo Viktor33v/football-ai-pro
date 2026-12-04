@@ -67,6 +67,27 @@ class BookmakerTests(TestCase):
         self.response["commence_time"] = (self.now + timedelta(hours=4)).isoformat()
         self.assertEqual(self.attach(), 0)
 
+    def test_targeted_btts_quote_does_not_admit_league_baseline(self):
+        self.row.update(market="Обе забьют", selected=False, btts_source="league")
+        self.response["bookmakers"][0]["markets"] = [
+            dict(key="btts", last_update=self.now.isoformat(),
+                 outcomes=[dict(name="Yes", price=1.91)])
+        ]
+        requested = []
+
+        def provider(path, key, **params):
+            if not params:
+                return [self.event]
+            requested.append(params["markets"])
+            return self.response
+
+        with patch.dict("os.environ", ODDS_API_KEY="test-key", ODDS_BOOKMAKER_KEY="test_book"):
+            self.assertEqual(attach_quotes([self.row], self.now, provider, audit_key="btts",
+                                           credit_limit=1), 1)
+        self.assertEqual(requested, ["btts"])
+        snapshot = {"diagnostics": {"Обе забьют": {"n": 200, "model": .18, "baseline": .2}}}
+        self.assertEqual(set(commands.rejection_reasons(self.row, snapshot, self.now)), {"quality"})
+
     def test_without_configuration_no_provider_call_is_made(self):
         with patch.dict("os.environ", ODDS_API_KEY="", ODDS_BOOKMAKER_KEY=""):
             self.assertEqual(attach_quotes([self.row], self.now, lambda *_: self.fail()), 0)

@@ -6,6 +6,8 @@ from pathlib import Path
 
 from bookmaker import attach_quotes, current_quote, timestamp
 from commands import reasons, rejection_reasons, shortlist_candidates
+from priced_audit import capture
+from reliability26 import baseline_evidence, calibration_summary, reliability
 
 REPORT = Path("odds_diagnostics.json")
 
@@ -19,6 +21,7 @@ def main():
     snapshot = json.loads(args.snapshot.read_text(encoding="utf-8"))
     created = timestamp(snapshot.get("created"))
     qualified = []
+    captured = []
     audit, details = {"status": "stale_snapshot", "credits_charged": 0}, []
     version = snapshot.get("model_version")
     if version != "V33":
@@ -35,6 +38,24 @@ def main():
         after, _, _ = shortlist_candidates(snapshot, checked_at)
         received = [row for row, previous in zip(snapshot["rows"], previous_quotes)
                     if row.get("bookmaker_quote") and row["bookmaker_quote"] != previous]
+        for row in received:
+            stats = snapshot.get("diagnostics", {}).get(row["market"], {})
+            calibration = snapshot.get("calibration", {}).get("markets", {}).get(row["market"])
+            reliability_status = reliability(calibration_summary(calibration, 0, 100), stats,
+                                             row.get("sample"), created.isoformat(), checked_at)["status"]
+            archive_failures = rejection_reasons(row, snapshot, checked_at, quality_failed=(
+                not reliability_status.startswith("🟢")
+                or not baseline_evidence(stats)["status"].startswith("🟢")
+            ))
+            entry = {"created": created.isoformat(), "result": None}
+            capture(entry, row, checked_at, not archive_failures)
+            captured.append({
+                **{field: row.get(field) for field in
+                   ("fixture_id", "home", "away", "kickoff", "market", "p")},
+                "quote": row["bookmaker_quote"],
+                "archive_preview": entry.get("priced_forecast"),
+                "archive_rejections": archive_failures,
+            })
         for key in after.keys()-before.keys():
             row = after[key]
             qualified.append({
@@ -54,7 +75,7 @@ def main():
     audit["requested_market"] = args.market
     audit["snapshot_version"] = version
     audit["snapshot_created"] = snapshot.get("created")
-    REPORT.write_text(json.dumps({"summary": audit, "rejected": details, "newly_qualified": qualified}, ensure_ascii=False),
+    REPORT.write_text(json.dumps({"summary": audit, "rejected": details, "newly_qualified": qualified, "captured_quotes": captured}, ensure_ascii=False),
                       encoding="utf-8")
 
 

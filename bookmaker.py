@@ -360,8 +360,10 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
     examined = set()
     pending_charge = False
     for sport, fixtures, keys, batch in jobs:
-        if audit_key and audit_key not in keys:
-            continue
+        if audit_key:
+            if audit_key not in keys:
+                continue
+            keys = [audit_key]
         if budget <= 0 or (not optimize and checked >= limit):
             break
         if not batch and checked >= limit:
