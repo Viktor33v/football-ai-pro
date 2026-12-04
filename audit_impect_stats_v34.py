@@ -11,7 +11,7 @@ from audit_xg_v34 import aggregate
 ALIASES = {"RasenBallsport Leipzig": "RB Leipzig", "VfL Bochum": "VfL Bochum 1848"}
 
 
-def load_impect(data, score_path):
+def load_impect(data, score_path, *, extras_from=None):
     squads = {r["id"]: ALIASES.get(r["name"], r["name"])
               for r in json.loads((data/"squads/squads_743.json").read_text())}
     scored = {}
@@ -61,7 +61,14 @@ def load_impect(data, score_path):
         if tuple(observed) != scores:
             summary["score_conflict"] += 1
             continue
-        extras = tuple(tuple(xg["squads"][team][field] for field in ("xg", "xg_1h")) for team in teams)
+        if extras_from is None:
+            extras = tuple(tuple(xg["squads"][team][field] for field in ("xg", "xg_1h")) for team in teams)
+        else:
+            try:
+                extras = extras_from(events, teams)
+            except ValueError:
+                summary["invalid_extra_events"] += 1
+                continue
         summary["verified"] += 1
         summary["shots"] += xg["shot_count"]
         summary["shots_1h"] += xg["first_half_shot_count"]
