@@ -32,7 +32,7 @@ class FixtureSafetyTests(unittest.TestCase):
         self.assertEqual(output.count("Вердер — Гамбург"),1)
         self.assertIn("Угловые ТБ 8.5",output)
         self.assertIn("Угловые 1Т ТБ 3.5\n", output)
-        self.assertIn("нет достоверной статистики угловых первого тайма", output)
+        self.assertIn("отсутствует достоверная статистика", output)
         self.assertNotIn("69.0%", output)
 
     def test_unavailable_corner_market_with_historical_metrics_stays_hidden(self):
@@ -53,8 +53,8 @@ class FixtureSafetyTests(unittest.TestCase):
         self.assertNotIn("72.0%", output)
         self.assertIn("81.0%", output)
         with patch.object(commands, "load", return_value=self.snapshot):
-            self.assertIn("Временно недоступен", commands.answer("/filter угловые 1т тб 3.5 0-100"))
-            self.assertIn("Временно недоступен", commands.answer("/status"))
+            self.assertIn("Временно недоступно", commands.answer("/filter угловые 1т тб 3.5 0-100"))
+            self.assertIn("Временно недоступно", commands.answer("/status"))
 
 
     def test_cards_show_one_market_per_fixture(self):
