@@ -9,7 +9,7 @@ from http.client import HTTPException
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from schedule import csv_schedule_key, league_team_key, schedule_key
+from schedule import csv_schedule_key, league_team_key, same_kickoff_minute, schedule_key
 from odds_quota import GithubLedger, LIMIT, PER_CYCLE, plan, receipt, reserve
 
 SPORTS = {
@@ -45,12 +45,6 @@ def timestamp(value):
         return time if time.tzinfo is not None else None
     except (TypeError, ValueError):
         return None
-
-
-def same_kickoff_minute(first, second):
-    return (first is not None and second is not None
-            and first.astimezone(timezone.utc).replace(second=0, microsecond=0)
-            == second.astimezone(timezone.utc).replace(second=0, microsecond=0))
 
 
 def recent(value, now):

@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from http.client import HTTPException
 from urllib.error import HTTPError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 from zlib import error as ZlibError
 from time import monotonic, sleep
@@ -22,6 +22,9 @@ ESPN_LEAGUES = {
     "CL": "uefa.champions", "BSA": "bra.1", "CLI": "conmebol.libertadores",
     "WC": "fifa.world",
 }
+
+
+BISHKEK = timezone(timedelta(hours=6), "Бишкек")
 
 
 ACTIVE_PRIMARY = {"TIMED", "SCHEDULED"}
@@ -54,6 +57,8 @@ CLUB_ALIASES = {
         "1. FSV Mainz 05": "FSV Mainz 05",
         "1. FC Union Berlin": "Union Berlin",
         "Bayer 04 Leverkusen": "Bayer Leverkusen",
+        "Bayern München": "Bayern Munich", "Bayern Munich": "Bayern Munich",
+        "SC Paderborn 07": "Paderborn", "Paderborn": "Paderborn",
     },
     "FL1": {"Olympique Lyonnais": "Lyon"},
     "PD": {
@@ -71,6 +76,12 @@ CLUB_ALIASES = {
         "FC Internazionale Milano": "Inter Milan", "Internazionale": "Inter Milan", "Genoa CFC": "Genoa", "Hellas Verona FC": "Hellas Verona", "US Sassuolo Calcio": "Sassuolo",
     },
 }
+
+
+def same_kickoff_minute(first, second):
+    return (first is not None and second is not None
+            and first.astimezone(timezone.utc).replace(second=0, microsecond=0)
+            == second.astimezone(timezone.utc).replace(second=0, microsecond=0))
 
 
 def schedule_key(competition, day, home, away):
@@ -152,7 +163,10 @@ def verify(fixtures, reader=fetch):
             for event in events:
                 try:
                     competition, = event["competitions"]
-                    teams = {item["homeAway"]: item["team"] for item in competition["competitors"]}
+                    competitors = competition["competitors"]
+                    teams = {item["homeAway"]: item["team"] for item in competitors}
+                    if len(competitors) != 2 or teams.keys() != {"home", "away"}:
+                        continue
                     if not all(names[side] & {
                         league_team_key(league, value, translate) for field in ("displayName", "shortDisplayName", "name")
                         if isinstance(value := teams[side].get(field), str) for translate in (True, False)
@@ -176,7 +190,7 @@ def verify(fixtures, reader=fetch):
                     status = "inactive"
                 elif event_status.get("name") != "STATUS_SCHEDULED":
                     status = "status_mismatch"
-                elif time.tzinfo is None or abs(time - kickoff) >= timedelta(minutes=1):
+                elif not same_kickoff_minute(time, kickoff):
                     status = "time_mismatch"
                 else:
                     status = "verified"
@@ -190,7 +204,9 @@ ESPN_LEAGUES["BL2"] = "ger.2"
 
 def fetch_openliga(league, season):
     url = f"https://api.openligadb.de/getmatchdata/{league}/{season}"
-    with urlopen(url, timeout=8) as response:
+    request = Request(url, headers={
+        "User-Agent": "FootballAIPro/34 (+https://github.com/Viktor33v/football-ai-pro/issues)"})
+    with urlopen(request, timeout=8) as response:
         return json.load(response)
 
 
@@ -222,6 +238,9 @@ def verify_openliga(fixtures, reader=fetch_openliga):
         found = []
         for event in schedules[request]:
             try:
+                if (event.get("leagueShortcut", league).casefold() != league.casefold()
+                        or event.get("leagueSeason", season) != season):
+                    continue
                 names = tuple({league_team_key(code, event[f"team{i}"].get(field))
                                for field in ("teamName", "shortName")} for i in (1, 2))
                 if not all(team & names[i] for i, team in enumerate(teams)):
@@ -238,10 +257,11 @@ def verify_openliga(fixtures, reader=fetch_openliga):
             time, finished = found[0]
             if finished is True:
                 status = "inactive"
-            elif abs(time - kickoff) >= timedelta(minutes=1):
+            elif not same_kickoff_minute(time, kickoff):
                 status = "time_mismatch"
             elif finished is False:
-                status = "verified"
+                # False also covers fixtures awaiting a reschedule.
+                status = "kickoff_only"
             else:
                 continue
         results[match["id"]] = {"status": status, "source": "OpenLigaDB"}
@@ -300,7 +320,8 @@ def verify_sportsdb(fixtures, reader=fetch_sportsdb):
                 event = found[0]
                 state = str(event.get("strStatus") or "").strip().casefold()
                 if state in {"ft", "aet", "pen", "postponed", "cancelled", "canceled", "match finished",
-                             "pst", "canc", "abd", "1h", "2h", "ht", "live"}:
+                             "pst", "canc", "abd", "1h", "2h", "ht", "live", "abandoned",
+                             "suspended", "interrupted", "awarded", "walkover"}:
                     status = "inactive"
                 elif state in {"ns", "not started", "scheduled"}:
                     try:
@@ -311,7 +332,7 @@ def verify_sportsdb(fixtures, reader=fetch_sportsdb):
                         when = datetime.fromisoformat(raw.replace("Z", "+00:00"))
                         if when.tzinfo is None:
                             when = when.replace(tzinfo=timezone.utc)
-                        status = "verified" if abs(when - kickoff) < timedelta(minutes=1) else "time_mismatch"
+                        status = "verified" if same_kickoff_minute(when, kickoff) else "time_mismatch"
                     except (AttributeError, KeyError, TypeError, ValueError):
                         status = "unavailable"
             result[match["id"]] = {"status": status, "source": "TheSportsDB"}
@@ -326,14 +347,17 @@ def verify_independently(fixtures, espn=None, openliga=verify_openliga, sportsdb
     result = espn(fixtures) if espn else {
         match["id"]: {"status": "not_found"} for match, _ in fixtures
     }
+    corroborated = set()
     for fixture_id, extra in openliga(fixtures).items():
         first = result[fixture_id]
         if first["status"] in BLOCKED_VERIFICATION:
             continue
-        if extra["status"] in BLOCKED_VERIFICATION or first["status"] != "verified":
+        if extra["status"] in BLOCKED_VERIFICATION:
             result[fixture_id] = extra
-        else:
-            result[fixture_id] = {"status": "verified", "source": "ESPN и OpenLigaDB"}
+        elif extra["status"] == "kickoff_only":
+            corroborated.add(fixture_id)
+            if first["status"] != "verified":
+                result[fixture_id] = extra
     candidates = [(match, kickoff) for match, kickoff in fixtures
                   if result[match["id"]]["status"] not in BLOCKED_VERIFICATION]
     for fixture_id, extra in sportsdb(candidates).items():
@@ -361,37 +385,53 @@ def verify_independently(fixtures, espn=None, openliga=verify_openliga, sportsdb
             elif extra["status"] == "verified":
                 result[fixture_id] = ({"status": "verified", "source": f"{first['source']} и {extra['source']}"}
                                       if first["status"] == "verified" and first.get("source") else extra)
+    for fixture_id in corroborated:
+        if result[fixture_id]["status"] == "verified":
+            result[fixture_id]["source"] = result[fixture_id].get("source", "ESPN") + " и OpenLigaDB"
     return result
 
 
 def screen_fixtures(matches, now, verifier=verify_independently):
-    upcoming = []
+    by_id = defaultdict(dict)
+    by_key = defaultdict(set)
     blocked = set()
-    timestamps = {}
     for match in matches:
         try:
-            kickoff = datetime.fromisoformat(match["utcDate"].replace("Z", "+00:00"))
-        except (ValueError, KeyError, TypeError, AttributeError):
+            kickoff = datetime.fromisoformat(match["utcDate"])
+        except (ValueError, KeyError, TypeError):
             continue
         if kickoff.tzinfo is None:
             continue
+        kickoff = kickoff.astimezone(timezone.utc)
         code = (match.get("competition") or {}).get("code")
         home = (match.get("homeTeam") or {}).get("name")
         away = (match.get("awayTeam") or {}).get("name")
-        if not isinstance(code, str) or type(match.get("id")) is not int:
+        fixture_id = match.get("id")
+        if not isinstance(code, str) or type(fixture_id) is not int:
             continue
         key = schedule_key(code, kickoff.date().isoformat(), home, away)
-        if not all(key[2:]):
-            # Cup fixtures can be scheduled before either participant is known.
+        if not all(key[2:]) or key[2] == key[3]:
             continue
-        if match.get("status") not in ACTIVE_PRIMARY or kickoff <= now:
+        by_id[fixture_id][kickoff, key, match.get("status")] = match
+        by_key[key].add(fixture_id)
+
+    upcoming = []
+    keys = {}
+    evidence = {}
+    for fixture_id, rows in by_id.items():
+        if len(rows) != 1 or any(len(by_key[key]) != 1 for _, key, _ in rows):
+            evidence[fixture_id] = {"status": "ambiguous", "source": "football-data.org"}
+            blocked.update(key for _, key, _ in rows)
+            continue
+        (kickoff, key, status), match = next(iter(rows.items()))
+        if status not in ACTIVE_PRIMARY or kickoff <= now:
             blocked.add(key)
-        else:
-            upcoming.append(match)
-            timestamps[match["id"]] = (kickoff, key)
-    evidence = verifier((match, timestamps[match["id"]][0]) for match in upcoming)
-    for match in upcoming:
-        if evidence[match["id"]]["status"] in BLOCKED_VERIFICATION:
-            blocked.add(timestamps[match["id"]][1])
-    active = [match for match in upcoming if timestamps[match["id"]][1] not in blocked]
+            continue
+        keys[fixture_id] = key
+        upcoming.append((match, kickoff))
+    evidence.update(verifier(upcoming))
+    for fixture_id, key in keys.items():
+        if evidence[fixture_id]["status"] in BLOCKED_VERIFICATION:
+            blocked.add(key)
+    active = [match for match, _ in upcoming if keys[match["id"]] not in blocked]
     return active, evidence, sorted(blocked)

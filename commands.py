@@ -35,7 +35,7 @@ def load(path, default):
 from btts_demo_status import DEMO_JOURNAL, DEMO_LOCK, DEMO_STATUS, status_lines
 from smart import LABELS
 from handicaps import HANDICAPS
-from schedule import BLOCKED_VERIFICATION, csv_schedule_key, league_team_key, schedule_key, team_key
+from schedule import BISHKEK, BLOCKED_VERIFICATION, csv_schedule_key, league_team_key, schedule_key, team_key
 from bookmaker import current_quote, quote_description, timestamp
 from model_versions import VERSIONS, tag_legacy
 from priced_audit import minimum_profitable, report as priced_report
@@ -159,7 +159,11 @@ def schedule_description(rows):
         evidence = row.get("schedule") or {}
         if evidence.get("status") == "verified":
             source = evidence.get("source", "ESPN")
-            return f"Время начала подтверждено {source}."
+            attribution = " Данные OpenLigaDB (ODbL) https://www.openligadb.de/" if "OpenLigaDB" in source else ""
+            return f"Время начала подтверждено {source}.{attribution}"
+    if any((row.get("schedule") or {}).get("status") == "kickoff_only" for row in rows):
+        return ("Время совпало с OpenLigaDB. Статус матча не подтверждён. "
+                "Данные OpenLigaDB (ODbL) https://www.openligadb.de/")
     return "Независимого подтверждения времени начала пока нет."
 
 
@@ -270,7 +274,7 @@ def eligible(row, snapshot):
 
 
 def line_description(row, market=None):
-    return quote_description(row, datetime.now(timezone(timedelta(hours=6))), market)
+    return quote_description(row, datetime.now(BISHKEK), market)
 def odds(arg):
     try:
         p,k=map(float,arg.replace(",",".").split())
@@ -323,7 +327,7 @@ def analyze(arg):
     if not q: return "Пример: /analyze Бавария - Кёльн; 4-3-3 4-2-3-1"
     snap=load("state/snapshot.json",{})
     if not snap: return "База отсутствует. Обнови данные."
-    now=datetime.now(timezone.utc); local=timezone(timedelta(hours=6))
+    now=datetime.now(timezone.utc); local=BISHKEK
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000: return "Снимок старше 30 часов. Обнови базу."
     groups={}
     for r in reconcile(snap["rows"]):
@@ -425,7 +429,7 @@ def status_report():
     age = (now-created).total_seconds()/3600
     upcoming = {fixture_key(r): r for r in reconcile(s.get("rows", [])) if future_kickoff(r, datetime.now(timezone.utc))}
     verified = sum((r.get("schedule") or {}).get("status") == "verified" for r in upcoming.values())
-    lines = [*identity, f"Версия снимка: {snapshot_version(s)}",f"Снимок: {created.astimezone(timezone(timedelta(hours=6))):%d.%m.%Y %H:%M} Бишкек",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено независимыми источниками у {verified}."]
+    lines = [*identity, f"Версия снимка: {snapshot_version(s)}",f"Снимок: {created.astimezone(BISHKEK):%d.%m.%Y %H:%M} Бишкек",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено независимыми источниками у {verified}."]
     lines.extend(f"{market} — {reason}" for market, reason in UNAVAILABLE_MARKETS.items())
     if s.get("odds_audit"):
         audit = s["odds_audit"]
@@ -640,7 +644,7 @@ def filter_predictions(arg, days=1, compact=False, page=1):
     lo,hi=(a,b) if b is not None else ((0,a) if m.group(2)=="до" else (a,100))
     snap=load("state/snapshot.json",{})
     if not snap: return "База прогнозов отсутствует."
-    now=datetime.now(timezone.utc); local=timezone(timedelta(hours=6))
+    now=datetime.now(timezone.utc); local=BISHKEK
     try:
         created=datetime.fromisoformat(snap["created"])
         if created.tzinfo is None or (now-created).total_seconds()>108000:
@@ -740,7 +744,7 @@ def filter_predictions(arg, days=1, compact=False, page=1):
 def all_predictions(arg):
     snap=load("state/snapshot.json",{})
     if not snap: return "Нет базы прогнозов. Запусти обновление."
-    now=datetime.now(timezone.utc); local=timezone(timedelta(hours=6))
+    now=datetime.now(timezone.utc); local=BISHKEK
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000:
         return "Снимок старше 30 часов. Обнови базу."
     rows=[]
@@ -778,7 +782,7 @@ def reliable_predictions():
     snap=load("state/snapshot.json",{})
     if not snap: return "Нет базы прогнозов."
     now=datetime.now(timezone.utc)
-    local=timezone(timedelta(hours=6))
+    local=BISHKEK
     try:
         created=datetime.fromisoformat(snap["created"])
         if created.tzinfo is None or created>now or (now-created).total_seconds()>108000:
@@ -840,7 +844,7 @@ def today_quality():
     snap=load("state/snapshot.json",{})
     if not snap: return "Нет базы прогнозов."
     now=datetime.now(timezone.utc)
-    local=timezone(timedelta(hours=6))
+    local=BISHKEK
     try:
         created=datetime.fromisoformat(snap["created"])
         if created.tzinfo is None or not 0<=(now-created).total_seconds()<=108000:
@@ -917,7 +921,7 @@ def today_quality():
 def best_today():
     snap=load("state/snapshot.json",{})
     if not snap: return "Нет снимка. Обнови данные."
-    now=datetime.now(timezone.utc); local=timezone(timedelta(hours=6))
+    now=datetime.now(timezone.utc); local=BISHKEK
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000: return "Снимок старше 30 часов. Обнови базу."
     rows=[]
     for r in reconcile(snap["rows"]):
@@ -961,7 +965,7 @@ def shortlist():
     snap=load("state/snapshot.json",{})
     if not snap: return "Нет снимка."
     now=datetime.now(timezone.utc)
-    local=timezone(timedelta(hours=6))
+    local=BISHKEK
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000:
         return "Снимок устарел; кандидаты скрыты."
     selected, rejected, _ = shortlist_candidates(snap, now)
@@ -1126,7 +1130,7 @@ def bank_admin(cmd,arg):
 
 def answer(msg):
     msg=MENU.get(msg.strip(),msg)
-    local=timezone(timedelta(hours=6)); now=datetime.now(timezone.utc)
+    local=BISHKEK; now=datetime.now(timezone.utc)
     cmd,_,arg=msg.strip().partition(" "); cmd=cmd.split("@")[0].lower()
     helptext=f"⚽ {PRODUCT} • ДЕМО\n/today — сегодня\n/tomorrow — завтра\n/top — 10 по вероятности\n/goals — голы\n/btts — обе забьют\n/handicap — фора\n/corners — угловые\n/cards — ЖК\n/stats — журнал\n/match Arsenal — поиск по названию (русский или латиница)\nРежим ДЕМО. /bank — виртуальный банк.\n/bank_reset — новый цикл\n/bank_history — история циклов"
     if cmd in ("/start","/help"): return helptext+"\n/form Бавария — последние 5 матчей\n/tactic 4-3-3 4-2-3-1 — история схем\n/analyze Бавария - Кёльн — полный анализ\n/performance — проходимость 7/30/90 дней\n/shortlist — кандидаты на 7 дней\n/best — фильтр на сегодня\n/status — состояние базы\n/h2h Бавария - Кёльн — доступные очные встречи\n/form Бавария; 20 — форма до 20 матчей\n/half — тест 1Т\n/odds 73.5 1.50 — демо расчёт\n/forward V33 — статистика версии\n/roi V33 — доходность по версии"

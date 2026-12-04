@@ -80,7 +80,7 @@ class V33Tests(TestCase):
     def test_public_schedule_rejects_incomplete_and_conflicting_matches(self):
         match = dict(id=5, competition={"code": "ELC"}, homeTeam={"name": "Coventry City"},
                      awayTeam={"name": "Hull City"})
-        event = dict(tournamentId=190200, teamHome="Coventry City", teamAway="Hull City",
+        event = dict(tournamentId=190200, sportId=1, teamHome="Coventry City", teamAway="Hull City",
                      category="upcoming", startsAt=self.now.isoformat())
         fixtures = [(match, self.now)]
         self.assertEqual(verify_public(fixtures, lambda *_: {"data": [event]})[5]["status"], "verified")
@@ -335,7 +335,7 @@ class V33Tests(TestCase):
                      matchIsFinished=False, matchDateTimeUTC=kickoff.isoformat())
         def status(events):
             return verify_openliga([(match, kickoff)], lambda *_: events)[8]["status"]
-        self.assertEqual(status([event]), "verified")
+        self.assertEqual(status([event]), "kickoff_only")
         self.assertEqual(status([event, event]), "ambiguous")
         self.assertEqual(status([dict(event, matchDateTimeUTC=(kickoff+timedelta(minutes=1)).isoformat())]),
                          "time_mismatch")
