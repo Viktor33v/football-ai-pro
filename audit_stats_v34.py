@@ -59,7 +59,7 @@ def wyscout_events(events):
     return statistics
 
 
-def load_wyscout(match_zip, event_zip):
+def load_wyscout(match_zip, event_zip, *, fixture_builder=None):
     games = []
     coverage = defaultdict(Counter)
     with ZipFile(match_zip) as fixtures, ZipFile(event_zip) as events:
@@ -103,7 +103,8 @@ def load_wyscout(match_zip, event_zip):
                     for i, name in enumerate(("shots", "corners", "yellow", "red")):
                         summary[name] += sum(r[2*i] for r in extras)
                         summary[f"{name}_1h"] += sum(r[2*i+1] for r in extras)
-                    games.append(Game(date.fromisoformat(row["dateutc"][:10]), league, ids, scores, tuple(extras)))
+                    game = Game(date.fromisoformat(row["dateutc"][:10]), league, ids, scores, tuple(extras))
+                    games.append(fixture_builder(game, row, match_events) if fixture_builder else game)
             if grouped:
                 coverage[league]["orphan_event_matches"] = len(grouped)
     return games, coverage
