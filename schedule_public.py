@@ -19,7 +19,7 @@ def fetch(tournament, day, limit):
 
 def verify_public(fixtures, reader=fetch):
     from bookmaker import same_kickoff_minute, timestamp
-    from schedule import league_team_key
+    from schedule import league_team_key, primary_team_names
 
     batches = defaultdict(list)
     for match, kickoff in fixtures:
@@ -49,10 +49,12 @@ def verify_public(fixtures, reader=fetch):
             continue
         for match, kickoff in games:
             code = match["competition"]["code"]
-            names = [league_team_key(code, match[f"{side}Team"]["name"]) for side in ("home", "away")]
+            names = [primary_team_names(match, side) for side in ("home", "away")]
             found = [event for event in payload["data"] if isinstance(event, dict)
                      and event.get("tournamentId") == tournament
-                     and [league_team_key(code, event.get(f"team{side}")) for side in ("Home", "Away")] == names]
+                     and event.get("sportId") == 1
+                     and all(league_team_key(code, event.get(f"team{side}")) in options
+                             for side, options in zip(("Home", "Away"), names))]
             if len(found) > 1:
                 status = "ambiguous"
             elif not found:
@@ -60,7 +62,8 @@ def verify_public(fixtures, reader=fetch):
             else:
                 event = found[0]
                 category = str(event.get("category", "")).casefold()
-                if category in {"result", "finished", "cancelled", "postponed", "canceled", "live"} or event.get("result"):
+                if category in {"result", "finished", "cancelled", "postponed", "canceled", "live",
+                                "abandoned", "suspended"} or event.get("result"):
                     status = "inactive"
                 elif category != "upcoming" or not (when := timestamp(event.get("startsAt"))):
                     continue

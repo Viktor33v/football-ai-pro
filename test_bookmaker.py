@@ -50,6 +50,20 @@ class BookmakerTests(TestCase):
         market["outcomes"].append(dict(name=self.row["home"], point=1.5, price=1.17))
         self.assertEqual(self.attach(), 1)
         self.assertEqual(current_quote(self.row, self.now)["price"], 1.17)
+        quote = self.row["bookmaker_quote"]
+        self.assertEqual((quote["fixture_id"], quote["source_event_id"], quote["side"], quote["line"]),
+                         (1, "psg-lorient", "home_team", 1.5))
+        self.assertEqual((quote["provider_kickoff"], quote["provider_sport_key"]),
+                         (self.event["commence_time"], "soccer_france_ligue_one"))
+        self.assertEqual((quote["provider_home"], quote["provider_away"], quote["provider_outcome"]),
+                         (self.event["home_team"], self.event["away_team"], self.event["home_team"]))
+        from priced_audit import capture
+        entry = {"created": self.now.isoformat(), "result": None}
+        capture(entry, self.row, self.now, True)
+        self.assertEqual(entry["priced_forecast"], dict(quote, p=.943, qualified=True))
+        quote["price"] = 1.25
+        capture(entry, self.row, self.now, True)
+        self.assertEqual(entry["priced_forecast"]["price"], 1.17)
         self.assertIsNone(current_quote(self.row, self.now + timedelta(minutes=31)))
         self.assertIsNone(current_quote(self.row, self.now, "Ф1 -1.5"))
         snapshot = {"diagnostics": {"Ф1 +1.5": {"n": 200, "model": .18, "baseline": .2}}}

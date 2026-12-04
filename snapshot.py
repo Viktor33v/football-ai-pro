@@ -9,7 +9,7 @@ from schedule import csv_schedule_key
 from bookmaker import attach_quotes, same_kickoff_minute, timestamp
 from soccersapi import FreeSoccer
 from handicaps import HANDICAP_LABELS
-from model_versions import VERSION, tag_legacy
+from model_versions import STRICT_CSV_VERSIONS, VERSION, tag_legacy
 from priced_audit import capture, summary
 
 def load(path,default):
@@ -66,7 +66,7 @@ def settle_extra(record, completed, ambiguous, results, soccer, now, source_issu
         raw = None
     independent = None
     kickoff = timestamp(record.get("kickoff"))
-    if kickoff and record.get("model_version") == VERSION:
+    if kickoff and record.get("model_version") in STRICT_CSV_VERSIONS:
         fixture = results.get(str(record.get("fixture_id")), {})
         score = regular_full_score(fixture)
         actual = timestamp(fixture.get("utcDate"))

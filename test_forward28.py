@@ -15,6 +15,20 @@ class Forward28Tests(unittest.TestCase):
         self.assertEqual(next(iter(j.values()))["p"],.65)
         archive(j,[dict(self.rows[0],fixture_id=124,kickoff=self.now.isoformat())],self.now)
         self.assertEqual(len(j),1)
+    def test_technical_release_preserves_existing_v33_forecast(self):
+        from model_versions import VERSION, tag_legacy
+
+        old = dict(self.rows[0], model_version="V33")
+        journal = archive({}, [old], self.now)
+        original_key, original = next(iter(journal.items()))
+        original = original.copy()
+        archive(journal, self.rows, self.now)
+        tag_legacy(journal)
+        self.assertEqual(journal[original_key], original)
+        self.assertEqual({r["model_version"] for r in journal.values()}, {"V33", VERSION})
+        self.assertIn("Версия прогноза: V33", report(journal, self.now, "V33"))
+        self.assertIn(f"Версия прогноза: {VERSION}", report(journal, self.now, VERSION))
+
     def test_settle_verified_and_idempotent(self):
         j=archive({},self.rows,self.now)
         future=self.now+timedelta(days=2)

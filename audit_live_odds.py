@@ -7,6 +7,7 @@ from pathlib import Path
 from bookmaker import attach_quotes, current_quote, timestamp
 from commands import reasons, rejection_reasons, shortlist_candidates
 from priced_audit import capture
+from model_versions import VERSION
 from reliability26 import baseline_evidence, calibration_summary, reliability
 
 REPORT = Path("odds_diagnostics.json")
@@ -24,7 +25,7 @@ def main():
     captured = []
     audit, details = {"status": "stale_snapshot", "credits_charged": 0}, []
     version = snapshot.get("model_version")
-    if version != "V33":
+    if version != VERSION:
         audit["status"] = "wrong_snapshot_version"
     elif created and timedelta(0) <= now-created <= timedelta(hours=12):
         original = dict(snapshot, rows=[row.copy() for row in snapshot["rows"]])
