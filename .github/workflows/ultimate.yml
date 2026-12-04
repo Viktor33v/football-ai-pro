@@ -10,6 +10,11 @@ on:
         description: Compare exact Pinnacle and 1xBet lines without publishing forecasts
         type: boolean
         default: false
+      odds_audit_market:
+        description: One provider market for the isolated live audit
+        type: choice
+        default: auto
+        options: [auto, totals, btts, alternate_totals_h1]
   schedule:
     - cron: '0 */6 * * *'
 permissions:
@@ -82,7 +87,8 @@ jobs:
           ODDS_MAX_EVENTS: '1'
           ODDS_COMPARE_ALTERNATES: '1'
           ODDS_WORKING_COMPARISON: '1'
-        run: python audit_live_odds.py state/snapshot.json
+          ODDS_AUDIT_MARKET: ${{ inputs.odds_audit_market }}
+        run: python audit_live_odds.py state/snapshot.json --market "$ODDS_AUDIT_MARKET"
       - uses: actions/upload-artifact@v4
         with:
           name: v33-live-odds-diagnostics

@@ -270,7 +270,7 @@ def request_jobs(candidates, now, optimize, quality, market_history=(), *, audit
 
 
 def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=None,
-                  *, optimize=None, quality=None, historical_rows=(), details=None, credit_limit=PER_CYCLE):
+                  *, optimize=None, quality=None, historical_rows=(), details=None, credit_limit=PER_CYCLE, audit_key=None):
     production = reader is fetch
     optimize = production if optimize is None else optimize
     clock = clock or ((lambda: datetime.now(timezone.utc)) if production else lambda: now)
@@ -305,9 +305,12 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
             key = schedule_key(row.get("competition"), row["date"], row["home"], row["away"])
             kickoffs.setdefault(key, {})[row.get("fixture_id"), kickoff] = row
     for row in rows:
-        if not row.get("selected") or row["market"] not in MARKETS:
+        if row["market"] not in MARKETS:
             continue
-        if working_comparison and quality is not None and not quality(row):
+        if audit_key:
+            if audit_key not in MARKETS[row["market"]][0]:
+                continue
+        elif not row.get("selected") or (working_comparison and quality is not None and not quality(row)):
             continue
         if row.get("kickoff"):
             key = schedule_key(row.get("competition"), row["date"], row["home"], row["away"])
@@ -357,6 +360,8 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
     examined = set()
     pending_charge = False
     for sport, fixtures, keys, batch in jobs:
+        if audit_key and audit_key not in keys:
+            continue
         if budget <= 0 or (not optimize and checked >= limit):
             break
         if not batch and checked >= limit:
