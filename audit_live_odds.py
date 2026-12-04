@@ -18,7 +18,10 @@ def main():
     snapshot = json.loads(args.snapshot.read_text(encoding="utf-8"))
     created = timestamp(snapshot.get("created"))
     audit, details = {"status": "stale_snapshot", "credits_charged": 0}, []
-    if created and timedelta(0) <= now-created <= timedelta(hours=12):
+    version = snapshot.get("model_version")
+    if version != "V33":
+        audit["status"] = "wrong_snapshot_version"
+    elif created and timedelta(0) <= now-created <= timedelta(hours=12):
         original = dict(snapshot, rows=[row.copy() for row in snapshot["rows"]])
         previous_quotes = [row.get("bookmaker_quote") for row in snapshot["rows"]]
         attach_quotes(snapshot["rows"], now, diagnostics=audit, details=details, credit_limit=1,
@@ -35,6 +38,8 @@ def main():
             "quote_only_blockers_before": sum(counts["market_only"] for counts in markets.values()),
             "fresh_quotes_attached": len(received),
         }
+    audit["snapshot_version"] = version
+    audit["snapshot_created"] = snapshot.get("created")
     REPORT.write_text(json.dumps({"summary": audit, "rejected": details}, ensure_ascii=False),
                       encoding="utf-8")
 
