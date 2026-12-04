@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-03T19:54:59.649936+00:00",
+  "created": "2026-12-04T02:09:03.750656+00:00",
   "source": "https://github.com/oladeeayo/open-matchday",
   "errors": [],
   "teams": [
@@ -138,6 +138,17 @@
           "target": 5,
           "corners": 6,
           "yellow": 4
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Brentford",
+          "venue": "away",
+          "g": 1,
+          "c": 1,
+          "shots": 17,
+          "target": 6,
+          "corners": 3,
+          "yellow": 2
         }
       ]
     },
@@ -283,10 +294,10 @@
           "venue": "home",
           "g": 2,
           "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
+          "shots": 21,
+          "target": 8,
+          "corners": 4,
+          "yellow": 0
         }
       ]
     },
@@ -425,6 +436,17 @@
           "target": 5,
           "corners": 5,
           "yellow": 4
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Nott'm Forest",
+          "venue": "home",
+          "g": 1,
+          "c": 1,
+          "shots": 17,
+          "target": 6,
+          "corners": 8,
+          "yellow": 3
         }
       ]
     },
@@ -562,6 +584,17 @@
           "shots": 25,
           "target": 8,
           "corners": 5,
+          "yellow": 3
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Newcastle",
+          "venue": "away",
+          "g": 1,
+          "c": 2,
+          "shots": 13,
+          "target": 3,
+          "corners": 3,
           "yellow": 3
         }
       ]
@@ -701,6 +734,17 @@
           "target": 4,
           "corners": 5,
           "yellow": 2
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Aston Villa",
+          "venue": "away",
+          "g": 1,
+          "c": 2,
+          "shots": 14,
+          "target": 3,
+          "corners": 6,
+          "yellow": 4
         }
       ]
     },
@@ -839,6 +883,17 @@
           "target": 4,
           "corners": 5,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Chelsea",
+          "venue": "away",
+          "g": 1,
+          "c": 2,
+          "shots": 9,
+          "target": 2,
+          "corners": 1,
+          "yellow": 4
         }
       ]
     },
@@ -984,10 +1039,10 @@
           "venue": "away",
           "g": 0,
           "c": 2,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
+          "shots": 13,
+          "target": 2,
+          "corners": 7,
+          "yellow": 2
         }
       ]
     },
@@ -1126,6 +1181,17 @@
           "target": 1,
           "corners": 1,
           "yellow": 2
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Liverpool",
+          "venue": "away",
+          "g": 1,
+          "c": 2,
+          "shots": 10,
+          "target": 2,
+          "corners": 2,
+          "yellow": 1
         }
       ]
     },
@@ -1264,6 +1330,17 @@
           "target": 7,
           "corners": 1,
           "yellow": 2
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Hull",
+          "venue": "away",
+          "g": 1,
+          "c": 1,
+          "shots": 12,
+          "target": 4,
+          "corners": 2,
+          "yellow": 1
         }
       ]
     },
@@ -1402,6 +1479,17 @@
           "target": 6,
           "corners": 9,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Man City",
+          "venue": "away",
+          "g": 0,
+          "c": 2,
+          "shots": 9,
+          "target": 1,
+          "corners": 5,
+          "yellow": 0
         }
       ]
     },
@@ -1539,6 +1627,17 @@
           "shots": 12,
           "target": 4,
           "corners": 5,
+          "yellow": 1
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Arsenal",
+          "venue": "home",
+          "g": 1,
+          "c": 1,
+          "shots": 13,
+          "target": 4,
+          "corners": 3,
           "yellow": 1
         }
       ]
@@ -1678,6 +1777,17 @@
           "target": 4,
           "corners": 5,
           "yellow": 2
+        },
+        {
+          "date": "2026-12-03",
+          "opponent": "Fulham",
+          "venue": "home",
+          "g": 1,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -1816,6 +1926,17 @@
           "target": 8,
           "corners": 3,
           "yellow": 3
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Bournemouth",
+          "venue": "away",
+          "g": 0,
+          "c": 0,
+          "shots": 15,
+          "target": 3,
+          "corners": 7,
+          "yellow": 2
         }
       ]
     },
@@ -1954,6 +2075,17 @@
           "target": 8,
           "corners": 7,
           "yellow": 5
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Everton",
+          "venue": "home",
+          "g": 2,
+          "c": 1,
+          "shots": 14,
+          "target": 4,
+          "corners": 9,
+          "yellow": 3
         }
       ]
     },
@@ -2092,6 +2224,17 @@
           "target": 5,
           "corners": 3,
           "yellow": 4
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Leeds",
+          "venue": "home",
+          "g": 2,
+          "c": 0,
+          "shots": 11,
+          "target": 3,
+          "corners": 5,
+          "yellow": 0
         }
       ]
     },
@@ -2230,6 +2373,17 @@
           "target": 6,
           "corners": 2,
           "yellow": 5
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Brighton",
+          "venue": "home",
+          "g": 0,
+          "c": 0,
+          "shots": 13,
+          "target": 4,
+          "corners": 1,
+          "yellow": 1
         }
       ]
     },
@@ -2368,6 +2522,17 @@
           "target": 2,
           "corners": 5,
           "yellow": 4
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Man Utd",
+          "venue": "home",
+          "g": 2,
+          "c": 1,
+          "shots": 12,
+          "target": 5,
+          "corners": 4,
+          "yellow": 3
         }
       ]
     },
@@ -2505,6 +2670,17 @@
           "shots": 21,
           "target": 3,
           "corners": 9,
+          "yellow": 1
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Sunderland",
+          "venue": "home",
+          "g": 2,
+          "c": 1,
+          "shots": 27,
+          "target": 7,
+          "corners": 10,
           "yellow": 1
         }
       ]
@@ -2644,6 +2820,17 @@
           "target": 3,
           "corners": 3,
           "yellow": 2
+        },
+        {
+          "date": "2026-12-03",
+          "opponent": "Spurs",
+          "venue": "away",
+          "g": 1,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -2782,6 +2969,17 @@
           "target": 3,
           "corners": 2,
           "yellow": 3
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Crystal Palace",
+          "venue": "home",
+          "g": 2,
+          "c": 1,
+          "shots": 24,
+          "target": 10,
+          "corners": 12,
+          "yellow": 1
         }
       ]
     },
@@ -4531,6 +4729,17 @@
           "target": 4,
           "corners": 1,
           "yellow": 3
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "FC Barcelona",
+          "venue": "away",
+          "g": 1,
+          "c": 2,
+          "shots": 10,
+          "target": 5,
+          "corners": 7,
+          "yellow": 1
         }
       ]
     },
@@ -5018,10 +5227,10 @@
           "venue": "home",
           "g": 0,
           "c": 4,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
+          "shots": 8,
+          "target": 3,
+          "corners": 4,
+          "yellow": 3
         }
       ]
     },
@@ -5658,10 +5867,10 @@
           "venue": "away",
           "g": 4,
           "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
+          "shots": 16,
+          "target": 9,
+          "corners": 12,
+          "yellow": 1
         }
       ]
     },
@@ -5822,6 +6031,17 @@
           "target": 12,
           "corners": 8,
           "yellow": 2
+        },
+        {
+          "date": "2026-12-02",
+          "opponent": "Atlético de Madrid",
+          "venue": "home",
+          "g": 2,
+          "c": 1,
+          "shots": 13,
+          "target": 7,
+          "corners": 5,
+          "yellow": 3
         }
       ]
     },
@@ -40602,6 +40822,17 @@
           "target": null,
           "corners": null,
           "yellow": null
+        },
+        {
+          "date": "2026-12-03",
+          "opponent": "Varberg",
+          "venue": "away",
+          "g": 1,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -40951,6 +41182,17 @@
           "opponent": "Ostersund",
           "venue": "home",
           "g": 4,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
+        },
+        {
+          "date": "2026-12-03",
+          "opponent": "Orgryte",
+          "venue": "home",
+          "g": 1,
           "c": 1,
           "shots": null,
           "target": null,
