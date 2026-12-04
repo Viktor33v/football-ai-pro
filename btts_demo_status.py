@@ -6,6 +6,7 @@ from bookmaker import timestamp
 from team_ru import league_display
 
 DEMO_LOCK = "6a8efe5a5f2eabb05baae00c32c0eb26f106daf2049b6b595f387dcda2898c02"
+DEMO_JOURNAL = "state/btts_demo.json"
 DEMO_STATUS = "state/btts_demo_status.json"
 
 

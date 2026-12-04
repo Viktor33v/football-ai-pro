@@ -9,10 +9,10 @@ def load(path, default):
     # Only the command handler reads published state remotely; calculation jobs stay local.
     if os.environ.get('TELEGRAM_CONTINUOUS') == '1' and path in (
             'state/snapshot.json', 'state/form.json', 'state/journal.json',
-            'state/extra_journal.json', 'state/forward28.json', DEMO_STATUS):
+            'state/extra_journal.json', 'state/forward28.json', DEMO_STATUS, DEMO_JOURNAL):
         try:
-            ref = 'btts-demo-journal' if path == DEMO_STATUS else 'main'
-            remote_path = 'state/btts_demo.json' if path == DEMO_STATUS else path
+            ref = 'btts-demo-journal' if path in (DEMO_STATUS, DEMO_JOURNAL) else 'main'
+            remote_path = DEMO_JOURNAL if path == DEMO_STATUS else path
             url = f'https://raw.githubusercontent.com/Viktor33v/football-ai-pro/{ref}/{remote_path}'
             with urlopen(Request(url, headers={'Cache-Control': 'no-cache'}), timeout=15) as response:
                 data = json.load(response)
@@ -27,10 +27,10 @@ def load(path, default):
         except (OSError, ValueError, KeyError, TypeError):
             pass
     return visible_state(path, local_load(path, default))
-from btts_demo_status import DEMO_STATUS, status_lines
+from btts_demo_status import DEMO_JOURNAL, DEMO_LOCK, DEMO_STATUS, status_lines
 from smart import LABELS
 from handicaps import HANDICAPS
-from schedule import BLOCKED_VERIFICATION, csv_schedule_key, schedule_key, team_key
+from schedule import BLOCKED_VERIFICATION, csv_schedule_key, league_team_key, schedule_key, team_key
 from bookmaker import current_quote, quote_description, timestamp
 from model_versions import VERSIONS, tag_legacy
 from priced_audit import minimum_profitable, report as priced_report
@@ -455,7 +455,45 @@ def h2h(q):
     lines.append("Найдено: "+str(len(found))+". История не меняет прогнозы.")
     return "\n".join(lines)
 
-def btts_sections(ranked, snapshot, now, local):
+def frozen_btts_display(row, research, failures, now, local):
+    fixture = row.get("fixture_id")
+    demo = research.get(str(fixture))
+    if type(fixture) is not int or not isinstance(demo, dict):
+        return None
+    kickoff, recorded = timestamp(row.get("kickoff")), timestamp(demo.get("created"))
+    code = row.get("competition")
+    if (demo.get("model_lock") != DEMO_LOCK or demo.get("fixture_id") != fixture
+            or demo.get("competition") != code or demo.get("market") != "Обе забьют"
+            or demo.get("result") is not None or not recorded or not kickoff
+            or not recorded <= now < kickoff or kickoff != timestamp(demo.get("kickoff"))):
+        return None
+    for side in ("home", "away"):
+        name = league_team_key(code, row.get(side), False)
+        if not name or name != league_team_key(code, demo.get(side), False):
+            return None
+    probabilities = demo.get("predictions")
+    prior = demo.get("baseline")
+    if not isinstance(probabilities, dict) or type(prior) not in (int, float) or not 0 <= prior <= 1:
+        return None
+    models = (("dixon_coles", "Dixon–Coles"), ("gamma", "Gamma–Poisson"))
+    values = [f"{label} {p:.1%}" for key, label in models if type(p := probabilities.get(key)) in (int, float)
+              and 0 <= p <= 1]
+    if not values:
+        return None
+    stamp = kickoff.astimezone(local).strftime("%d.%m %H:%M")
+    reasons = ["преимущество исследовательской модели не подтверждено"]
+    reasons.extend(REJECTION_LABELS[key].lower() for key in failures)
+    quote = current_quote(row, now)
+    price_status = "Котировка подтверждена." if quote else "Точная свежая котировка не подтверждена."
+    return kickoff, [
+        f"{stamp} Бишкек | {ru_team(row['home'])} — {ru_team(row['away'])}",
+        f"ДЕМО: {' · '.join(values)} | Средняя частота лиги: {prior:.1%}",
+        f"{schedule_description([row])} {price_status}",
+        "Строгий отбор: " + ". ".join(reasons) + ".",
+    ]
+
+
+def btts_sections(ranked, snapshot, now, local, page=1):
     """Show league rates once and reserve confirmed picks for validated individual rows."""
     diag = snapshot.get("diagnostics", {}).get("Обе забьют", {})
     model, baseline = diag.get("model"), diag.get("baseline")
@@ -463,6 +501,10 @@ def btts_sections(ranked, snapshot, now, local):
                      and diag["n"] > 0 and type(model) in (int, float) and 0 <= model <= 1
                      and model == baseline)
     confirmed, research = [], []
+    journal = load(DEMO_JOURNAL, {})
+    records = journal.get("rows", journal) if isinstance(journal, dict) else {}
+    records = records if isinstance(records, dict) else {}
+    demo_rows = []
     rates = Counter()
     rejected = Counter()
     summary = calibration_summary(snapshot.get("calibration", {}).get("markets", {}).get("Обе забьют"),
@@ -475,6 +517,9 @@ def btts_sections(ranked, snapshot, now, local):
             row, snapshot, now, quality_failed=source != "individual"
             or not quality["status"].startswith("🟢") or not evidence["status"].startswith("🟢"))
         rejected.update(failures.keys())
+        display = frozen_btts_display(row, records, failures, now, local)
+        if display:
+            demo_rows.append(display)
         if source == "league" or (source is None and legacy_league):
             league = row.get("competition") or "лига не указана"
             rates[league, p] += 1
@@ -497,11 +542,25 @@ def btts_sections(ranked, snapshot, now, local):
     if not rates:
         lines.append("Нет данных.")
     lines.append("Исследовательские оценки • ДЕМО")
-    lines.extend(research[:5] or ["Отдельных оценок для показа нет."])
+    lines.append("Преимущество не подтверждено. Не рекомендация для ставок.")
+    if not demo_rows:
+        lines.extend(research[:5] or ["Зафиксированных предматчевых оценок пока нет."])
+        return lines
+    page_size = 6
+    start = (page - 1) * page_size
+    if start >= len(demo_rows):
+        return lines + ["На этой странице нет матчей. /btts — первая страница."]
+    ordered = sorted(demo_rows, key=lambda item: item[0])
+    for _, detail in ordered[start:start + page_size]:
+        lines.extend(["", *detail])
+    last = min(start + page_size, len(demo_rows))
+    lines.append(f"Матчи {start + 1}–{last} из {len(demo_rows)}.")
+    if last < len(demo_rows):
+        lines.append(f"Дальше: /btts {page + 1}")
     return lines
 
 
-def filter_predictions(arg, days=1, compact=False):
+def filter_predictions(arg, days=1, compact=False, page=1):
     import re,math
     from corners import MARKETS as CORNER_MARKETS
     from cards import MARKETS as CARD_MARKETS
@@ -554,7 +613,7 @@ def filter_predictions(arg, days=1, compact=False):
     period="сегодня" if days==1 else "ближайшие 7 дней"
     if market == "Обе забьют" and compact:
         return "\n".join([f"🔎 {market} | {lo}–{hi}% | {period}, Бишкек",
-                          *btts_sections(ranked, snap, now, local)])
+                          *btts_sections(ranked, snap, now, local, page)])
     lines=[f"🔎 {market} | {lo}–{hi}% | {period}, Бишкек",
            "Все прогнозы; сортировка по вероятности.",
            "Статус сверки указан для каждого матча."]
@@ -1053,7 +1112,11 @@ def answer(msg):
     if cmd=="/all": return all_predictions(arg)
     if cmd=="/filter": return filter_predictions(arg)
     if cmd=="/reliable": return reliable_predictions()
-    if cmd=="/btts": return filter_predictions("обе забьют 0-100",days=7,compact=True)
+    if cmd == "/btts":
+        page = arg.strip() or "1"
+        if not page.isascii() or not page.isdigit() or len(page) > 3 or int(page) < 1:
+            return "Пример: /btts или /btts 2"
+        return filter_predictions("обе забьют 0-100", days=7, compact=True, page=int(page))
     if cmd=="/status": return status_report()
     if cmd=="/h2h": return h2h(arg)
     if cmd=="/odds": return odds(arg)

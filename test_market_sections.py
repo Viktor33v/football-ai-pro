@@ -95,3 +95,44 @@ class MarketSectionTests(TestCase):
         self.assertIn("Нет прогнозов, прошедших строгий отбор.", result)
         self.assertIn("Качество модели недостаточно: 9", result)
         self.assertIn("Исследовательские оценки", result)
+
+    def test_btts_renders_frozen_demo_probabilities_without_promoting_them(self):
+        from btts_demo_status import DEMO_JOURNAL, DEMO_LOCK
+        now = datetime.now(timezone.utc)
+        row = next(row for row in self.snapshot["rows"] if row["market"] == "Обе забьют")
+        row.update(fixture_id=321, competition="DED", btts_source="league")
+        row.pop("bookmaker_quote")
+        demo = dict(row, model_lock=DEMO_LOCK, created=(now-timedelta(minutes=1)).isoformat(),
+                    baseline=.651, predictions={"dixon_coles":.612,"gamma":.638}, result=None)
+        def data(path, default):
+            return {"rows":{"321":demo}} if path == DEMO_JOURNAL else self.snapshot
+        with patch.object(commands, "load", side_effect=data):
+            output = commands.answer("/btts")
+            self.assertEqual(output, commands.answer("Обе забьют"))
+            self.assertIn("Dixon–Coles 61.2% · Gamma–Poisson 63.8%", output)
+            self.assertIn("Средняя частота лиги: 65.1%", output)
+            self.assertIn("Бишкек |", output)
+            self.assertIn("Время начала подтверждено", output)
+            self.assertIn("Точная свежая котировка не подтверждена", output)
+            self.assertIn("преимущество исследовательской модели не подтверждено", output)
+            self.assertIn("Нет прогнозов, прошедших строгий отбор.", output)
+            demo["kickoff"] = (datetime.fromisoformat(row["kickoff"])+timedelta(minutes=1)).isoformat()
+            self.assertNotIn("61.2%", commands.answer("/btts"))
+
+    def test_btts_pages_include_each_available_match_once(self):
+        from btts_demo_status import DEMO_JOURNAL, DEMO_LOCK
+        prior = next(row for row in self.snapshot["rows"] if row["market"] == "Обе забьют")
+        self.snapshot["rows"] = []
+        entries = {}
+        for i in range(7):
+            row = dict(prior, home=f"Home {i}", fixture_id=i, competition="DED", btts_source="league")
+            self.snapshot["rows"].append(row)
+            entries[str(i)] = dict(row, model_lock=DEMO_LOCK, created=self.snapshot["created"],
+                                   baseline=.55, predictions={"gamma":.60}, result=None)
+        with patch.object(commands, "load", side_effect=lambda p,d: {"rows":entries} if p==DEMO_JOURNAL else self.snapshot):
+            first = commands.answer("/btts")
+            last = commands.answer("/btts 2")
+        self.assertEqual(first.count("Gamma–Poisson 60.0%"), 6)
+        self.assertIn("Дальше: /btts 2", first)
+        self.assertEqual(last.count("Gamma–Poisson 60.0%"), 1)
+        self.assertIn("Матчи 7–7 из 7", last)

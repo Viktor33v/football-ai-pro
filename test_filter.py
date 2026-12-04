@@ -104,7 +104,7 @@ class FilterTests(unittest.TestCase):
         self.assertEqual(commands.MENU["Обе забьют"],"/btts")
         with patch.object(commands,"filter_predictions",return_value="BTTS report") as report:
             self.assertEqual(commands.answer("Обе забьют"),"BTTS report")
-            report.assert_called_once_with("обе забьют 0-100",days=7,compact=True)
+            report.assert_called_once_with("обе забьют 0-100",days=7,compact=True,page=1)
     def test_btts_requires_meaningful_brier_gain(self):
         row=dict(self.snap["rows"][0]); row["sample"]=[20,20]; row["selected"]=True
         row["schedule"] = {"status": "verified"}
