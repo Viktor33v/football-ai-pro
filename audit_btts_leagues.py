@@ -72,7 +72,7 @@ def roster(rows):
 
 
 def read_seasons(root, league, *, split=(*TRAIN, *TUNE, FINAL), before=FINAL_BEFORE,
-                 excluded=EXCLUDED, tournament=False, missing_final=False):
+                 excluded=EXCLUDED, tournament=False, missing_final=False, allow_unscored=()):
     previous = set()
     for season in split:
         path = root / season / f"{league}.json"
@@ -111,13 +111,14 @@ def read_seasons(root, league, *, split=(*TRAIN, *TUNE, FINAL), before=FINAL_BEF
         # includes cancelled fixtures and some earlier postponed games.
         cancelled = {"fr.1": 101, "nl.1": 74}.get(league) if season == "2019-20" else None
         if not games or (unscored and len(unscored) != cancelled
+                         and season not in allow_unscored
                          and not (missing_final and season == split[-1])):
             raise ValueError(f"Missing score inside research period in {path}")
         yield season, teams & previous, sorted(games.items()), len(unscored)
         previous = teams
 
 
-def walk(seasons, league, configs=CONFIGS, *, include_form=False):
+def walk(seasons, league, configs=CONFIGS, *, include_form=False, extra_features=None):
     history = MatchHistory()
     strengths = [GammaStrength(c) for c in configs]
     previous_end = date.min
@@ -151,6 +152,8 @@ def walk(seasons, league, configs=CONFIGS, *, include_form=False):
                 indexed = {i: m.predict(home, away, rates) for i, m in enumerate(strengths)}
                 if include_form:
                     indexed["form"] = scoring_form(history, home, away)
+                if extra_features is not None:
+                    indexed["extra"] = extra_features(history, home, away)
                 yield str(day), season, prior, recent, indexed, gh, ga
             pending.append((day, [game for game in games if game[2] is not None]))
         while pending:
