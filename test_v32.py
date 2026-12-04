@@ -1,3 +1,4 @@
+from model_versions import VERSION
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from unittest import TestCase
@@ -58,15 +59,15 @@ class V32AuditTests(TestCase):
         for i, row in enumerate(journal.values()):
             row["fixture_id"] = i
         journal["0"]["actual_kickoff"] = (self.kickoff + timedelta(hours=1)).isoformat()
-        metrics = summary(journal)["V33"][self.row["market"]]
+        metrics = summary(journal)[VERSION][self.row["market"]]
         self.assertEqual(metrics["settled"], 29)
         self.assertNotIn("roi", metrics)
         self.assertAlmostEqual(metrics["expected_roi"], .2)
         self.assertAlmostEqual(metrics["mean_break_even"], 1.25)
         journal["0"]["actual_kickoff"] = self.kickoff.isoformat()
-        self.assertAlmostEqual(summary(journal)["V33"][self.row["market"]]["roi"], .5)
+        self.assertAlmostEqual(summary(journal)[VERSION][self.row["market"]]["roi"], .5)
         journal["0"]["priced_forecast"]["qualified"] = False
-        self.assertNotIn("expected_roi", summary(journal)["V33"][self.row["market"]])
+        self.assertNotIn("expected_roi", summary(journal)[VERSION][self.row["market"]])
         self.assertEqual(str(minimum_profitable(.8)), "1.26")
 
     def test_handicap_settles_without_half_time_and_rejects_extra_time(self):

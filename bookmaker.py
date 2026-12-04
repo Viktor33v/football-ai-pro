@@ -9,7 +9,7 @@ from http.client import HTTPException
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from schedule import csv_schedule_key, league_team_key, schedule_key
+from schedule import csv_schedule_key, league_team_key, same_kickoff_minute, schedule_key
 from odds_quota import GithubLedger, LIMIT, PER_CYCLE, plan, receipt, reserve
 
 SPORTS = {
@@ -45,12 +45,6 @@ def timestamp(value):
         return time if time.tzinfo is not None else None
     except (TypeError, ValueError):
         return None
-
-
-def same_kickoff_minute(first, second):
-    return (first is not None and second is not None
-            and first.astimezone(timezone.utc).replace(second=0, microsecond=0)
-            == second.astimezone(timezone.utc).replace(second=0, microsecond=0))
 
 
 def recent(value, now):
@@ -172,7 +166,7 @@ def extract_quote(event, market, bookmaker, now, requested=None, rejected=None):
     return dict(source=SOURCE, bookmaker=book.get("title") or bookmaker, market=market,
                 price=prices.pop(), updated_at=newest.isoformat(),
                 provider_market_key=min(key for updated, _, key in offers if updated == newest),
-                updated_at_scope="market")
+                updated_at_scope="market", side=side, line=line, provider_outcome=name)
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -531,7 +525,10 @@ def attach_quotes(rows, now, reader=fetch, clock=None, diagnostics=None, ledger=
                     if previous and timestamp(previous["updated_at"]) >= timestamp(quote["updated_at"]):
                         continue
                     offer["bookmaker_quote"] = dict(quote, kickoff=row["kickoff"],
-                        received_at=received.isoformat(), source_event_id=eid, bookmaker_key=selected_book)
+                        received_at=received.isoformat(), source_event_id=eid, bookmaker_key=selected_book,
+                        fixture_id=row["fixture_id"], provider_kickoff=event["commence_time"],
+                        provider_sport_key=sport, provider_home=event.get("home_team"),
+                        provider_away=event.get("away_team"))
                     audit["status"] = "quotes_received"
                     if not previous:
                         counts = audit["quotes_by_market"]

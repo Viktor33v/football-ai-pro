@@ -10,34 +10,56 @@ from datetime import datetime,timezone,timedelta
 from snapshot import load as local_load
 from corners import UNAVAILABLE_MARKETS
 
+from runtime_io import NETWORK_ERRORS, PublishedCache, Traffic
+
+traffic = Traffic()
+published_cache = PublishedCache(traffic)
+SNAPSHOT = "state/snapshot.json"
+
+
+def validate_publication(data, previous, path):
+    if not isinstance(data, dict):
+        raise ValueError("Invalid publication")
+    if path == SNAPSHOT:
+        created = timestamp(data.get("created"))
+        if (not created or created > datetime.now(timezone.utc)
+                or not isinstance(data.get("rows"), list)
+                or not isinstance(data.get("diagnostics", {}), dict)
+                or not all(isinstance(row, dict) and isinstance(row.get("schedule") or {}, dict)
+                           for row in data["rows"])
+                or (previous and created < timestamp(previous["created"]))):
+            raise ValueError("Invalid snapshot")
+
+
+def published(path):
+    demo = path in (DEMO_STATUS, DEMO_JOURNAL)
+    ref = "btts-demo-journal" if demo else "main"
+    remote_path = DEMO_JOURNAL if demo else path
+    url = f"https://raw.githubusercontent.com/Viktor33v/football-ai-pro/{ref}/{remote_path}"
+    return published_cache.get(url, urlopen, 120 if path == SNAPSHOT else 300,
+                               lambda data, previous: validate_publication(data, previous, path))
+
+
 def load(path, default):
-    # Only the command handler reads published state remotely; calculation jobs stay local.
-    if os.environ.get('TELEGRAM_CONTINUOUS') == '1' and path in (
-            'state/snapshot.json', 'state/form.json', 'state/journal.json',
-            'state/extra_journal.json', 'state/forward28.json', DEMO_STATUS, DEMO_JOURNAL):
-        try:
-            ref = 'btts-demo-journal' if path in (DEMO_STATUS, DEMO_JOURNAL) else 'main'
-            remote_path = DEMO_JOURNAL if path == DEMO_STATUS else path
-            url = f'https://raw.githubusercontent.com/Viktor33v/football-ai-pro/{ref}/{remote_path}'
-            with urlopen(Request(url, headers={'Cache-Control': 'no-cache'}), timeout=15) as response:
-                data = json.load(response)
-            if isinstance(data, dict):
-                if path == DEMO_STATUS:
-                    return data.get('status', default)
-                if path == 'state/snapshot.json':
-                    created = datetime.fromisoformat(data['created'])
-                    if created.tzinfo is None or created > datetime.now(timezone.utc) or not isinstance(data.get('rows'), list):
-                        raise ValueError('Invalid snapshot')
-                return visible_state(path, data)
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
-    return visible_state(path, local_load(path, default))
+    # Calculation jobs keep reading local state.
+    if os.environ.get("TELEGRAM_CONTINUOUS") == "1" and path in (
+            SNAPSHOT, "state/form.json", "state/journal.json",
+            "state/extra_journal.json", "state/forward28.json", DEMO_STATUS, DEMO_JOURNAL):
+        data = published(path)
+        if data is not None:
+            return data.get("status", default) if path == DEMO_STATUS else visible_state(path, data)
+    try:
+        return visible_state(path, local_load(path, default))
+    except NETWORK_ERRORS + (TypeError, AttributeError, KeyError):
+        return default
+
+
 from btts_demo_status import DEMO_JOURNAL, DEMO_LOCK, DEMO_STATUS, status_lines
 from smart import LABELS
 from handicaps import HANDICAPS
-from schedule import BLOCKED_VERIFICATION, csv_schedule_key, league_team_key, schedule_key, team_key
+from schedule import BISHKEK, BLOCKED_VERIFICATION, csv_schedule_key, league_team_key, schedule_key, team_key
 from bookmaker import current_quote, quote_description, timestamp
-from model_versions import VERSIONS, tag_legacy
+from model_versions import VERSION, VERSIONS, tag_legacy
 from priced_audit import minimum_profitable, report as priced_report
 
 REMOVED_MARKETS = {"ТБ 1.5 1Т", "ТБ 0.5 2Т", "Угловые ТБ 9.5", "ЖК ТБ 4.5", "ЖК ТБ 2.5", "ЖК хозяев ТБ 1.5", "ЖК гостей ТБ 1.5"}
@@ -55,8 +77,11 @@ from team_ru import display as ru_team, league_display
 def telegram(method,**params):
     try:
         url="https://api.telegram.org/bot"+os.environ["TELEGRAM_BOT_TOKEN"]+"/"+method
-        with urlopen(Request(url,data=json.dumps(params).encode(),headers={"Content-Type":"application/json"}),timeout=20) as r:
-            out=json.load(r)
+        body = json.dumps(params).encode()
+        traffic.start(body)
+        with urlopen(Request(url, data=body, headers={"Content-Type": "application/json",
+                                                     "Accept-Encoding": "gzip"}), timeout=30) as r:
+            out, _ = traffic.read_json(r)
         if not out.get("ok"): raise RuntimeError()
         return out["result"]
     except Exception: raise RuntimeError("Telegram API request failed") from None
@@ -159,7 +184,11 @@ def schedule_description(rows):
         evidence = row.get("schedule") or {}
         if evidence.get("status") == "verified":
             source = evidence.get("source", "ESPN")
-            return f"Время начала подтверждено {source}."
+            attribution = " Данные OpenLigaDB (ODbL) https://www.openligadb.de/" if "OpenLigaDB" in source else ""
+            return f"Время начала подтверждено {source}.{attribution}"
+    if any((row.get("schedule") or {}).get("status") == "kickoff_only" for row in rows):
+        return ("Время совпало с OpenLigaDB. Статус матча не подтверждён. "
+                "Данные OpenLigaDB (ODbL) https://www.openligadb.de/")
     return "Независимого подтверждения времени начала пока нет."
 
 
@@ -270,7 +299,7 @@ def eligible(row, snapshot):
 
 
 def line_description(row, market=None):
-    return quote_description(row, datetime.now(timezone(timedelta(hours=6))), market)
+    return quote_description(row, datetime.now(BISHKEK), market)
 def odds(arg):
     try:
         p,k=map(float,arg.replace(",",".").split())
@@ -323,7 +352,7 @@ def analyze(arg):
     if not q: return "Пример: /analyze Бавария - Кёльн; 4-3-3 4-2-3-1"
     snap=load("state/snapshot.json",{})
     if not snap: return "База отсутствует. Обнови данные."
-    now=datetime.now(timezone.utc); local=timezone(timedelta(hours=6))
+    now=datetime.now(timezone.utc); local=BISHKEK
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000: return "Снимок старше 30 часов. Обнови базу."
     groups={}
     for r in reconcile(snap["rows"]):
@@ -414,7 +443,8 @@ def analyze(arg):
 def status_report():
     s=load("state/snapshot.json",{}); f=load("state/form.json",{})
     revision = runtime_revision()
-    identity = [f"{PRODUCT} • статус", f"Коммит приложения: {revision or 'не определён'}"]
+    identity = [f"{PRODUCT} • статус", f"Коммит приложения: {revision or 'не определён'}",
+                *traffic.status_lines()]
     if not s:
         return "\n".join([*identity, "База отсутствует."])
     created = timestamp(s.get("created"))
@@ -425,7 +455,7 @@ def status_report():
     age = (now-created).total_seconds()/3600
     upcoming = {fixture_key(r): r for r in reconcile(s.get("rows", [])) if future_kickoff(r, datetime.now(timezone.utc))}
     verified = sum((r.get("schedule") or {}).get("status") == "verified" for r in upcoming.values())
-    lines = [*identity, f"Версия снимка: {snapshot_version(s)}",f"Снимок: {created.astimezone(timezone(timedelta(hours=6))):%d.%m.%Y %H:%M} Бишкек",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено независимыми источниками у {verified}."]
+    lines = [*identity, f"Версия снимка: {snapshot_version(s)}",f"Снимок: {created.astimezone(BISHKEK):%d.%m.%Y %H:%M} Бишкек",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено независимыми источниками у {verified}."]
     lines.extend(f"{market} — {reason}" for market, reason in UNAVAILABLE_MARKETS.items())
     if s.get("odds_audit"):
         audit = s["odds_audit"]
@@ -640,7 +670,7 @@ def filter_predictions(arg, days=1, compact=False, page=1):
     lo,hi=(a,b) if b is not None else ((0,a) if m.group(2)=="до" else (a,100))
     snap=load("state/snapshot.json",{})
     if not snap: return "База прогнозов отсутствует."
-    now=datetime.now(timezone.utc); local=timezone(timedelta(hours=6))
+    now=datetime.now(timezone.utc); local=BISHKEK
     try:
         created=datetime.fromisoformat(snap["created"])
         if created.tzinfo is None or (now-created).total_seconds()>108000:
@@ -740,7 +770,7 @@ def filter_predictions(arg, days=1, compact=False, page=1):
 def all_predictions(arg):
     snap=load("state/snapshot.json",{})
     if not snap: return "Нет базы прогнозов. Запусти обновление."
-    now=datetime.now(timezone.utc); local=timezone(timedelta(hours=6))
+    now=datetime.now(timezone.utc); local=BISHKEK
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000:
         return "Снимок старше 30 часов. Обнови базу."
     rows=[]
@@ -778,7 +808,7 @@ def reliable_predictions():
     snap=load("state/snapshot.json",{})
     if not snap: return "Нет базы прогнозов."
     now=datetime.now(timezone.utc)
-    local=timezone(timedelta(hours=6))
+    local=BISHKEK
     try:
         created=datetime.fromisoformat(snap["created"])
         if created.tzinfo is None or created>now or (now-created).total_seconds()>108000:
@@ -840,7 +870,7 @@ def today_quality():
     snap=load("state/snapshot.json",{})
     if not snap: return "Нет базы прогнозов."
     now=datetime.now(timezone.utc)
-    local=timezone(timedelta(hours=6))
+    local=BISHKEK
     try:
         created=datetime.fromisoformat(snap["created"])
         if created.tzinfo is None or not 0<=(now-created).total_seconds()<=108000:
@@ -917,7 +947,7 @@ def today_quality():
 def best_today():
     snap=load("state/snapshot.json",{})
     if not snap: return "Нет снимка. Обнови данные."
-    now=datetime.now(timezone.utc); local=timezone(timedelta(hours=6))
+    now=datetime.now(timezone.utc); local=BISHKEK
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000: return "Снимок старше 30 часов. Обнови базу."
     rows=[]
     for r in reconcile(snap["rows"]):
@@ -961,7 +991,7 @@ def shortlist():
     snap=load("state/snapshot.json",{})
     if not snap: return "Нет снимка."
     now=datetime.now(timezone.utc)
-    local=timezone(timedelta(hours=6))
+    local=BISHKEK
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000:
         return "Снимок устарел; кандидаты скрыты."
     selected, rejected, _ = shortlist_candidates(snap, now)
@@ -1028,13 +1058,11 @@ def paper_candidates():
 def paper_settle(bank):
     # Only exact, unique records from the published result journal.
     # Goal entries require stable fixture IDs, not yet available.
-    import json
-    from urllib.request import urlopen
     pending=[e for e in bank["entries"] if e["result"] is None and e["group"] in ("corners","cards") and datetime.fromisoformat(e["kickoff"])+timedelta(hours=3)<datetime.now(timezone.utc)]
     if not pending: return 0
-    url="https://raw.githubusercontent.com/Viktor33v/football-ai-pro/main/state/extra_journal.json"
-    with urlopen(url,timeout=10) as f:
-        journal=json.load(f)
+    journal = published("state/extra_journal.json")
+    if journal is None:
+        raise ValueError("Result journal unavailable")
     count=0
     for e in pending:
         rows=[r for r in journal.values() if all(r.get(k)==e.get(k) for k in ("group","market","date","home","away"))]
@@ -1126,10 +1154,10 @@ def bank_admin(cmd,arg):
 
 def answer(msg):
     msg=MENU.get(msg.strip(),msg)
-    local=timezone(timedelta(hours=6)); now=datetime.now(timezone.utc)
+    local=BISHKEK; now=datetime.now(timezone.utc)
     cmd,_,arg=msg.strip().partition(" "); cmd=cmd.split("@")[0].lower()
     helptext=f"⚽ {PRODUCT} • ДЕМО\n/today — сегодня\n/tomorrow — завтра\n/top — 10 по вероятности\n/goals — голы\n/btts — обе забьют\n/handicap — фора\n/corners — угловые\n/cards — ЖК\n/stats — журнал\n/match Arsenal — поиск по названию (русский или латиница)\nРежим ДЕМО. /bank — виртуальный банк.\n/bank_reset — новый цикл\n/bank_history — история циклов"
-    if cmd in ("/start","/help"): return helptext+"\n/form Бавария — последние 5 матчей\n/tactic 4-3-3 4-2-3-1 — история схем\n/analyze Бавария - Кёльн — полный анализ\n/performance — проходимость 7/30/90 дней\n/shortlist — кандидаты на 7 дней\n/best — фильтр на сегодня\n/status — состояние базы\n/h2h Бавария - Кёльн — доступные очные встречи\n/form Бавария; 20 — форма до 20 матчей\n/half — тест 1Т\n/odds 73.5 1.50 — демо расчёт\n/forward V33 — статистика версии\n/roi V33 — доходность по версии"
+    if cmd in ("/start","/help"): return helptext+f"\n/form Бавария — последние 5 матчей\n/tactic 4-3-3 4-2-3-1 — история схем\n/analyze Бавария - Кёльн — полный анализ\n/performance — проходимость 7/30/90 дней\n/shortlist — кандидаты на 7 дней\n/best — фильтр на сегодня\n/status — состояние базы\n/h2h Бавария - Кёльн — доступные очные встречи\n/form Бавария; 20 — форма до 20 матчей\n/half — тест 1Т\n/odds 73.5 1.50 — демо расчёт\n/forward {VERSION} — статистика версии\n/roi {VERSION} — доходность по версии"
     if cmd=="/today": return today_quality()
     if cmd=="/bank": return bank_report()
     if cmd in ("/paper_list","/paper_add","/paper_open","/paper_settle"): return paper_commands(cmd,arg)
@@ -1139,7 +1167,7 @@ def answer(msg):
         if version == "LEGACY":
             version = "legacy"
         if version and version not in VERSIONS:
-            return "Пример: /forward V33"
+            return f"Пример: /forward {VERSION}"
         goals = load("state/forward28.json", {})
         extra = load("state/extra_journal.json", {})
         tag_legacy(goals)
@@ -1159,7 +1187,7 @@ def answer(msg):
         if version == "LEGACY":
             version = "legacy"
         if version and version not in VERSIONS:
-            return "Пример: /roi V33"
+            return f"Пример: /roi {VERSION}"
         return priced_report(load("state/snapshot.json", {}).get("priced_audit", {}), version)
 
     if cmd=="/performance": return performance()
@@ -1279,26 +1307,35 @@ def answer(msg):
             if dates: lines.append("Ближайшая дата в базе: "+dates[0])
             lines.append("Используй /shortlist для обзора ближайших 7 дней.")
     return "\n".join(lines)
-def run():
+def run(*, continuous=False):
     chat=int(os.environ["TELEGRAM_CHAT_ID"])
     offset=None
     received=0; accepted=0; sent=0
-    info=telegram("getMe")
-    print("Bot username:",info.get("username","unknown"))
-    webhook=telegram("getWebhookInfo")
-    print("Webhook active:",bool(webhook.get("url")),"pending:",webhook.get("pending_update_count",0))
+    if not continuous:
+        info=telegram("getMe")
+        print("Bot username:",info.get("username","unknown"))
+        webhook=telegram("getWebhookInfo")
+        print("Webhook active:",bool(webhook.get("url")),"pending:",webhook.get("pending_update_count",0))
     # Telegram acknowledges updates on the next higher-offset request.
-    for _ in range(5):
-        args=dict(timeout=0,limit=100,allowed_updates=["message"])
+    for batch in range(5):
+        args=dict(timeout=20 if continuous and batch == 0 else 0,
+                  limit=100, allowed_updates=["message"])
         if offset is not None: args["offset"]=offset
         updates=telegram("getUpdates",**args)
-        if not updates: break
+        if not updates:
+            # This empty response already acknowledged the previous batch.
+            offset = None
+            break
         for u in updates:
             received+=1
             m=u.get("message",{})
             if m.get("chat",{}).get("id")==chat and m.get("chat",{}).get("type")=="private" and isinstance(m.get("text"),str):
                 accepted+=1
-                text=html.unescape(answer(m["text"]))
+                try:
+                    text=html.unescape(answer(m["text"]))
+                except Exception as error:
+                    print("Command error:", type(error).__name__, flush=True)
+                    text="Не удалось обработать команду. Попробуйте позже."
                 for i in range(0,len(text),3500):
                     telegram("sendMessage",chat_id=chat,text=text[i:i+3500],reply_markup=keyboard())
                     sent+=1
@@ -1312,7 +1349,7 @@ def serve():
     print(f"{PRODUCT} • коммит приложения: {runtime_revision() or 'не определён'}", flush=True)
     while True:
         try:
-            run()
+            run(continuous=True)
         except Exception as e:
             print("Polling error:",type(e).__name__,flush=True)
             time.sleep(15)

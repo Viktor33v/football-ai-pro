@@ -308,7 +308,7 @@ def run():
         if not picks: lines.append("Нет кандидатов")
         for m,k,p,_ in picks:
             if k<=datetime.now(timezone.utc): continue
-            key=str(m["id"])+":"+str(i)
+            key=f'{m["id"]}:{i}:{VERSION}'
             name=m["homeTeam"]["name"]+" — "+m["awayTeam"]["name"]
             local=k.astimezone(timezone(timedelta(hours=6)))
             source = " (средняя частота лиги)" if i == 3 else ""

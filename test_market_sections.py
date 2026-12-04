@@ -30,7 +30,7 @@ class MarketSectionTests(TestCase):
                                     ("Угловые", commands.CORNER_MARKETS),
                                     ("Фора", commands.HANDICAP_MARKETS)):
                 output = commands.answer(button)
-                self.assertIn("Football AI PRO V33", output)
+                self.assertIn("Football AI PRO V33.1", output)
                 for market in markets:
                     self.assertIn(f"\n{market}\n", output)
                 self.assertEqual(output.count("Время начала подтверждено ESPN."), len(set(markets) - commands.UNAVAILABLE_MARKETS.keys()))
@@ -39,15 +39,15 @@ class MarketSectionTests(TestCase):
         with patch.object(commands, "load", return_value=self.snapshot), patch.object(
                 commands, "runtime_revision", return_value="a" * 40):
             names = [item["text"] for row in commands.keyboard()["keyboard"] for item in row]
-            for version in ("V32", "V33"):
+            for version in ("V32", "V33", "V33.1"):
                 self.snapshot["model_version"] = version
                 with self.subTest(version=version):
                     status = commands.answer("/status")
-                    self.assertIn("Football AI PRO V33", status)
+                    self.assertIn("Football AI PRO V33.1", status)
                     self.assertIn(f"Версия снимка: {version}", status)
                     self.assertIn(f"Коммит приложения: {'a' * 40}", status)
                     for name in names:
-                        self.assertIn("Football AI PRO V33", commands.answer(name))
+                        self.assertIn("Football AI PRO V33.1", commands.answer(name))
                     corners = commands.answer("Угловые")
                     self.assertIn(f"Версия снимка: {version}", corners)
                     self.assertIn("Временно недоступно: отсутствует достоверная статистика", corners)
@@ -57,7 +57,7 @@ class MarketSectionTests(TestCase):
         for snapshot in ({}, {"created": "invalid"}):
             with patch.object(commands, "load", return_value=snapshot):
                 result = commands.answer("Угловые")
-                self.assertIn("Football AI PRO V33", result)
+                self.assertIn("Football AI PRO V33.1", result)
                 self.assertIn("Временно недоступно: отсутствует достоверная статистика", result)
 
     def test_shortlist_prioritizes_main_markets_over_higher_handicap_probabilities(self):

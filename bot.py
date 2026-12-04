@@ -4,7 +4,9 @@ from urllib.error import HTTPError
 from datetime import timedelta, datetime, timezone
 from collections import defaultdict
 
-PRODUCT = "Football AI PRO V33"
+from model_versions import VERSION
+
+PRODUCT = f"Football AI PRO {VERSION}"
 
 MAX_GAMES=20
 MIN_GAMES=12
