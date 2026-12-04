@@ -1,4 +1,8 @@
 from collections import Counter
+from functools import lru_cache
+from pathlib import Path
+import re
+import subprocess
 from math import isfinite
 import os,json,unicodedata,html,time
 from urllib.request import urlopen,Request
@@ -61,6 +65,28 @@ def norm(s):
 ALIASES={"бавария":"bayern","кёльн":"koln","кельн":"koln","барселона":"barcelona","реал мадрид":"real madrid","реал":"real","атлетико":"atletico","арсенал":"arsenal","челси":"chelsea","ливерпуль":"liverpool","манчестер сити":"manchester city","манчестер юнайтед":"manchester united","тоттенхэм":"tottenham","псж":"paris saint","боруссия":"borussia","дортмунд":"dortmund","ювентус":"juventus","интер":"inter","милан":"milan","наполи":"napoli","псв":"psv","аякс":"ajax","фейеноорд":"feyenoord","утрехт":"utrecht","вильярреал":"villarreal","бетис":"betis","гетафе":"getafe","валенсия":"valencia","севилья":"sevilla","лейпциг":"leipzig","байер":"leverkusen","штутгарт":"stuttgart","аугсбург":"augsburg","майнц":"mainz","эвертон":"everton","брентфорд":"brentford"}
 MENU={"Прогнозы сегодня":"/today","Сегодня":"/today","Завтра":"/tomorrow","Топ-10":"/top","Голы":"/goals","Фора":"/handicap","Обе забьют":"/btts","Надёжные прогнозы":"/reliable","Угловые":"/corners","Карточки":"/cards","Статистика":"/stats","Помощь":"/help","Форма":"/form","Тактика":"/tactic","Анализ матча":"/analyze","Лучшие сегодня":"/best","Все прогнозы":"/all","Лучшие прогнозы":"/best","Состояние":"/status"}
 from bot import PRODUCT
+
+@lru_cache(maxsize=1)
+def runtime_revision():
+    directory = Path(__file__).resolve().parent
+    if (directory / ".git").exists():
+        try:
+            commit = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=directory,
+                stderr=subprocess.DEVNULL, text=True, timeout=1,
+            ).strip()
+            if re.fullmatch(r"[0-9a-f]{40}", commit):
+                return commit
+        except (OSError, subprocess.SubprocessError):
+            pass
+    commit = os.environ.get("APP_GIT_COMMIT", "")
+    return commit if re.fullmatch(r"[0-9a-f]{40}", commit) else None
+
+
+def snapshot_version(snapshot):
+    version = snapshot.get("model_version")
+    return version if isinstance(version, str) and version in VERSIONS and version != "legacy" else "не указана"
+
 GOAL_MARKETS = ("ТБ 0.5 1Т", "ТБ 2.5", "Обе забьют")
 CORNER_MARKETS = ("Угловые ТБ 8.5", "Угловые 1Т ТБ 3.5")
 HANDICAP_MARKETS = tuple(label for label, _, _ in HANDICAPS.values())
@@ -387,11 +413,19 @@ def analyze(arg):
     return "\n".join(lines)
 def status_report():
     s=load("state/snapshot.json",{}); f=load("state/form.json",{})
-    if not s: return "База отсутствует."
-    age=(datetime.now(timezone.utc)-datetime.fromisoformat(s["created"])).total_seconds()/3600
+    revision = runtime_revision()
+    identity = [f"{PRODUCT} • статус", f"Коммит приложения: {revision or 'не определён'}"]
+    if not s:
+        return "\n".join([*identity, "База отсутствует."])
+    created = timestamp(s.get("created"))
+    now = datetime.now(timezone.utc)
+    if not created or created > now:
+        return "\n".join([*identity, f"Версия снимка: {snapshot_version(s)}",
+                          "Дата базы прогнозов некорректна."])
+    age = (now-created).total_seconds()/3600
     upcoming = {fixture_key(r): r for r in reconcile(s.get("rows", [])) if future_kickoff(r, datetime.now(timezone.utc))}
     verified = sum((r.get("schedule") or {}).get("status") == "verified" for r in upcoming.values())
-    lines = [f"{PRODUCT} • статус",f"Снимок: {s['created']}",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено независимыми источниками у {verified}."]
+    lines = [*identity, f"Версия снимка: {snapshot_version(s)}",f"Снимок: {created.astimezone(timezone(timedelta(hours=6))):%d.%m.%Y %H:%M} Бишкек",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено независимыми источниками у {verified}."]
     lines.extend(f"{market} — {reason}" for market, reason in UNAVAILABLE_MARKETS.items())
     if s.get("odds_audit"):
         audit = s["odds_audit"]
@@ -506,7 +540,8 @@ def frozen_btts_display(row, research, failures, now, local):
     price_status = "Котировка подтверждена." if quote else "Точная свежая котировка не подтверждена."
     return kickoff, [
         f"{stamp} Бишкек | {ru_team(row['home'])} — {ru_team(row['away'])}",
-        f"ДЕМО: {' · '.join(values)} | Частота лиги в деможурнале на момент записи: {prior:.1%}",
+        f"ДЕМО — исследовательские оценки: {' · '.join(values)}",
+        f"Замороженная база исследования (частота лиги на момент записи): {prior:.1%}",
         f"{schedule_description([row])} {price_status}",
         "Строгий отбор: " + ". ".join(reasons) + ".",
     ]
@@ -555,7 +590,7 @@ def btts_sections(ranked, snapshot, now, local, page=1):
     lines.extend(confirmed[:5] or ["Нет прогнозов, прошедших строгий отбор."])
     if rejected:
         lines.extend(rejection_summary(rejected))
-    lines.append("Текущая средняя частота лиги по снимку")
+    lines.append(f"Средняя частота лиги по текущему снимку ({snapshot_version(snapshot)})")
     lines.extend(f"{league_display(league)}: {p:.1%} • матчей с этой оценкой: {n}"
                  for (league, p), n in sorted(rates.items()))
     if not rates:
@@ -633,7 +668,7 @@ def filter_predictions(arg, days=1, compact=False, page=1):
     ranked=sorted(found.values(),key=lambda t:t[0],reverse=True)
     period="сегодня" if days==1 else "ближайшие 7 дней"
     if market == "Обе забьют" and compact:
-        return "\n".join([f"🔎 {market} | {lo}–{hi}% | {period}, Бишкек",
+        return "\n".join([f"🔎 {PRODUCT} • {market} | {lo}–{hi}% | {period}, Бишкек",
                           *btts_sections(ranked, snap, now, local, page)])
     lines=[f"🔎 {market} | {lo}–{hi}% | {period}, Бишкек",
            "Все прогнозы; сортировка по вероятности.",
@@ -1159,7 +1194,10 @@ def answer(msg):
                 lines.append(f"{market}: {sum(r['result'] for r in done)}/{len(done)}; ожидают {len(rs)-len(done)}")
         return "\n".join(lines)
     snap=load("state/snapshot.json",{})
-    if not snap: return "База ещё не создана. Обнови данные."
+    corner_notice = "\n".join(f"{market} — {reason}" for market, reason in UNAVAILABLE_MARKETS.items())
+    if not snap:
+        message = "База ещё не создана. Обнови данные."
+        return f"{PRODUCT} • Угловые\n{corner_notice}\n{message}" if cmd == "/corners" else message
     def day(r):
         return datetime.fromisoformat(r["kickoff"]).astimezone(local).date().isoformat() if r.get("kickoff") else r["date"]
     # Do not advertise CSV-only future dates as actionable fixtures.
@@ -1168,9 +1206,11 @@ def answer(msg):
     try:
         created=datetime.fromisoformat(snap["created"])
         if created.tzinfo is None or not 0 <= (now-created).total_seconds() <= 108000:
-            return "База прогнозов устарела или имеет некорректную дату. Обнови данные."
+            message = "База прогнозов устарела или имеет некорректную дату. Обнови данные."
+            return f"{PRODUCT} • Угловые\n{corner_notice}\n{message}" if cmd == "/corners" else message
     except (ValueError,TypeError,KeyError):
-        return "Дата базы прогнозов некорректна."
+        message = "Дата базы прогнозов некорректна."
+        return f"{PRODUCT} • Угловые\n{corner_notice}\n{message}" if cmd == "/corners" else message
     rs = [row for row in reconcile(snap["rows"]) if future_kickoff(row, now)]
     if cmd=="/match" or not cmd.startswith("/"):
         q=arg.strip() if cmd=="/match" else msg.strip()
@@ -1186,7 +1226,7 @@ def answer(msg):
     elif cmd=="/top":
         rs=[r for r in rs if r["selected"]]
     else: return helptext
-    lines=[f"⚽ {PRODUCT} • ДЕМО","Снимок: "+snap["created"]+" UTC","Проценты — математические оценки модели. Котировки указываются отдельно.","Время начала и статус сверки указаны для каждого матча.",
+    lines=[f"⚽ {PRODUCT} • ДЕМО",f"Версия снимка: {snapshot_version(snap)}","Снимок: "+snap["created"]+" UTC","Проценты — математические оценки модели. Котировки указываются отдельно.","Время начала и статус сверки указаны для каждого матча.",
            "Рынки второго тайма исключены из основного бота."]
     # Prefer historically supported markets when choosing ONE forecast per fixture.
     # Raw probability alone is not a measure of prediction quality.
@@ -1269,6 +1309,7 @@ def run():
         telegram("sendMessage",chat_id=chat,text=f"{PRODUCT}: проверка связи Telegram успешна.",reply_markup=keyboard())
         print("Diagnostic message delivered to Telegram API")
 def serve():
+    print(f"{PRODUCT} • коммит приложения: {runtime_revision() or 'не определён'}", flush=True)
     while True:
         try:
             run()

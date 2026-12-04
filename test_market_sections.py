@@ -35,6 +35,31 @@ class MarketSectionTests(TestCase):
                     self.assertIn(f"\n{market}\n", output)
                 self.assertEqual(output.count("Время начала подтверждено ESPN."), len(set(markets) - commands.UNAVAILABLE_MARKETS.keys()))
 
+    def test_runtime_identity_and_snapshot_version_are_independent(self):
+        with patch.object(commands, "load", return_value=self.snapshot), patch.object(
+                commands, "runtime_revision", return_value="a" * 40):
+            names = [item["text"] for row in commands.keyboard()["keyboard"] for item in row]
+            for version in ("V32", "V33"):
+                self.snapshot["model_version"] = version
+                with self.subTest(version=version):
+                    status = commands.answer("/status")
+                    self.assertIn("Football AI PRO V33", status)
+                    self.assertIn(f"Версия снимка: {version}", status)
+                    self.assertIn(f"Коммит приложения: {'a' * 40}", status)
+                    for name in names:
+                        self.assertIn("Football AI PRO V33", commands.answer(name))
+                    corners = commands.answer("Угловые")
+                    self.assertIn(f"Версия снимка: {version}", corners)
+                    self.assertIn("Временно недоступно: отсутствует достоверная статистика", corners)
+                    self.assertNotIn("Home 4", corners)
+
+    def test_corners_reports_unavailable_market_even_without_a_usable_snapshot(self):
+        for snapshot in ({}, {"created": "invalid"}):
+            with patch.object(commands, "load", return_value=snapshot):
+                result = commands.answer("Угловые")
+                self.assertIn("Football AI PRO V33", result)
+                self.assertIn("Временно недоступно: отсутствует достоверная статистика", result)
+
     def test_shortlist_prioritizes_main_markets_over_higher_handicap_probabilities(self):
         with patch.object(commands, "local_load", return_value=self.snapshot):
             output = commands.shortlist()
@@ -74,7 +99,7 @@ class MarketSectionTests(TestCase):
               patch.object(commands, "history_summary", return_value="История")):
             btts = commands.answer("/btts")
             self.assertEqual(btts, commands.answer("Обе забьют"))
-            self.assertIn("Текущая средняя частота лиги по снимку", btts)
+            self.assertIn("Средняя частота лиги по текущему снимку", btts)
             self.assertIn("74.0%", btts)
             for command in ("/all " + row["home"], "/analyze " + row["home"]):
                 self.assertIn("74.0% (средняя частота лиги)", commands.answer(command), command)
@@ -113,8 +138,8 @@ class MarketSectionTests(TestCase):
             output = commands.answer("/btts")
             self.assertEqual(output, commands.answer("Обе забьют"))
             self.assertIn("Dixon–Coles 61.2% (режим расчёта не записан) · Gamma–Poisson 63.8%", output)
-            self.assertIn("Частота лиги в деможурнале на момент записи: 65.1%", output)
-            self.assertIn("Текущая средняя частота лиги по снимку", output)
+            self.assertIn("Замороженная база исследования (частота лиги на момент записи): 65.1%", output)
+            self.assertIn("Средняя частота лиги по текущему снимку", output)
             self.assertIn("Бишкек |", output)
             self.assertIn("Время начала подтверждено", output)
             self.assertIn("Точная свежая котировка не подтверждена", output)
