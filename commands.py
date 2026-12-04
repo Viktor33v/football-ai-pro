@@ -1302,7 +1302,11 @@ def run():
             m=u.get("message",{})
             if m.get("chat",{}).get("id")==chat and m.get("chat",{}).get("type")=="private" and isinstance(m.get("text"),str):
                 accepted+=1
-                text=html.unescape(answer(m["text"]))
+                try:
+                    text=html.unescape(answer(m["text"]))
+                except Exception as error:
+                    print("Command error:", type(error).__name__, flush=True)
+                    text="Не удалось обработать команду. Попробуйте позже."
                 for i in range(0,len(text),3500):
                     telegram("sendMessage",chat_id=chat,text=text[i:i+3500],reply_markup=keyboard())
                     sent+=1

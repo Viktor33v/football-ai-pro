@@ -53,3 +53,23 @@ class TelegramIntegrationTests(unittest.TestCase):
         self.assertIsNone(commands.reconcile([self.row, wrong])[1]["kickoff"])
         unverified = dict(self.row, schedule={"status": "unavailable"})
         self.assertIsNone(commands.reconcile([unverified, csv_row])[1]["kickoff"])
+
+    def test_failed_command_does_not_block_the_next_update(self):
+        updates = [
+            {"update_id": i, "message": {"chat": {"id": 7, "type": "private"}, "text": text}}
+            for i, text in ((1, "/match broken"), (2, "/status"))
+        ]
+        batches = iter((updates, [], []))
+
+        def telegram(method, **kwargs):
+            return next(batches) if method == "getUpdates" else {}
+
+        with (patch.dict("os.environ", {"TELEGRAM_CHAT_ID": "7", "TELEGRAM_DIAGNOSTIC": "0"}),
+              patch.object(commands, "answer", side_effect=[ValueError("private data"), "OK"]),
+              patch.object(commands, "telegram", side_effect=telegram) as api,
+              patch("builtins.print") as output):
+            commands.run()
+        sent = [call.kwargs["text"] for call in api.call_args_list if call.args[0] == "sendMessage"]
+        self.assertEqual(sent, ["Не удалось обработать команду. Попробуйте позже.", "OK"])
+        self.assertNotIn("private data", str(output.call_args_list))
+        self.assertEqual(api.call_args_list[-1].kwargs["offset"], 3)
