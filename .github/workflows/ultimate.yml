@@ -132,9 +132,12 @@ jobs:
       - run: python form.py
       - name: Validate branch forecast output
         if: github.ref != 'refs/heads/main'
+        env:
+          FADEHOST_CONFIGURED: ${{ secrets.FADEHOST_DEPLOY_WEBHOOK != '' }}
         run: |
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
           from datetime import datetime, timezone
           import subprocess
@@ -150,6 +153,7 @@ jobs:
                     "rejected": rejected, "markets": markets,
                     "schedule": snapshot["history_coverage"].get("schedule_status", {})}
           Path("strict_forecast_audit.json").write_text(json.dumps(strict, ensure_ascii=False), encoding="utf-8")
+          print("FadeHost webhook configured:", os.environ.get("FADEHOST_CONFIGURED") == "true")
           print("Strict forecast audit:", json.dumps(strict, ensure_ascii=False))
           active_markets = {LABELS[index] for index in LIMITS}
           active_markets.update(market[0] for market in corners.ACTIVE_MARKETS.values())
