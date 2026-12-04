@@ -71,7 +71,7 @@ class MarketSectionTests(TestCase):
               patch.object(commands, "history_summary", return_value="История")):
             btts = commands.answer("/btts")
             self.assertEqual(btts, commands.answer("Обе забьют"))
-            self.assertIn("Средняя частота лиги", btts)
+            self.assertIn("Текущая средняя частота лиги по снимку", btts)
             self.assertIn("74.0%", btts)
             for command in ("/all " + row["home"], "/analyze " + row["home"]):
                 self.assertIn("74.0% (средняя частота лиги)", commands.answer(command), command)
@@ -109,13 +109,18 @@ class MarketSectionTests(TestCase):
         with patch.object(commands, "load", side_effect=data):
             output = commands.answer("/btts")
             self.assertEqual(output, commands.answer("Обе забьют"))
-            self.assertIn("Dixon–Coles 61.2% · Gamma–Poisson 63.8%", output)
-            self.assertIn("Средняя частота лиги: 65.1%", output)
+            self.assertIn("Dixon–Coles 61.2% (режим расчёта не записан) · Gamma–Poisson 63.8%", output)
+            self.assertIn("Частота лиги в деможурнале на момент записи: 65.1%", output)
+            self.assertIn("Текущая средняя частота лиги по снимку", output)
             self.assertIn("Бишкек |", output)
             self.assertIn("Время начала подтверждено", output)
             self.assertIn("Точная свежая котировка не подтверждена", output)
             self.assertIn("преимущество исследовательской модели не подтверждено", output)
             self.assertIn("Нет прогнозов, прошедших строгий отбор.", output)
+            with patch.object(commands, "CL_DIXON_BASELINE_RECORDS", {321: demo["created"]}):
+                row["competition"] = demo["competition"] = "CL"
+                self.assertIn("подставлена база турнира", commands.answer("/btts"))
+                row["competition"] = demo["competition"] = "DED"
             demo["kickoff"] = (datetime.fromisoformat(row["kickoff"])+timedelta(minutes=1)).isoformat()
             self.assertNotIn("61.2%", commands.answer("/btts"))
 

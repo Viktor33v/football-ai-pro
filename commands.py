@@ -455,6 +455,15 @@ def h2h(q):
     lines.append("Найдено: "+str(len(found))+". История не меняет прогнозы.")
     return "\n".join(lines)
 
+# Archive replay verified the fallback for these immutable journal entries.
+CL_DIXON_BASELINE_RECORDS = {
+    575415: "2026-12-03T20:33:53.557606+00:00",
+    575420: "2026-12-03T20:33:53.558247+00:00",
+    575322: "2026-12-04T03:11:17.804418+00:00",
+    575295: "2026-12-04T03:11:17.805369+00:00",
+}
+
+
 def frozen_btts_display(row, research, failures, now, local):
     fixture = row.get("fixture_id")
     demo = research.get(str(fixture))
@@ -480,6 +489,10 @@ def frozen_btts_display(row, research, failures, now, local):
               and 0 <= p <= 1]
     if not values:
         return None
+    if values[0].startswith("Dixon"):
+        fallback = (code == "CL" and CL_DIXON_BASELINE_RECORDS.get(fixture) == demo["created"])
+        values[0] += (" (подставлена база турнира: мало матчей команд)"
+                      if fallback else " (режим расчёта не записан)")
     stamp = kickoff.astimezone(local).strftime("%d.%m %H:%M")
     reasons = ["преимущество исследовательской модели не подтверждено"]
     reasons.extend(REJECTION_LABELS[key].lower() for key in failures)
@@ -487,7 +500,7 @@ def frozen_btts_display(row, research, failures, now, local):
     price_status = "Котировка подтверждена." if quote else "Точная свежая котировка не подтверждена."
     return kickoff, [
         f"{stamp} Бишкек | {ru_team(row['home'])} — {ru_team(row['away'])}",
-        f"ДЕМО: {' · '.join(values)} | Средняя частота лиги: {prior:.1%}",
+        f"ДЕМО: {' · '.join(values)} | Частота лиги в деможурнале на момент записи: {prior:.1%}",
         f"{schedule_description([row])} {price_status}",
         "Строгий отбор: " + ". ".join(reasons) + ".",
     ]
@@ -536,7 +549,7 @@ def btts_sections(ranked, snapshot, now, local, page=1):
     lines.extend(confirmed[:5] or ["Нет прогнозов, прошедших строгий отбор."])
     if rejected:
         lines.extend(rejection_summary(rejected))
-    lines.append("Средняя частота лиги")
+    lines.append("Текущая средняя частота лиги по снимку")
     lines.extend(f"{league_display(league)}: {p:.1%} • матчей с этой оценкой: {n}"
                  for (league, p), n in sorted(rates.items()))
     if not rates:

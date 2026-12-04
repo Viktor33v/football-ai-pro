@@ -6,6 +6,10 @@ on:
         description: Verify The Odds API quota using only the zero-credit sports endpoint
         type: boolean
         default: false
+      odds_live_audit:
+        description: Compare exact Pinnacle and 1xBet lines without publishing forecasts
+        type: boolean
+        default: false
   schedule:
     - cron: '0 */6 * * *'
 permissions:
@@ -48,8 +52,39 @@ jobs:
               used, remaining, charged = usage
               print(f"Free quota verified: used={used}, remaining={remaining}, probe charge={charged}.")
           PY
+  odds-live-audit:
+    if: ${{ inputs.odds_live_audit && !inputs.odds_probe_only && github.ref == 'refs/heads/codex/v33-audit' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: published
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare odds without publishing state
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_FREE_TIER_CONFIRMED: ${{ vars.ODDS_FREE_TIER_CONFIRMED }}
+          ODDS_LEDGER_TOKEN: ${{ github.token }}
+          ODDS_BOOKMAKER_KEY: pinnacle
+          ODDS_MAX_EVENTS: '1'
+          ODDS_COMPARE_ALTERNATES: '1'
+          ODDS_WORKING_COMPARISON: '1'
+        run: python audit_live_odds.py published/state/snapshot.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v33-live-odds-diagnostics
+          path: odds_diagnostics.json
+          if-no-files-found: error
   ultimate:
-    if: ${{ !inputs.odds_probe_only }}
+    if: ${{ !inputs.odds_probe_only && !inputs.odds_live_audit }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

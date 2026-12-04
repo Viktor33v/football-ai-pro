@@ -7,6 +7,7 @@ from math import expm1, log
 from pathlib import Path
 from statistics import mean
 
+from audit_btts_leagues import interval
 from btts_v31 import MatchHistory, _fit_logistic, _raw, metrics, MIN_GAIN
 from btts import FORM_WINDOWS, btts_probability, fit_rho
 
@@ -17,12 +18,17 @@ LEAGUES = ("en.1", "de.1", "es.1", "it.1", "fr.1")
 
 def matches(root, final_season=SEASONS[-1]):
     games = []
-    for season in (*SEASONS, CONFIRMATION) if final_season == CONFIRMATION else SEASONS:
+    if final_season < SEASONS[-1]:
+        raise ValueError("Holdout must follow training and tuning")
+    seasons = (f"{year}-{(year+1)%100:02d}" for year in range(2014, int(final_season[:4])+1))
+    for season in seasons:
         for league in LEAGUES:
             rows = json.loads((root/season/f"{league}.json").read_text(encoding="utf-8"))["matches"]
             seen = set()
             for r in rows:
-                score = r["score"]
+                score = r.get("score")
+                if not score or isinstance(score, dict) and not score.get("ft"):
+                    continue
                 full = score.get("ft") if isinstance(score, dict) else score
                 half = score.get("ht") if isinstance(score, dict) else None
                 if full == [0, 0] and half is None:
@@ -56,7 +62,7 @@ def form(history, team, venue, league_prior):
     return output
 
 
-def build_rows(games):
+def build_rows(games, cohorts=None):
     bt = MatchHistory()
     ht = defaultdict(lambda: [0, 0, 0, 0])
     half_history = defaultdict(list)
@@ -92,6 +98,8 @@ def build_rows(games):
                 continue
             rates, prior = bt.features(home, away, league)
             inputs = form(bt.teams, home, 1, prior) + form(bt.teams, away, 0, prior)
+            if cohorts is not None:
+                cohorts.append((league, str(day)))
             yield season, "BTTS", prior, (rates[20], full), inputs, int(min(full) > 0)
             n, hg, ag, yes = ht[league]
             if half is None or n < 20 or min(len(half_history[team]) for team in (home, away)) < 12:
@@ -113,11 +121,13 @@ def build_rows(games):
                      +average(home, 1, 1)+average(away, 0, 0))/2
             old = (-expm1(-total)+(global_prior+prior)/2)/2
             inputs = [h_rate, a_rate, total] + form(half_history, home, 1, prior) + form(half_history, away, 0, prior)
+            if cohorts is not None:
+                cohorts.append((league, str(day)))
             yield season, "ТБ 0.5 1Т", prior, old, inputs, int(sum(half) > 0)
         pending.append((day, group))
 
 
-def evaluate(rows, final_season=SEASONS[-1]):
+def evaluate(rows, final_season=SEASONS[-1], cohorts=None):
     report = {}
     for market in ("BTTS", "ТБ 0.5 1Т"):
         train, tune, final = ([r for r in rows if r[1] == market and r[0] in seasons]
@@ -157,12 +167,26 @@ def evaluate(rows, final_season=SEASONS[-1]):
         options = {"league":lambda r:r[2], "reference":reference, "ridge":chosen}
         report[market] = dict(train=len(train), tune=len(tune), final=len(final), penalty=penalty,
                               weight=weight, threshold=MIN_GAIN)
-        if market != "BTTS" and final_season == CONFIRMATION:
+        if market != "BTTS" and final_season > SEASONS[-1]:
             _, offset_penalty, offset_weight, options["ridge_on_v33"] = fit_correction(3)
             report[market]["ridge_on_v33"] = {"penalty":offset_penalty, "weight":offset_weight}
         scores = {name: metrics([predict(r) for r in final], observed) for name, predict in options.items()}
         gain = scores["league"]["brier"]-scores["ridge"]["brier"]
         report[market].update(gain=gain, scores=scores)
+        if cohorts is not None and market == "BTTS":
+            paired = defaultdict(list)
+            for row, (league, day) in zip(rows, cohorts, strict=True):
+                if row[0] == final_season and row[1] == market:
+                    y = row[-1]
+                    paired[league].append((day, (row[2]-y)**2-(reference(row)-y)**2))
+            report[market]["dixon_by_league"] = {
+                league: dict(n=len(values), gain=mean(gaps),
+                             ci95=interval(days, gaps),
+                             simultaneous_ci95=interval(days, gaps, comparisons=len(paired)))
+                for league, values in sorted(paired.items())
+                for days, gaps in [tuple(zip(*values))]
+            }
+
     return report
 
 
@@ -170,11 +194,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
     parser.add_argument("--confirm", action="store_true", help="score the separate 2018/19 season")
+    parser.add_argument("--holdout", choices=("2023-24", "2024-25"), help="score the later historical holdout")
     args = parser.parse_args()
-    final_season = CONFIRMATION if args.confirm else SEASONS[-1]
+    final_season = args.holdout or (CONFIRMATION if args.confirm else SEASONS[-1])
     games = matches(args.data, final_season)
+    cohorts = []
+    rows = list(build_rows(games, cohorts))
     print(json.dumps({"games":len(games), "missing_half":sum(r[-1] is None for r in games),
-                      "final_season":final_season, "markets":evaluate(list(build_rows(games)), final_season)}, indent=2, ensure_ascii=False))
+                      "final_season":final_season, "markets":evaluate(rows, final_season, cohorts)}, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
