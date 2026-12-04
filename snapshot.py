@@ -120,21 +120,26 @@ def run():
                 rows[-1]["btts_source"] = r["btts_source"]
     for group,mod in [("corners",corners),("cards",cards)]:
         d=load(group+".json",{})
-        calibration_audit.update(d.get("calibration_audit", {}))
+        calibration_audit.update({label: audit for label, audit in d.get("calibration_audit", {}).items()
+                                  if label not in corners.UNAVAILABLE_MARKETS})
         for i,rr in d.get("metrics",{}).items():
             if rr and int(i) in mod.ACTIVE_MARKETS:
                 label = mod.MARKETS[int(i)][0]
+                if label in corners.UNAVAILABLE_MARKETS:
+                    continue
                 diagnostics[label] = dict(n=len(rr), model=sum((p-y)**2 for p,b,y in rr)/len(rr),
                                           baseline=sum((b-y)**2 for p,b,y in rr)/len(rr))
                 calibration_markets[label] = [[round(p, 6), y] for p, _, y in rr]
         for i,rs in d.get("picks",{}).items():
             i=int(i)
-            if i not in mod.ACTIVE_MARKETS: continue
+            if i not in mod.ACTIVE_MARKETS or mod.MARKETS[i][0] in corners.UNAVAILABLE_MARKETS: continue
             for r in rs:
                 if csv_schedule_key(r) in blocked: continue
                 row=dict(r,group=group,market=mod.MARKETS[i][0],selected=r["p"]>=.65)
                 rows.append(row)
                 row["index"] = i
+    for label in corners.UNAVAILABLE_MARKETS:
+        calibration_markets.pop(label, None)
     from commands import reconcile, reasons, rejection_reasons
     from reliability26 import baseline_evidence, calibration_summary, reliability
     rows = reconcile(rows, load("verified_fixtures.json", []))
@@ -232,7 +237,7 @@ def run():
             changes[market]={"previous":old["n"],"current":d["n"]}
     save("state/calibration_audit.json", dict(created=now.isoformat(), markets=calibration_audit))
     save("state/snapshot.json", dict(created=now.isoformat(), model_version=VERSION, rows=rows,
-         diagnostics=diagnostics, calibration=calibration, history_coverage=load("history_coverage.json", {}),
+         diagnostics=diagnostics, unavailable_markets=corners.UNAVAILABLE_MARKETS, calibration=calibration, history_coverage=load("history_coverage.json", {}),
          history_comparison={"previous_created":previous.get("created"),"markets":changes},
          odds_audit=odds_audit, priced_audit=summary(goal_audit, journal),
          handicap_settlement=dict(handicap)))

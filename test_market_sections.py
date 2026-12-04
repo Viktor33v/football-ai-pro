@@ -33,13 +33,16 @@ class MarketSectionTests(TestCase):
                 self.assertIn("Football AI PRO V33", output)
                 for market in markets:
                     self.assertIn(f"\n{market}\n", output)
-                self.assertEqual(output.count("Время начала подтверждено ESPN."), len(markets))
+                self.assertEqual(output.count("Время начала подтверждено ESPN."), len(set(markets) - commands.UNAVAILABLE_MARKETS.keys()))
 
     def test_shortlist_prioritizes_main_markets_over_higher_handicap_probabilities(self):
         with patch.object(commands, "local_load", return_value=self.snapshot):
             output = commands.shortlist()
         for market in commands.MARKET_ORDER:
-            self.assertIn(f"{market}:", output)
+            if market in commands.UNAVAILABLE_MARKETS:
+                self.assertNotIn(f"{market}:", output)
+            else:
+                self.assertIn(f"{market}:", output)
         self.assertLess(output.index("ЖК ТБ 3.5:"), output.index("Ф1 +1.5:"))
 
     def test_forecast_views_hide_inactive_matches(self):

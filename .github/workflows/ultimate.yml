@@ -141,7 +141,7 @@ jobs:
 
           import cards
           import corners
-          from commands import shortlist, shortlist_candidates
+          from commands import keyboard, shortlist, shortlist_candidates
           from smart import LABELS, LIMITS
 
           snapshot = json.loads(Path("state/snapshot.json").read_text())
@@ -155,9 +155,16 @@ jobs:
           active_markets.update(market[0] for market in corners.ACTIVE_MARKETS.values())
           active_markets.update(market[0] for market in cards.ACTIVE_MARKETS.values())
           assert len(active_markets) == 10
-          assert set(snapshot["diagnostics"]) == active_markets, sorted(snapshot["diagnostics"])
+          unavailable = snapshot["unavailable_markets"]
+          assert unavailable == corners.UNAVAILABLE_MARKETS
+          assert set(unavailable) == {"Угловые 1Т ТБ 3.5"}
+          available = active_markets - unavailable.keys()
+          assert len(available) == 9
+          assert set(snapshot["diagnostics"]) == available, sorted(snapshot["diagnostics"])
+          assert all(row["market"] not in unavailable for row in snapshot["rows"])
+          assert len([button for row in keyboard()["keyboard"] for button in row]) == 7
           audit = json.loads(Path("state/calibration_audit.json").read_text())["markets"]
-          assert set(audit) == active_markets
+          assert set(audit) == available
           assert all(item["n"] > 0 for item in audit.values())
           for name, item in audit.items():
               print(f"Calibration {name}: n={item['n']}, raw={item['raw_brier']:.6f}, calibrated={item['calibrated_brier']:.6f}")
@@ -167,7 +174,7 @@ jobs:
           assert before.keys() <= after.keys()
           report = shortlist()
           assert 0 < len(report) <= 4096
-          print(f"Markets: {len(active_markets)}. Historical records: {len(before)} -> {len(after)}.")
+          print(f"Markets: {len(active_markets)} configured, {len(available)} available. Historical records: {len(before)} -> {len(after)}.")
           print(f"Shortlist: {len(report)} characters.")
           PY
       - name: Persist public journals and snapshot

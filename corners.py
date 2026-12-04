@@ -11,6 +11,9 @@ BASE="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/"
 LEAGUES=["ENG_1_premier-league","ESP_1_la-liga","GER_1_bundesliga","ITA_1_serie-a","FRA_1_ligue-1","NED_1_eredivisie","POR_1_primeira-liga","BEL_1_pro-league","TUR_1_super-lig","GRE_1_super-league","ENG_2_championship","GER_2_2-bundesliga","DEN_1_superliga","NOR_1_eliteserien","SWE_1_allsvenskan","SUI_1_super-league","AUT_1_bundesliga"]
 MARKETS=[("Угловые ТБ 8.5",9,0),("Угловые ТБ 9.5",10,0),("Угловые 1Т ТБ 3.5",4,1)]
 ACTIVE_MARKETS = {i: MARKETS[i] for i in (0, 2)}
+UNAVAILABLE_MARKETS = {MARKETS[2][0]: "Временно недоступен: нет достоверной статистики угловых первого тайма."}
+FORECAST_MARKETS = {i: market for i, market in ACTIVE_MARKETS.items()
+                    if market[0] not in UNAVAILABLE_MARKETS}
 def read(league,kind):
     with urlopen(BASE+league+"/"+kind+"_2627.csv",timeout=30) as r:
         return list(csv.DictReader(io.StringIO(r.read().decode("utf-8-sig"))))
@@ -94,7 +97,7 @@ def run():
                     totals[half].append(a+b)
         for day,rs in available_days(days, record, today):
             for r,v in rs:
-                for i,market in ACTIVE_MARKETS.items():
+                for i,market in FORECAST_MARKETS.items():
                     k,half=market[1:]
                     pair=v[2:] if half else v[:2]
                     if None in pair: continue
@@ -108,7 +111,7 @@ def run():
             key=(r["date"],r["home"],r["away"])
             if key in used or not valid_future_fixture(r,today,seen): continue
             used.add(key)
-            for i,market in ACTIVE_MARKETS.items():
+            for i,market in FORECAST_MARKETS.items():
                 f=forecast(r,market)
                 if f:
                     p,baseline,lam,na,nb=f
@@ -123,6 +126,9 @@ def run():
     for i,(label,k,half) in ACTIVE_MARKETS.items():
         rs=metrics.get(i, []); n=len(rs)
         lines.append("\n"+label)
+        if label in UNAVAILABLE_MARKETS:
+            lines.append(UNAVAILABLE_MARKETS[label])
+            continue
         if n:
             bs=sum((p-y)**2 for p,b,y in rs)/n; base=sum((b-y)**2 for p,b,y in rs)/n
             lines.append(f"Исторический тест: {n} | Brier {bs:.3f} / лига {base:.3f}")

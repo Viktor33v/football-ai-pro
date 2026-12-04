@@ -4,6 +4,7 @@ import os,json,unicodedata,html,time
 from urllib.request import urlopen,Request
 from datetime import datetime,timezone,timedelta
 from snapshot import load as local_load
+from corners import UNAVAILABLE_MARKETS
 
 def load(path, default):
     # Only the command handler reads published state remotely; calculation jobs stay local.
@@ -105,6 +106,8 @@ def reconcile(rows, fixture_index=()):
             index.setdefault(key, {})[time, row.get("fixture_id")] = row
     result = []
     for row in rows:
+        if row.get("market") in UNAVAILABLE_MARKETS:
+            continue
         if not row.get("kickoff") and row.get("league"):
             key = csv_schedule_key(row)
             matches = index.get(key, {})
@@ -193,6 +196,8 @@ def displayed_probability(row, probability=None):
 def reasons(r,snap):
     d=snap.get("diagnostics",{}).get(r["market"],{})
     out=[]
+    if r["market"] in UNAVAILABLE_MARKETS:
+        out.append(UNAVAILABLE_MARKETS[r["market"]])
     if r["market"] == "Обе забьют" and r.get("btts_source") == "league":
         out.append("ОЗ: используется средняя частота лиги")
     if not r["selected"]: out.append("ниже порога p")
@@ -387,6 +392,7 @@ def status_report():
     upcoming = {fixture_key(r): r for r in reconcile(s.get("rows", [])) if future_kickoff(r, datetime.now(timezone.utc))}
     verified = sum((r.get("schedule") or {}).get("status") == "verified" for r in upcoming.values())
     lines = [f"{PRODUCT} • статус",f"Снимок: {s['created']}",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено независимыми источниками у {verified}."]
+    lines.extend(f"{market} — {reason}" for market, reason in UNAVAILABLE_MARKETS.items())
     if s.get("odds_audit"):
         audit = s["odds_audit"]
         quotes = sum(audit.get("quotes_by_market", {}).values())
@@ -591,6 +597,8 @@ def filter_predictions(arg, days=1, compact=False, page=1):
     if not m: return usage
     market=aliases.get(m.group(1))
     if not market: return "Рынок не распознан.\n"+usage
+    if market in UNAVAILABLE_MARKETS:
+        return f"{market} — {UNAVAILABLE_MARKETS[market]}"
     a=int(m.group(3)); b=int(m.group(4)) if m.group(4) else None
     if a>100 or (b is not None and (b>100 or a>b or m.group(2))):
         return "Неверный диапазон: укажи от 0 до 100, например 60-80."
@@ -1211,6 +1219,9 @@ def answer(msg):
         limit = 2 if cmd == "/tomorrow" else 5
         for market, rows in market_sections(rs, markets, limit):
             lines.append(f"\n{market}")
+            if market in UNAVAILABLE_MARKETS:
+                lines.append(UNAVAILABLE_MARKETS[market])
+                continue
             if not rows:
                 lines.append("Нет подходящих будущих прогнозов.")
             for r in rows:
