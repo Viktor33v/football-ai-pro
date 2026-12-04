@@ -10,28 +10,50 @@ from datetime import datetime,timezone,timedelta
 from snapshot import load as local_load
 from corners import UNAVAILABLE_MARKETS
 
+from runtime_io import NETWORK_ERRORS, PublishedCache, Traffic
+
+traffic = Traffic()
+published_cache = PublishedCache(traffic)
+SNAPSHOT = "state/snapshot.json"
+
+
+def validate_publication(data, previous, path):
+    if not isinstance(data, dict):
+        raise ValueError("Invalid publication")
+    if path == SNAPSHOT:
+        created = timestamp(data.get("created"))
+        if (not created or created > datetime.now(timezone.utc)
+                or not isinstance(data.get("rows"), list)
+                or not isinstance(data.get("diagnostics", {}), dict)
+                or not all(isinstance(row, dict) and isinstance(row.get("schedule") or {}, dict)
+                           for row in data["rows"])
+                or (previous and created < timestamp(previous["created"]))):
+            raise ValueError("Invalid snapshot")
+
+
+def published(path):
+    demo = path in (DEMO_STATUS, DEMO_JOURNAL)
+    ref = "btts-demo-journal" if demo else "main"
+    remote_path = DEMO_JOURNAL if demo else path
+    url = f"https://raw.githubusercontent.com/Viktor33v/football-ai-pro/{ref}/{remote_path}"
+    return published_cache.get(url, urlopen, 120 if path == SNAPSHOT else 300,
+                               lambda data, previous: validate_publication(data, previous, path))
+
+
 def load(path, default):
-    # Only the command handler reads published state remotely; calculation jobs stay local.
-    if os.environ.get('TELEGRAM_CONTINUOUS') == '1' and path in (
-            'state/snapshot.json', 'state/form.json', 'state/journal.json',
-            'state/extra_journal.json', 'state/forward28.json', DEMO_STATUS, DEMO_JOURNAL):
-        try:
-            ref = 'btts-demo-journal' if path in (DEMO_STATUS, DEMO_JOURNAL) else 'main'
-            remote_path = DEMO_JOURNAL if path == DEMO_STATUS else path
-            url = f'https://raw.githubusercontent.com/Viktor33v/football-ai-pro/{ref}/{remote_path}'
-            with urlopen(Request(url, headers={'Cache-Control': 'no-cache'}), timeout=15) as response:
-                data = json.load(response)
-            if isinstance(data, dict):
-                if path == DEMO_STATUS:
-                    return data.get('status', default)
-                if path == 'state/snapshot.json':
-                    created = datetime.fromisoformat(data['created'])
-                    if created.tzinfo is None or created > datetime.now(timezone.utc) or not isinstance(data.get('rows'), list):
-                        raise ValueError('Invalid snapshot')
-                return visible_state(path, data)
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
-    return visible_state(path, local_load(path, default))
+    # Calculation jobs keep reading local state.
+    if os.environ.get("TELEGRAM_CONTINUOUS") == "1" and path in (
+            SNAPSHOT, "state/form.json", "state/journal.json",
+            "state/extra_journal.json", "state/forward28.json", DEMO_STATUS, DEMO_JOURNAL):
+        data = published(path)
+        if data is not None:
+            return data.get("status", default) if path == DEMO_STATUS else visible_state(path, data)
+    try:
+        return visible_state(path, local_load(path, default))
+    except NETWORK_ERRORS + (TypeError, AttributeError, KeyError):
+        return default
+
+
 from btts_demo_status import DEMO_JOURNAL, DEMO_LOCK, DEMO_STATUS, status_lines
 from smart import LABELS
 from handicaps import HANDICAPS
@@ -55,8 +77,11 @@ from team_ru import display as ru_team, league_display
 def telegram(method,**params):
     try:
         url="https://api.telegram.org/bot"+os.environ["TELEGRAM_BOT_TOKEN"]+"/"+method
-        with urlopen(Request(url,data=json.dumps(params).encode(),headers={"Content-Type":"application/json"}),timeout=20) as r:
-            out=json.load(r)
+        body = json.dumps(params).encode()
+        traffic.start(body)
+        with urlopen(Request(url, data=body, headers={"Content-Type": "application/json",
+                                                     "Accept-Encoding": "gzip"}), timeout=30) as r:
+            out, _ = traffic.read_json(r)
         if not out.get("ok"): raise RuntimeError()
         return out["result"]
     except Exception: raise RuntimeError("Telegram API request failed") from None
@@ -418,7 +443,8 @@ def analyze(arg):
 def status_report():
     s=load("state/snapshot.json",{}); f=load("state/form.json",{})
     revision = runtime_revision()
-    identity = [f"{PRODUCT} • статус", f"Коммит приложения: {revision or 'не определён'}"]
+    identity = [f"{PRODUCT} • статус", f"Коммит приложения: {revision or 'не определён'}",
+                *traffic.status_lines()]
     if not s:
         return "\n".join([*identity, "База отсутствует."])
     created = timestamp(s.get("created"))
@@ -1032,13 +1058,11 @@ def paper_candidates():
 def paper_settle(bank):
     # Only exact, unique records from the published result journal.
     # Goal entries require stable fixture IDs, not yet available.
-    import json
-    from urllib.request import urlopen
     pending=[e for e in bank["entries"] if e["result"] is None and e["group"] in ("corners","cards") and datetime.fromisoformat(e["kickoff"])+timedelta(hours=3)<datetime.now(timezone.utc)]
     if not pending: return 0
-    url="https://raw.githubusercontent.com/Viktor33v/football-ai-pro/main/state/extra_journal.json"
-    with urlopen(url,timeout=10) as f:
-        journal=json.load(f)
+    journal = published("state/extra_journal.json")
+    if journal is None:
+        raise ValueError("Result journal unavailable")
     count=0
     for e in pending:
         rows=[r for r in journal.values() if all(r.get(k)==e.get(k) for k in ("group","market","date","home","away"))]
@@ -1283,20 +1307,25 @@ def answer(msg):
             if dates: lines.append("Ближайшая дата в базе: "+dates[0])
             lines.append("Используй /shortlist для обзора ближайших 7 дней.")
     return "\n".join(lines)
-def run():
+def run(*, continuous=False):
     chat=int(os.environ["TELEGRAM_CHAT_ID"])
     offset=None
     received=0; accepted=0; sent=0
-    info=telegram("getMe")
-    print("Bot username:",info.get("username","unknown"))
-    webhook=telegram("getWebhookInfo")
-    print("Webhook active:",bool(webhook.get("url")),"pending:",webhook.get("pending_update_count",0))
+    if not continuous:
+        info=telegram("getMe")
+        print("Bot username:",info.get("username","unknown"))
+        webhook=telegram("getWebhookInfo")
+        print("Webhook active:",bool(webhook.get("url")),"pending:",webhook.get("pending_update_count",0))
     # Telegram acknowledges updates on the next higher-offset request.
-    for _ in range(5):
-        args=dict(timeout=0,limit=100,allowed_updates=["message"])
+    for batch in range(5):
+        args=dict(timeout=20 if continuous and batch == 0 else 0,
+                  limit=100, allowed_updates=["message"])
         if offset is not None: args["offset"]=offset
         updates=telegram("getUpdates",**args)
-        if not updates: break
+        if not updates:
+            # This empty response already acknowledged the previous batch.
+            offset = None
+            break
         for u in updates:
             received+=1
             m=u.get("message",{})
@@ -1320,7 +1349,7 @@ def serve():
     print(f"{PRODUCT} • коммит приложения: {runtime_revision() or 'не определён'}", flush=True)
     while True:
         try:
-            run()
+            run(continuous=True)
         except Exception as e:
             print("Polling error:",type(e).__name__,flush=True)
             time.sleep(15)
