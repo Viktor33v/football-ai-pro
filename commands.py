@@ -816,6 +816,30 @@ def best_today():
     lines.append("Ранжирование по вероятности.")
     return "\n".join(lines)
 
+def shortlist_candidates(snapshot, now):
+    selected = {}
+    rejected = Counter()
+    markets = {}
+    for row in reconcile(snapshot["rows"]):
+        kickoff = future_kickoff(row, now)
+        if not kickoff or kickoff > now + timedelta(days=7):
+            continue
+        market = row["market"]
+        counts = markets.setdefault(market, Counter())
+        counts["reviewed"] += 1
+        failures = rejection_reasons(row, snapshot, now)
+        if failures:
+            rejected.update(failures.keys())
+            counts.update(failures.keys())
+            continue
+        key = (market, canonical(row["home"]), canonical(row["away"]), kickoff)
+        if key not in selected:
+            counts["eligible"] += 1
+        if key not in selected or row["p"] > selected[key]["p"]:
+            selected[key] = row
+    return selected, rejected, markets
+
+
 def shortlist():
     snap=load("state/snapshot.json",{})
     if not snap: return "Нет снимка."
@@ -823,17 +847,7 @@ def shortlist():
     local=timezone(timedelta(hours=6))
     if (now-datetime.fromisoformat(snap["created"])).total_seconds()>108000:
         return "Снимок устарел; кандидаты скрыты."
-    selected={}
-    rejected = Counter()
-    for r in reconcile(snap["rows"]):
-        k = future_kickoff(r, now)
-        if not k or k > now + timedelta(days=7): continue
-        failures = rejection_reasons(r, snap, now)
-        if failures:
-            rejected.update(failures.keys())
-            continue
-        key=(r["market"],canonical(r["home"]),canonical(r["away"]),k)
-        if key not in selected or r["p"]>selected[key]["p"]: selected[key]=r
+    selected, rejected, _ = shortlist_candidates(snap, now)
     lines=[f"⚽ {PRODUCT} • Кандидаты на 7 дней • ДЕМО","Статус сверки расписания указан у каждого матча."]
     used = set()
     chosen = []
