@@ -45,7 +45,7 @@ class FilterTests(unittest.TestCase):
         self.assertIn("преимущество не подтверждено",commands.odds("95 1.07"))
     def test_forward_command_dispatch(self):
         with patch.object(commands,"load",return_value={}):
-            self.assertIn("V32",commands.answer("/forward"))
+            self.assertIn("V33",commands.answer("/forward"))
     def test_russian_team_display(self):
         from team_ru import display
         self.assertEqual(display('Feyenoord Rotterdam'),'Фейеноорд')

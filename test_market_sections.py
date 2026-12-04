@@ -30,16 +30,19 @@ class MarketSectionTests(TestCase):
                                     ("Угловые", commands.CORNER_MARKETS),
                                     ("Фора", commands.HANDICAP_MARKETS)):
                 output = commands.answer(button)
-                self.assertIn("Football AI PRO V32", output)
+                self.assertIn("Football AI PRO V33", output)
                 for market in markets:
                     self.assertIn(f"\n{market}\n", output)
-                self.assertEqual(output.count("Время начала подтверждено ESPN."), len(markets))
+                self.assertEqual(output.count("Время начала подтверждено ESPN."), len(set(markets) - commands.UNAVAILABLE_MARKETS.keys()))
 
     def test_shortlist_prioritizes_main_markets_over_higher_handicap_probabilities(self):
         with patch.object(commands, "local_load", return_value=self.snapshot):
             output = commands.shortlist()
         for market in commands.MARKET_ORDER:
-            self.assertIn(f"{market}:", output)
+            if market in commands.UNAVAILABLE_MARKETS:
+                self.assertNotIn(f"{market}:", output)
+            else:
+                self.assertIn(f"{market}:", output)
         self.assertLess(output.index("ЖК ТБ 3.5:"), output.index("Ф1 +1.5:"))
 
     def test_forecast_views_hide_inactive_matches(self):
@@ -64,6 +67,22 @@ class MarketSectionTests(TestCase):
         self.assertLess(output.index("ЖК ТБ 3.5"), output.index("Ф1 +1.5"))
         self.assertEqual(output.count("High "), 2)
 
+    def test_btts_displays_probability_source_and_keeps_baseline_out_of_strict_picks(self):
+        row = next(row for row in self.snapshot["rows"] if row["market"] == "Обе забьют")
+        row["btts_source"] = "league"
+        with (patch.object(commands, "local_load", return_value=self.snapshot),
+              patch.object(commands, "history_summary", return_value="История")):
+            btts = commands.answer("/btts")
+            self.assertEqual(btts, commands.answer("Обе забьют"))
+            self.assertIn("Текущая средняя частота лиги по снимку", btts)
+            self.assertIn("74.0%", btts)
+            for command in ("/all " + row["home"], "/analyze " + row["home"]):
+                self.assertIn("74.0% (средняя частота лиги)", commands.answer(command), command)
+        self.assertFalse(commands.eligible(row, self.snapshot))
+        self.assertIn("индивидуальная модель", commands.displayed_probability(dict(row, btts_source="individual")))
+        row.pop("btts_source")
+        self.assertIn("источник оценки не указан", commands.displayed_probability(row))
+
     def test_btts_button_groups_old_v32_league_baseline(self):
         self.snapshot["model_version"] = "V32"
         market = "Обе забьют"
@@ -81,7 +100,7 @@ class MarketSectionTests(TestCase):
         self.assertIn("Исследовательские оценки", result)
 
     def test_btts_renders_frozen_demo_probabilities_without_promoting_them(self):
-        from commands import DEMO_JOURNAL, DEMO_LOCK
+        from btts_demo_status import DEMO_JOURNAL, DEMO_LOCK
         now = datetime.now(timezone.utc)
         row = next(row for row in self.snapshot["rows"] if row["market"] == "Обе забьют")
         row.update(fixture_id=321, competition="DED", btts_source="league")
@@ -93,18 +112,23 @@ class MarketSectionTests(TestCase):
         with patch.object(commands, "load", side_effect=data):
             output = commands.answer("/btts")
             self.assertEqual(output, commands.answer("Обе забьют"))
-            self.assertIn("Dixon–Coles 61.2% · Gamma–Poisson 63.8%", output)
-            self.assertIn("Средняя частота лиги: 65.1%", output)
+            self.assertIn("Dixon–Coles 61.2% (режим расчёта не записан) · Gamma–Poisson 63.8%", output)
+            self.assertIn("Частота лиги в деможурнале на момент записи: 65.1%", output)
+            self.assertIn("Текущая средняя частота лиги по снимку", output)
             self.assertIn("Бишкек |", output)
             self.assertIn("Время начала подтверждено", output)
             self.assertIn("Точная свежая котировка не подтверждена", output)
             self.assertIn("преимущество исследовательской модели не подтверждено", output)
             self.assertIn("Нет прогнозов, прошедших строгий отбор.", output)
+            with patch.object(commands, "CL_DIXON_BASELINE_RECORDS", {321: demo["created"]}):
+                row["competition"] = demo["competition"] = "CL"
+                self.assertIn("подставлена база турнира", commands.answer("/btts"))
+                row["competition"] = demo["competition"] = "DED"
             demo["kickoff"] = (datetime.fromisoformat(row["kickoff"])+timedelta(minutes=1)).isoformat()
             self.assertNotIn("61.2%", commands.answer("/btts"))
 
     def test_btts_pages_include_each_available_match_once(self):
-        from commands import DEMO_JOURNAL, DEMO_LOCK
+        from btts_demo_status import DEMO_JOURNAL, DEMO_LOCK
         prior = next(row for row in self.snapshot["rows"] if row["market"] == "Обе забьют")
         self.snapshot["rows"] = []
         entries = {}

@@ -5,11 +5,11 @@ from bot import PRODUCT, api,prob,send
 from backtest import LABELS as LEGACY_LABELS
 from handicaps import HANDICAPS, outcomes, probabilities
 from schedule import screen_fixtures
-from calibration import calibrate, holdout_audit
+from calibration import validate_walk_forward
 from btts import individual_model, matchup_rates
 from forward28 import regular_full_score
 from model_versions import VERSION, tag_legacy
-from btts_v31 import MatchHistory, assess, predict
+from btts_v31 import MatchHistory, assess
 
 LABELS = [*LEGACY_LABELS, *(market[0] for market in HANDICAPS.values())]
 
@@ -110,7 +110,7 @@ def save_archive(path, archive):
                 os.unlink(temporary)
 
 
-def goal_forecasts(history, upcoming, now):
+def goal_forecasts(history, upcoming, now, *, team_challengers=False):
     days=defaultdict(list)
     for m in history:
         v=completed_score(m)
@@ -151,7 +151,7 @@ def goal_forecasts(history, upcoming, now):
         return p, lg, rates
     goal_test={i: [] for i in LIMITS}
     btts_records = []
-    btts_history = MatchHistory()
+    btts_history = MatchHistory(team_challengers=team_challengers)
     delayed_results = deque()
 
     def advance_btts(day):
@@ -161,8 +161,21 @@ def goal_forecasts(history, upcoming, now):
             _, results = delayed_results.popleft()
             btts_history.add_day(results)
 
+    delayed_goals = deque()
+
+    def release_goals(day):
+        embargo = (datetime.fromisoformat(day).date() - timedelta(days=1)).isoformat()
+        while delayed_goals and delayed_goals[0][0] < embargo:
+            _, pending = delayed_goals.popleft()
+            for a,b,l,v,y,sa,sb in pending:
+                teams[a].append((*v,1,sb)); teams[b].append((v[1],v[0],v[3],v[2],0,sa))
+                leagues[l].append(y); prior.append(y)
+                league_goals[l][0] += v[0]
+                league_goals[l][1] += v[1]
+
     for day,ms in sorted(days.items()):
         advance_btts(day)
+        release_goals(day)
         pending=[]
         for m,v,y in sorted(ms,key=lambda item:(item[0]["utcDate"],item[0]["id"])):
             a=m["homeTeam"]["id"]; b=m["awayTeam"]["id"]
@@ -174,22 +187,23 @@ def goal_forecasts(history, upcoming, now):
                     btts_records.append((day, btts_rates, baseline, v[0], v[1], rates, bb[3]))
                 for i in LIMITS: goal_test[i].append((day,pp[i],bb[i],y[i]))
             pending.append((a,b,l,v,y,strength(a),strength(b)))
-        for a,b,l,v,y,sa,sb in pending:
-            teams[a].append((*v,1,sb)); teams[b].append((v[1],v[0],v[3],v[2],0,sa))
-            leagues[l].append(y); prior.append(y)
-            league_goals[l][0] += v[0]
-            league_goals[l][1] += v[1]
+        delayed_goals.append((day, pending))
         delayed_results.append((day, [
             btts_history.stage(a, b, league, v[0], v[1]) for a, b, league, v, *_ in pending
         ]))
     advance_btts(str(now.date()))
-    chosen, btts = assess(btts_records)
+    release_goals(str(now.date()))
+    _, btts = assess(btts_records, team_challengers=team_challengers)
+    # The pooled audit is research evidence. Publication requires a model
+    # independently confirmed in its own league; none qualify yet.
+    btts["pooled_gate_passed"] = btts.get("enabled", False)
+    btts["enabled"] = False
     held_out = [row for row in btts_records if row[0] >= btts.get("cutoff", "9999")]
-    calibrated = {i: calibrate(rows) for i, rows in goal_test.items() if i != 3}
-    calibrated[3] = (float, [(predict(rates, base, chosen), base, int(min(h, a) > 0))
-                             for _, rates, base, h, a, *_ in held_out])
+    scored = {i: validate_walk_forward(rows) for i, rows in goal_test.items() if i != 3}
+    calibrated = {i: result[:2] for i, result in scored.items()}
+    calibrated[3] = (float, [(base, base, int(min(h, a) > 0))
+                             for _, _, base, h, a, *_ in held_out])
     candidates=[]
-    individual_btts = []
     for m in upcoming:
         if m["status"] not in ("TIMED","SCHEDULED"): continue
         k=datetime.fromisoformat(m["utcDate"].replace("Z","+00:00"))
@@ -197,25 +211,21 @@ def goal_forecasts(history, upcoming, now):
         a=m["homeTeam"]["id"]; b=m["awayTeam"]["id"]; l=m["competition"]["id"]
         if min(len(teams[a]),len(teams[b]))<12 or len(leagues[l])<20: continue
         p,_,_=forecast(a,b,l)
-        btts_rates, baseline = btts_history.features(a, b, l)
-        individual = chosen if btts_history.eligible(a, b, l) else None
-        p[3] = predict(btts_rates, baseline, individual)
-        if individual is not None:
-            individual_btts.append(m["id"])
+        _, p[3] = btts_history.features(a, b, l)
         p = {i: calibrated[i][0](value) for i, value in p.items()}
         candidates.append((m,k,p,[min(20,len(teams[a])),min(20,len(teams[b]))]))
-    audit = {LABELS[i]: holdout_audit(records) for i, records in goal_test.items() if i != 3}
+    audit = {LABELS[i]: result[2] for i, result in scored.items()}
     models = btts.get("models")
     audit[LABELS[3]] = {"n": 0}
     if models:
-        deployed = models[btts["selected"]] if chosen else models["league"]
+        deployed = models["league"]
         audit[LABELS[3]] = dict(
             n=deployed["n"], cutoff=btts["cutoff"], train_n=btts["train_n"],
             raw_brier=deployed["brier"], calibrated_brier=deployed["brier"],
             baseline_brier=models["league"]["brier"], raw_gap=deployed["gap"],
-            calibrated_gap=deployed["gap"],
+            calibrated_gap=deployed["gap"], tune_n=btts["tune_n"],
+            raw=deployed, model=deployed, baseline=models["league"],
         )
-    btts["individual_fixture_ids"] = individual_btts
     return candidates, {i: result[1] for i, result in calibrated.items()}, btts, audit
 
 def run():
@@ -240,7 +250,6 @@ def run():
     reconcile_pending_results(now, archive, pending)
     upcoming, verification, blocked = screen_fixtures(upcoming, now)
     candidates, goal_test, btts, audit = goal_forecasts(raw.values(), upcoming, now)
-    individual_btts = set(btts.pop("individual_fixture_ids", []))
     print("BTTS chronological holdout:", json.dumps(btts))
     coverage["btts_holdout"] = btts
     coverage["schedule_confirmation"] = dict(Counter(
@@ -249,6 +258,13 @@ def run():
     ))
     coverage["schedule_status"] = dict(Counter(item["status"] for item in verification.values()))
     print("Schedule confirmations:", json.dumps(coverage["schedule_confirmation"], ensure_ascii=False))
+    with open("verified_fixtures.json", "w", encoding="utf-8") as f:
+        json.dump([
+            dict(fixture_id=m["id"], home=m["homeTeam"]["name"], away=m["awayTeam"]["name"],
+                 date=m["utcDate"][:10], kickoff=m["utcDate"], competition=m["competition"]["code"],
+                 schedule=verification[m["id"]])
+            for m in upcoming if verification[m["id"]]["status"] == "verified"
+        ], f, ensure_ascii=False)
     with open("schedule_blocks.json", "w", encoding="utf-8") as f:
         json.dump(blocked, f, ensure_ascii=False)
     os.makedirs("state",exist_ok=True)
@@ -256,7 +272,7 @@ def run():
     with open("history_coverage.json", "w", encoding="utf-8") as f:
         json.dump(coverage, f, ensure_ascii=False)
     with open("goals.json","w",encoding="utf-8") as f:
-        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],date=k.date().isoformat(),kickoff=k.isoformat(),p=p,btts_source="individual" if m["id"] in individual_btts else "league",sample=sample,competition=m["competition"]["code"],schedule=verification[m["id"]]) for m,k,p,sample in candidates],f,ensure_ascii=False)
+        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],home_short=m["homeTeam"].get("shortName"),away_short=m["awayTeam"].get("shortName"),date=k.date().isoformat(),kickoff=k.isoformat(),p=p,btts_source="league",sample=sample,competition=m["competition"]["code"],schedule=verification[m["id"]]) for m,k,p,sample in candidates],f,ensure_ascii=False)
     with open("goal_calibration_audit.json", "w", encoding="utf-8") as f:
         json.dump(audit, f, ensure_ascii=False)
     with open("state/goal_calibration.json","w",encoding="utf-8") as f:
@@ -295,7 +311,8 @@ def run():
             key=str(m["id"])+":"+str(i)
             name=m["homeTeam"]["name"]+" — "+m["awayTeam"]["name"]
             local=k.astimezone(timezone(timedelta(hours=6)))
-            lines.append(f"{name} | {local:%d.%m %H:%M} | {p[i]:.1%} | 1/p: {1/p[i]:.2f}")
+            source = " (средняя частота лиги)" if i == 3 else ""
+            lines.append(f"{name} | {local:%d.%m %H:%M} | {p[i]:.1%}{source} | 1/p: {1/p[i]:.2f}")
             journal.setdefault(key,dict(id=str(m["id"]),market=i,p=p[i],kickoff=k.isoformat(),created=now.isoformat(),result=None,model_version=VERSION))
     future=sum(r["result"] is None and datetime.fromisoformat(r["kickoff"])>now for r in journal.values())
     lines.append(f"\nЖурнал: первый прогноз на матч/рынок. Предстоящих прогнозов: {future}")

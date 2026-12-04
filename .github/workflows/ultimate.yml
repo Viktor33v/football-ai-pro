@@ -1,4 +1,4 @@
-name: Football AI PRO V32 Ultimate
+name: Football AI PRO V33 Ultimate
 on:
   workflow_dispatch:
     inputs:
@@ -6,6 +6,15 @@ on:
         description: Verify The Odds API quota using only the zero-credit sports endpoint
         type: boolean
         default: false
+      odds_live_audit:
+        description: Compare exact Pinnacle and 1xBet lines without publishing forecasts
+        type: boolean
+        default: false
+      odds_audit_market:
+        description: One provider market for the isolated live audit
+        type: choice
+        default: auto
+        options: [auto, totals, btts, alternate_totals_h1]
   schedule:
     - cron: '0 */6 * * *'
 permissions:
@@ -48,8 +57,45 @@ jobs:
               used, remaining, charged = usage
               print(f"Free quota verified: used={used}, remaining={remaining}, probe charge={charged}.")
           PY
+  odds-live-audit:
+    if: ${{ inputs.odds_live_audit && !inputs.odds_probe_only && github.ref == 'refs/heads/codex/v33-audit' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build fresh V33 snapshot without odds or Telegram
+        env:
+          COMPACT_REPORT: '1'
+          FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+          ESPN_SCOREBOARD_AUTHORIZED: ${{ vars.ESPN_SCOREBOARD_AUTHORIZED }}
+          TELEGRAM_CHAT_ID: "0"
+          ODDS_API_KEY: ""
+        run: |
+          python ultimate.py
+          python snapshot.py
+      - name: Compare odds without publishing state
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_FREE_TIER_CONFIRMED: ${{ vars.ODDS_FREE_TIER_CONFIRMED }}
+          ODDS_LEDGER_TOKEN: ${{ github.token }}
+          ODDS_BOOKMAKER_KEY: pinnacle
+          ODDS_MAX_EVENTS: '1'
+          ODDS_COMPARE_ALTERNATES: '1'
+          ODDS_WORKING_COMPARISON: '1'
+          ODDS_AUDIT_MARKET: ${{ inputs.odds_audit_market }}
+        run: python audit_live_odds.py state/snapshot.json --market "$ODDS_AUDIT_MARKET"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v33-live-odds-diagnostics
+          path: odds_diagnostics.json
+          if-no-files-found: error
   ultimate:
-    if: ${{ !inputs.odds_probe_only }}
+    if: ${{ !inputs.odds_probe_only && !inputs.odds_live_audit }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -69,37 +115,60 @@ jobs:
         env:
           COMPACT_REPORT: '1'
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+          SOCCERSAPI_FREE_KEY: ${{ github.ref == 'refs/heads/main' && secrets.SOCCERSAPI_FREE_KEY || '' }}
+          SOCCERSAPI_LEAGUES: ${{ vars.SOCCERSAPI_LEAGUES }}
           ESPN_SCOREBOARD_AUTHORIZED: ${{ vars.ESPN_SCOREBOARD_AUTHORIZED }}
           TELEGRAM_CHAT_ID: "0"
       - run: python snapshot.py
         env:
           ODDS_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.ODDS_API_KEY || '' }}
+          SOCCERSAPI_FREE_KEY: ${{ github.ref == 'refs/heads/main' && secrets.SOCCERSAPI_FREE_KEY || '' }}
+          SOCCERSAPI_LEAGUES: ${{ vars.SOCCERSAPI_LEAGUES }}
           ODDS_BOOKMAKER_KEY: ${{ vars.ODDS_BOOKMAKER_KEY }}
           ODDS_FREE_TIER_CONFIRMED: ${{ vars.ODDS_FREE_TIER_CONFIRMED }}
+          ODDS_WORKING_COMPARISON: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
           ODDS_LEDGER_TOKEN: ${{ github.ref == 'refs/heads/main' && github.token || '' }}
           ODDS_MAX_EVENTS: ${{ vars.ODDS_MAX_EVENTS || '1' }}
       - run: python form.py
       - name: Validate branch forecast output
         if: github.ref != 'refs/heads/main'
+        env:
+          FADEHOST_CONFIGURED: ${{ secrets.FADEHOST_DEPLOY_WEBHOOK != '' }}
         run: |
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
+          from datetime import datetime, timezone
           import subprocess
 
           import cards
           import corners
-          from commands import shortlist
+          from commands import keyboard, shortlist, shortlist_candidates
           from smart import LABELS, LIMITS
 
           snapshot = json.loads(Path("state/snapshot.json").read_text())
+          selected, rejected, markets = shortlist_candidates(snapshot, datetime.now(timezone.utc))
+          strict = {"created": snapshot["created"], "eligible": len(selected),
+                    "rejected": rejected, "markets": markets,
+                    "schedule": snapshot["history_coverage"].get("schedule_status", {})}
+          Path("strict_forecast_audit.json").write_text(json.dumps(strict, ensure_ascii=False), encoding="utf-8")
+          print("FadeHost webhook configured:", os.environ.get("FADEHOST_CONFIGURED") == "true")
+          print("Strict forecast audit:", json.dumps(strict, ensure_ascii=False))
           active_markets = {LABELS[index] for index in LIMITS}
           active_markets.update(market[0] for market in corners.ACTIVE_MARKETS.values())
           active_markets.update(market[0] for market in cards.ACTIVE_MARKETS.values())
           assert len(active_markets) == 10
-          assert set(snapshot["diagnostics"]) == active_markets, sorted(snapshot["diagnostics"])
+          unavailable = snapshot["unavailable_markets"]
+          assert unavailable == corners.UNAVAILABLE_MARKETS
+          assert set(unavailable) == {"Угловые 1Т ТБ 3.5"}
+          available = active_markets - unavailable.keys()
+          assert len(available) == 9
+          assert set(snapshot["diagnostics"]) == available, sorted(snapshot["diagnostics"])
+          assert all(row["market"] not in unavailable for row in snapshot["rows"])
+          assert len([button for row in keyboard()["keyboard"] for button in row]) == 7
           audit = json.loads(Path("state/calibration_audit.json").read_text())["markets"]
-          assert set(audit) == active_markets
+          assert set(audit) == available
           assert all(item["n"] > 0 for item in audit.values())
           for name, item in audit.items():
               print(f"Calibration {name}: n={item['n']}, raw={item['raw_brier']:.6f}, calibrated={item['calibrated_brier']:.6f}")
@@ -109,7 +178,7 @@ jobs:
           assert before.keys() <= after.keys()
           report = shortlist()
           assert 0 < len(report) <= 4096
-          print(f"Markets: {len(active_markets)}. Historical records: {len(before)} -> {len(after)}.")
+          print(f"Markets: {len(active_markets)} configured, {len(available)} available. Historical records: {len(before)} -> {len(after)}.")
           print(f"Shortlist: {len(report)} characters.")
           PY
       - name: Persist public journals and snapshot
@@ -145,6 +214,8 @@ jobs:
             corners.json
             cards.json
             goal_metrics.json
+            odds_diagnostics.json
+            strict_forecast_audit.json
             history_coverage.json
             state/journal.json
             state/calibration_audit.json

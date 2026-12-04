@@ -1,6 +1,7 @@
 """Point-in-time features and chronological BTTS model selection."""
 from collections import defaultdict
 from datetime import date, timedelta
+from itertools import product
 from math import exp, log, log1p
 from statistics import mean, stdev
 
@@ -11,7 +12,9 @@ MIN_HOLDOUT = 100
 
 
 class MatchHistory:
-    def __init__(self):
+    def __init__(self, team_challengers=False):
+        self.team_challengers = team_challengers
+        self.scoring = defaultdict(lambda: [0, 0])
         self.teams = defaultdict(list)
         self.leagues = defaultdict(lambda: [0, 0, 0, 0])
         self.n = self.yes = 0
@@ -32,6 +35,9 @@ class MatchHistory:
             totals[1] += h
             totals[2] += a
             totals[3] += int(min(h, a) > 0)
+            if self.team_challengers:
+                self.scoring[league][0] += int(h > 0)
+                self.scoring[league][1] += int(a > 0)
             self.n += 1
             self.yes += int(min(h, a) > 0)
 
@@ -80,7 +86,46 @@ class MatchHistory:
                 inputs.extend(summarize([game for game in recent if game[2] == venue]))
         rates["ensemble"] = tuple(mean(pair[i] for pair in rates.values()) for i in (0, 1))
         rates["inputs"] = inputs
+        if self.team_challengers:
+            self._team_probabilities(rates, home, away, league, baseline, n)
         return rates, baseline
+
+    def _team_probabilities(self, rates, home, away, league, baseline, n):
+        home_prior, away_prior = [(count + 5) / (n + 8) for count in self.scoring[league]]
+
+        def posterior(team, venue, window, prior, observed):
+            games = self.teams[team][-window:]
+            weights = [2 if side == venue else 1 for _, _, side, _ in games]
+            return (12 * prior + sum(w * observed(gf, ga)
+                                     for w, (gf, ga, _, _) in zip(weights, games))) / (12 + sum(weights))
+
+        def update(probability, factor):
+            return probability * factor / (1 - probability + probability * factor)
+
+        home_games = [game for game in self.teams[home] if game[2] == 1][-20:]
+        away_games = [game for game in self.teams[away] if game[2] == 0][-20:]
+
+        def venue_form(games, window):
+            games = games[-window:]
+            n = len(games)
+            return (sum(gf for gf, _, _, _ in games) / (n + 6),
+                    sum(ga for _, ga, _, _ in games) / (n + 6),
+                    (sum(gf > 0 and ga > 0 for gf, ga, _, _ in games) + 6 * baseline) / (n + 6),
+                    sum(strength for _, _, _, strength in games) / (n + 6))
+
+        for window in FORM_WINDOWS:
+            rates["venue_form", window] = (*venue_form(home_games, window), *venue_form(away_games, window))
+            home_scores = mean((posterior(home, 1, window, home_prior, lambda gf, ga: gf > 0),
+                                posterior(away, 0, window, home_prior, lambda gf, ga: ga > 0)))
+            away_scores = mean((posterior(away, 0, window, away_prior, lambda gf, ga: gf > 0),
+                                posterior(home, 1, window, away_prior, lambda gf, ga: ga > 0)))
+            score_both = home_scores * away_scores
+            league_product = home_prior * away_prior
+            rates["team_scoring", window] = update(
+                baseline, score_both * (1 - league_product) / (league_product * (1 - score_both)))
+            rates["team_btts_frequency", window] = mean(
+                posterior(team, venue, window, baseline, lambda gf, ga: gf > 0 and ga > 0)
+                for team, venue in ((home, 1), (away, 0)))
 
 
 def _sigmoid(value):
@@ -93,20 +138,21 @@ def _standardize(values, centers, scales):
             for x, center, scale in zip(values, centers, scales)]
 
 
-def _fit_logistic(inputs, actual):
+def _fit_logistic(inputs, actual, *, offsets=None, regularization=.05):
     columns = list(zip(*inputs))
     centers = [mean(column) for column in columns]
     scales = [stdev(column) or 1 for column in columns]
     normalized = [[1, *_standardize(row, centers, scales)] for row in inputs]
     coefficients = [0.] * len(normalized[0])
+    offsets = [0.] * len(actual) if offsets is None else offsets
     for _ in range(120):
         gradient = [0.] * len(coefficients)
-        for row, y in zip(normalized, actual):
-            error = _sigmoid(sum(w * x for w, x in zip(coefficients, row))) - y
+        for row, y, offset in zip(normalized, actual, offsets):
+            error = _sigmoid(offset + sum(w * x for w, x in zip(coefficients, row))) - y
             for i, x in enumerate(row):
                 gradient[i] += error * x
         for i, g in enumerate(gradient):
-            penalty = .05 * coefficients[i] if i else 0
+            penalty = regularization * coefficients[i] if i else 0
             coefficients[i] -= .12 * (g / len(inputs) + penalty)
     return dict(family="logistic_regression", centers=centers, scales=scales,
                 coefficients=coefficients)
@@ -154,22 +200,83 @@ def _fit_boosting(inputs, actual):
     return dict(family="gradient_boosting", intercept=intercept, stumps=stumps)
 
 
-def _raw(rates, model):
+def _compact_inputs(rates):
+    return [value for window in FORM_WINDOWS for value in (
+        *rates[window], rates["team_scoring", window] - rates["inputs"][0],
+        rates["team_btts_frequency", window] - rates["inputs"][0], *rates["venue_form", window])]
+
+
+def _ridge_inputs(rates):
+    # Include the existing venue, attack, defence and opponent-strength features.
+    return rates["inputs"][1:] + [rates[family, window]
+                                 for family in ("team_scoring", "team_btts_frequency")
+                                 for window in FORM_WINDOWS]
+
+
+def _matchup_inputs(rates):
+    # BTTS depends on both teams scoring, so distinguish low combined attack
+    # from a one-sided matchup with the same aggregate scoring rate.
+    return _compact_inputs(rates) + [
+        value for window in FORM_WINDOWS
+        for home, away in (rates[window],)
+        for value in (min(home, away), abs(home - away), btts_probability((home, away), 0))
+    ]
+
+
+RIDGE_FEATURES = {
+    "team_ridge": _ridge_inputs,
+    "team_compact_ridge": _compact_inputs,
+    "team_matchup_ridge": _matchup_inputs,
+}
+
+
+def _raw(rates, model, *, intercept_offset=None):
     family = model["family"]
-    if family == "logistic_regression":
-        values = [1, *_standardize(rates["inputs"], model["centers"], model["scales"])]
-        return _sigmoid(sum(w * x for w, x in zip(model["coefficients"], values)))
+    if family == "logistic_regression" or family in RIDGE_FEATURES:
+        if family != "logistic_regression":
+            baseline = rates["inputs"][0]
+            inputs, offset = RIDGE_FEATURES[family](rates), log(baseline / (1 - baseline))
+        else:
+            inputs, offset = rates["inputs"], 0.
+        values = [1, *_standardize(inputs, model["centers"], model["scales"])]
+        return _sigmoid((offset if intercept_offset is None else intercept_offset) + sum(w * x for w, x in zip(model["coefficients"], values)))
     if family == "gradient_boosting":
         values = rates["inputs"]
         return _sigmoid(model["intercept"] + sum(left if values[i] <= threshold else right
                                                 for i, threshold, left, right in model["stumps"]))
+    if family in {"team_scoring", "team_btts_frequency"}:
+        return rates[family, model["window"]]
     return btts_probability(rates[model["window"]], model["rho"])
 
 
 def predict(rates, baseline, model):
     if model is None:
         return baseline
+    if model["family"] == "model_blend":
+        return sum(weight * predict(rates, baseline, member)
+                   for weight, member in zip(model["blend"], model["members"]))
     return baseline + model["weight"] * (_raw(rates, model) - baseline)
+
+
+def _select_blend(winners, tune, actual):
+    # Fit individual members on training data. Only their locked tuning
+    # predictions are available when selecting mixture weights.
+    ridge = min(RIDGE_FEATURES, key=lambda family: winners[family][0])
+    families = ("poisson", "dixon_coles", ridge)
+    members = [winners[family][1] for family in families]
+    predictions = [[predict(rates, base, member) for member in members]
+                   for _, rates, base, *_ in tune]
+    losses = {}
+    for counts in product(range(4), repeat=len(members)):
+        if sum(counts) != 4:
+            continue
+        blend = tuple(count / 4 for count in counts)
+        losses[blend] = mean((sum(p * w for p, w in zip(row, blend)) - y) ** 2
+                             for row, y in zip(predictions, actual))
+    blend = min(losses, key=losses.get)
+    model = dict(family="model_blend", blend=blend, members=members, weight=1.)
+    return (losses[blend], model), {",".join(map(str, b)): loss for b, loss in losses.items()}
+
 
 
 def metrics(probabilities, actual):
@@ -190,7 +297,7 @@ def metrics(probabilities, actual):
                         for band in bins if band["n"]) / n, bins=bins)
 
 
-def assess(records):
+def assess(records, team_challengers=False):
     """Fit on early dates, select on middle dates, then test the locked choice.
 
     Records contain day, V31 rates, league prior, full-time goals, and the
@@ -225,6 +332,16 @@ def assess(records):
     ]
     inputs = [row[1]["inputs"] for row in train]
     configurations.extend((_fit_logistic(inputs, train_y), _fit_boosting(inputs, train_y)))
+    if team_challengers:
+        configurations.extend(dict(family=family, window=window)
+                              for family in ("team_scoring", "team_btts_frequency")
+                              for window in FORM_WINDOWS)
+        offsets = [log(row[2] / (1 - row[2])) for row in train]
+        for family, features in RIDGE_FEATURES.items():
+            team_inputs = [features(row[1]) for row in train]
+            for penalty in (.1, .5, 2.):
+                model = _fit_logistic(team_inputs, train_y, offsets=offsets, regularization=penalty)
+                configurations.append(dict(model, family=family, regularization=penalty))
     winners = {}
     selection = {}
     for config in configurations:
@@ -238,13 +355,20 @@ def assess(records):
             if family not in winners or loss < winners[family][0]:
                 winners[family] = (loss, dict(config, weight=weight))
         key = f"{family}_{config['window']}" if "window" in config else family
+        if "regularization" in config:
+            key = f"{family}_{config['regularization']}"
         selection[key] = losses
+    if team_challengers:
+        winners["model_blend"], selection["model_blend"] = _select_blend(winners, tune, tune_y)
     selected = min(winners, key=lambda family: winners[family][0])
     scores = {}
     for family, (loss, model) in winners.items():
         score = metrics([predict(row[1], row[2], model) for row in final], final_y)
         score.update(tune_brier=loss, weight=model["weight"])
-        score.update({key: model[key] for key in ("window", "rho") if key in model})
+        score.update({key: model[key] for key in ("window", "rho", "regularization") if key in model})
+        if family == "model_blend":
+            score["blend"] = {member["family"]: weight
+                              for member, weight in zip(model["members"], model["blend"])}
         scores[family] = score
 
     # Replay the V30 selection code on the shared date boundaries. Its

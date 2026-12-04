@@ -58,15 +58,15 @@ class V32AuditTests(TestCase):
         for i, row in enumerate(journal.values()):
             row["fixture_id"] = i
         journal["0"]["actual_kickoff"] = (self.kickoff + timedelta(hours=1)).isoformat()
-        metrics = summary(journal)["V32"][self.row["market"]]
+        metrics = summary(journal)["V33"][self.row["market"]]
         self.assertEqual(metrics["settled"], 29)
         self.assertNotIn("roi", metrics)
         self.assertAlmostEqual(metrics["expected_roi"], .2)
         self.assertAlmostEqual(metrics["mean_break_even"], 1.25)
         journal["0"]["actual_kickoff"] = self.kickoff.isoformat()
-        self.assertAlmostEqual(summary(journal)["V32"][self.row["market"]]["roi"], .5)
+        self.assertAlmostEqual(summary(journal)["V33"][self.row["market"]]["roi"], .5)
         journal["0"]["priced_forecast"]["qualified"] = False
-        self.assertNotIn("expected_roi", summary(journal)["V32"][self.row["market"]])
+        self.assertNotIn("expected_roi", summary(journal)["V33"][self.row["market"]])
         self.assertEqual(str(minimum_profitable(.8)), "1.26")
 
     def test_handicap_settles_without_half_time_and_rejects_extra_time(self):
@@ -98,7 +98,7 @@ class V32AuditTests(TestCase):
                   "b": {"created": "2026-11-29T17:30:00Z"}, "c": {"model_version": "V32"}}
         tag_legacy(legacy)
         self.assertEqual([row["model_version"] for row in legacy.values()], ["V30", "V31", "V32"])
-        journal = archive({}, [dict(self.row, model_version="V31"), self.row], self.now)
+        journal = archive({}, [dict(self.row, model_version="V32"), self.row], self.now)
         self.assertEqual(len(journal), 2)
         results = {}
         fetched = dict(id=73, utcDate=self.kickoff.isoformat(), status="FINISHED",

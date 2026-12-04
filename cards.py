@@ -3,7 +3,7 @@ from collections import defaultdict
 from datetime import datetime,timezone,timedelta
 from corners import read,LEAGUES,SOURCE,valid_future_fixture,unique_fixture_rows,unique_result_rows
 from bot import PRODUCT, prob,send
-from calibration import calibrate, holdout_audit
+from calibration import available_days, validate_walk_forward
 
 MARKETS=[("ЖК ТБ 2.5",3,0),("ЖК ТБ 3.5",4,0),("ЖК ТБ 4.5",5,0),("ЖК хозяев ТБ 1.5",2,1),("ЖК гостей ТБ 1.5",2,2)]
 ACTIVE_MARKETS = {i: MARKETS[i] for i in (1,)}
@@ -49,17 +49,18 @@ def run():
             lam=[h+t,h,t][side]
             baseline=(sum([sum(z),z[0],z[1]][side]>=k for z in totals)+1)/(len(totals)+2)
             return .75 * prob(lam, k) + .25 * baseline, baseline, lam, len(aa), len(bb), fm
-        for day,rs in sorted(days.items()):
-            for r,v,fou in rs:
-                for i,market in ACTIVE_MARKETS.items():
-                    f=forecast(r,market)
-                    if f: dated_metrics[i].append((day,f[0],f[1],int([sum(v),v[0],v[1]][market[2]]>=market[1])))
+        def record(rs):
             for r,v,fou in rs:
                 a,b=v; h=r["home"]; t=r["away"]
                 stats[h].append((a,b)); stats[t].append((b,a))
                 venue[h,1].append((a,b)); venue[t,0].append((b,a)); totals.append(v)
                 if fou is not None:
                     fouls[h].append(fou[0]); fouls[t].append(fou[1]); league_fouls.append(sum(fou))
+        for day,rs in available_days(days, record, today):
+            for r,v,fou in rs:
+                for i,market in ACTIVE_MARKETS.items():
+                    f=forecast(r,market)
+                    if f: dated_metrics[i].append((day,f[0],f[1],int([sum(v),v[0],v[1]][market[2]]>=market[1])))
         coverage[league]=[len(totals),len(league_fouls)]
         fixture_counts[league]=len(fixtures)
         if len(totals)<30: unavailable_stats.append(league+" (ЖК: "+str(len(totals))+")")
@@ -74,8 +75,9 @@ def run():
                     p,base,lam,na,nb,fm=f
                     picks[i].append(dict(league=league,date=r["date"],home=r["home"],away=r["away"],p=p,baseline=base,expected=lam,sample=[na,nb],fouls=fm))
     metrics = {}
+    audits = {}
     for i, historical in dated_metrics.items():
-        adjust, metrics[i] = calibrate(historical)
+        adjust, metrics[i], audits[MARKETS[i][0]] = validate_walk_forward(historical)
         for row in picks[i]:
             row["p"] = adjust(row["p"])
     lines=[f"⚽ {PRODUCT} • ДЕМО","Источник: open-matchday "+SOURCE,"История ЖК / фолов: "+str(sum(v[0] for v in coverage.values()))+"/"+str(sum(v[1] for v in coverage.values())),"Минимум 6 матчей на команду. Только исходные жёлтые карточки; правила расчёта букмекеров могут отличаться."]
@@ -93,8 +95,8 @@ def run():
         if not picks[i]: lines.append("Нет кандидатов")
     if unavailable_stats: lines.append("Нет достаточной статистики ЖК (не активны для прогнозов): "+", ".join(unavailable_stats))
     if errors: lines.append("Недоступные лиги: "+", ".join(errors))
-    lines.append("Исторический последовательный тест, не независимый финальный тест. Судьи не учтены. Демо.")
-    with open("cards.json","w",encoding="utf-8") as f: json.dump(dict(source=SOURCE,coverage=coverage,errors=errors,unavailable_stats=unavailable_stats,fixture_counts=fixture_counts,picks=picks,metrics=metrics,calibration_audit={MARKETS[i][0]:holdout_audit(records) for i,records in dated_metrics.items()}),f,ensure_ascii=False,indent=2)
+    lines.append("Финальный хронологический блок независим от выбора калибровки. Судьи не учтены. Демо.")
+    with open("cards.json","w",encoding="utf-8") as f: json.dump(dict(source=SOURCE,coverage=coverage,errors=errors,unavailable_stats=unavailable_stats,fixture_counts=fixture_counts,picks=picks,metrics=metrics,calibration_audit=audits),f,ensure_ascii=False,indent=2)
     chunk=""
     for line in lines:
         if len(chunk)+len(line)>3500:

@@ -46,8 +46,15 @@ CLUB_ALIASES = {
         "SC Internacional": "Internacional",
     },
     "DED": {"NEC": "NEC Nijmegen", "FC Twente '65": "FC Twente",
-            "FC Twente Enschede": "FC Twente", "Telstar 1963": "Telstar"},
-    "PL": {"Brentford F.C.": "Brentford", "Brighton and Hove Albion": "Brighton & Hove Albion"},
+            "FC Twente Enschede": "FC Twente", "Telstar 1963": "Telstar",
+            "AZ Alkmaar": "AZ", "PSV Eindhoven": "PSV", "FC Zwolle": "PEC Zwolle"},
+    "PL": {"Wolverhampton": "Wolverhampton Wanderers", "Wolves": "Wolverhampton Wanderers",
+           "Brighton and Hove Albion": "Brighton & Hove Albion"},
+    "BL1": {
+        "1. FSV Mainz 05": "FSV Mainz 05",
+        "1. FC Union Berlin": "Union Berlin",
+        "Bayer 04 Leverkusen": "Bayer Leverkusen",
+    },
     "FL1": {"Olympique Lyonnais": "Lyon"},
     "PD": {
         "Real Sociedad de Fútbol": "Real Sociedad", "RCD Espanyol de Barcelona": "Espanyol",
@@ -55,13 +62,13 @@ CLUB_ALIASES = {
         "CA Osasuna": "Osasuna", "RC Celta de Vigo": "Celta Vigo",
     },
     "PPL": {
-        "Sporting Clube de Portugal": "Sporting CP", "Sport Lisboa e Benfica": "Benfica",
+        "Sporting Clube de Portugal": "Sporting CP", "Sporting Lisbon": "Sporting CP", "Sport Lisboa e Benfica": "Benfica",
         "Casa Pia AC": "Casa Pia", "Sporting Clube de Braga": "Braga",
     },
     "SA": {
         "Como 1907": "Como", "US Lecce": "Lecce", "Cagliari Calcio": "Cagliari",
         "Bologna FC 1909": "Bologna", "ACF Fiorentina": "Fiorentina",
-        "FC Internazionale Milano": "Inter Milan", "Genoa CFC": "Genoa",
+        "FC Internazionale Milano": "Inter Milan", "Internazionale": "Inter Milan", "Genoa CFC": "Genoa", "Hellas Verona FC": "Hellas Verona", "US Sassuolo Calcio": "Sassuolo",
     },
 }
 
@@ -81,6 +88,9 @@ def team_key(name, translate=True):
     name = display(name) if translate else name
     name = unicodedata.normalize("NFKD", name.casefold())
     name = "".join(char for char in name if not unicodedata.combining(char))
+    # Collapse dotted forms of the same known club designators before tokenization.
+    name = re.sub(r"(?<!\w)(?:a\.f\.c|f\.c|c\.f|s\.c|s\.v|b\.c)\.?(?!\w)",
+                  lambda match: match[0].replace(".", ""), name)
     words = re.findall(r"[^\W_]+", name)
     return " ".join(word for word in words if word not in {"fc", "cf", "sc", "afc", "sv", "bc"})
 
@@ -184,6 +194,12 @@ def fetch_openliga(league, season):
         return json.load(response)
 
 
+def primary_team_names(match, side):
+    team = match[side + "Team"]
+    code = match["competition"]["code"]
+    return {league_team_key(code, team.get(field)) for field in ("name", "shortName")} - {""}
+
+
 def verify_openliga(fixtures, reader=fetch_openliga):
     schedules = {}
     results = {}
@@ -202,13 +218,13 @@ def verify_openliga(fixtures, reader=fetch_openliga):
             except (OSError, HTTPException, EOFError, ValueError, TypeError):
                 schedules[request] = []
         code = match["competition"]["code"]
-        teams = tuple(league_team_key(code, match[side + "Team"]["name"]) for side in ("home", "away"))
+        teams = tuple(primary_team_names(match, side) for side in ("home", "away"))
         found = []
         for event in schedules[request]:
             try:
                 names = tuple({league_team_key(code, event[f"team{i}"].get(field))
                                for field in ("teamName", "shortName")} for i in (1, 2))
-                if not all(team in names[i] for i, team in enumerate(teams)):
+                if not all(team & names[i] for i, team in enumerate(teams)):
                     continue
                 time = datetime.fromisoformat(event["matchDateTimeUTC"].replace("Z", "+00:00"))
                 if time.tzinfo is not None and abs(time - kickoff) <= timedelta(days=2):
@@ -272,11 +288,11 @@ def verify_sportsdb(fixtures, reader=fetch_sportsdb):
             events = None
         for match, kickoff in matches:
             league = match["competition"]["code"]
-            teams = [league_team_key(league, match[side + "Team"]["name"]) for side in ("home", "away")]
+            teams = [primary_team_names(match, side) for side in ("home", "away")]
             found = [event for event in events or [] if isinstance(event, dict)
                      and str(event.get("idLeague")) == request[1]
-                     and [league_team_key(league, event.get(field))
-                          for field in ("strHomeTeam", "strAwayTeam")] == teams]
+                     and all(league_team_key(league, event.get(field)) in names
+                             for field, names in zip(("strHomeTeam", "strAwayTeam"), teams))]
             status = "unavailable" if events is None else "not_found"
             if len(found) > 1:
                 status = "ambiguous"
@@ -302,7 +318,8 @@ def verify_sportsdb(fixtures, reader=fetch_sportsdb):
     return result
 
 
-def verify_independently(fixtures, espn=None, openliga=verify_openliga, sportsdb=verify_sportsdb):
+def verify_independently(fixtures, espn=None, openliga=verify_openliga, sportsdb=verify_sportsdb,
+                         soccer=None, public=None):
     fixtures = list(fixtures)
     if espn is None and os.environ.get("ESPN_SCOREBOARD_AUTHORIZED") == "1":
         espn = verify
@@ -328,6 +345,22 @@ def verify_independently(fixtures, espn=None, openliga=verify_openliga, sportsdb
                                   if first["status"] == "verified" and first.get("source") else extra)
         else:
             result[fixture_id] = dict(first, fallback=extra)
+    if public is None:
+        from schedule_public import verify_public
+        public = verify_public
+    if soccer is None:
+        from soccersapi import FreeSoccer
+        soccer = FreeSoccer().verify
+    for verifier in (public, soccer):
+        candidates = [(match, kickoff) for match, kickoff in fixtures
+                      if result[match["id"]]["status"] not in BLOCKED_VERIFICATION]
+        for fixture_id, extra in verifier(candidates).items():
+            first = result[fixture_id]
+            if extra["status"] in BLOCKED_VERIFICATION:
+                result[fixture_id] = extra
+            elif extra["status"] == "verified":
+                result[fixture_id] = ({"status": "verified", "source": f"{first['source']} и {extra['source']}"}
+                                      if first["status"] == "verified" and first.get("source") else extra)
     return result
 
 

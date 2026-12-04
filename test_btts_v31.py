@@ -37,7 +37,7 @@ class BttsV31Tests(unittest.TestCase):
 
         def records(matches):
             with patch("smart.assess", return_value=(None, {})) as assessment:
-                goal_forecasts(matches, [], now)
+                goal_forecasts(matches, [], now, team_challengers=True)
             return {row[0]: row[1:3] for row in assessment.call_args.args[0]}
 
         original = records(history)
@@ -67,15 +67,29 @@ class BttsV31Tests(unittest.TestCase):
             signal = i % 2
             rates = {key: (3., 3.) if signal else (.3, .3)
                      for key in (5, 10, 20, "ensemble")}
-            rates["inputs"] = [signal, .5]
+            rates["inputs"] = [.5, signal]
+            for family in ("team_scoring", "team_btts_frequency"):
+                for window in (5, 10, 20):
+                    rates[family, window] = .8 if signal else .2
+            for window in (5, 10, 20):
+                rates["venue_form", window] = (signal,) * 8
             records.append((str(start + timedelta(days=i)), rates, .5, signal, signal, rates, .5))
-        model, report = assess(records)
+        model, report = assess(records, team_challengers=True)
         flipped = [(day, rates, base, 1-h, 1-a, old, old_base)
                    if day >= report["cutoff"] else row
                    for row in records for day, rates, base, h, a, old, old_base in (row,)]
-        rejected, other = assess(flipped)
+        rejected, other = assess(flipped, team_challengers=True)
         self.assertEqual((report["train_n"], report["tune_n"], report["n"], report["embargo_n"]),
                          (109, 109, 110, 2))
+        self.assertIn("team_ridge", report["models"])
+        self.assertIn("team_compact_ridge", report["models"])
+        self.assertIn("team_matchup_ridge", report["models"])
+        blend = report["models"]["model_blend"]["blend"]
+        self.assertEqual(sum(blend.values()), 1)
+        self.assertGreaterEqual(sum(weight > 0 for weight in blend.values()), 2)
+        self.assertEqual(blend, other["models"]["model_blend"]["blend"])
+        self.assertNotEqual(report["models"]["model_blend"]["brier"],
+                            other["models"]["model_blend"]["brier"])
         self.assertEqual(report["selected"], other["selected"])
         self.assertEqual(report["selection_brier"], other["selection_brier"])
         self.assertEqual(report["min_gain"], .002)
@@ -83,6 +97,20 @@ class BttsV31Tests(unittest.TestCase):
         self.assertIsNotNone(model)
         self.assertFalse(other["enabled"])
         self.assertIsNone(rejected)
+
+    def test_team_challengers_separate_different_matches_with_same_prior(self):
+        history = MatchHistory(team_challengers=True)
+        for _ in range(20):
+            history.add_day([history.stage(1, 2, 1, 2, 2), history.stage(3, 4, 1, 0, 0)])
+        frequent, prior = history.features(1, 2, 1)
+        infrequent, same_prior = history.features(3, 4, 1)
+        self.assertEqual(prior, same_prior)
+        for family in ("team_scoring", "team_btts_frequency"):
+            for window in (5, 10, 20):
+                model = dict(family=family, window=window, weight=1)
+                self.assertGreater(predict(frequent, prior, model), prior)
+                self.assertLess(predict(infrequent, same_prior, model), same_prior)
+        self.assertEqual(predict(frequent, prior, None), predict(infrequent, same_prior, None))
 
     def test_metrics_report_sample_counts_and_calibration(self):
         report = metrics([.1, .9], [0, 1])

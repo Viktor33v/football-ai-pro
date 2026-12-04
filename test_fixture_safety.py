@@ -18,7 +18,7 @@ class FixtureSafetyTests(unittest.TestCase):
             ]
         }
 
-    def test_corners_show_both_markets_in_separate_sections(self):
+    def test_corners_keeps_unavailable_market_section_without_forecast(self):
         kickoff=(datetime.now(timezone.utc)+timedelta(hours=2)).isoformat()
         self.snapshot["rows"]=[
             {"home":"SV Werder Bremen","away":"Hamburger SV",
@@ -29,12 +29,13 @@ class FixtureSafetyTests(unittest.TestCase):
              "market":"Угловые 1Т ТБ 3.5","p":.69,"selected":True,"group":"corners"}]
         with patch.object(commands,"load",return_value=self.snapshot):
             output=commands.answer("/corners")
-        self.assertEqual(output.count("Вердер — Гамбург"),2)
+        self.assertEqual(output.count("Вердер — Гамбург"),1)
         self.assertIn("Угловые ТБ 8.5",output)
         self.assertIn("Угловые 1Т ТБ 3.5\n", output)
-        self.assertIn("69.0%", output)
+        self.assertIn("нет достоверной статистики угловых первого тайма", output)
+        self.assertNotIn("69.0%", output)
 
-    def test_corners_reports_each_market_with_its_own_probability(self):
+    def test_unavailable_corner_market_with_historical_metrics_stays_hidden(self):
         kickoff=(datetime.now(timezone.utc)+timedelta(hours=2)).isoformat()
         self.snapshot["rows"]=[
             {"home":"SV Werder Bremen","away":"Hamburger SV",
@@ -48,9 +49,13 @@ class FixtureSafetyTests(unittest.TestCase):
             "Угловые 1Т ТБ 3.5":{"n":120,"model":.23,"baseline":.25}}
         with patch.object(commands,"load",return_value=self.snapshot):
             output=commands.answer("/corners")
-        self.assertEqual(output.count("Вердер — Гамбург"),2)
-        self.assertIn("72.0%", output)
+        self.assertEqual(output.count("Вердер — Гамбург"),1)
+        self.assertNotIn("72.0%", output)
         self.assertIn("81.0%", output)
+        with patch.object(commands, "load", return_value=self.snapshot):
+            self.assertIn("Временно недоступен", commands.answer("/filter угловые 1т тб 3.5 0-100"))
+            self.assertIn("Временно недоступен", commands.answer("/status"))
+
 
     def test_cards_show_one_market_per_fixture(self):
         kickoff=(datetime.now(timezone.utc)+timedelta(hours=2)).isoformat()
