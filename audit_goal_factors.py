@@ -62,7 +62,7 @@ def form(history, team, venue, league_prior):
     return output
 
 
-def build_rows(games, cohorts=None):
+def build_rows(games, cohorts=None, *, half_strengths=None):
     bt = MatchHistory()
     ht = defaultdict(lambda: [0, 0, 0, 0])
     half_history = defaultdict(list)
@@ -75,6 +75,14 @@ def build_rows(games, cohorts=None):
     def release(day_games):
         nonlocal ht_n, ht_any
         staged = []
+        if half_strengths is not None:
+            by_league = defaultdict(list)
+            for _, _, league, home, away, _, half in day_games:
+                if half is not None:
+                    by_league[league].append(((league, home), (league, away), *half))
+            for league, matches in by_league.items():
+                n, hg, ag, _ = ht[league]
+                half_strengths[league].observe(matches, ((hg+6)/(n+10), (ag+5)/(n+10)))
         for _, _, league, home, away, full, half in day_games:
             home, away = (league, home), (league, away)
             game = bt.stage(home, away, league, *full)
@@ -123,6 +131,8 @@ def build_rows(games, cohorts=None):
             inputs = [h_rate, a_rate, total] + form(half_history, home, 1, prior) + form(half_history, away, 0, prior)
             if cohorts is not None:
                 cohorts.append((league, str(day)))
+            if half_strengths is not None:
+                inputs.extend(half_strengths[league].predict(home, away, (h_rate, a_rate)))
             yield season, "ТБ 0.5 1Т", prior, old, inputs, int(sum(half) > 0)
         pending.append((day, group))
 
