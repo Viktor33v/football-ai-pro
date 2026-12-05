@@ -20327,7 +20327,15 @@
     "index": 1,
     "created": "2026-12-04T19:04:59.821946+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 564774,
+    "kickoff": "2026-12-06T17:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB"
+    },
+    "competition": "PD",
+    "kickoff_verified_at": "2026-12-05T18:51:52.029416+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-12-07\", \"Sevilla FC\", \"Málaga CF\", 1, \"V33.1\"]": {
     "league": "ESP_1_la-liga",
