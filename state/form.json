@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-05T07:07:06.875665+00:00",
+  "created": "2026-12-05T13:01:20.055900+00:00",
   "source": "https://github.com/oladeeayo/open-matchday",
   "errors": [],
   "teams": [
@@ -1784,10 +1784,10 @@
           "venue": "home",
           "g": 1,
           "c": 1,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
+          "shots": 12,
+          "target": 1,
+          "corners": 5,
+          "yellow": 1
         }
       ]
     },
@@ -2827,10 +2827,10 @@
           "venue": "away",
           "g": 1,
           "c": 1,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
+          "shots": 9,
+          "target": 2,
+          "corners": 1,
+          "yellow": 2
         }
       ]
     },
@@ -3140,6 +3140,17 @@
           "target": 2,
           "corners": 1,
           "yellow": 3
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "RCD Espanyol de Barcelona",
+          "venue": "home",
+          "g": 2,
+          "c": 2,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -4089,6 +4100,17 @@
           "target": 3,
           "corners": 4,
           "yellow": 2
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Deportivo Alavés",
+          "venue": "away",
+          "g": 2,
+          "c": 2,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -6329,6 +6351,17 @@
           "target": 0,
           "corners": 4,
           "yellow": 0
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "SC Paderborn 07",
+          "venue": "home",
+          "g": 1,
+          "c": 0,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -7218,6 +7251,17 @@
           "target": 11,
           "corners": 2,
           "yellow": 0
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "FC Bayern München",
+          "venue": "away",
+          "g": 0,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -11021,6 +11065,17 @@
           "target": 6,
           "corners": 6,
           "yellow": 3
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Roma",
+          "venue": "home",
+          "g": 1,
+          "c": 0,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -11319,6 +11374,17 @@
           "target": 8,
           "corners": 3,
           "yellow": 2
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Bologna",
+          "venue": "away",
+          "g": 0,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -12986,6 +13052,17 @@
           "target": 4,
           "corners": 2,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Paris Saint-Germain",
+          "venue": "home",
+          "g": 0,
+          "c": 2,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -13952,6 +14029,17 @@
           "target": 12,
           "corners": 10,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Toulouse FC",
+          "venue": "away",
+          "g": 2,
+          "c": 0,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -14592,6 +14680,17 @@
           "target": 2,
           "corners": 4,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "FC Groningen",
+          "venue": "home",
+          "g": 1,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -16032,6 +16131,17 @@
           "target": 9,
           "corners": 6,
           "yellow": 0
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Telstar",
+          "venue": "away",
+          "g": 1,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -17224,6 +17334,17 @@
           "target": 4,
           "corners": 9,
           "yellow": 5
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Sporting CP",
+          "venue": "away",
+          "g": 2,
+          "c": 3,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -17914,6 +18035,17 @@
           "target": 3,
           "corners": 4,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Marítimo M.",
+          "venue": "home",
+          "g": 3,
+          "c": 2,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -22125,6 +22257,17 @@
           "target": 3,
           "corners": 1,
           "yellow": 3
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Çaykur Rizespor",
+          "venue": "home",
+          "g": 3,
+          "c": 2,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -22870,6 +23013,17 @@
           "target": 7,
           "corners": 5,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Galatasaray",
+          "venue": "away",
+          "g": 2,
+          "c": 3,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -30036,6 +30190,17 @@
           "target": 3,
           "corners": 4,
           "yellow": 2
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "West Ham United",
+          "venue": "home",
+          "g": 1,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -31056,6 +31221,17 @@
           "target": 7,
           "corners": 10,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Sheffield United",
+          "venue": "away",
+          "g": 1,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -32060,6 +32236,17 @@
           "target": 2,
           "corners": 8,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Energie Cottbus",
+          "venue": "away",
+          "g": 1,
+          "c": 2,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -32656,6 +32843,17 @@
           "target": 4,
           "corners": 8,
           "yellow": 2
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Dynamo Dresden",
+          "venue": "home",
+          "g": 0,
+          "c": 0,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -33550,6 +33748,17 @@
           "target": 5,
           "corners": 6,
           "yellow": 2
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "DSC Arminia Bielefeld",
+          "venue": "away",
+          "g": 0,
+          "c": 0,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -33699,6 +33908,17 @@
           "target": 2,
           "corners": 5,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "VfL Osnabrück",
+          "venue": "home",
+          "g": 2,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -37119,6 +37339,17 @@
           "target": null,
           "corners": null,
           "yellow": null
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Viking",
+          "venue": "home",
+          "g": 3,
+          "c": 5,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -38169,6 +38400,17 @@
           "venue": "home",
           "g": 7,
           "c": 2,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Molde",
+          "venue": "away",
+          "g": 5,
+          "c": 3,
           "shots": null,
           "target": null,
           "corners": null,
@@ -44050,6 +44292,17 @@
           "target": null,
           "corners": null,
           "yellow": null
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Altach",
+          "venue": "away",
+          "g": 6,
+          "c": 1,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
         }
       ]
     },
@@ -45166,6 +45419,17 @@
           "venue": "away",
           "g": 3,
           "c": 2,
+          "shots": null,
+          "target": null,
+          "corners": null,
+          "yellow": null
+        },
+        {
+          "date": "2026-12-04",
+          "opponent": "Salzburg",
+          "venue": "home",
+          "g": 1,
+          "c": 6,
           "shots": null,
           "target": null,
           "corners": null,
