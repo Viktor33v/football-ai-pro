@@ -130,7 +130,7 @@ class BookmakerTests(TestCase):
 
     def test_strict_rejection_categories_individually_block_valid_rows(self):
         self.response["bookmakers"][0]["markets"][0]["outcomes"].append(
-            dict(name=self.row["home"], point=1.5, price=1.17))
+            dict(name=self.row["home"], point=1.5, price=1.30))
         self.assertEqual(self.attach(), 1)
         stats = {"n": 200, "model": .18, "baseline": .20}
         snapshot = {"created": self.now.isoformat(), "rows": [self.row],
@@ -153,3 +153,14 @@ class BookmakerTests(TestCase):
                     self.assertEqual(set(commands.rejection_reasons(self.row, snapshot, self.now)),
                                      {"quality"})
                     self.assertNotIn("ПСЖ", commands.shortlist())
+
+    def test_publication_rejects_low_price_and_nonpositive_edge(self):
+        self.response["bookmakers"][0]["markets"][0]["outcomes"].append(
+            dict(name=self.row["home"], point=1.5, price=1.001))
+        self.assertEqual(self.attach(), 1)
+        snapshot = {"diagnostics": {"Ф1 +1.5": {"n": 200, "model": .18, "baseline": .20}}}
+        for price, p in ((1.001, .9999), (1.19, .95), (1.20, .80), (1.25, .80)):
+            with self.subTest(price=price, p=p), patch.dict(self.row, p=p), patch.dict(self.row["bookmaker_quote"], price=price):
+                self.assertIn("market", commands.rejection_reasons(self.row, snapshot, self.now))
+        with patch.dict(self.row["bookmaker_quote"], price=1.20):
+            self.assertFalse(commands.rejection_reasons(self.row, snapshot, self.now))
