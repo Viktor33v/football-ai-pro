@@ -47,9 +47,9 @@ def profile(history, team, venue, window, league_rates):
     return output
 
 
-def walk(archive, end=END):
+def walk(archive, end=END, *, history=None, extra_features=None):
     """Use the same daily score embargo, eligibility and league prior as production."""
-    history = MatchHistory()
+    history = MatchHistory() if history is None else history
     days = defaultdict(list)
     seen = set()
     skipped = Counter()
@@ -100,8 +100,11 @@ def walk(archive, end=END):
                 inputs[window] = [baseline, *rates[window], *(value for part in (*hp, *ap) for value in part)]
             rates["ensemble"] = tuple(mean(pair[i] for pair in rates.values()) for i in (0, 1))
             inputs["ensemble"] = [value for window in FORM_WINDOWS for value in inputs[window]]
-            records.append(dict(day=day, id=fixture, league=code, baseline=baseline, score=(h, a),
-                                rates=rates, inputs=inputs))
+            record = dict(day=day, id=fixture, league=code, baseline=baseline, score=(h, a),
+                          rates=rates, inputs=inputs)
+            if extra_features is not None:
+                record.update(extra_features(history, home, away, league))
+            records.append(record)
         pending.append((day, staged))
     return records, skipped
 
