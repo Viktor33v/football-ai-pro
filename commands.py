@@ -121,7 +121,11 @@ SECTION_MARKETS = {"/goals": GOAL_MARKETS[:2], "/corners": CORNER_MARKETS,
 
 
 def fixture_key(row):
-    return team_key(row["home"]), team_key(row["away"]), row["kickoff"]
+    kickoff = timestamp(row.get("kickoff")) or row.get("kickoff")
+    code = row.get("competition")
+    if type(row.get("fixture_id")) is int and code:
+        return code, row["fixture_id"], kickoff
+    return code, league_team_key(code, row["home"]), league_team_key(code, row["away"]), kickoff
 
 
 def market_sections(rows, markets, limit):

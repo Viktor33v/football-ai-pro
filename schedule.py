@@ -80,6 +80,7 @@ CLUB_ALIASES = {
 
 def same_kickoff_minute(first, second):
     return (first is not None and second is not None
+            and first.utcoffset() is not None and second.utcoffset() is not None
             and first.astimezone(timezone.utc).replace(second=0, microsecond=0)
             == second.astimezone(timezone.utc).replace(second=0, microsecond=0))
 
@@ -156,9 +157,7 @@ def verify(fixtures, reader=fetch):
             continue
         for match, kickoff in matches:
             league = match["competition"]["code"]
-            names = {side: {league_team_key(league, match[side + "Team"]["name"], translate)
-                            for translate in (True, False)}
-                     for side in ("home", "away")}
+            names = tuple(primary_team_names(match, side) for side in ("home", "away"))
             found = []
             for event in events:
                 try:
@@ -167,18 +166,22 @@ def verify(fixtures, reader=fetch):
                     teams = {item["homeAway"]: item["team"] for item in competitors}
                     if len(competitors) != 2 or teams.keys() != {"home", "away"}:
                         continue
-                    if not all(names[side] & {
-                        league_team_key(league, value, translate) for field in ("displayName", "shortDisplayName", "name")
-                        if isinstance(value := teams[side].get(field), str) for translate in (True, False)
-                    } for side in names):
+                    options = tuple(name_keys(league, *(teams[side].get(field)
+                                    for field in ("displayName", "shortDisplayName", "name")))
+                                    for side in ("home", "away"))
+                    if not ordered_teams_match(names, options):
                         continue
-                    time = datetime.fromisoformat(competition["date"].replace("Z", "+00:00"))
-                    status = event["status"]["type"]
-                    if not isinstance(status, dict):
-                        status = {}
-                    found.append((time, status))
+                    when = kickoff_utc(competition.get("date"))
+                    event_status = event["status"]["type"]
+                    if not isinstance(event_status, dict):
+                        event_status = {}
+                    fingerprint = (tuple(map(frozenset, options)), when,
+                                   event_status.get("name"), event_status.get("state"),
+                                   bool(event_status.get("completed")))
+                    found.append((event.get("id"), fingerprint, (when, event_status)))
                 except (AttributeError, KeyError, TypeError, ValueError):
                     continue
+            found = list(distinct_events(found))
             status = "not_found"
             if len(found) > 1:
                 status = "ambiguous"
@@ -186,7 +189,8 @@ def verify(fixtures, reader=fetch):
                 time, event_status = found[0]
                 if (event_status.get("completed") or event_status.get("state") in {"in", "post"}
                         or event_status.get("name") in {"STATUS_CANCELED", "STATUS_CANCELLED",
-                                                       "STATUS_POSTPONED", "STATUS_ABANDONED"}):
+                                                       "STATUS_POSTPONED", "STATUS_ABANDONED",
+                                                       "STATUS_SUSPENDED", "STATUS_DELAYED"}):
                     status = "inactive"
                 elif event_status.get("name") != "STATUS_SCHEDULED":
                     status = "status_mismatch"
@@ -210,16 +214,54 @@ def fetch_openliga(league, season):
         return json.load(response)
 
 
+def name_keys(code, *names):
+    return {league_team_key(code, name, translate) for name in names
+            for translate in (False, True)} - {""}
+
+
 def primary_team_names(match, side):
     team = match[side + "Team"]
-    code = match["competition"]["code"]
-    return {league_team_key(code, team.get(field)) for field in ("name", "shortName")} - {""}
+    return name_keys(match["competition"]["code"], team.get("name"), team.get("shortName"))
+
+
+def ordered_teams_match(primary, provider):
+    home, away = primary
+    event_home, event_away = provider
+    shared = home & away
+    home, away = home - shared, away - shared
+    return bool(home & event_home and away & event_away
+                and not (home & event_away or away & event_home))
+
+
+def distinct_events(events):
+    """Collapse repeated evidence for the same provider ID and identical fixture fields."""
+    seen = set()
+    for event_id, fingerprint, evidence in events:
+        if type(event_id) in (str, int) and event_id:
+            key = str(event_id), fingerprint
+            if key in seen:
+                continue
+            seen.add(key)
+        yield evidence
+
+
+def kickoff_utc(value, *, naive_is_utc=False):
+    if not isinstance(value, str) or not re.match(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", value):
+        return None
+    try:
+        when = datetime.fromisoformat(value)
+        if when.tzinfo is None:
+            return when.replace(tzinfo=timezone.utc) if naive_is_utc else None
+        return when.astimezone(timezone.utc)
+    except (ValueError, OverflowError):
+        return None
 
 
 def verify_openliga(fixtures, reader=fetch_openliga):
     schedules = {}
     results = {}
     for match, kickoff in fixtures:
+        kickoff = kickoff.astimezone(timezone.utc)
         league = OPENLIGA_LEAGUES.get(match["competition"]["code"])
         if not league:
             continue
@@ -239,17 +281,20 @@ def verify_openliga(fixtures, reader=fetch_openliga):
         for event in schedules[request]:
             try:
                 if (event.get("leagueShortcut", league).casefold() != league.casefold()
-                        or event.get("leagueSeason", season) != season):
+                        or str(event.get("leagueSeason", season)) != str(season)):
                     continue
-                names = tuple({league_team_key(code, event[f"team{i}"].get(field))
-                               for field in ("teamName", "shortName")} for i in (1, 2))
-                if not all(team & names[i] for i, team in enumerate(teams)):
+                names = tuple(name_keys(code, event[f"team{i}"].get("teamName"),
+                                        event[f"team{i}"].get("shortName")) for i in (1, 2))
+                if not ordered_teams_match(teams, names):
                     continue
-                time = datetime.fromisoformat(event["matchDateTimeUTC"].replace("Z", "+00:00"))
-                if time.tzinfo is not None and abs(time - kickoff) <= timedelta(days=2):
-                    found.append((time, event.get("matchIsFinished")))
+                when = kickoff_utc(event.get("matchDateTimeUTC"))
+                if when is not None and abs(when - kickoff) <= timedelta(days=2):
+                    finished = event.get("matchIsFinished")
+                    found.append((event.get("matchID"), (tuple(map(frozenset, names)), when,
+                                  type(finished), finished), (when, finished)))
             except (AttributeError, KeyError, TypeError, ValueError):
                 continue
+        found = list(distinct_events(found))
         if not found:
             continue
         status = "ambiguous"
@@ -288,11 +333,12 @@ def verify_sportsdb(fixtures, reader=fetch_sportsdb):
         if league:
             requests[kickoff.astimezone(timezone.utc).date(), league].append((match, kickoff))
 
-    result = {}
+    responses = {}
     # The public key is shared. Serialize calls below its 30/min quota.
     last_request = None
     exhausted = False
-    for request, matches in requests.items():
+    for request in requests:
+        reason = "skipped_rate_limit" if exhausted else "request_failed"
         events = None
         if not exhausted:
             if reader is fetch_sportsdb and last_request is not None:
@@ -302,40 +348,61 @@ def verify_sportsdb(fixtures, reader=fetch_sportsdb):
                 events = reader(*request)
             except HTTPError as error:
                 exhausted = error.code == 429
+                reason = f"http_{error.code}"
             except (OSError, HTTPException, ValueError, TypeError):
                 pass
-        if not isinstance(events, list):
-            events = None
+        responses[request] = (events, None) if isinstance(events, list) else (None, reason)
+
+    result = {}
+    for (day, source_league), matches in requests.items():
+        same_day, issue = responses[day, source_league]
+        # Check adjacent dates only when this run already fetched those pages.
+        # They can veto a stale slot but cannot establish a match for a missing page.
+        pages = [responses.get((day + timedelta(days=offset), source_league), (None, None))[0]
+                 for offset in (-1, 0, 1)]
         for match, kickoff in matches:
-            league = match["competition"]["code"]
-            teams = [primary_team_names(match, side) for side in ("home", "away")]
-            found = [event for event in events or [] if isinstance(event, dict)
-                     and str(event.get("idLeague")) == request[1]
-                     and all(league_team_key(league, event.get(field)) in names
-                             for field, names in zip(("strHomeTeam", "strAwayTeam"), teams))]
-            status = "unavailable" if events is None else "not_found"
+            code = match["competition"]["code"]
+            teams = tuple(primary_team_names(match, side) for side in ("home", "away"))
+            found = []
+            for page in pages:
+                for event in page or ():
+                    if (not isinstance(event, dict) or str(event.get("idLeague")) != source_league
+                            or event.get("strSport", "Soccer") != "Soccer"):
+                        continue
+                    names = tuple(name_keys(code, event.get(field)) for field in ("strHomeTeam", "strAwayTeam"))
+                    if not ordered_teams_match(teams, names):
+                        continue
+                    when = kickoff_utc(event.get("strTimestamp"), naive_is_utc=True)
+                    if page is not same_day and (when is None or abs(when - kickoff) > timedelta(days=1)):
+                        continue
+                    state = str(event.get("strStatus") or "").strip().casefold()
+                    if str(event.get("strPostponed") or "").strip().casefold() in {"yes", "true", "1"}:
+                        state = "postponed"
+                    found.append((event.get("idEvent"), (tuple(map(frozenset, names)), when, state),
+                                  (state, when)))
+            found = list(distinct_events(found))
+            status = "unavailable" if same_day is None else "not_found"
             if len(found) > 1:
                 status = "ambiguous"
             elif found:
-                event = found[0]
-                state = str(event.get("strStatus") or "").strip().casefold()
-                if state in {"ft", "aet", "pen", "postponed", "cancelled", "canceled", "match finished",
+                state, when = found[0]
+                if state in {"ft", "aet", "pen", "postponed", "match postponed", "cancelled",
+                             "canceled", "match cancelled", "match canceled", "match finished",
                              "pst", "canc", "abd", "1h", "2h", "ht", "live", "abandoned",
-                             "suspended", "interrupted", "awarded", "walkover"}:
+                             "suspended", "interrupted", "awarded", "walkover", "delayed", "tbd"}:
                     status = "inactive"
                 elif state in {"ns", "not started", "scheduled"}:
-                    try:
-                        # strTimestamp is the provider's UTC timestamp. Ignore date-only events.
-                        raw = event["strTimestamp"]
-                        if "T" not in raw:
-                            raise ValueError("missing time")
-                        when = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-                        if when.tzinfo is None:
-                            when = when.replace(tzinfo=timezone.utc)
-                        status = "verified" if same_kickoff_minute(when, kickoff) else "time_mismatch"
-                    except (AttributeError, KeyError, TypeError, ValueError):
+                    if when is None:
                         status = "unavailable"
+                    elif not same_kickoff_minute(when, kickoff):
+                        status = "time_mismatch"
+                    elif same_day is not None:
+                        status = "verified"
             result[match["id"]] = {"status": status, "source": "TheSportsDB"}
+            if status == "unavailable" and issue:
+                result[match["id"]]["reason"] = issue
+            elif status == "not_found" and len(same_day or ()) >= 3:
+                result[match["id"]]["reason"] = "free_page_limit"
     return result
 
 
@@ -396,13 +463,9 @@ def screen_fixtures(matches, now, verifier=verify_independently):
     by_key = defaultdict(set)
     blocked = set()
     for match in matches:
-        try:
-            kickoff = datetime.fromisoformat(match["utcDate"])
-        except (ValueError, KeyError, TypeError):
+        kickoff = kickoff_utc(match.get("utcDate"))
+        if kickoff is None:
             continue
-        if kickoff.tzinfo is None:
-            continue
-        kickoff = kickoff.astimezone(timezone.utc)
         code = (match.get("competition") or {}).get("code")
         home = (match.get("homeTeam") or {}).get("name")
         away = (match.get("awayTeam") or {}).get("name")
@@ -412,24 +475,27 @@ def screen_fixtures(matches, now, verifier=verify_independently):
         key = schedule_key(code, kickoff.date().isoformat(), home, away)
         if not all(key[2:]) or key[2] == key[3]:
             continue
-        by_id[fixture_id][kickoff, key, match.get("status")] = match
+        team_ids = tuple((match.get(side + "Team") or {}).get("id") for side in ("home", "away"))
+        by_id[fixture_id][kickoff, key, match.get("status"), team_ids] = match
         by_key[key].add(fixture_id)
 
     upcoming = []
     keys = {}
     evidence = {}
     for fixture_id, rows in by_id.items():
-        if len(rows) != 1 or any(len(by_key[key]) != 1 for _, key, _ in rows):
+        if len(rows) != 1 or any(len(by_key[key]) != 1 for _, key, _, _ in rows):
             evidence[fixture_id] = {"status": "ambiguous", "source": "football-data.org"}
-            blocked.update(key for _, key, _ in rows)
+            blocked.update(key for _, key, _, _ in rows)
             continue
-        (kickoff, key, status), match = next(iter(rows.items()))
+        (kickoff, key, status, _), match = next(iter(rows.items()))
         if status not in ACTIVE_PRIMARY or kickoff <= now:
             blocked.add(key)
             continue
         keys[fixture_id] = key
         upcoming.append((match, kickoff))
     evidence.update(verifier(upcoming))
+    for match, _ in upcoming:
+        evidence.setdefault(match["id"], {"status": "unavailable"})
     for fixture_id, key in keys.items():
         if evidence[fixture_id]["status"] in BLOCKED_VERIFICATION:
             blocked.add(key)

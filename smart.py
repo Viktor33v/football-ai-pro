@@ -257,11 +257,17 @@ def run():
         if evidence["status"] == "verified"
     ))
     coverage["schedule_status"] = dict(Counter(item["status"] for item in verification.values()))
+    coverage["schedule_fallback_issues"] = dict(Counter(
+        fallback["reason"] for item in verification.values()
+        if (fallback := item.get("fallback", {})).get("reason")
+    ))
     print("Schedule confirmations:", json.dumps(coverage["schedule_confirmation"], ensure_ascii=False))
+    print("Schedule fallback issues:", json.dumps(coverage["schedule_fallback_issues"], ensure_ascii=False))
     with open("verified_fixtures.json", "w", encoding="utf-8") as f:
         json.dump([
             dict(fixture_id=m["id"], home=m["homeTeam"]["name"], away=m["awayTeam"]["name"],
-                 date=m["utcDate"][:10], kickoff=m["utcDate"], competition=m["competition"]["code"],
+                 date=datetime.fromisoformat(m["utcDate"]).astimezone(timezone.utc).date().isoformat(),
+                 kickoff=m["utcDate"], competition=m["competition"]["code"],
                  schedule=verification[m["id"]])
             for m in upcoming if verification[m["id"]]["status"] == "verified"
         ], f, ensure_ascii=False)
@@ -272,7 +278,7 @@ def run():
     with open("history_coverage.json", "w", encoding="utf-8") as f:
         json.dump(coverage, f, ensure_ascii=False)
     with open("goals.json","w",encoding="utf-8") as f:
-        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],home_short=m["homeTeam"].get("shortName"),away_short=m["awayTeam"].get("shortName"),date=k.date().isoformat(),kickoff=k.isoformat(),p=p,btts_source="league",sample=sample,competition=m["competition"]["code"],schedule=verification[m["id"]]) for m,k,p,sample in candidates],f,ensure_ascii=False)
+        json.dump([dict(fixture_id=m["id"],home=m["homeTeam"]["name"],away=m["awayTeam"]["name"],home_short=m["homeTeam"].get("shortName"),away_short=m["awayTeam"].get("shortName"),date=k.astimezone(timezone.utc).date().isoformat(),kickoff=k.astimezone(timezone.utc).isoformat(),p=p,btts_source="league",sample=sample,competition=m["competition"]["code"],schedule=verification[m["id"]]) for m,k,p,sample in candidates],f,ensure_ascii=False)
     with open("goal_calibration_audit.json", "w", encoding="utf-8") as f:
         json.dump(audit, f, ensure_ascii=False)
     with open("state/goal_calibration.json","w",encoding="utf-8") as f:

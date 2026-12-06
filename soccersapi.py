@@ -46,8 +46,8 @@ class FreeSoccer:
             return []
         return body["data"] if isinstance(body.get("data"), list) else []
 
-    def matches(self, league, kickoff, home, away):
-        from schedule import league_team_key
+    def matches(self, league, kickoff, home, away, *, schedule_names=None):
+        from schedule import league_team_key, name_keys, ordered_teams_match
 
         league_id = self.leagues.get(league)
         if not league_id or not self.key:
@@ -64,8 +64,11 @@ class FreeSoccer:
             try:
                 if int(event["league"]["id"]) != league_id:
                     continue
-                if [league_team_key(league, event["teams"][side]["name"])
-                    for side in ("home", "away")] != names:
+                provider_names = [event["teams"][side]["name"] for side in ("home", "away")]
+                if schedule_names is not None:
+                    if not ordered_teams_match(schedule_names, tuple(name_keys(league, n) for n in provider_names)):
+                        continue
+                elif [league_team_key(league, n) for n in provider_names] != names:
                     continue
                 unix = event["time"]["timestamp"]
                 if type(unix) is not int:
@@ -77,12 +80,21 @@ class FreeSoccer:
         return found
 
     def verify(self, fixtures):
+        from schedule import distinct_events, primary_team_names
+
         result = {}
         for match, kickoff in fixtures:
             code = match["competition"]["code"]
             if code not in self.leagues:
                 continue
-            found = self.matches(code, kickoff, match["homeTeam"]["name"], match["awayTeam"]["name"])
+            options = tuple(primary_team_names(match, side) for side in ("home", "away"))
+            found = self.matches(code, kickoff, match["homeTeam"]["name"], match["awayTeam"]["name"],
+                                 schedule_names=options)
+            found = list(distinct_events(
+                (event.get("id"), (event["teams"]["home"]["name"], event["teams"]["away"]["name"],
+                                   when, event.get("status_name")), (event, when))
+                for event, when in found
+            ))
             if len(found) > 1:
                 status = "ambiguous"
             elif not found:
@@ -91,7 +103,7 @@ class FreeSoccer:
                 event, when = found[0]
                 name = str(event.get("status_name", "")).strip().casefold()
                 if name in {"finished", "postponed", "cancelled", "canceled", "abandoned", "in play",
-                            "half time", "1st half", "2nd half"}:
+                            "half time", "1st half", "2nd half", "suspended", "interrupted", "delayed"}:
                     status = "inactive"
                 elif not same_kickoff_minute(when, kickoff):
                     status = "time_mismatch"

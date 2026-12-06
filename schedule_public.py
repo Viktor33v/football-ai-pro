@@ -1,6 +1,7 @@
 """Bounded checks using the documented SportsEvents24 open-beta API."""
 from collections import defaultdict
 from datetime import timedelta, timezone
+from http.client import HTTPException
 import json
 from time import monotonic, sleep
 from urllib.error import HTTPError
@@ -11,15 +12,18 @@ SOURCE = "SportsEvents24"
 TOURNAMENTS = {"ELC": 190200, "SA": 131682, "FL1": 100}
 
 
-def fetch(tournament, day, limit):
-    query = urlencode({"tournament_id": tournament, "from": day, "to": day + timedelta(days=1), "limit": limit})
+def fetch(tournament, day, limit, cursor=None):
+    params = {"tournament_id": tournament, "from": day, "to": day + timedelta(days=1), "limit": limit}
+    if cursor:
+        params["cursor"] = cursor
+    query = urlencode(params)
     with urlopen(f"https://sportsevents24.com/api/v1/events?{query}", timeout=8) as response:
         return json.load(response)
 
 
 def verify_public(fixtures, reader=fetch):
-    from bookmaker import same_kickoff_minute, timestamp
-    from schedule import league_team_key, primary_team_names
+    from schedule import (distinct_events, kickoff_utc, name_keys, ordered_teams_match,
+                          primary_team_names, same_kickoff_minute)
 
     batches = defaultdict(list)
     for match, kickoff in fixtures:
@@ -28,44 +32,73 @@ def verify_public(fixtures, reader=fetch):
             batches[TOURNAMENTS[code], kickoff.astimezone(timezone.utc).date()].append((match, kickoff))
     result = {}
     last_call = None
-    remaining = 40
-    for (tournament, day), games in sorted(batches.items(), key=lambda item: (-len(item[1]), item[0][1]))[:5]:
-        if remaining <= 0:
-            break
+    remaining = 4
+    exhausted = False
+
+    def page(tournament, day, cursor=None):
+        nonlocal last_call, remaining, exhausted
+        if not remaining or exhausted:
+            return None
         if reader is fetch and last_call is not None:
             sleep(max(0, 6.1 - (monotonic() - last_call)))
         last_call = monotonic()
-        limit = min(10, remaining)
-        remaining -= limit
+        remaining -= 1
         try:
-            payload = reader(tournament, day, limit)
+            payload = reader(tournament, day, 10, cursor) if cursor else reader(tournament, day, 10)
         except HTTPError as error:
-            if error.code == 429:
-                break
+            exhausted = error.code == 429
+            return None
+        except (OSError, HTTPException, TypeError, ValueError):
+            return None
+        if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+            return None
+        return payload
+
+    for (tournament, day), games in sorted(batches.items(), key=lambda item: (-len(item[1]), item[0][1])):
+        if not remaining or exhausted:
+            break
+        payload = page(tournament, day)
+        if payload is None:
             continue
-        except (OSError, ValueError):
-            continue
-        if not isinstance(payload, dict) or payload.get("nextCursor") or not isinstance(payload.get("data"), list):
-            continue
+        events = payload["data"]
+        if cursor := payload.get("nextCursor"):
+            # A second page shares the same four-request / forty-record budget.
+            # A partial or repeated cursor cannot certify a match.
+            if not isinstance(cursor, str):
+                continue
+            tail = page(tournament, day, cursor)
+            if tail is None or tail.get("nextCursor"):
+                continue
+            events = [*events, *tail["data"]]
         for match, kickoff in games:
             code = match["competition"]["code"]
-            names = [primary_team_names(match, side) for side in ("home", "away")]
-            found = [event for event in payload["data"] if isinstance(event, dict)
-                     and event.get("tournamentId") == tournament
-                     and event.get("sportId") == 1
-                     and all(league_team_key(code, event.get(f"team{side}")) in options
-                             for side, options in zip(("Home", "Away"), names))]
+            names = tuple(primary_team_names(match, side) for side in ("home", "away"))
+            found = []
+            for event in events:
+                if (not isinstance(event, dict) or event.get("tournamentId") != tournament
+                        or event.get("sportId") != 1):
+                    continue
+                options = tuple(name_keys(code, event.get(f"team{side}")) for side in ("Home", "Away"))
+                if not ordered_teams_match(names, options):
+                    continue
+                when = kickoff_utc(event.get("startsAt"))
+                category = str(event.get("category") or "").strip().casefold()
+                inactive = bool(event.get("result")) or category in {
+                    "result", "finished", "cancelled", "postponed", "canceled", "live",
+                    "abandoned", "suspended", "delayed", "interrupted",
+                }
+                found.append((event.get("id"), (tuple(map(frozenset, options)), when, category, inactive),
+                              (when, category, inactive)))
+            found = list(distinct_events(found))
             if len(found) > 1:
                 status = "ambiguous"
             elif not found:
                 continue
             else:
-                event = found[0]
-                category = str(event.get("category", "")).casefold()
-                if category in {"result", "finished", "cancelled", "postponed", "canceled", "live",
-                                "abandoned", "suspended"} or event.get("result"):
+                when, category, inactive = found[0]
+                if inactive:
                     status = "inactive"
-                elif category != "upcoming" or not (when := timestamp(event.get("startsAt"))):
+                elif category != "upcoming" or when is None:
                     continue
                 else:
                     status = "verified" if same_kickoff_minute(kickoff, when) else "time_mismatch"
