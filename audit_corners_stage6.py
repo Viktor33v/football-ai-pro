@@ -66,7 +66,7 @@ def verified_corners(events, ids, scores):
     return tuple(half[i]+corners[t,"2H"] for i,t in enumerate(ids)), half
 
 
-def load_wyscout(matches, events):
+def load_wyscout(matches, events, *, fixture_builder=None):
     coverage = defaultdict(Counter)
     games = []
     with ZipFile(matches) as mf, ZipFile(events) as ef:
@@ -92,7 +92,9 @@ def load_wyscout(matches, events):
                         continue
                     coverage[league]["full"] += 1
                     coverage[league]["half"] += 1
-                    games.append(Match(date.fromisoformat(row["dateutc"][:10]),league,ids,full,half))
+                    game = Match(date.fromisoformat(row["dateutc"][:10]),league,ids,full,half)
+                    games.append(fixture_builder(game, row, match_events, scores)
+                                 if fixture_builder else game)
     return games, coverage
 
 
