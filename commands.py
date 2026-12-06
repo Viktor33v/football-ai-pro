@@ -78,7 +78,7 @@ def telegram(method,**params):
     try:
         url="https://api.telegram.org/bot"+os.environ["TELEGRAM_BOT_TOKEN"]+"/"+method
         body = json.dumps(params).encode()
-        traffic.start(body)
+        traffic.start(body, "telegram")
         with urlopen(Request(url, data=body, headers={"Content-Type": "application/json",
                                                      "Accept-Encoding": "gzip"}), timeout=30) as r:
             out, _ = traffic.read_json(r)

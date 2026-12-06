@@ -71,7 +71,11 @@ def current_quote(row, now, market=None):
             and isinstance(quote.get("bookmaker"), str) and quote["bookmaker"].strip()
             and timestamp(quote.get("kickoff")) == kickoff and kickoff and kickoff > now
             and recent(quote.get("updated_at"), now) and decimal_price(quote.get("price"))):
-        if "provider_home" not in quote or quote_matches_fixture(row, quote, now, market):
+        # An incomplete modern record cannot bypass its identity check by
+        # omitting just one field. Preserve display compatibility for legacy rows.
+        modern = any(field in quote for field in ("provider_home", "provider_away",
+                                                   "provider_kickoff", "provider_sport_key"))
+        if not modern or quote_matches_fixture(row, quote, now, market):
             return quote
     return None
 

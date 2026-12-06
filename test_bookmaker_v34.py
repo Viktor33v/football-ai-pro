@@ -119,6 +119,9 @@ class OddsV34Tests(TestCase):
         self.assertIsNotNone(current_quote(row, self.now))
         for modified in (dict(row, fixture_id=13), dict(row, home="Chelsea", away="Wolves")):
             self.assertIsNone(current_quote(modified, self.now))
+        partial = dict(row["bookmaker_quote"])
+        partial.pop("provider_home")
+        self.assertIsNone(current_quote(dict(row, bookmaker_quote=partial), self.now))
         self.assertIsNone(current_quote(row, self.now + timedelta(minutes=31)))
         for new_row, now in ((dict(self.row, fixture_id=13), self.now),
                              (dict(self.row), self.now + timedelta(minutes=31))):

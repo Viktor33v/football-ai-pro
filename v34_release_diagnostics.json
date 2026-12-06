@@ -1,0 +1,2887 @@
+{
+  "snapshot_created": "2026-12-06T18:49:55.776327+00:00",
+  "snapshot_markets": {
+    "ТБ 0.5 1Т": 36,
+    "ТБ 2.5": 36,
+    "Обе забьют": 36,
+    "Ф1 +1.5": 36,
+    "Ф1 -1.5": 36,
+    "Ф2 +1.5": 36,
+    "Ф2 -1.5": 36,
+    "Угловые ТБ 8.5": 123,
+    "ЖК ТБ 3.5": 123
+  },
+  "snapshot_model": "V33.1",
+  "book": [
+    {
+      "fixture": 558505,
+      "market": "Ф2 +1.5",
+      "p": 0.7019556822339076,
+      "price": 2.11,
+      "kickoff": "2026-12-06T19:45:00+00:00",
+      "received": "2026-12-06T18:49:57.531721+00:00",
+      "ev": 0.481126489513545,
+      "break_even": "1.43",
+      "exact": true,
+      "expires": "2026-12-06T19:19:46+00:00",
+      "side": "away_team",
+      "line": 1.5,
+      "sport": "soccer_italy_serie_a"
+    },
+    {
+      "fixture": 564771,
+      "market": "Ф2 +1.5",
+      "p": 0.791005451292895,
+      "price": 1.66,
+      "kickoff": "2026-12-06T20:00:00+00:00",
+      "received": "2026-12-06T18:49:59.031213+00:00",
+      "ev": 0.3130690491462056,
+      "break_even": "1.27",
+      "exact": true,
+      "expires": "2026-12-06T19:19:52+00:00",
+      "side": "away_team",
+      "line": 1.5,
+      "sport": "soccer_spain_la_liga"
+    },
+    {
+      "fixture": 558503,
+      "market": "Ф2 +1.5",
+      "p": 0.8427036269303025,
+      "price": 1.48,
+      "kickoff": "2026-12-07T19:45:00+00:00",
+      "received": "2026-12-06T18:50:01.957830+00:00",
+      "ev": 0.24720136785684765,
+      "break_even": "1.19",
+      "exact": true,
+      "expires": "2026-12-06T19:19:53+00:00",
+      "side": "away_team",
+      "line": 1.5,
+      "sport": "soccer_italy_serie_a"
+    },
+    {
+      "fixture": 575295,
+      "market": "Ф2 +1.5",
+      "p": 0.8523375803660673,
+      "price": 1.71,
+      "kickoff": "2026-12-09T20:00:00+00:00",
+      "received": "2026-12-06T18:50:00.470600+00:00",
+      "ev": 0.457497262425975,
+      "break_even": "1.18",
+      "exact": true,
+      "expires": "2026-12-06T19:19:03+00:00",
+      "side": "away_team",
+      "line": 1.5,
+      "sport": "soccer_uefa_champs_league"
+    }
+  ],
+  "schedule": {
+    "verified": 8,
+    "not_found": 24,
+    "kickoff_only": 4
+  },
+  "schedule_existing": {
+    "ТБ 0.5 1Т": {
+      "n": 819,
+      "model": 0.1970240087932692,
+      "baseline": 0.19736074808139442
+    },
+    "ТБ 2.5": {
+      "n": 819,
+      "model": 0.24341963290742294,
+      "baseline": 0.2444022991287823
+    },
+    "Ф1 +1.5": {
+      "n": 819,
+      "model": 0.11763842293906772,
+      "baseline": 0.12447225380206596
+    },
+    "Ф1 -1.5": {
+      "n": 819,
+      "model": 0.16420501748430377,
+      "baseline": 0.1740706236851483
+    },
+    "Ф2 +1.5": {
+      "n": 819,
+      "model": 0.16420501748430377,
+      "baseline": 0.1740706236851483
+    },
+    "Ф2 -1.5": {
+      "n": 819,
+      "model": 0.11763842293906772,
+      "baseline": 0.12447225380206596
+    },
+    "Обе забьют": {
+      "n": 819,
+      "model": 0.24413376808318588,
+      "baseline": 0.24413376808318588
+    },
+    "Угловые ТБ 8.5": {
+      "n": 350,
+      "model": 0.22650354001234885,
+      "baseline": 0.23282319821329964
+    },
+    "ЖК ТБ 3.5": {
+      "n": 350,
+      "model": 0.23126785283618082,
+      "baseline": 0.23865918602384917
+    }
+  },
+  "coherence": {
+    "mirror_pairs": 72,
+    "mirror_disagree": 0,
+    "monotone_pairs": 72,
+    "monotone_disagree": 0
+  },
+  "quality": {
+    "legacy": {
+      "ТБ 0.5 1Т": {
+        "n": 148,
+        "brier": 0.19024595540993697,
+        "log_loss": 0.569078260427045,
+        "gap": -0.0373118893501968,
+        "ece": 0.0373118893501968,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 148,
+            "predicted": 0.7126881106498032,
+            "observed": 0.75
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 93,
+            "failures": 26,
+            "gap": 0.003241328544394195
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "ТБ 2.5": {
+        "n": 149,
+        "brier": 0.24052825763514274,
+        "log_loss": 0.6738137327293136,
+        "gap": 0.011958708637521798,
+        "ece": 0.048824644839873164,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 115,
+            "predicted": 0.5263335637744863,
+            "observed": 0.48695652173913045
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 34,
+            "predicted": 0.6545143456742594,
+            "observed": 0.7352941176470589
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 3,
+            "failures": 1,
+            "gap": 0.04782270528580649
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Обе забьют": {
+        "n": 149,
+        "brier": 0.24267562072000823,
+        "log_loss": 0.6782046878052218,
+        "gap": 0.03409422461515166,
+        "ece": 0.04893308899198301,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 110,
+            "predicted": 0.547141226033923,
+            "observed": 0.4909090909090909
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 39,
+            "predicted": 0.638320630869899,
+            "observed": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 1,
+            "failures": 0,
+            "gap": -0.2908747265142275
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф1 +1.5": {
+        "n": 74,
+        "brier": 0.11109501199794952,
+        "log_loss": 0.36968479599536175,
+        "gap": -0.004966185399628675,
+        "ece": 0.04364184291524171,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 18,
+            "predicted": 0.7334168306860999,
+            "observed": 0.8333333333333334
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 56,
+            "predicted": 0.9005535594299586,
+            "observed": 0.875
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 69,
+            "failures": 8,
+            "gap": -0.010113790320405831
+          },
+          "0.75": {
+            "n": 65,
+            "failures": 8,
+            "gap": 0.005320479741870082
+          },
+          "0.8": {
+            "n": 56,
+            "failures": 7,
+            "gap": 0.025553559429958666
+          },
+          "0.85": {
+            "n": 48,
+            "failures": 5,
+            "gap": 0.015449488578880538
+          },
+          "0.9": {
+            "n": 26,
+            "failures": 2,
+            "gap": 0.016715344441455487
+          },
+          "0.95": {
+            "n": 10,
+            "failures": 0,
+            "gap": -0.03323580133548935
+          }
+        }
+      },
+      "Ф1 -1.5": {
+        "n": 74,
+        "brier": 0.1447716779209416,
+        "log_loss": 0.4501107625168961,
+        "gap": 0.02874873406516082,
+        "ece": 0.06058964243279719,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 38,
+            "predicted": 0.14161057766536916,
+            "observed": 0.07894736842105263
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 29,
+            "predicted": 0.3042029789792226,
+            "observed": 0.3448275862068966
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 7,
+            "predicted": 0.4177597113057741,
+            "observed": 0.2857142857142857
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф2 +1.5": {
+        "n": 74,
+        "brier": 0.14477167792094162,
+        "log_loss": 0.45011076251689613,
+        "gap": -0.028748734065160875,
+        "ece": 0.06058964243279719,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 7,
+            "predicted": 0.5822402886942258,
+            "observed": 0.7142857142857143
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 29,
+            "predicted": 0.6957970210207773,
+            "observed": 0.6551724137931034
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 38,
+            "predicted": 0.8583894223346308,
+            "observed": 0.9210526315789473
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 53,
+            "failures": 7,
+            "gap": -0.04775124102568137
+          },
+          "0.75": {
+            "n": 38,
+            "failures": 3,
+            "gap": -0.06266320924431655
+          },
+          "0.8": {
+            "n": 38,
+            "failures": 3,
+            "gap": -0.06266320924431655
+          },
+          "0.85": {
+            "n": 21,
+            "failures": 0,
+            "gap": -0.11417451696452557
+          },
+          "0.9": {
+            "n": 4,
+            "failures": 0,
+            "gap": -0.07735301058555671
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф2 -1.5": {
+        "n": 74,
+        "brier": 0.11109501199794952,
+        "log_loss": 0.36968479599536175,
+        "gap": 0.004966185399628564,
+        "ece": 0.04364184291524176,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 56,
+            "predicted": 0.0994464405700413,
+            "observed": 0.125
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 18,
+            "predicted": 0.26658316931390014,
+            "observed": 0.16666666666666666
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      }
+    },
+    "V30": {
+      "ТБ 0.5 1Т": {
+        "n": 5,
+        "brier": 0.07539235848405611,
+        "log_loss": 0.3170219737962418,
+        "gap": -0.26996775620056734,
+        "ece": 0.2699677562005673,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 4,
+            "predicted": 0.7103549531271733,
+            "observed": 1
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 1,
+            "predicted": 0.8087414064884701,
+            "observed": 1
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 4,
+            "failures": 0,
+            "gap": -0.25117740414881506
+          },
+          "0.75": {
+            "n": 2,
+            "failures": 0,
+            "gap": -0.22046333241336225
+          },
+          "0.8": {
+            "n": 1,
+            "failures": 0,
+            "gap": -0.19125859351152985
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "ТБ 2.5": {
+        "n": 5,
+        "brier": 0.3233701410863274,
+        "log_loss": 0.8434699518046908,
+        "gap": 0.3688947349907438,
+        "ece": 0.36889473499074377,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 4,
+            "predicted": 0.5448896321534058,
+            "observed": 0.25
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 1,
+            "predicted": 0.6649151463400957,
+            "observed": 0
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Обе забьют": {
+        "n": 5,
+        "brier": 0.20299100681219295,
+        "log_loss": 0.5973267537751522,
+        "gap": -0.03421378558221799,
+        "ece": 0.10650590407694745,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 4,
+            "predicted": 0.5451825740592059,
+            "observed": 0.5
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 1,
+            "predicted": 0.6482007758520864,
+            "observed": 1
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф1 +1.5": {
+        "n": 5,
+        "brier": 0.12551801884391733,
+        "log_loss": 0.4054275171892938,
+        "gap": -0.03804958679693382,
+        "ece": 0.08192488956141067,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 3,
+            "predicted": 0.7032294189703974,
+            "observed": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 2,
+            "predicted": 0.8500319045520695,
+            "observed": 1
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 3,
+            "failures": 0,
+            "gap": -0.17837513354495338
+          },
+          "0.75": {
+            "n": 3,
+            "failures": 0,
+            "gap": -0.17837513354495338
+          },
+          "0.8": {
+            "n": 2,
+            "failures": 0,
+            "gap": -0.1499680954479306
+          },
+          "0.85": {
+            "n": 1,
+            "failures": 0,
+            "gap": -0.10566546675756994
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф1 -1.5": {
+        "n": 5,
+        "brier": 0.02307337435971612,
+        "log_loss": 0.15867935177778358,
+        "gap": 0.1456554571457392,
+        "ece": 0.1456554571457392,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 5,
+            "predicted": 0.1456554571457392,
+            "observed": 0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф2 +1.5": {
+        "n": 5,
+        "brier": 0.023073374359716126,
+        "log_loss": 0.15867935177778358,
+        "gap": -0.14565545714573924,
+        "ece": 0.14565545714573924,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 5,
+            "predicted": 0.8543445428542608,
+            "observed": 1
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 5,
+            "failures": 0,
+            "gap": -0.1456554571457392
+          },
+          "0.75": {
+            "n": 5,
+            "failures": 0,
+            "gap": -0.1456554571457392
+          },
+          "0.8": {
+            "n": 5,
+            "failures": 0,
+            "gap": -0.1456554571457392
+          },
+          "0.85": {
+            "n": 2,
+            "failures": 0,
+            "gap": -0.0933442239963429
+          },
+          "0.9": {
+            "n": 2,
+            "failures": 0,
+            "gap": -0.0933442239963429
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф2 -1.5": {
+        "n": 5,
+        "brier": 0.12551801884391733,
+        "log_loss": 0.4054275171892938,
+        "gap": 0.03804958679693379,
+        "ece": 0.08192488956141068,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 2,
+            "predicted": 0.1499680954479306,
+            "observed": 0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 3,
+            "predicted": 0.2967705810296026,
+            "observed": 0.3333333333333333
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      }
+    },
+    "V32": {
+      "ТБ 0.5 1Т": {
+        "n": 89,
+        "brier": 0.17154911146614704,
+        "log_loss": 0.5273200607897054,
+        "gap": -0.06963480394983268,
+        "ece": 0.0696348039498327,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.5747569737101521,
+            "observed": 1
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 85,
+            "predicted": 0.7153714527221191,
+            "observed": 0.7764705882352941
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 3,
+            "predicted": 0.8070573311248718,
+            "observed": 1
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 65,
+            "failures": 12,
+            "gap": -0.0792330085291256
+          },
+          "0.75": {
+            "n": 20,
+            "failures": 3,
+            "gap": -0.07943062592061761
+          },
+          "0.8": {
+            "n": 3,
+            "failures": 0,
+            "gap": -0.1929426688751282
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "ТБ 2.5": {
+        "n": 89,
+        "brier": 0.24361520165997022,
+        "log_loss": 0.6802724062329698,
+        "gap": 0.0015631311607920972,
+        "ece": 0.0024821660714544687,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 75,
+            "predicted": 0.5327880392863403,
+            "observed": 0.5333333333333333
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 14,
+            "predicted": 0.655715409059641,
+            "observed": 0.6428571428571429
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Обе забьют": {
+        "n": 89,
+        "brier": 0.23726928402404987,
+        "log_loss": 0.6675898995655707,
+        "gap": -0.0691350884942773,
+        "ece": 0.0691350884942773,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 75,
+            "predicted": 0.5460597835370781,
+            "observed": 0.6266666666666667
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 14,
+            "predicted": 0.6351780970520334,
+            "observed": 0.6428571428571429
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф1 +1.5": {
+        "n": 89,
+        "brier": 0.09347038121275672,
+        "log_loss": 0.32394561869324723,
+        "gap": -0.03315529003555384,
+        "ece": 0.03315529003555391,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.5472342004489519,
+            "observed": 1
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 23,
+            "predicted": 0.740035641487717,
+            "observed": 0.782608695652174
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 65,
+            "predicted": 0.8997096189564502,
+            "observed": 0.9230769230769231
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 82,
+            "failures": 7,
+            "gap": -0.04279719465222761
+          },
+          "0.75": {
+            "n": 78,
+            "failures": 6,
+            "gap": -0.043394619535887705
+          },
+          "0.8": {
+            "n": 65,
+            "failures": 5,
+            "gap": -0.023367304120472894
+          },
+          "0.85": {
+            "n": 61,
+            "failures": 5,
+            "gap": -0.012762849656719508
+          },
+          "0.9": {
+            "n": 33,
+            "failures": 2,
+            "gap": -0.006942131281653595
+          },
+          "0.95": {
+            "n": 9,
+            "failures": 0,
+            "gap": -0.029932610768191797
+          }
+        }
+      },
+      "Ф1 -1.5": {
+        "n": 89,
+        "brier": 0.14866553251431724,
+        "log_loss": 0.46997583165393964,
+        "gap": 0.04865492171907029,
+        "ece": 0.04865492171907029,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 48,
+            "predicted": 0.14420644828673668,
+            "observed": 0.125
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 33,
+            "predicted": 0.30461647883304344,
+            "observed": 0.21212121212121213
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 8,
+            "predicted": 0.4195043392179328,
+            "observed": 0.375
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф2 +1.5": {
+        "n": 89,
+        "brier": 0.14866553251431724,
+        "log_loss": 0.46997583165393964,
+        "gap": -0.048654921719070265,
+        "ece": 0.04865492171907029,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 8,
+            "predicted": 0.5804956607820672,
+            "observed": 0.625
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 33,
+            "predicted": 0.6953835211669566,
+            "observed": 0.7878787878787878
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 48,
+            "predicted": 0.8557935517132633,
+            "observed": 0.875
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 67,
+            "failures": 12,
+            "gap": -0.0031133224898077395
+          },
+          "0.75": {
+            "n": 48,
+            "failures": 6,
+            "gap": -0.019206448286736687
+          },
+          "0.8": {
+            "n": 48,
+            "failures": 6,
+            "gap": -0.019206448286736687
+          },
+          "0.85": {
+            "n": 26,
+            "failures": 4,
+            "gap": 0.0375171813612316
+          },
+          "0.9": {
+            "n": 5,
+            "failures": 0,
+            "gap": -0.07614461911707696
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф2 -1.5": {
+        "n": 89,
+        "brier": 0.09347038121275672,
+        "log_loss": 0.32394561869324723,
+        "gap": 0.03315529003555384,
+        "ece": 0.03315529003555385,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 65,
+            "predicted": 0.10029038104354981,
+            "observed": 0.07692307692307693
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 23,
+            "predicted": 0.2599643585122829,
+            "observed": 0.21739130434782608
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.4527657995510481,
+            "observed": 0
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      }
+    },
+    "V33": {
+      "ТБ 0.5 1Т": {
+        "n": 62,
+        "brier": 0.14908723567216975,
+        "log_loss": 0.4784305165159607,
+        "gap": -0.11647632957074394,
+        "ece": 0.11647632957074398,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.5770306985130513,
+            "observed": 1
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 60,
+            "predicted": 0.7232475480076752,
+            "observed": 0.8333333333333334
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 1,
+            "predicted": 0.8065839876403117,
+            "observed": 1
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 47,
+            "failures": 6,
+            "gap": -0.13319551936097324
+          },
+          "0.75": {
+            "n": 16,
+            "failures": 2,
+            "gap": -0.10203825089592725
+          },
+          "0.8": {
+            "n": 1,
+            "failures": 0,
+            "gap": -0.1934160123596883
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "ТБ 2.5": {
+        "n": 62,
+        "brier": 0.24492684350436805,
+        "log_loss": 0.6828662473130331,
+        "gap": 0.00012791262546973936,
+        "ece": 0.005806848316465757,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 48,
+            "predicted": 0.5379990206995651,
+            "observed": 0.5416666666666666
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 14,
+            "predicted": 0.6559983992285716,
+            "observed": 0.6428571428571429
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Обе забьют": {
+        "n": 62,
+        "brier": 0.23234576743179755,
+        "log_loss": 0.6577231349213022,
+        "gap": -0.0958298021008186,
+        "ece": 0.09582980210081855,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 48,
+            "predicted": 0.5443537990138053,
+            "observed": 0.6666666666666666
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 14,
+            "predicted": 0.6378264226490423,
+            "observed": 0.6428571428571429
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф1 +1.5": {
+        "n": 62,
+        "brier": 0.10970166856489633,
+        "log_loss": 0.37253826028184067,
+        "gap": -0.055962545068296565,
+        "ece": 0.05596254506829653,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.5415853744494348,
+            "observed": 1
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 19,
+            "predicted": 0.7336225316712442,
+            "observed": 0.7894736842105263
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 42,
+            "predicted": 0.8583311602276795,
+            "observed": 0.9047619047619048
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 56,
+            "failures": 6,
+            "gap": -0.05868944072668844
+          },
+          "0.75": {
+            "n": 52,
+            "failures": 5,
+            "gap": -0.06083466336918668
+          },
+          "0.8": {
+            "n": 42,
+            "failures": 4,
+            "gap": -0.04643074453422524
+          },
+          "0.85": {
+            "n": 23,
+            "failures": 2,
+            "gap": -0.026387479618893574
+          },
+          "0.9": {
+            "n": 7,
+            "failures": 0,
+            "gap": -0.07638227235137043
+          },
+          "0.95": {
+            "n": 1,
+            "failures": 0,
+            "gap": -0.04681325265147773
+          }
+        }
+      },
+      "Ф1 -1.5": {
+        "n": 62,
+        "brier": 0.14309143510001152,
+        "log_loss": 0.4615813382590344,
+        "gap": 0.021993537338206914,
+        "ece": 0.068945826933411,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 36,
+            "predicted": 0.14123811242253304,
+            "observed": 0.16666666666666666
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 25,
+            "predicted": 0.2727648116968062,
+            "observed": 0.16
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.4599069753374838,
+            "observed": 1
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф2 +1.5": {
+        "n": 62,
+        "brier": 0.14309143510001152,
+        "log_loss": 0.4615813382590344,
+        "gap": -0.02199353733820697,
+        "ece": 0.06894582693341098,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.5400930246625162,
+            "observed": 0
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 25,
+            "predicted": 0.7272351883031938,
+            "observed": 0.84
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 36,
+            "predicted": 0.858761887577467,
+            "observed": 0.8333333333333334
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 53,
+            "failures": 8,
+            "gap": -0.02146116415735644
+          },
+          "0.75": {
+            "n": 48,
+            "failures": 7,
+            "gap": -0.017210154669541945
+          },
+          "0.8": {
+            "n": 36,
+            "failures": 6,
+            "gap": 0.02542855424413363
+          },
+          "0.85": {
+            "n": 23,
+            "failures": 4,
+            "gap": 0.05591780257276945
+          },
+          "0.9": {
+            "n": 6,
+            "failures": 1,
+            "gap": 0.08224994990618785
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф2 -1.5": {
+        "n": 62,
+        "brier": 0.10970166856489633,
+        "log_loss": 0.37253826028184067,
+        "gap": 0.05596254506829654,
+        "ece": 0.05596254506829653,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 42,
+            "predicted": 0.14166883977232048,
+            "observed": 0.09523809523809523
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 19,
+            "predicted": 0.26637746832875575,
+            "observed": 0.21052631578947367
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.4584146255505652,
+            "observed": 0
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      }
+    },
+    "V33.1": {
+      "ТБ 0.5 1Т": {
+        "n": 61,
+        "brier": 0.1509180140629082,
+        "log_loss": 0.4827499143537105,
+        "gap": -0.11521502329551536,
+        "ece": 0.11521502329551539,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.5770306985130513,
+            "observed": 1
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 60,
+            "predicted": 0.7232475480076752,
+            "observed": 0.8333333333333334
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 46,
+            "failures": 6,
+            "gap": -0.13188637820882726
+          },
+          "0.75": {
+            "n": 15,
+            "failures": 2,
+            "gap": -0.09594640013167652
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "ТБ 2.5": {
+        "n": 61,
+        "brier": 0.24174241057807425,
+        "log_loss": 0.676244450169456,
+        "gap": -0.010733998614369411,
+        "ece": 0.010733998614369446,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 48,
+            "predicted": 0.5379990206995651,
+            "observed": 0.5416666666666666
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 13,
+            "predicted": 0.6554825454572568,
+            "observed": 0.6923076923076923
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Обе забьют": {
+        "n": 61,
+        "brier": 0.23415930398329757,
+        "log_loss": 0.6614715887991852,
+        "gap": -0.09168137280716038,
+        "ece": 0.10081100907275246,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 48,
+            "predicted": 0.5443537990138053,
+            "observed": 0.6666666666666666
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 13,
+            "predicted": 0.6368041466231198,
+            "observed": 0.6153846153846154
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф1 +1.5": {
+        "n": 61,
+        "brier": 0.11045556124793372,
+        "log_loss": 0.3738764349321676,
+        "gap": -0.05274198435707089,
+        "ece": 0.05274198435707092,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.5415853744494348,
+            "observed": 1
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 18,
+            "predicted": 0.7328469361225944,
+            "observed": 0.7777777777777778
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 42,
+            "predicted": 0.8583311602276795,
+            "observed": 0.9047619047619048
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 55,
+            "failures": 6,
+            "gap": -0.05516712604075441
+          },
+          "0.75": {
+            "n": 52,
+            "failures": 5,
+            "gap": -0.06083466336918668
+          },
+          "0.8": {
+            "n": 42,
+            "failures": 4,
+            "gap": -0.04643074453422524
+          },
+          "0.85": {
+            "n": 23,
+            "failures": 2,
+            "gap": -0.026387479618893574
+          },
+          "0.9": {
+            "n": 7,
+            "failures": 0,
+            "gap": -0.07638227235137043
+          },
+          "0.95": {
+            "n": 1,
+            "failures": 0,
+            "gap": -0.04681325265147773
+          }
+        }
+      },
+      "Ф1 -1.5": {
+        "n": 61,
+        "brier": 0.14491082213210427,
+        "log_loss": 0.46591114971140424,
+        "gap": 0.019416556666043944,
+        "ece": 0.07301361685592836,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 35,
+            "predicted": 0.1401537911106012,
+            "observed": 0.17142857142857143
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 25,
+            "predicted": 0.2727648116968062,
+            "observed": 0.16
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.4599069753374838,
+            "observed": 1
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф2 +1.5": {
+        "n": 61,
+        "brier": 0.14491082213210427,
+        "log_loss": 0.4659111497114042,
+        "gap": -0.019416556666044027,
+        "ece": 0.0730136168559283,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.5400930246625162,
+            "observed": 0
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 25,
+            "predicted": 0.7272351883031938,
+            "observed": 0.84
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 35,
+            "predicted": 0.8598462088893988,
+            "observed": 0.8285714285714286
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 52,
+            "failures": 8,
+            "gap": -0.018427929653841223
+          },
+          "0.75": {
+            "n": 47,
+            "failures": 7,
+            "gap": -0.013763788633997137
+          },
+          "0.8": {
+            "n": 35,
+            "failures": 6,
+            "gap": 0.03127478031797024
+          },
+          "0.85": {
+            "n": 23,
+            "failures": 4,
+            "gap": 0.05591780257276945
+          },
+          "0.9": {
+            "n": 6,
+            "failures": 1,
+            "gap": 0.08224994990618785
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      },
+      "Ф2 -1.5": {
+        "n": 61,
+        "brier": 0.11045556124793372,
+        "log_loss": 0.3738764349321676,
+        "gap": 0.05274198435707089,
+        "ece": 0.0527419843570709,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.2,
+            "n": 42,
+            "predicted": 0.14166883977232048,
+            "observed": 0.09523809523809523
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 18,
+            "predicted": 0.2671530638774055,
+            "observed": 0.2222222222222222
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 1,
+            "predicted": 0.4584146255505652,
+            "observed": 0
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1.0,
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "thresholds": {
+          "0.7": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.75": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.8": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.85": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.9": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          },
+          "0.95": {
+            "n": 0,
+            "failures": 0,
+            "gap": null
+          }
+        }
+      }
+    }
+  },
+  "absent_handicaps": {
+    "rows": 48,
+    "ids": 4,
+    "fixtures": {
+      "558810": {
+        "home": "ADO Den Haag",
+        "away": "SBV Excelsior",
+        "kickoff": "2026-12-06T15:45:00+00:00",
+        "in_archive": false
+      },
+      "558500": {
+        "home": "Juventus FC",
+        "away": "Udinese Calcio",
+        "kickoff": "2026-12-06T17:00:00+00:00",
+        "in_archive": false
+      },
+      "564774": {
+        "home": "Getafe CF",
+        "away": "Valencia CF",
+        "kickoff": "2026-12-06T17:30:00+00:00",
+        "in_archive": false
+      },
+      "567370": {
+        "home": "GD Estoril Praia",
+        "away": "Vitória SC",
+        "kickoff": "2026-12-06T18:00:00+00:00",
+        "in_archive": false
+      }
+    },
+    "versions": {
+      "V32": 16,
+      "V33": 16,
+      "V33.1": 16
+    }
+  },
+  "settled_handicap_checks": {
+    "checked": 1164,
+    "mismatch": 0
+  },
+  "duplicates": {
+    "duplicate_id_market_version": 0
+  },
+  "roi": {
+    "V32": {
+      "Ф1 +1.5": {
+        "quoted": 2,
+        "qualified": 2,
+        "settled": 2
+      },
+      "Ф2 +1.5": {
+        "quoted": 1,
+        "qualified": 1,
+        "settled": 1
+      }
+    },
+    "V33": {
+      "Ф1 +1.5": {
+        "quoted": 2,
+        "qualified": 0,
+        "settled": 0
+      },
+      "Ф2 +1.5": {
+        "quoted": 1,
+        "qualified": 1,
+        "settled": 1
+      }
+    },
+    "V33.1": {
+      "Ф1 +1.5": {
+        "quoted": 1,
+        "qualified": 0,
+        "settled": 0
+      },
+      "Ф2 +1.5": {
+        "quoted": 15,
+        "qualified": 15,
+        "settled": 9
+      }
+    }
+  }
+}

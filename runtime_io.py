@@ -21,16 +21,19 @@ class Traffic:
     def __init__(self):
         self.day = None
         self.received = self.sent = self.requests = 0
+        self.by_source = {}
 
     def roll(self):
         day = datetime.now(timezone.utc).date()
         if day != self.day:
             self.day = day
             self.received = self.sent = self.requests = 0
+            self.by_source.clear()
 
-    def start(self, body):
+    def start(self, body, source="external"):
         self.roll()
         self.requests += 1
+        self.by_source[source] = self.by_source.get(source, 0) + 1
         self.sent += len(body or b"")
 
     def read_json(self, response):
@@ -58,6 +61,8 @@ class Traffic:
             f"Память процесса: {memory}.",
             f"HTTP этого процесса за текущие сутки UTC: {self.requests} запросов, "
             f"получено {self.received / 10**6:.2f} МБ, отправлено {self.sent / 10**6:.2f} МБ.",
+            f"По источникам: Telegram {self.by_source.get('telegram', 0)}, "
+            f"GitHub {self.by_source.get('github', 0)}, внешние API {self.by_source.get('external', 0)}.",
             "Счётчик тел запросов и ответов обнуляется при перезапуске. "
             "Общий трафик и лимит сверяйте в панели FadeHost.",
         ]
@@ -89,7 +94,7 @@ class PublishedCache:
         headers = {"Accept-Encoding": "gzip"}
         if entry and entry.etag:
             headers["If-None-Match"] = entry.etag
-        self.traffic.start(None)
+        self.traffic.start(None, "github")
         try:
             with opener(Request(url, headers=headers), timeout=8) as response:
                 data, size = self.traffic.read_json(response)

@@ -1,0 +1,85 @@
+{
+  "starts_at": "2026-12-07T00:00:00+00:00",
+  "research_only": true,
+  "markets": {
+    "Обе забьют": [
+      "league",
+      "poisson",
+      "dixon_coles",
+      "bivariate",
+      "logistic_joint"
+    ],
+    "ТБ 0.5 1Т": [
+      "reference",
+      "league",
+      "poisson",
+      "gamma_poisson",
+      "logistic",
+      "combined"
+    ],
+    "ТБ 2.5": [
+      "reference",
+      "poisson",
+      "gamma_poisson",
+      "dixon_coles",
+      "negative_binomial",
+      "logistic"
+    ],
+    "Ф1 +1.5": [
+      "reference",
+      "poisson",
+      "gamma_poisson",
+      "elo"
+    ],
+    "Ф1 -1.5": [
+      "reference",
+      "poisson",
+      "gamma_poisson",
+      "elo"
+    ],
+    "Ф2 +1.5": [
+      "reference",
+      "poisson",
+      "gamma_poisson",
+      "elo"
+    ],
+    "Ф2 -1.5": [
+      "reference",
+      "poisson",
+      "gamma_poisson",
+      "elo"
+    ],
+    "Угловые ТБ 8.5": [
+      "reference",
+      "league",
+      "poisson",
+      "gamma_poisson",
+      "negative_binomial",
+      "empirical"
+    ],
+    "Угловые 1Т ТБ 3.5": [
+      "league",
+      "poisson",
+      "gamma_poisson",
+      "negative_binomial",
+      "empirical"
+    ],
+    "ЖК ТБ 3.5": [
+      "reference",
+      "league",
+      "poisson",
+      "gamma_poisson",
+      "negative_binomial",
+      "empirical",
+      "combined"
+    ]
+  },
+  "research_references": {
+    "btts": "5fb9b1a:V34_BTTS_REPORT.md",
+    "first_half": "95f1235:v34_first_half_lock.json",
+    "totals": "d314b92:V34_TOTALS_REPORT.md",
+    "handicaps": "ece1aef",
+    "corners": "7d25ae1:V34_CORNERS_REPORT.md",
+    "cards": "b618e35:V34_CARDS_REPORT.md"
+  }
+}
