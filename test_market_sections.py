@@ -30,7 +30,7 @@ class MarketSectionTests(TestCase):
                                     ("Угловые", commands.CORNER_MARKETS),
                                     ("Фора", commands.HANDICAP_MARKETS)):
                 output = commands.answer(button)
-                self.assertIn("Football AI PRO V33.1", output)
+                self.assertIn("Football AI PRO V33.2", output)
                 for market in markets:
                     self.assertIn(f"\n{market}\n", output)
                 self.assertEqual(output.count("Время начала подтверждено ESPN."), len(set(markets) - commands.UNAVAILABLE_MARKETS.keys()))
@@ -43,11 +43,11 @@ class MarketSectionTests(TestCase):
                 self.snapshot["model_version"] = version
                 with self.subTest(version=version):
                     status = commands.answer("/status")
-                    self.assertIn("Football AI PRO V33.1", status)
+                    self.assertIn("Football AI PRO V33.2", status)
                     self.assertIn(f"Версия снимка: {version}", status)
                     self.assertIn(f"Коммит приложения: {'a' * 40}", status)
                     for name in names:
-                        self.assertIn("Football AI PRO V33.1", commands.answer(name))
+                        self.assertIn("Football AI PRO V33.2", commands.answer(name))
                     corners = commands.answer("Угловые")
                     self.assertIn(f"Версия снимка: {version}", corners)
                     self.assertIn("Временно недоступно: отсутствует достоверная статистика", corners)
@@ -57,7 +57,7 @@ class MarketSectionTests(TestCase):
         for snapshot in ({}, {"created": "invalid"}):
             with patch.object(commands, "load", return_value=snapshot):
                 result = commands.answer("Угловые")
-                self.assertIn("Football AI PRO V33.1", result)
+                self.assertIn("Football AI PRO V33.2", result)
                 self.assertIn("Временно недоступно: отсутствует достоверная статистика", result)
 
     def test_shortlist_prioritizes_main_markets_over_higher_handicap_probabilities(self):
@@ -82,6 +82,7 @@ class MarketSectionTests(TestCase):
         kickoff = tomorrow.replace(hour=21, minute=0, second=0, microsecond=0)
         for row in self.snapshot["rows"]:
             row["kickoff"] = kickoff.isoformat()
+            row["bookmaker_quote"]["kickoff"] = kickoff.isoformat()
         for i in range(12):
             self.snapshot["rows"].append(dict(self.snapshot["rows"][-1], home=f"High {i}", p=.99))
         with patch.object(commands, "local_load", return_value=self.snapshot):

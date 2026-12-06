@@ -94,7 +94,8 @@ class FilterTests(unittest.TestCase):
             out=commands.answer("Прогнозы сегодня")
         self.assertIn("Прогнозы сегодня",out)
         self.assertIn("Строгий отбор",out)
-        self.assertIn("Предварительный анализ",out)
+        self.assertNotIn("Предварительный анализ",out)
+        self.assertNotIn(f"{commands.ru_team(self.snap['rows'][0]['home'])} — {commands.ru_team(self.snap['rows'][0]['away'])}",out)
         self.assertNotIn("🟢 "+self.snap["rows"][0]["home"],out)
         self.assertEqual(commands.MENU["Прогнозы сегодня"],"/today")
 
