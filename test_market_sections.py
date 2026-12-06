@@ -82,6 +82,7 @@ class MarketSectionTests(TestCase):
         kickoff = tomorrow.replace(hour=21, minute=0, second=0, microsecond=0)
         for row in self.snapshot["rows"]:
             row["kickoff"] = kickoff.isoformat()
+            row["bookmaker_quote"]["kickoff"] = kickoff.isoformat()
         for i in range(12):
             self.snapshot["rows"].append(dict(self.snapshot["rows"][-1], home=f"High {i}", p=.99))
         with patch.object(commands, "local_load", return_value=self.snapshot):
