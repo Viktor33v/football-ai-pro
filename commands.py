@@ -285,8 +285,16 @@ def rejection_reasons(row, snapshot, now, *, market=None, quality_failed=False):
         details.append("калибровка или преимущество над базой не подтверждены")
     if details:
         failures["quality"] = details
-    if not current_quote(row, now, market):
+    quote = current_quote(row, now, market)
+    if not quote:
         failures["market"] = ["нет свежей котировки на точный исход"]
+    else:
+        price = float(quote["price"])
+        p = row.get("p")
+        if price < 1.20:
+            failures["market"] = ["коэффициент ниже тестового минимума 1.20"]
+        elif type(p) not in (int, float) or not isfinite(p) or not 0 < p < 1 or p * price <= 1:
+            failures["market"] = ["положительное расчётное ожидание не подтверждено"]
     return failures
 
 
@@ -901,8 +909,6 @@ def today_quality():
         rejected.update(failures.keys())
         if not failures:
             level="strict"
-        elif r.get("selected") and min(r.get("sample") or [0])>=10 and baseline_evidence(d)["delta"] is not None and baseline_evidence(d)["delta"] > 0:
-            level="research"
         if level: candidates.append((r,k,level))
     today=[x for x in candidates if x[1].astimezone(local).date()==target]
     fallback=not today
@@ -935,8 +941,7 @@ def today_quality():
                 break
         return count
     if not append_rows(strict,"🟢",8): lines.append("Нет прогнозов, прошедших строгий отбор.")
-    lines.append("\n🟡 Предварительный анализ (НЕ рекомендации для ставок):")
-    if not append_rows(research,"🟡",8): lines.append("Нет предварительных кандидатов.")
+    lines.append("Исследовательские оценки доступны отдельно в командах рынков.")
     if fallback and not pool: lines.append("На ближайшие 24 часа подходящих прогнозов также нет.")
     if rejected:
         lines.append("Причины отклонения в проверенном периоде")
@@ -1246,7 +1251,7 @@ def answer(msg):
         rs=[r for r in rs if query_match(q,r)]
     elif cmd in ("/today","/tomorrow"):
         target=(now.astimezone(local).date()+timedelta(days=cmd=="/tomorrow")).isoformat()
-        rs=[r for r in rs if r.get("kickoff") and day(r)==target and r["selected"]]
+        rs=[r for r in rs if r.get("kickoff") and day(r)==target and not rejection_reasons(r, snap, now)]
     elif cmd in SECTION_MARKETS:
         rs = [r for r in rs if r["market"] in SECTION_MARKETS[cmd] and r["selected"]]
     elif cmd == "/cards":
