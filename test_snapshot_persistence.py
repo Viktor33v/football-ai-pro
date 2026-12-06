@@ -57,3 +57,31 @@ class SnapshotPersistenceTests(TestCase):
                 snapshot.save(path, {"new": object()})
             self.assertEqual(snapshot.load(path, {}), {"old": 7})
             self.assertEqual(list(path.parent.iterdir()), [path])
+
+    def test_reused_quote_is_visible_without_archiving_it_at_a_new_probability(self):
+        now = datetime.now(timezone.utc)
+        kickoff = now + timedelta(days=1)
+        fixture = dict(fixture_id=1, home="Arsenal", away="Chelsea", competition="PL",
+                       date=kickoff.date().isoformat(), kickoff=kickoff.isoformat(),
+                       schedule={"status": "verified"}, sample=[20, 20])
+        received = (now - timedelta(minutes=5)).isoformat()
+        quote = dict(source="The Odds API", bookmaker="Test Book", market=LABELS[0],
+                     price=1.6, updated_at=received, received_at=received, kickoff=fixture["kickoff"])
+        old_row = dict(fixture, market=LABELS[0], p=.8, bookmaker_quote=quote)
+
+        def reuse(rows, now, *, previous_rows, **kwargs):
+            self.assertEqual(previous_rows, [old_row])
+            rows[0]["bookmaker_quote"] = dict(quote)
+            return 0
+
+        with TemporaryDirectory() as directory, chdir(directory):
+            Path("state").mkdir()
+            snapshot.save("state/snapshot.json", {"rows": [old_row]})
+            snapshot.save("goals.json", [dict(fixture, p={"0": .9})])
+            with patch.object(snapshot, "attach_quotes", side_effect=reuse):
+                snapshot.run()
+            published = snapshot.load("state/snapshot.json", {})["rows"][0]
+            self.assertEqual((published["p"], published["bookmaker_quote"]), (.9, quote))
+            journal = snapshot.load("state/forward28.json", {})
+            self.assertEqual(len(journal), 1)
+            self.assertNotIn("priced_forecast", next(iter(journal.values())))

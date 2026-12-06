@@ -6,7 +6,7 @@ from collections import defaultdict
 
 from model_versions import VERSION
 
-APP_VERSION = "V33.2"
+APP_VERSION = "V34"
 PRODUCT = f"Football AI PRO {APP_VERSION}"
 
 MAX_GAMES=20

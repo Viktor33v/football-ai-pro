@@ -58,7 +58,7 @@ from btts_demo_status import DEMO_JOURNAL, DEMO_LOCK, DEMO_STATUS, status_lines
 from smart import LABELS
 from handicaps import HANDICAPS
 from schedule import BISHKEK, BLOCKED_VERIFICATION, csv_schedule_key, league_team_key, schedule_key, team_key
-from bookmaker import current_quote, quote_description, timestamp
+from bookmaker import MIN_PUBLIC_PRICE, current_quote, quote_description, timestamp
 from model_versions import VERSION, VERSIONS, tag_legacy
 from priced_audit import minimum_profitable, report as priced_report
 
@@ -291,8 +291,8 @@ def rejection_reasons(row, snapshot, now, *, market=None, quality_failed=False):
     else:
         price = float(quote["price"])
         p = row.get("p")
-        if price < 1.20:
-            failures["market"] = ["коэффициент ниже тестового минимума 1.20"]
+        if price < MIN_PUBLIC_PRICE:
+            failures["market"] = [f"коэффициент ниже минимума {MIN_PUBLIC_PRICE:.2f}"]
         elif type(p) not in (int, float) or not isfinite(p) or not 0 < p < 1 or p * price <= 1:
             failures["market"] = ["положительное расчётное ожидание не подтверждено"]
     return failures
@@ -468,13 +468,43 @@ def status_report():
     if s.get("odds_audit"):
         audit = s["odds_audit"]
         quotes = sum(audit.get("quotes_by_market", {}).values())
-        lines.append(f"Котировок в последнем обновлении: {quotes}. Проверено событий: {audit['events_checked']}.")
+        lines.append(f"Котировок в последнем обновлении: {quotes}. Проверено событий: {audit.get('events_checked', 0)}.")
         if "credits_charged" in audit:
             charged = audit["credits_charged"]
             lines.append("Кредиты The Odds API за цикл: " + (str(charged) if charged is not None else "нет подтверждения") + ".")
             if "provider_remaining" in audit:
                 lines.append(f"Остаток по данным поставщика: {audit['provider_remaining']} из 500.")
 
+        odds_status = {
+            "not_configured": "нет конфигурации",
+            "free_tier_not_confirmed": "бесплатный тариф не подтверждён",
+            "unverified_free_quota": "поставщик не подтвердил бесплатную квоту",
+            "unverified_charge": "списание не подтверждено",
+            "monthly_limit": "достигнут месячный лимит",
+            "cycle_limit": "достигнут лимит цикла",
+            "already_requested": "ключ рынка уже запрашивался в этом цикле",
+            "request_limit": "запросы отключены настройкой",
+            "credit_limit": "бюджет цикла равен нулю",
+        }
+        if audit.get("status") in odds_status:
+            lines.append(f"The Odds API — {odds_status[audit['status']]}.")
+        if audit.get("provider_error"):
+            lines.append("The Odds API — ошибка запроса или формата ответа.")
+
+        coverage = audit.get("market_coverage") or {}
+        if coverage:
+            lines.append("Рынки • запрошено / точных / от 1.20")
+            for market, counts in coverage.items():
+                if counts.get("unsupported_market"):
+                    lines.append(f"• {market} — нет подтверждённого типа линии")
+                elif counts.get("rows"):
+                    lines.append(f"• {market} — {counts.get('requested', 0)} / "
+                                 f"{counts.get('exact', 0)} / {counts.get('at_least_min_price', 0)}"
+                                 f" · расписание не подтверждено у "
+                                 f"{counts.get('schedule_unverified', 0) + counts.get('schedule_ambiguous', 0)}"
+                                 f" · отсеяно моделью {counts.get('model_filtered', 0)}"
+                                 f" · без запроса {counts.get('not_requested', 0)}"
+                                 f" · из снимка {counts.get('reused', 0)}")
         rejection_counts = audit.get("rejections") or {}
         labels = {"bookmaker_missing": "нет выбранного букмекера", "market_missing": "нет рынка",
                   "wrong_side": "другая сторона", "wrong_line": "другая линия",
@@ -484,13 +514,20 @@ def status_report():
                   "stale_market_timestamp": "котировка устарела", "outcomes_missing": "нет исходов",
                   "missing_team": "нет команды", "unsupported_market": "рынок не поддерживается",
                   "discovery_no_unique_match": "нет однозначного матча в API",
+                  "discovery_invalid_kickoff": "некорректное время начала",
+                  "discovery_ambiguous_event": "неоднозначное событие",
+                  "discovery_kickoff_mismatch": "расхождение времени начала",
+                  "discovery_teams_not_found": "пара команд не найдена",
+                  "discovery_invalid_event_identity": "неверный ID или лига",
+                  "discovery_duplicate_event_id": "дубликат ID события",
+                  "below_min_price": f"коэффициент ниже {MIN_PUBLIC_PRICE:.2f}",
                   "event_missing": "матч отсутствует в ответе", "event_ambiguous": "дубликат матча",
                   "event_identity_mismatch": "матч не совпал", "kickoff_started": "матч уже начался",
                   "received_after_kickoff": "ответ пришёл после начала"}
         if rejection_counts:
             top = sorted(rejection_counts.items(), key=lambda item: (-item[1], item[0]))[:4]
             lines.append("Причины отклонения котировок: " + ", ".join(
-                f"{labels[key]} — {count}" for key, count in top if key in labels
+                f"{labels.get(key, key)} — {count}" for key, count in top
             ) + ".")
     if s.get("handicap_settlement"):
         labels = {"upcoming":"будущие", "fixture_absent":"нет матча в архиве", "result_not_final":"матч не завершён",

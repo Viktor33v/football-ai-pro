@@ -165,7 +165,8 @@ def run():
         for row in goal_audit.values() if row.get("priced_forecast")
     ]
     captured = attach_quotes(rows, now, diagnostics=odds_audit, quality=lambda row: not reasons(row, context),
-                             historical_rows=[*history, *previous.get("rows", [])], details=quote_rejections)
+                             historical_rows=[*history, *journal.values(), *previous.get("rows", [])],
+                             previous_rows=previous.get("rows", []), details=quote_rejections)
     print(f"Confirmed bookmaker quotes: {captured}")
     print("Odds API audit:", json.dumps(odds_audit, ensure_ascii=False, sort_keys=True))
     save("odds_diagnostics.json", {"summary": odds_audit, "rejected": quote_rejections})
@@ -174,7 +175,10 @@ def run():
     archive(goal_audit, rows, now)
     settle(goal_audit, results, checked_at)
     for row in rows:
-        if not row.get("bookmaker_quote"):
+        quote = row.get("bookmaker_quote")
+        received = timestamp(quote.get("received_at")) if quote else None
+        # A reused quote predates this forecast's probability.
+        if not received or received < now:
             continue
         market = row["market"]
         evidence = diagnostics.get(market, {})
