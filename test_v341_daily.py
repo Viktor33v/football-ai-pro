@@ -55,13 +55,21 @@ class CheckpointTests(TestCase):
             for name in (CIPHERTEXT, MARKER):
                 copyfile(initial/name, restored/name)
             clock.now.return_value = next_day
-            with patch("v341_daily.run", side_effect=resolve):
+            with patch("v341_daily.run", side_effect=resolve) as collector:
+                skipped = checkpoint(restored, "a"*40, passphrase)
+                self.assertEqual(skipped["reason"], "publication_already_processed")
+                collector.assert_not_called()
                 report = checkpoint(restored, "b"*40, passphrase)
             self.assertEqual(report["daily"]["predictions"], 0)
             self.assertEqual(report["daily"]["settled_predictions"], 1)
             self.assertEqual(report["total"]["predictions"], 1)
             self.assertEqual(report["total"]["matches_with_settlement"], 1)
             self.assertEqual({p.name for p in restored.iterdir()}, {CIPHERTEXT, MARKER})
+            valid_marker = (restored/MARKER).read_bytes()
+            (restored/MARKER).write_text("{}")
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                checkpoint(restored, "b"*40, passphrase)
+            (restored/MARKER).write_bytes(valid_marker)
             (restored/CIPHERTEXT).write_bytes(b"invalid")
             with self.assertRaisesRegex(ValueError, "does not match"):
                 checkpoint(restored, "b"*40, passphrase)

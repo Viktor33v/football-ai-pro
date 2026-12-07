@@ -108,9 +108,16 @@ class FilterTests(unittest.TestCase):
             report.assert_called_once_with("обе забьют 0-100",days=7,compact=True,page=1)
     def test_btts_requires_meaningful_brier_gain(self):
         row=dict(self.snap["rows"][0]); row["sample"]=[20,20]; row["selected"]=True
-        row["schedule"] = {"status": "verified"}
+        row.update(schedule={"status": "verified"}, fixture_id=123, competition="PL",
+                   btts_source="individual", home="Arsenal", away="Chelsea")
+        self.snap["calibration"] = {"markets": {"Обе забьют": [(.8, y) for y in [1]*240+[0]*60]}}
         row["bookmaker_quote"] = dict(source="The Odds API", bookmaker="Test Book", market=row["market"],
-                                     price=1.8, kickoff=row["kickoff"], updated_at=self.snap["created"])
+                                     price=1.8, kickoff=row["kickoff"], updated_at=self.snap["created"],
+                                     fixture_id=123, received_at=self.snap["created"],
+                                     provider_kickoff=row["kickoff"], provider_sport_key="soccer_epl",
+                                     provider_home="Arsenal", provider_away="Chelsea", provider_outcome="Yes",
+                                     provider_market_key="btts", source_event_id="match", side="Yes",
+                                     line=None, updated_at_scope="market")
         self.snap["diagnostics"]["Обе забьют"]={"n":814,"model":0.2447,"baseline":0.2448}
         self.assertFalse(commands.eligible(row,self.snap))
         self.assertIn("преимущество не подтверждено"," ".join(commands.reasons(row,self.snap)))

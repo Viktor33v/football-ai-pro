@@ -7,7 +7,7 @@ from unittest.mock import patch
 from bookmaker import attach_quotes
 from forward28 import archive, settle
 from model_versions import tag_legacy
-from priced_audit import capture, minimum_profitable, summary
+from priced_audit import capture, minimum_profitable, strict_priced_journal, summary
 from schedule import verify_independently, verify_sportsdb
 from smart import reconcile_pending_results
 
@@ -69,6 +69,16 @@ class V32AuditTests(TestCase):
         journal["0"]["priced_forecast"]["qualified"] = False
         self.assertNotIn("expected_roi", summary(journal)[VERSION][self.row["market"]])
         self.assertEqual(str(minimum_profitable(.8)), "1.26")
+
+    def test_archived_low_price_does_not_count_as_qualified(self):
+        self.priced_rows()
+        entry = next(iter(archive({}, [self.row], self.now).values()))
+        capture(entry, self.row, self.now, True)
+        entry["priced_forecast"].update(price=1.19, p=.95, qualified=True)
+        archive_rows = {"fixture": entry}
+        self.assertEqual(summary(archive_rows)[VERSION][self.row["market"]]["qualified"], 0)
+        self.assertFalse(strict_priced_journal(archive_rows)["fixture"]["priced_forecast"]["qualified"])
+        self.assertTrue(entry["priced_forecast"]["qualified"])
 
     def test_handicap_settles_without_half_time_and_rejects_extra_time(self):
         journal = archive({}, [self.row, dict(self.row, market="ТБ 0.5 1Т")], self.now)

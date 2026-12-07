@@ -3,7 +3,7 @@ from collections import defaultdict
 from decimal import Decimal
 from math import isfinite
 
-from bookmaker import FRESHNESS, SOURCE, current_quote, decimal_price, same_kickoff_minute, timestamp
+from bookmaker import FRESHNESS, MIN_PUBLIC_PRICE, SOURCE, current_quote, decimal_price, same_kickoff_minute, timestamp
 
 MIN_PRICED = 30
 
@@ -13,6 +13,21 @@ def minimum_profitable(p):
     cents = int(Decimal(100) / Decimal(str(p))) + 1
     return Decimal(cents) / 100
 
+
+def qualified_price(quote):
+    p, odds = quote.get("p"), quote.get("price")
+    return (quote.get("qualified") is True and type(p) in (int, float) and 0 < p < 1
+            and decimal_price(odds) and odds >= MIN_PUBLIC_PRICE and p * odds > 1)
+
+
+
+def strict_priced_journal(journal):
+    """Revalidate historical flags for display without altering the archive."""
+    return {
+        key: dict(row, priced_forecast=dict(offer, qualified=qualified_price(offer)))
+        if isinstance(offer := row.get("priced_forecast"), dict) else row
+        for key, row in journal.items()
+    }
 
 def capture(entry, row, now, qualified):
     """Keep the probability that was actually paired with the first exact quote."""
@@ -26,7 +41,8 @@ def capture(entry, row, now, qualified):
     p = row.get("p")
     if type(p) not in (int, float) or not isfinite(p) or not 0 < p < 1:
         return
-    entry["priced_forecast"] = dict(quote, p=p, qualified=bool(qualified))
+    offer = dict(quote, p=p, qualified=bool(qualified))
+    entry["priced_forecast"] = dict(offer, qualified=qualified_price(offer))
 
 
 def summary(*journals):
@@ -49,7 +65,7 @@ def summary(*journals):
             settled = (type(result) is int and result in (0, 1) and actual
                        and received < actual and same_kickoff_minute(kickoff, actual))
             groups[row.get("model_version", "legacy"), row["market"]].append(
-                (p, odds, result if settled else None, price.get("qualified") is True))
+                (p, odds, result if settled else None, qualified_price(price)))
     output = {}
     for (version, market), offers in sorted(groups.items()):
         qualified = [(p, odds, y) for p, odds, y, eligible in offers if eligible]

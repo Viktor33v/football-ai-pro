@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 import os
+import re
 import sqlite3
 import subprocess
 
@@ -45,6 +46,8 @@ def gpg(input_file, output_file, home, passphrase, operation):
 def checkpoint(state, revision, passphrase):
     if len(passphrase) < 32 or b"\n" in passphrase or b"\r" in passphrase:
         raise ValueError("A single-line passphrase of at least 32 bytes is required")
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Expected the full published Git commit SHA")
     day = datetime.now(timezone.utc).date().isoformat()
     state = state.resolve(strict=True)
     encrypted, marker = state/CIPHERTEXT, state/MARKER
@@ -52,12 +55,17 @@ def checkpoint(state, revision, passphrase):
     if encrypted.is_symlink() or marker.is_symlink() or encrypted.exists() != marker.exists():
         raise ValueError("Incomplete checkpoint; restore both files from the same commit")
     previous = json.loads(marker.read_text()) if marker.exists() else {}
-    if previous and (previous["model_lock_sha256"] != lock_hash
-                     or previous["ciphertext_sha256"] != checksum(encrypted)
-                     or previous["day_utc"] > day):
+    if marker.exists() and (not isinstance(previous, dict)
+                            or previous.get("model_lock_sha256") != lock_hash
+                            or previous.get("ciphertext_sha256") != checksum(encrypted)
+                            or not isinstance(previous.get("day_utc"), str)
+                            or previous["day_utc"] > day):
         raise ValueError("Checkpoint lock, ciphertext or day does not match")
     if previous.get("day_utc") == day:
         return {"skipped": True, **previous}
+
+    if previous.get("publication") == revision:
+        return {"skipped": True, "reason": "publication_already_processed", **previous}
 
     with TemporaryDirectory(prefix="v341-") as private, TemporaryDirectory(dir=state) as stage:
         home = Path(private)/"gnupg"

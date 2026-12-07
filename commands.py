@@ -60,7 +60,7 @@ from handicaps import HANDICAPS
 from schedule import BISHKEK, BLOCKED_VERIFICATION, csv_schedule_key, league_team_key, schedule_key, team_key
 from bookmaker import MIN_PUBLIC_PRICE, current_quote, quote_description, quote_matches_fixture, timestamp
 from model_versions import VERSION, VERSIONS, tag_legacy
-from priced_audit import minimum_profitable, report as priced_report
+from priced_audit import minimum_profitable, report as priced_report, strict_priced_journal
 
 REMOVED_MARKETS = {"ТБ 1.5 1Т", "ТБ 0.5 2Т", "Угловые ТБ 9.5", "ЖК ТБ 4.5", "ЖК ТБ 2.5", "ЖК хозяев ТБ 1.5", "ЖК гостей ТБ 1.5"}
 def visible_state(path, data):
@@ -308,8 +308,9 @@ def strict_rejection_reasons(row, snapshot, now):
     records = snapshot.get("calibration", {}).get("markets", {}).get(market)
     quality = reliability(calibration_summary(records, 0, 100), diagnostics,
                           row.get("sample"), snapshot.get("created"), now)
+    missing_btts_source = market == "Обе забьют" and row.get("btts_source") != "individual"
     return rejection_reasons(row, snapshot, now, require_exact_quote=True,
-                             quality_failed=not quality["status"].startswith("🟢"))
+                             quality_failed=missing_btts_source or not quality["status"].startswith("🟢"))
 
 
 def rejection_summary(counts):
@@ -317,7 +318,7 @@ def rejection_summary(counts):
 
 
 def eligible(row, snapshot):
-    return not rejection_reasons(row, snapshot, datetime.now(timezone.utc))
+    return not strict_rejection_reasons(row, snapshot, datetime.now(timezone.utc))
 
 
 def line_description(row, market=None):
@@ -657,7 +658,7 @@ def btts_sections(ranked, snapshot, now, local, page=1):
         source = row.get("btts_source")
         quality = reliability(summary, diag, row.get("sample"), snapshot.get("created"), now)
         failures = rejection_reasons(
-            row, snapshot, now, quality_failed=source != "individual"
+            row, snapshot, now, require_exact_quote=True, quality_failed=source != "individual"
             or not quality["status"].startswith("🟢") or not evidence["status"].startswith("🟢"))
         rejected.update(failures.keys())
         display = frozen_btts_display(row, records, failures, now, local)
@@ -889,10 +890,7 @@ def reliable_predictions():
             seen.add(key)
         except (ValueError,TypeError,KeyError): continue
         d=snap.get("diagnostics",{}).get(r["market"],{})
-        q=reliability(calibration_summary(snap.get("calibration",{}).get("markets",{}).get(r["market"]),0,100),d,r.get("sample"),snap.get("created"),now)
-        e=baseline_evidence(d)
-        failures = rejection_reasons(r, snap, now,
-                                     quality_failed=not q["status"].startswith("🟢") or not e["status"].startswith("🟢"))
+        failures = strict_rejection_reasons(r, snap, now)
         if not failures:
             strict.append(r)
         else:
@@ -1219,13 +1217,13 @@ def answer(msg):
         tag_legacy(extra)
         if version:
             extra = {key: row for key, row in extra.items() if row["model_version"] == version}
-        report = forward_report(goals, now, version)+"\n"+extra_market_report(extra, now)
+        report = forward_report(strict_priced_journal(goals), now, version)+"\n"+extra_market_report(extra, now)
         if version:
             selected = load("state/journal.json", {})
             tag_legacy(selected)
             selected = {key: dict(row, market=LABELS[row["market"]])
                         for key, row in selected.items() if row["model_version"] == version}
-            report += "\n\nОтдельный журнал опубликованных демо-прогнозов\n" + forward_report(selected, now, version)
+            report += "\n\nОтдельный журнал опубликованных демо-прогнозов\n" + forward_report(strict_priced_journal(selected), now, version)
         return report
     if cmd == "/roi":
         version = arg.strip().upper()

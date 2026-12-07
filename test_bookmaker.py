@@ -60,13 +60,15 @@ class BookmakerTests(TestCase):
         from priced_audit import capture
         entry = {"created": self.now.isoformat(), "result": None}
         capture(entry, self.row, self.now, True)
-        self.assertEqual(entry["priced_forecast"], dict(quote, p=.943, qualified=True))
+        self.assertEqual(entry["priced_forecast"], dict(quote, p=.943, qualified=False))
         quote["price"] = 1.25
         capture(entry, self.row, self.now, True)
         self.assertEqual(entry["priced_forecast"]["price"], 1.17)
         self.assertIsNone(current_quote(self.row, self.now + timedelta(minutes=31)))
         self.assertIsNone(current_quote(self.row, self.now, "Ф1 -1.5"))
         snapshot = {"diagnostics": {"Ф1 +1.5": {"n": 200, "model": .18, "baseline": .2}}}
+        snapshot.update(created=self.now.isoformat(),
+                        calibration={"markets": {"Ф1 +1.5": [(.8, y) for y in [1]*240+[0]*60]}})
         self.assertTrue(commands.eligible(self.row, snapshot))
         self.row["sample"] = [1, 20]
         self.assertFalse(commands.eligible(self.row, snapshot))
