@@ -10,7 +10,8 @@ import re
 import sqlite3
 import subprocess
 
-from v341_collect import load_lock, run
+from v341_collect import load_lock
+from v341_evaluation import collect_and_evaluate as run, report as checkpoint_report
 
 CIPHERTEXT = "research.v341-demo.sqlite3.gpg"
 MARKER = "daily.json"
@@ -80,7 +81,8 @@ def checkpoint(state, revision, passphrase):
         staged_cipher, staged_marker = Path(stage)/CIPHERTEXT, Path(stage)/MARKER
         gpg(database, staged_cipher, home, passphrase, ["--cipher-algo", "AES256", "--symmetric"])
         report = dict(day_utc=day, publication=revision, model_lock_sha256=lock_hash,
-                      ciphertext_sha256=checksum(staged_cipher), **counts(database, day))
+                      ciphertext_sha256=checksum(staged_cipher), **counts(database, day),
+                      checkpoints=checkpoint_report(database))
         staged_marker.write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n")
         staged_cipher.replace(encrypted)
         staged_marker.replace(marker)
