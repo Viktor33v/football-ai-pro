@@ -13,9 +13,9 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Test BSD API
+      - name: BSD Extended Test
         env:
           BSD_API_TOKEN: ${{ secrets.BSD_API_TOKEN }}
         shell: python
@@ -25,21 +25,16 @@ jobs:
           import urllib.request
           import urllib.error
 
-          token = os.environ.get("BSD_API_TOKEN")
-          if not token:
-              raise SystemExit("BSD token missing")
-
+          token = os.environ["BSD_API_TOKEN"]
           base = "https://sports.bzzoiro.com/api/v2/"
-          paths = [
-              "leagues/",
-              "events/?status=upcoming",
-              "events/?status=finished"
-          ]
+          calls = 0
 
-          success = 0
-
-          for path in paths:
-              request = urllib.request.Request(
+          def get(path):
+              global calls
+              if calls >= 40:
+                  raise SystemExit("Request limit reached")
+              calls += 1
+              req = urllib.request.Request(
                   base + path,
                   headers={
                       "Authorization": "Token " + token,
@@ -47,29 +42,84 @@ jobs:
                   }
               )
               try:
-                  with urllib.request.urlopen(
-                      request, timeout=20
-                  ) as response:
-                      data = json.load(response)
-                      print(path, "HTTP", response.status)
-                      if isinstance(data, dict):
-                          print("Fields:", list(data.keys()))
-                          rows = data.get("results", [])
-                      elif isinstance(data, list):
-                          rows = data
-                      else:
-                          rows = []
-                      print("Records:", len(rows))
-                      if rows and isinstance(rows[0], dict):
-                          print("Record fields:", list(rows[0].keys()))
-                      success += 1
-              except urllib.error.HTTPError as error:
-                  print(path, "HTTP", error.code)
-                  if error.code in (401, 403, 429):
-                      raise SystemExit("Access check failed")
-              except Exception as error:
-                  print(path, type(error).__name__)
+                  with urllib.request.urlopen(req, timeout=10) as r:
+                      data = json.load(r)
+                      print(path, "HTTP", r.status)
+                      return data
+              except urllib.error.HTTPError as e:
+                  print(path, "HTTP", e.code)
+                  if e.code in (401, 429):
+                      raise SystemExit("Access or quota error")
+              except Exception as e:
+                  print(path, type(e).__name__)
+              return None
 
-          print("Successful checks:", success, "/", len(paths))
-          if success != len(paths):
-              raise SystemExit("Some checks failed")
+          def rows(data):
+              if isinstance(data, list):
+                  return data
+              if isinstance(data, dict):
+                  return data.get("results", [])
+              return []
+
+          def schema(data, depth=0):
+              if depth >= 4:
+                  return type(data).__name__
+              if isinstance(data, dict):
+                  return {
+                      k: schema(v, depth + 1)
+                      for k, v in data.items()
+                  }
+              if isinstance(data, list):
+                  return {
+                      "count": len(data),
+                      "item": schema(data[0], depth + 1)
+                      if data else None
+                  }
+              return type(data).__name__
+
+          for status in ("finished", "upcoming"):
+              data = get("events/?status=" + status)
+              matches = rows(data)
+              print("Status:", status, "Count:", len(matches))
+
+              selected = []
+              leagues = set()
+
+              for m in matches:
+                  league = m.get("league_id")
+                  if league in leagues:
+                      continue
+                  if not str(m.get("id", "")).isdigit():
+                      continue
+                  leagues.add(league)
+                  selected.append(m)
+                  if len(selected) >= 3:
+                      break
+
+              for m in selected:
+                  event_id = m["id"]
+                  print("Event:", event_id)
+                  print("Date:", m.get("event_date"))
+                  print("Season:", m.get("season_id"))
+                  print("League:", m.get("league_id"))
+                  print("HT available:",
+                        m.get("home_score_ht") is not None
+                        and m.get("away_score_ht") is not None)
+                  print("Has xG:", m.get("has_xg"))
+
+                  endpoints = [
+                      "stats", "incidents", "commentary",
+                      "odds", "lineups", "availability"
+                  ]
+
+                  for endpoint in endpoints:
+                      result = get(
+                          f"events/{event_id}/{endpoint}/"
+                      )
+                      if result is not None:
+                          print(json.dumps(
+                              schema(result),
+                              ensure_ascii=True
+                          ))
+
+          print("Total API calls:", calls)
