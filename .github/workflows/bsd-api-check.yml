@@ -1,0 +1,75 @@
+name: BSD API Check
+
+on:
+  push:
+    branches:
+      - research/bsd-api-check
+    paths:
+      - .github/workflows/bsd-api-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Test BSD API
+        env:
+          BSD_API_TOKEN: ${{ secrets.BSD_API_TOKEN }}
+        shell: python
+        run: |
+          import os
+          import json
+          import urllib.request
+          import urllib.error
+
+          token = os.environ.get("BSD_API_TOKEN")
+          if not token:
+              raise SystemExit("BSD token missing")
+
+          base = "https://sports.bzzoiro.com/api/v2/"
+          paths = [
+              "leagues/",
+              "events/?status=upcoming",
+              "events/?status=finished"
+          ]
+
+          success = 0
+
+          for path in paths:
+              request = urllib.request.Request(
+                  base + path,
+                  headers={
+                      "Authorization": "Token " + token,
+                      "Accept": "application/json"
+                  }
+              )
+              try:
+                  with urllib.request.urlopen(
+                      request, timeout=20
+                  ) as response:
+                      data = json.load(response)
+                      print(path, "HTTP", response.status)
+                      if isinstance(data, dict):
+                          print("Fields:", list(data.keys()))
+                          rows = data.get("results", [])
+                      elif isinstance(data, list):
+                          rows = data
+                      else:
+                          rows = []
+                      print("Records:", len(rows))
+                      if rows and isinstance(rows[0], dict):
+                          print("Record fields:", list(rows[0].keys()))
+                      success += 1
+              except urllib.error.HTTPError as error:
+                  print(path, "HTTP", error.code)
+                  if error.code in (401, 403, 429):
+                      raise SystemExit("Access check failed")
+              except Exception as error:
+                  print(path, type(error).__name__)
+
+          print("Successful checks:", success, "/", len(paths))
+          if success != len(paths):
+              raise SystemExit("Some checks failed")
