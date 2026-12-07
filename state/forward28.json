@@ -23369,7 +23369,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "25b77abd2e8874545aa3": {
     "fixture_id": 558810,
@@ -23382,7 +23382,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "7f6a8bc23c9751c88206": {
     "fixture_id": 558810,
@@ -23395,7 +23395,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "0b713ce61f327b508ab3": {
     "fixture_id": 558810,
@@ -23408,7 +23408,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "6984150cd991bf571519": {
     "fixture_id": 558810,
@@ -23421,7 +23421,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "d46047dfdeb2df83d17f": {
     "fixture_id": 558810,
@@ -23434,7 +23434,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "5ab94e1b5ad658859726": {
     "fixture_id": 558810,
@@ -23447,7 +23447,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "071188ab7a1654a995bb": {
     "fixture_id": 559608,
@@ -23653,10 +23653,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.6967555445011585,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "a0d3cc8f1bd5684dd231": {
     "fixture_id": 558500,
@@ -23666,10 +23667,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.5129298885243452,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "12c9b181e3df49fbfec1": {
     "fixture_id": 558500,
@@ -23679,10 +23681,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.48352820786558054,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "fb9ff936f72bef98aa45": {
     "fixture_id": 558500,
@@ -23692,10 +23695,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.9218785597018967,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "4368f0351330acdad533": {
     "fixture_id": 558500,
@@ -23705,10 +23709,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.27915996557370143,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "aaf82aa2df7c65852352": {
     "fixture_id": 558500,
@@ -23718,10 +23723,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.7208400344262985,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "7d9829ac0bc5ab9040bb": {
     "fixture_id": 558500,
@@ -23731,10 +23737,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.0781214402981033,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "b53c2fd5acf9967b8ab3": {
     "fixture_id": 564774,
@@ -23744,10 +23751,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.6565788109830978,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "7fe9c759ed0a74d88574": {
     "fixture_id": 564774,
@@ -23757,10 +23765,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.4977016245367165,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "58cc0eeadef17d53f2f3": {
     "fixture_id": 564774,
@@ -23770,10 +23779,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.5788827310929644,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "bce1747ebc3d1604f3f7": {
     "fixture_id": 564774,
@@ -23783,10 +23793,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.8757356898089247,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "9da621c67734af45769a": {
     "fixture_id": 564774,
@@ -23796,10 +23807,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.13145587652581214,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "c4111fc1e640ebe8093b": {
     "fixture_id": 564774,
@@ -23809,10 +23821,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.8685441234741879,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "5d247b467dd1bfb9af4d": {
     "fixture_id": 564774,
@@ -23822,10 +23835,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.12426431019107531,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "6800cc1beaaf7d89b6c8": {
     "fixture_id": 567370,
@@ -23838,7 +23852,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "aeeb9e4092de14391f58": {
     "fixture_id": 567370,
@@ -23851,7 +23865,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "5ab73e127c56aa491a52": {
     "fixture_id": 567370,
@@ -23864,7 +23878,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "755ea6e977ae2ad50593": {
     "fixture_id": 567370,
@@ -23877,7 +23891,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "ff649aad15a0fd151bc2": {
     "fixture_id": 567370,
@@ -23890,7 +23904,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "f910f11aec0a2c62a83b": {
     "fixture_id": 567370,
@@ -23903,7 +23917,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "996fa49babdd44000d9a": {
     "fixture_id": 567370,
@@ -23916,7 +23930,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "bc7edb5434c59c06a40e": {
     "fixture_id": 559607,
@@ -23926,10 +23940,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.7398010978605766,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "38ebb4d0a62e2ef01a72": {
     "fixture_id": 559607,
@@ -23939,10 +23954,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.5548892109299742,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "561dca58cf23242e9d92": {
     "fixture_id": 559607,
@@ -23952,10 +23968,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.5449938076246764,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "4e91ee3b23305bd5d912": {
     "fixture_id": 559607,
@@ -23965,10 +23982,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.8924181454699103,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "8fa56d3f3a7272d5d191": {
     "fixture_id": 559607,
@@ -23978,10 +23996,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.28054414445085674,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "21640c1e96195571de97": {
     "fixture_id": 559607,
@@ -23991,10 +24010,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.7194558555491433,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "e5a79a58fc1dc5a20d6c": {
     "fixture_id": 559607,
@@ -24004,10 +24024,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.10758185453008973,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "1d7792f172b04bdf60f5": {
     "fixture_id": 558505,
@@ -24017,10 +24038,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.7207528719516811,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "34dfae59490ee9603edf": {
     "fixture_id": 558505,
@@ -24030,10 +24052,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.5249095423843406,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "c8922da546ae7e47f698": {
     "fixture_id": 558505,
@@ -24043,10 +24066,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.48352820786558054,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "f06e5e852ae1735b63ea": {
     "fixture_id": 558505,
@@ -24056,10 +24080,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.9478414565356155,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "a34a8bfa70251c34c4d0": {
     "fixture_id": 558505,
@@ -24069,10 +24094,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.3452118072864758,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "14845f602f4aba7dac16": {
     "fixture_id": 558505,
@@ -24082,10 +24108,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.6547881927135242,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "1a00bfae71033435f4d5": {
     "fixture_id": 558505,
@@ -24095,10 +24122,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.05215854346438453,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "b789fa0c1478c0b7cd5b": {
     "fixture_id": 564771,
@@ -24108,10 +24136,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.68523454982436,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "d52a1ceb103b5178a0fc": {
     "fixture_id": 564771,
@@ -24121,10 +24150,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.5284644399092897,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "784c67e7f11ff3e2640f": {
     "fixture_id": 564771,
@@ -24134,10 +24164,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.5788827310929644,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "879338e6910c602607aa": {
     "fixture_id": 564771,
@@ -24147,10 +24178,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.8989341728886121,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "ec126024d1aa28a08e84": {
     "fixture_id": 564771,
@@ -24160,10 +24192,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.2564941076658182,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "e4c497025f4479ce6c20": {
     "fixture_id": 564771,
@@ -24173,10 +24206,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.7435058923341817,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "fff2b5d2c9813ec2603f": {
     "fixture_id": 564771,
@@ -24186,10 +24220,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.1010658271113879,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "0078704b900d80a5ae94": {
     "fixture_id": 567373,
@@ -24199,10 +24234,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.665576909912005,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "6d7b556e508374f23d9e": {
     "fixture_id": 567373,
@@ -24212,10 +24248,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.5164144949468561,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "e4dd8f66d5097ce25606": {
     "fixture_id": 567373,
@@ -24225,10 +24262,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.49629651801503727,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "6ff38c62f4830e229688": {
     "fixture_id": 567373,
@@ -24238,10 +24276,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.8775106794044397,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "2e3d45b4ceb1ed054a98": {
     "fixture_id": 567373,
@@ -24251,10 +24290,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.15178129389677003,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "4d72519a6dbfb6305b96": {
     "fixture_id": 567373,
@@ -24264,10 +24304,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.84821870610323,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "d6703b0fee61a6b81db2": {
     "fixture_id": 567373,
@@ -24277,10 +24318,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.12248932059556028,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V32",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "4a550c594e1823ca694d": {
     "fixture_id": 558506,
@@ -32675,7 +32717,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "50a8e660485cb6ed7b69": {
     "fixture_id": 558810,
@@ -32688,7 +32730,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "b4185fab5329a3e32b55": {
     "fixture_id": 558810,
@@ -32701,7 +32743,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "a302b79e97dd5e0f0d1c": {
     "fixture_id": 558810,
@@ -32714,7 +32756,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "c31096d56adec64df8c7": {
     "fixture_id": 558810,
@@ -32727,7 +32769,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "a0a9087bdc3e84df23e1": {
     "fixture_id": 558810,
@@ -32740,7 +32782,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "3e1d586d410952bb59da": {
     "fixture_id": 558810,
@@ -32753,7 +32795,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "8ff35744fdc9d21d63dc": {
     "fixture_id": 559608,
@@ -32959,10 +33001,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.6801018139911282,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "971977d23b3dfe6f4db5": {
     "fixture_id": 558500,
@@ -32972,10 +33015,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.5119671661213736,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "b2fe8f5068138544004c": {
     "fixture_id": 558500,
@@ -32985,10 +33029,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.4823779992470924,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "fb453e3f2c00b902a495": {
     "fixture_id": 558500,
@@ -32998,10 +33043,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.8854186982814305,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "6165def0205e83fc932e": {
     "fixture_id": 558500,
@@ -33011,10 +33057,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.22698219941951214,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "077589a5c2738d8080d1": {
     "fixture_id": 558500,
@@ -33024,10 +33071,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.7730178005804879,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "81d545c6c65209c013f0": {
     "fixture_id": 558500,
@@ -33037,10 +33085,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.1145813017185695,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "5b007db4d1ce6b7ec3be": {
     "fixture_id": 564774,
@@ -33050,10 +33099,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.6356710138241328,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "18103240cbb5bb09fdec": {
     "fixture_id": 564774,
@@ -33063,10 +33113,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.4958855155924179,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "950cb45f87a57d2b76e9": {
     "fixture_id": 564774,
@@ -33076,10 +33127,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.5764669430105327,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "f4671c996e379bca027c": {
     "fixture_id": 564774,
@@ -33089,10 +33141,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.8393347648387969,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "e10e61fa741fb8c0f425": {
     "fixture_id": 564774,
@@ -33102,10 +33155,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.12649720865411737,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "42f09b8a16178f2691d2": {
     "fixture_id": 564774,
@@ -33115,10 +33169,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.8735027913458826,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "6206356e27f96165b88f": {
     "fixture_id": 564774,
@@ -33128,10 +33183,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.16066523516120312,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "651b23e4219a702cad6f": {
     "fixture_id": 567370,
@@ -33144,7 +33200,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "856921661c7293bb7fc1": {
     "fixture_id": 567370,
@@ -33157,7 +33213,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "d337713a5f56f0373163": {
     "fixture_id": 567370,
@@ -33170,7 +33226,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "5990a97d1a9c0745c62e": {
     "fixture_id": 567370,
@@ -33183,7 +33239,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "f2e7ca9b2beb56acdda1": {
     "fixture_id": 567370,
@@ -33196,7 +33252,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "40391fea12679eb6d2e6": {
     "fixture_id": 567370,
@@ -33209,7 +33265,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "5e3a9ce68566fabef1b1": {
     "fixture_id": 567370,
@@ -33222,7 +33278,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "65b34af3f5665c9e5c26": {
     "fixture_id": 559607,
@@ -33232,10 +33288,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.7229504789649677,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "535922f21c2a39b54f40": {
     "fixture_id": 559607,
@@ -33245,10 +33302,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.5548584782931387,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "8b4147bcc4a656ad370d": {
     "fixture_id": 559607,
@@ -33258,10 +33316,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.5450314816760501,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "91044026aa76e0242d08": {
     "fixture_id": 559607,
@@ -33271,10 +33330,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.855943665828206,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "595d2674ca709c81295d": {
     "fixture_id": 559607,
@@ -33284,10 +33344,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.22832413666872678,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "5c78f6adf7fae3e6d583": {
     "fixture_id": 559607,
@@ -33297,10 +33358,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.7716758633312732,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "a391699a81ee561d9276": {
     "fixture_id": 559607,
@@ -33310,10 +33372,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.14405633417179398,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "26a9233a9765445fafb9": {
     "fixture_id": 558505,
@@ -33323,10 +33386,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.703454021207524,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "4d893319ad61e0812d56": {
     "fixture_id": 558505,
@@ -33336,10 +33400,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.5230987851954357,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "fa5fc0fc5158eac4151c": {
     "fixture_id": 558505,
@@ -33349,10 +33414,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.4823779992470924,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "b0a77f0ef345e11c444a": {
     "fixture_id": 558505,
@@ -33362,10 +33428,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.9148495631565647,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "56417fdacf9a99c38701": {
     "fixture_id": 558505,
@@ -33375,10 +33442,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.2980443177660924,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "8c22368598837e8a3793": {
     "fixture_id": 558505,
@@ -33388,10 +33456,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.7019556822339076,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "a12200c84b2758e4566e": {
     "fixture_id": 558505,
@@ -33401,10 +33470,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.08515043684343526,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "6b75f0e15d2330f3b7aa": {
     "fixture_id": 564771,
@@ -33414,10 +33484,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.6643072983089582,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "c7317552b417ecf33637": {
     "fixture_id": 564771,
@@ -33427,10 +33498,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.5258671612570625,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "094f692efb3828dfb8b8": {
     "fixture_id": 564771,
@@ -33440,10 +33512,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.5764669430105327,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "43c2365d780cb5ba9af2": {
     "fixture_id": 564771,
@@ -33453,10 +33526,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.8697061026971515,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "4e588e3e7d9a6f28bd6a": {
     "fixture_id": 564771,
@@ -33466,10 +33540,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.20899454870710502,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "b568c89d9947e0a3d9f5": {
     "fixture_id": 564771,
@@ -33479,10 +33554,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.791005451292895,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "6925a62c72ed66acc692": {
     "fixture_id": 564771,
@@ -33492,10 +33568,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.13029389730284846,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "50b52fc101609353a8b5": {
     "fixture_id": 567373,
@@ -33505,10 +33582,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.6488411339761835,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "8fbe0efc3abf485cf5b2": {
     "fixture_id": 567373,
@@ -33518,10 +33596,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.5162069990981888,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "529b258887055af5ef52": {
     "fixture_id": 567373,
@@ -33531,10 +33610,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.4978357602725609,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "08799de93e19ebbd638b": {
     "fixture_id": 567373,
@@ -33544,10 +33624,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.8262097251946724,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "a60c977807b04e030c96": {
     "fixture_id": 567373,
@@ -33557,10 +33638,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.1375060849723537,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "b9104e8683bfd85e0cf3": {
     "fixture_id": 567373,
@@ -33570,10 +33652,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.8624939150276463,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "f52a058229ca003a6086": {
     "fixture_id": 567373,
@@ -33583,10 +33666,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.1737902748053276,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "1b4dce58740db1d3721c": {
     "fixture_id": 558506,
@@ -42091,7 +42175,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "8eb6a4dc66a421d2ec35": {
     "fixture_id": 558810,
@@ -42104,7 +42188,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "8e5291cafe6d8ea72ee1": {
     "fixture_id": 558810,
@@ -42117,7 +42201,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "7d7a98025e8faab5431a": {
     "fixture_id": 558810,
@@ -42130,7 +42214,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "1de5b4e85a5734940404": {
     "fixture_id": 558810,
@@ -42143,7 +42227,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "efbae04a90d214b03094": {
     "fixture_id": 558810,
@@ -42156,7 +42240,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "ff3867ea9253ebee08da": {
     "fixture_id": 558810,
@@ -42169,7 +42253,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "e9ff0be69bbf1eb39520": {
     "fixture_id": 559608,
@@ -42375,10 +42459,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.6801018139911282,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "325a6bb629cfceb265a8": {
     "fixture_id": 558500,
@@ -42388,10 +42473,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.5119671661213736,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "8de88c0daf9215391e24": {
     "fixture_id": 558500,
@@ -42401,10 +42487,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.4823779992470924,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "bdb0a36d02ab51dad87b": {
     "fixture_id": 558500,
@@ -42414,10 +42501,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.8854186982814305,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "98ff5e85530c2e844b50": {
     "fixture_id": 558500,
@@ -42427,10 +42515,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.22698219941951214,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "d78f3adaea39f3f9c907": {
     "fixture_id": 558500,
@@ -42440,10 +42529,9 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.7730178005804879,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent",
     "priced_forecast": {
       "source": "The Odds API",
       "bookmaker": "1xBet",
@@ -42466,7 +42554,9 @@
       "provider_away": "Udinese",
       "p": 0.7730178005804879,
       "qualified": true
-    }
+    },
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "e0689bc47423dee660cf": {
     "fixture_id": 558500,
@@ -42476,10 +42566,11 @@
     "kickoff": "2026-12-06T17:00:00+00:00",
     "p": 0.1145813017185695,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:00:00+00:00"
   },
   "06f378be029001e2fce2": {
     "fixture_id": 564774,
@@ -42489,10 +42580,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.6356710138241328,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "7cb0168a4ce2e6be2269": {
     "fixture_id": 564774,
@@ -42502,10 +42594,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.4958855155924179,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "96b495115547cc4ce536": {
     "fixture_id": 564774,
@@ -42515,10 +42608,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.5764669430105327,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "9eb4f8380b7a464d7b0b": {
     "fixture_id": 564774,
@@ -42528,10 +42622,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.8393347648387969,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "26c20e2af4033da33717": {
     "fixture_id": 564774,
@@ -42541,10 +42636,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.12649720865411737,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "985e9e278e118f8f00fe": {
     "fixture_id": 564774,
@@ -42554,10 +42650,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.8735027913458826,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "9c23a1815a5594ccf558": {
     "fixture_id": 564774,
@@ -42567,10 +42664,11 @@
     "kickoff": "2026-12-06T17:30:00+00:00",
     "p": 0.16066523516120312,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T17:30:00+00:00"
   },
   "c5100165cf856a4204ff": {
     "fixture_id": 567370,
@@ -42583,7 +42681,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "40566fd12ac585679345": {
     "fixture_id": 567370,
@@ -42596,7 +42694,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "53cb9b7a6651b44e6b1f": {
     "fixture_id": 567370,
@@ -42609,7 +42707,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "b8dbb4f9287cb5b7404b": {
     "fixture_id": 567370,
@@ -42622,7 +42720,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "0171d0bfb1d9a72a1185": {
     "fixture_id": 567370,
@@ -42635,7 +42733,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "061ac0cefe5b81137c87": {
     "fixture_id": 567370,
@@ -42648,7 +42746,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "e6a7b873b5118881c7c8": {
     "fixture_id": 567370,
@@ -42661,7 +42759,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_absent"
+    "settlement_issue": "result_not_final"
   },
   "060b02247309e40f89cf": {
     "fixture_id": 559607,
@@ -42671,10 +42769,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.7229504789649677,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "c336c8a3d927c6e9ee8c": {
     "fixture_id": 559607,
@@ -42684,10 +42783,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.5548584782931387,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "1a0ea1efd8afa3a17177": {
     "fixture_id": 559607,
@@ -42697,10 +42797,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.5450314816760501,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "de8ef55ea1d5c7f6580c": {
     "fixture_id": 559607,
@@ -42710,10 +42811,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.855943665828206,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "9fad406fcd29094076bf": {
     "fixture_id": 559607,
@@ -42723,10 +42825,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.22832413666872678,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "a59a1c2a908342d8a56c": {
     "fixture_id": 559607,
@@ -42736,10 +42839,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.7716758633312732,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "7aa87bbeddd6ceae15d4": {
     "fixture_id": 559607,
@@ -42749,10 +42853,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.14405633417179398,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "01a075f2524c73435d11": {
     "fixture_id": 558505,
@@ -42762,10 +42867,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.703454021207524,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "229a274e45d261707a61": {
     "fixture_id": 558505,
@@ -42775,10 +42881,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.5230987851954357,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "b570ff03d0c0db984214": {
     "fixture_id": 558505,
@@ -42788,10 +42895,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.4823779992470924,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "2a42fdcd1ebc588b3bf6": {
     "fixture_id": 558505,
@@ -42801,10 +42909,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.9148495631565647,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "e72973856ec3d19a33ed": {
     "fixture_id": 558505,
@@ -42814,10 +42923,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.2980443177660924,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "2598643c68134e6bb9b5": {
     "fixture_id": 558505,
@@ -42827,10 +42937,9 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.7019556822339076,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming",
     "priced_forecast": {
       "source": "The Odds API",
       "bookmaker": "1xBet",
@@ -42853,7 +42962,9 @@
       "provider_away": "Parma",
       "p": 0.7019556822339076,
       "qualified": true
-    }
+    },
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "147da45848c47559cb93": {
     "fixture_id": 558505,
@@ -42863,10 +42974,11 @@
     "kickoff": "2026-12-06T19:45:00+00:00",
     "p": 0.08515043684343526,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T19:45:00+00:00"
   },
   "39c84eb47e4ee8284f51": {
     "fixture_id": 564771,
@@ -42876,10 +42988,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.6643072983089582,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "8b072a329aea77291f57": {
     "fixture_id": 564771,
@@ -42889,10 +43002,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.5258671612570625,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "6bc6c0dd8ee8137b2b3b": {
     "fixture_id": 564771,
@@ -42902,10 +43016,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.5764669430105327,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "ef428542969e796459e1": {
     "fixture_id": 564771,
@@ -42915,10 +43030,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.8697061026971515,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "1cc79e296508c0ed8133": {
     "fixture_id": 564771,
@@ -42928,10 +43044,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.20899454870710502,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "aa9fc50952ed0114619c": {
     "fixture_id": 564771,
@@ -42941,10 +43058,9 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.791005451292895,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming",
     "priced_forecast": {
       "source": "The Odds API",
       "bookmaker": "1xBet",
@@ -42967,7 +43083,9 @@
       "provider_away": "Real Betis",
       "p": 0.791005451292895,
       "qualified": true
-    }
+    },
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "0b003b7a0bff86c3c122": {
     "fixture_id": 564771,
@@ -42977,10 +43095,11 @@
     "kickoff": "2026-12-06T20:00:00+00:00",
     "p": 0.13029389730284846,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:00:00+00:00"
   },
   "f640be7263f9f8647ff7": {
     "fixture_id": 567373,
@@ -42990,10 +43109,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.6488411339761835,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "2772051370fdde0c4a81": {
     "fixture_id": 567373,
@@ -43003,10 +43123,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.5162069990981888,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "3bc1ca8b40aeed0fa49b": {
     "fixture_id": 567373,
@@ -43016,10 +43137,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.4978357602725609,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "3bb075ab4b450c3d6047": {
     "fixture_id": 567373,
@@ -43029,10 +43151,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.8262097251946724,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "4b7923a2857c5120c409": {
     "fixture_id": 567373,
@@ -43042,10 +43165,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.1375060849723537,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "9512da81c6fc41c4aee0": {
     "fixture_id": 567373,
@@ -43055,10 +43179,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.8624939150276463,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "27d603f584ce2f509501": {
     "fixture_id": 567373,
@@ -43068,10 +43193,11 @@
     "kickoff": "2026-12-06T20:30:00+00:00",
     "p": 0.1737902748053276,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settled_at": "2026-12-07T01:04:49.717324+00:00",
+    "actual_kickoff": "2026-12-06T20:30:00+00:00"
   },
   "7a2278c129515b9a84ad": {
     "fixture_id": 558506,
@@ -46026,6 +46152,3282 @@
     "kickoff": "2026-12-11T20:15:00+00:00",
     "p": 0.1742720574903096,
     "created": "2026-12-06T01:03:11.764580+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "7e81348b80ccc53cffb4": {
+    "fixture_id": 562004,
+    "market": "ТБ 0.5 1Т",
+    "home": "Queens Park Rangers FC",
+    "away": "Watford FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.753195344049629,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f96166e7c2860b351bba": {
+    "fixture_id": 562004,
+    "market": "ТБ 2.5",
+    "home": "Queens Park Rangers FC",
+    "away": "Watford FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.5168065957293475,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "36d16ec4ea696e8e3da5": {
+    "fixture_id": 562004,
+    "market": "Обе забьют",
+    "home": "Queens Park Rangers FC",
+    "away": "Watford FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.5713847141015925,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "03aaaf2b83bcafee7d53": {
+    "fixture_id": 562004,
+    "market": "Ф1 +1.5",
+    "home": "Queens Park Rangers FC",
+    "away": "Watford FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.9385516020049475,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "3ca290f59b96f65d24ba": {
+    "fixture_id": 562004,
+    "market": "Ф1 -1.5",
+    "home": "Queens Park Rangers FC",
+    "away": "Watford FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.32099265320232145,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2654e5eb9a9cbc904413": {
+    "fixture_id": 562004,
+    "market": "Ф2 +1.5",
+    "home": "Queens Park Rangers FC",
+    "away": "Watford FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.6790073467976785,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "30d554ae96d3e4b0f81e": {
+    "fixture_id": 562004,
+    "market": "Ф2 -1.5",
+    "home": "Queens Park Rangers FC",
+    "away": "Watford FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.06144839799505253,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "d1375e34000cf00e1872": {
+    "fixture_id": 562003,
+    "market": "ТБ 0.5 1Т",
+    "home": "Preston North End FC",
+    "away": "Middlesbrough FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.6725617379975098,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "e596f9e2aedecd282056": {
+    "fixture_id": 562003,
+    "market": "ТБ 2.5",
+    "home": "Preston North End FC",
+    "away": "Middlesbrough FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.5309842835251046,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "c600fc65e5cbe01a649c": {
+    "fixture_id": 562003,
+    "market": "Обе забьют",
+    "home": "Preston North End FC",
+    "away": "Middlesbrough FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.5713847141015925,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "fc5d98e21f5e1ea7b682": {
+    "fixture_id": 562003,
+    "market": "Ф1 +1.5",
+    "home": "Preston North End FC",
+    "away": "Middlesbrough FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.739088863878637,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "3e2cc7c6edb8b433199b": {
+    "fixture_id": 562003,
+    "market": "Ф1 -1.5",
+    "home": "Preston North End FC",
+    "away": "Middlesbrough FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.1065476876986392,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f3d25dccd7022c0f583d": {
+    "fixture_id": 562003,
+    "market": "Ф2 +1.5",
+    "home": "Preston North End FC",
+    "away": "Middlesbrough FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.8934523123013608,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "d528fc3ec2c69a3d5493": {
+    "fixture_id": 562003,
+    "market": "Ф2 -1.5",
+    "home": "Preston North End FC",
+    "away": "Middlesbrough FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.26091113612136296,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "03033ee04976ea2db7e2": {
+    "fixture_id": 562005,
+    "market": "ТБ 0.5 1Т",
+    "home": "Stoke City FC",
+    "away": "West Bromwich Albion FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.6728935396167854,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "71f42873bce8d50e905e": {
+    "fixture_id": 562005,
+    "market": "ТБ 2.5",
+    "home": "Stoke City FC",
+    "away": "West Bromwich Albion FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.5120828208375781,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "1856f98d252143cd15eb": {
+    "fixture_id": 562005,
+    "market": "Обе забьют",
+    "home": "Stoke City FC",
+    "away": "West Bromwich Albion FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.5713847141015925,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "66005ce3a039cf12ea04": {
+    "fixture_id": 562005,
+    "market": "Ф1 +1.5",
+    "home": "Stoke City FC",
+    "away": "West Bromwich Albion FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.8328532647829039,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "ec0cf3695c57033a4501": {
+    "fixture_id": 562005,
+    "market": "Ф1 -1.5",
+    "home": "Stoke City FC",
+    "away": "West Bromwich Albion FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.15288281166336531,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f2e1c5a4db57a0348de7": {
+    "fixture_id": 562005,
+    "market": "Ф2 +1.5",
+    "home": "Stoke City FC",
+    "away": "West Bromwich Albion FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.8471171883366346,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "5ff7caeade4d0c5f706f": {
+    "fixture_id": 562005,
+    "market": "Ф2 -1.5",
+    "home": "Stoke City FC",
+    "away": "West Bromwich Albion FC",
+    "kickoff": "2026-12-12T12:30:00+00:00",
+    "p": 0.1671467352170961,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "aa2b61fc1721d8d10fed": {
+    "fixture_id": 564782,
+    "market": "ТБ 0.5 1Т",
+    "home": "Levante UD",
+    "away": "Deportivo Alavés",
+    "kickoff": "2026-12-12T13:00:00+00:00",
+    "p": 0.7114751258809946,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "1a09ef44180efbe535d2": {
+    "fixture_id": 564782,
+    "market": "ТБ 2.5",
+    "home": "Levante UD",
+    "away": "Deportivo Alavés",
+    "kickoff": "2026-12-12T13:00:00+00:00",
+    "p": 0.5579758803672108,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "dd8ca4364217c5fa12f4": {
+    "fixture_id": 564782,
+    "market": "Обе забьют",
+    "home": "Levante UD",
+    "away": "Deportivo Alavés",
+    "kickoff": "2026-12-12T13:00:00+00:00",
+    "p": 0.5863849448986143,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "cccc00f9d131cc1c385e": {
+    "fixture_id": 564782,
+    "market": "Ф1 +1.5",
+    "home": "Levante UD",
+    "away": "Deportivo Alavés",
+    "kickoff": "2026-12-12T13:00:00+00:00",
+    "p": 0.8173430886422457,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "fe24a073eaf64f4499a6": {
+    "fixture_id": 564782,
+    "market": "Ф1 -1.5",
+    "home": "Levante UD",
+    "away": "Deportivo Alavés",
+    "kickoff": "2026-12-12T13:00:00+00:00",
+    "p": 0.18952079298376245,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "d3df095f82a440c7a2b3": {
+    "fixture_id": 564782,
+    "market": "Ф2 +1.5",
+    "home": "Levante UD",
+    "away": "Deportivo Alavés",
+    "kickoff": "2026-12-12T13:00:00+00:00",
+    "p": 0.8104792070162375,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2189e5a82af164e4f5cf": {
+    "fixture_id": 564782,
+    "market": "Ф2 -1.5",
+    "home": "Levante UD",
+    "away": "Deportivo Alavés",
+    "kickoff": "2026-12-12T13:00:00+00:00",
+    "p": 0.1826569113577543,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "631b4fe5f169078fbe43": {
+    "fixture_id": 558494,
+    "market": "ТБ 0.5 1Т",
+    "home": "Cagliari Calcio",
+    "away": "Venezia FC",
+    "kickoff": "2026-12-12T14:00:00+00:00",
+    "p": 0.6869382070317916,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "fd3c0264326962a78a46": {
+    "fixture_id": 558494,
+    "market": "ТБ 2.5",
+    "home": "Cagliari Calcio",
+    "away": "Venezia FC",
+    "kickoff": "2026-12-12T14:00:00+00:00",
+    "p": 0.4880572988607025,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "0065e5f624b66d2448b8": {
+    "fixture_id": 558494,
+    "market": "Обе забьют",
+    "home": "Cagliari Calcio",
+    "away": "Venezia FC",
+    "kickoff": "2026-12-12T14:00:00+00:00",
+    "p": 0.47890861913268423,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "9aebb12e5037539f69db": {
+    "fixture_id": 558494,
+    "market": "Ф1 +1.5",
+    "home": "Cagliari Calcio",
+    "away": "Venezia FC",
+    "kickoff": "2026-12-12T14:00:00+00:00",
+    "p": 0.9231076621441866,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "d697b45714ec2e1920ee": {
+    "fixture_id": 558494,
+    "market": "Ф1 -1.5",
+    "home": "Cagliari Calcio",
+    "away": "Venezia FC",
+    "kickoff": "2026-12-12T14:00:00+00:00",
+    "p": 0.25103642617083893,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "48c7933227e258c5fa57": {
+    "fixture_id": 558494,
+    "market": "Ф2 +1.5",
+    "home": "Cagliari Calcio",
+    "away": "Venezia FC",
+    "kickoff": "2026-12-12T14:00:00+00:00",
+    "p": 0.7489635738291611,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2ab68ac0b9accd505a04": {
+    "fixture_id": 558494,
+    "market": "Ф2 -1.5",
+    "home": "Cagliari Calcio",
+    "away": "Venezia FC",
+    "kickoff": "2026-12-12T14:00:00+00:00",
+    "p": 0.0768923378558134,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "c1f6ae338c1efc9ff612": {
+    "fixture_id": 565886,
+    "market": "ТБ 0.5 1Т",
+    "home": "VfB Stuttgart",
+    "away": "1. FC Union Berlin",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.7469838828952431,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "904152e31d9994f3049e": {
+    "fixture_id": 565886,
+    "market": "ТБ 2.5",
+    "home": "VfB Stuttgart",
+    "away": "1. FC Union Berlin",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.6452437336331316,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a7850f3b47ed0b0a3fe5": {
+    "fixture_id": 565886,
+    "market": "Обе забьют",
+    "home": "VfB Stuttgart",
+    "away": "1. FC Union Berlin",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.626395848512334,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "e7def6dcdde2ec50c8c5": {
+    "fixture_id": 565886,
+    "market": "Ф1 +1.5",
+    "home": "VfB Stuttgart",
+    "away": "1. FC Union Berlin",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.9214729113581611,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "b3613c97da1280a235e6": {
+    "fixture_id": 565886,
+    "market": "Ф1 -1.5",
+    "home": "VfB Stuttgart",
+    "away": "1. FC Union Berlin",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.35975002993492405,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "b83ad95d835df7d9935b": {
+    "fixture_id": 565886,
+    "market": "Ф2 +1.5",
+    "home": "VfB Stuttgart",
+    "away": "1. FC Union Berlin",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.6402499700650759,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "bef28d1cab8cb48b3ee0": {
+    "fixture_id": 565886,
+    "market": "Ф2 -1.5",
+    "home": "VfB Stuttgart",
+    "away": "1. FC Union Berlin",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.07852708864183888,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "fbb152a2399cc0486f9d": {
+    "fixture_id": 565887,
+    "market": "ТБ 0.5 1Т",
+    "home": "Borussia Dortmund",
+    "away": "FC Augsburg",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.7534235105494969,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "25552de34ad0ac1b2eec": {
+    "fixture_id": 565887,
+    "market": "ТБ 2.5",
+    "home": "Borussia Dortmund",
+    "away": "FC Augsburg",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.6560534466217807,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "e28ab35c1c33cbfbfe7a": {
+    "fixture_id": 565887,
+    "market": "Обе забьют",
+    "home": "Borussia Dortmund",
+    "away": "FC Augsburg",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.626395848512334,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "40b3bad79819aa5a0c11": {
+    "fixture_id": 565887,
+    "market": "Ф1 +1.5",
+    "home": "Borussia Dortmund",
+    "away": "FC Augsburg",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.8541905624882903,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a3ab6ae42c4f4c025a24": {
+    "fixture_id": 565887,
+    "market": "Ф1 -1.5",
+    "home": "Borussia Dortmund",
+    "away": "FC Augsburg",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.26405874757269104,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "5349f3c83f9495452f28": {
+    "fixture_id": 565887,
+    "market": "Ф2 +1.5",
+    "home": "Borussia Dortmund",
+    "away": "FC Augsburg",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.735941252427309,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "5228ebc3cd6a635f0feb": {
+    "fixture_id": 565887,
+    "market": "Ф2 -1.5",
+    "home": "Borussia Dortmund",
+    "away": "FC Augsburg",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.14580943751170972,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "cef93418cef925c72a25": {
+    "fixture_id": 565890,
+    "market": "ТБ 0.5 1Т",
+    "home": "1. FC Köln",
+    "away": "RB Leipzig",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.7735192383355167,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "6104125ccded0ff40840": {
+    "fixture_id": 565890,
+    "market": "ТБ 2.5",
+    "home": "1. FC Köln",
+    "away": "RB Leipzig",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.6715970238889585,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "bb965b28a462291ae038": {
+    "fixture_id": 565890,
+    "market": "Обе забьют",
+    "home": "1. FC Köln",
+    "away": "RB Leipzig",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.626395848512334,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "d1dc931c3c2c6420ca07": {
+    "fixture_id": 565890,
+    "market": "Ф1 +1.5",
+    "home": "1. FC Köln",
+    "away": "RB Leipzig",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.8046680407688162,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a3a3ed4051cf38b35a30": {
+    "fixture_id": 565890,
+    "market": "Ф1 -1.5",
+    "home": "1. FC Köln",
+    "away": "RB Leipzig",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.23069563866835285,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "6be1c4d48267f800d604": {
+    "fixture_id": 565890,
+    "market": "Ф2 +1.5",
+    "home": "1. FC Köln",
+    "away": "RB Leipzig",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.7693043613316471,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "b8713b39f657be654e0c": {
+    "fixture_id": 565890,
+    "market": "Ф2 -1.5",
+    "home": "1. FC Köln",
+    "away": "RB Leipzig",
+    "kickoff": "2026-12-12T14:30:00+00:00",
+    "p": 0.19533195923118385,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "c2c74fbf3479a2e43afd": {
+    "fixture_id": 562009,
+    "market": "ТБ 0.5 1Т",
+    "home": "Portsmouth FC",
+    "away": "Birmingham City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.720975930733572,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "8df10be6460a88d15e5d": {
+    "fixture_id": 562009,
+    "market": "ТБ 2.5",
+    "home": "Portsmouth FC",
+    "away": "Birmingham City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5131034604906876,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "6c2616a6ac31f8ecc7a2": {
+    "fixture_id": 562009,
+    "market": "Обе забьют",
+    "home": "Portsmouth FC",
+    "away": "Birmingham City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5713847141015925,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "bdda9dd580256319b84f": {
+    "fixture_id": 562009,
+    "market": "Ф1 +1.5",
+    "home": "Portsmouth FC",
+    "away": "Birmingham City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.7992780122990559,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "05d6695f2ea1e4f6b393": {
+    "fixture_id": 562009,
+    "market": "Ф1 -1.5",
+    "home": "Portsmouth FC",
+    "away": "Birmingham City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.12551805907760616,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "7c17ab721a5e80206cdc": {
+    "fixture_id": 562009,
+    "market": "Ф2 +1.5",
+    "home": "Portsmouth FC",
+    "away": "Birmingham City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.8744819409223938,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "084953d5feb8dce3a5c1": {
+    "fixture_id": 562009,
+    "market": "Ф2 -1.5",
+    "home": "Portsmouth FC",
+    "away": "Birmingham City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.20072198770094407,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "ee63d4314e0da21b4bf6": {
+    "fixture_id": 562011,
+    "market": "ТБ 0.5 1Т",
+    "home": "Wolverhampton Wanderers FC",
+    "away": "Millwall FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.7226142226165752,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "1766a983ac9f6f529eaf": {
+    "fixture_id": 562011,
+    "market": "ТБ 2.5",
+    "home": "Wolverhampton Wanderers FC",
+    "away": "Millwall FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5385961995295001,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "4b85cbe2994feb9531e4": {
+    "fixture_id": 562011,
+    "market": "Обе забьют",
+    "home": "Wolverhampton Wanderers FC",
+    "away": "Millwall FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5713847141015925,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f5e92b54588d4e6fc6b3": {
+    "fixture_id": 562011,
+    "market": "Ф1 +1.5",
+    "home": "Wolverhampton Wanderers FC",
+    "away": "Millwall FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.9183265674779092,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "6d25b268f922aae0e75e": {
+    "fixture_id": 562011,
+    "market": "Ф1 -1.5",
+    "home": "Wolverhampton Wanderers FC",
+    "away": "Millwall FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.3214590317495043,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "9fb62f53a1d92e7ef65b": {
+    "fixture_id": 562011,
+    "market": "Ф2 +1.5",
+    "home": "Wolverhampton Wanderers FC",
+    "away": "Millwall FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.6785409682504957,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a0949ef98f6ec6c976f3": {
+    "fixture_id": 562011,
+    "market": "Ф2 -1.5",
+    "home": "Wolverhampton Wanderers FC",
+    "away": "Millwall FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.0816734325220908,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "da216c6dbbabaf13ef52": {
+    "fixture_id": 560686,
+    "market": "ТБ 0.5 1Т",
+    "home": "Ipswich Town FC",
+    "away": "Newcastle United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.7154892613370003,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "c87add0f0264c0c39714": {
+    "fixture_id": 560686,
+    "market": "ТБ 2.5",
+    "home": "Ipswich Town FC",
+    "away": "Newcastle United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5278841751465913,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "884b9c670b415156a795": {
+    "fixture_id": 560686,
+    "market": "Обе забьют",
+    "home": "Ipswich Town FC",
+    "away": "Newcastle United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5570786061588331,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "4e8b8bc3e33d5277d403": {
+    "fixture_id": 560686,
+    "market": "Ф1 +1.5",
+    "home": "Ipswich Town FC",
+    "away": "Newcastle United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.8296710031620701,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "612892fc8dcc1a8e8efb": {
+    "fixture_id": 560686,
+    "market": "Ф1 -1.5",
+    "home": "Ipswich Town FC",
+    "away": "Newcastle United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.17922629681195953,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "8fd89bcaf3426f4f1874": {
+    "fixture_id": 560686,
+    "market": "Ф2 +1.5",
+    "home": "Ipswich Town FC",
+    "away": "Newcastle United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.8207737031880404,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "d35d981cfc4076206249": {
+    "fixture_id": 560686,
+    "market": "Ф2 -1.5",
+    "home": "Ipswich Town FC",
+    "away": "Newcastle United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.1703289968379299,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "68c0cd23fadb00737902": {
+    "fixture_id": 562002,
+    "market": "ТБ 0.5 1Т",
+    "home": "West Ham United FC",
+    "away": "Bristol City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.7192458963739929,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "738d720fe27b5d3b3d7e": {
+    "fixture_id": 562002,
+    "market": "ТБ 2.5",
+    "home": "West Ham United FC",
+    "away": "Bristol City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5441282837024454,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "d1ea4990045586c46bd5": {
+    "fixture_id": 562002,
+    "market": "Обе забьют",
+    "home": "West Ham United FC",
+    "away": "Bristol City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5713847141015925,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "63589b9f185d61fde413": {
+    "fixture_id": 562002,
+    "market": "Ф1 +1.5",
+    "home": "West Ham United FC",
+    "away": "Bristol City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.905046089888495,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a34245096c1b62bd7692": {
+    "fixture_id": 562002,
+    "market": "Ф1 -1.5",
+    "home": "West Ham United FC",
+    "away": "Bristol City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.30632268038317184,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "9fdedcc767a92fa7cd4d": {
+    "fixture_id": 562002,
+    "market": "Ф2 +1.5",
+    "home": "West Ham United FC",
+    "away": "Bristol City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.6936773196168282,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "b23e9a4dfc95e005523d": {
+    "fixture_id": 562002,
+    "market": "Ф2 -1.5",
+    "home": "West Ham United FC",
+    "away": "Bristol City FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.094953910111505,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2cf407743101725cf595": {
+    "fixture_id": 560690,
+    "market": "ТБ 0.5 1Т",
+    "home": "Liverpool FC",
+    "away": "Leeds United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.6817897982017305,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a8066389e4faaa694b3b": {
+    "fixture_id": 560690,
+    "market": "ТБ 2.5",
+    "home": "Liverpool FC",
+    "away": "Leeds United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.522965906555813,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a3801e2da3d0f9212933": {
+    "fixture_id": 560690,
+    "market": "Обе забьют",
+    "home": "Liverpool FC",
+    "away": "Leeds United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5570786061588331,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "1d2bc32ff767f577772d": {
+    "fixture_id": 560690,
+    "market": "Ф1 +1.5",
+    "home": "Liverpool FC",
+    "away": "Leeds United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.8601491025433706,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "501f8db818b2021e7a69": {
+    "fixture_id": 560690,
+    "market": "Ф1 -1.5",
+    "home": "Liverpool FC",
+    "away": "Leeds United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.2055035328095622,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2e0c5d9922b304fd763e": {
+    "fixture_id": 560690,
+    "market": "Ф2 +1.5",
+    "home": "Liverpool FC",
+    "away": "Leeds United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.7944964671904378,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "8c2529326812a8b1251b": {
+    "fixture_id": 560690,
+    "market": "Ф2 -1.5",
+    "home": "Liverpool FC",
+    "away": "Leeds United FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.13985089745662937,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2aaee882e260af7ac4ef": {
+    "fixture_id": 560691,
+    "market": "ТБ 0.5 1Т",
+    "home": "Fulham FC",
+    "away": "Brentford FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.6928436953102717,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "af060c9bac9c79b396d4": {
+    "fixture_id": 560691,
+    "market": "ТБ 2.5",
+    "home": "Fulham FC",
+    "away": "Brentford FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5025606189609013,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "eb0fe61892d363a93c38": {
+    "fixture_id": 560691,
+    "market": "Обе забьют",
+    "home": "Fulham FC",
+    "away": "Brentford FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5570786061588331,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "ef1ef56486527aa37c6a": {
+    "fixture_id": 560691,
+    "market": "Ф1 +1.5",
+    "home": "Fulham FC",
+    "away": "Brentford FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.8080517953533458,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "1340f1ca5b8bac7f38b6": {
+    "fixture_id": 560691,
+    "market": "Ф1 -1.5",
+    "home": "Fulham FC",
+    "away": "Brentford FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.12228576401462446,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "57911e6be592ec80f469": {
+    "fixture_id": 560691,
+    "market": "Ф2 +1.5",
+    "home": "Fulham FC",
+    "away": "Brentford FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.8777142359853756,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "07ab56e1f9c704a85064": {
+    "fixture_id": 560691,
+    "market": "Ф2 -1.5",
+    "home": "Fulham FC",
+    "away": "Brentford FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.19194820464665419,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a14dbfc884e9fab3aa57": {
+    "fixture_id": 562010,
+    "market": "ТБ 0.5 1Т",
+    "home": "Sheffield United FC",
+    "away": "Burnley FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.7467038525311098,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "85206a615cf402eb7556": {
+    "fixture_id": 562010,
+    "market": "ТБ 2.5",
+    "home": "Sheffield United FC",
+    "away": "Burnley FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5372611789283229,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "3b52eed78da4cbde4394": {
+    "fixture_id": 562010,
+    "market": "Обе забьют",
+    "home": "Sheffield United FC",
+    "away": "Burnley FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5713847141015925,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "70315ed27eef8c4b1aa5": {
+    "fixture_id": 562010,
+    "market": "Ф1 +1.5",
+    "home": "Sheffield United FC",
+    "away": "Burnley FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.891086146854422,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "1c9adf0dc754ba0bc06a": {
+    "fixture_id": 562010,
+    "market": "Ф1 -1.5",
+    "home": "Sheffield United FC",
+    "away": "Burnley FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.2688623223168118,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "5589e2d157ac3999a4c7": {
+    "fixture_id": 562010,
+    "market": "Ф2 +1.5",
+    "home": "Sheffield United FC",
+    "away": "Burnley FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.7311376776831882,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2500033750f611bb91f0": {
+    "fixture_id": 562010,
+    "market": "Ф2 -1.5",
+    "home": "Sheffield United FC",
+    "away": "Burnley FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.108913853145578,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "ad6724f52f1cde3b2c7d": {
+    "fixture_id": 562001,
+    "market": "ТБ 0.5 1Т",
+    "home": "Charlton Athletic FC",
+    "away": "Swansea City AFC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.7456938118280416,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "61bc545795e9e0d76d69": {
+    "fixture_id": 562001,
+    "market": "ТБ 2.5",
+    "home": "Charlton Athletic FC",
+    "away": "Swansea City AFC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5287769270546395,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "1b6a4fbe1adc0581807d": {
+    "fixture_id": 562001,
+    "market": "Обе забьют",
+    "home": "Charlton Athletic FC",
+    "away": "Swansea City AFC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5713847141015925,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f84f9936253f2763ac4a": {
+    "fixture_id": 562001,
+    "market": "Ф1 +1.5",
+    "home": "Charlton Athletic FC",
+    "away": "Swansea City AFC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.8009743312228444,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "c065591b0d6806bc6961": {
+    "fixture_id": 562001,
+    "market": "Ф1 -1.5",
+    "home": "Charlton Athletic FC",
+    "away": "Swansea City AFC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.14873102132438182,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "d0ecf833e90a433747cb": {
+    "fixture_id": 562001,
+    "market": "Ф2 +1.5",
+    "home": "Charlton Athletic FC",
+    "away": "Swansea City AFC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.8512689786756182,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "305a7355f7490edaa7d5": {
+    "fixture_id": 562001,
+    "market": "Ф2 -1.5",
+    "home": "Charlton Athletic FC",
+    "away": "Swansea City AFC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.19902566877715555,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "cfac72f1938d55ba883d": {
+    "fixture_id": 562012,
+    "market": "ТБ 0.5 1Т",
+    "home": "Cardiff City FC",
+    "away": "Southampton FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.7767252114647041,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2ceb7e10e11135bf6dad": {
+    "fixture_id": 562012,
+    "market": "ТБ 2.5",
+    "home": "Cardiff City FC",
+    "away": "Southampton FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5593807458628632,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "78f3ba00ef66bd0ae011": {
+    "fixture_id": 562012,
+    "market": "Обе забьют",
+    "home": "Cardiff City FC",
+    "away": "Southampton FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5713847141015925,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "23556ca3784ce9f37c38": {
+    "fixture_id": 562012,
+    "market": "Ф1 +1.5",
+    "home": "Cardiff City FC",
+    "away": "Southampton FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.7636699955846183,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "3745291eef0f0dc2256b": {
+    "fixture_id": 562012,
+    "market": "Ф1 -1.5",
+    "home": "Cardiff City FC",
+    "away": "Southampton FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.15996188710235937,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2237785ac7dd6ba079e1": {
+    "fixture_id": 562012,
+    "market": "Ф2 +1.5",
+    "home": "Cardiff City FC",
+    "away": "Southampton FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.8400381128976406,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "33b9d5728eea7856d245": {
+    "fixture_id": 562012,
+    "market": "Ф2 -1.5",
+    "home": "Cardiff City FC",
+    "away": "Southampton FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.23633000441538166,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "292161164a8d9e0e8c1f": {
+    "fixture_id": 562008,
+    "market": "ТБ 0.5 1Т",
+    "home": "Blackburn Rovers FC",
+    "away": "Derby County FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.6997090258838414,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "e93da7b6447e538aa9de": {
+    "fixture_id": 562008,
+    "market": "ТБ 2.5",
+    "home": "Blackburn Rovers FC",
+    "away": "Derby County FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5251643076443444,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "be4b26006cfafb53b716": {
+    "fixture_id": 562008,
+    "market": "Обе забьют",
+    "home": "Blackburn Rovers FC",
+    "away": "Derby County FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.5713847141015925,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "8519a2e6e45d550d6c7a": {
+    "fixture_id": 562008,
+    "market": "Ф1 +1.5",
+    "home": "Blackburn Rovers FC",
+    "away": "Derby County FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.9110402351921159,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "8a63dd9184af4f3a53fe": {
+    "fixture_id": 562008,
+    "market": "Ф1 -1.5",
+    "home": "Blackburn Rovers FC",
+    "away": "Derby County FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.2800990339120137,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "5aa66c27142f297e5620": {
+    "fixture_id": 562008,
+    "market": "Ф2 +1.5",
+    "home": "Blackburn Rovers FC",
+    "away": "Derby County FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.7199009660879863,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "80cb425c2722f7bd2af7": {
+    "fixture_id": 562008,
+    "market": "Ф2 -1.5",
+    "home": "Blackburn Rovers FC",
+    "away": "Derby County FC",
+    "kickoff": "2026-12-12T15:00:00+00:00",
+    "p": 0.08895976480788415,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f38bb1fc6d4951aadbb4": {
+    "fixture_id": 564784,
+    "market": "ТБ 0.5 1Т",
+    "home": "Villarreal CF",
+    "away": "Rayo Vallecano de Madrid",
+    "kickoff": "2026-12-12T15:15:00+00:00",
+    "p": 0.7410853976055538,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "63ce8d86808da4b8dd68": {
+    "fixture_id": 564784,
+    "market": "ТБ 2.5",
+    "home": "Villarreal CF",
+    "away": "Rayo Vallecano de Madrid",
+    "kickoff": "2026-12-12T15:15:00+00:00",
+    "p": 0.5571977447711444,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "aaeff1508ef323c673ae": {
+    "fixture_id": 564784,
+    "market": "Обе забьют",
+    "home": "Villarreal CF",
+    "away": "Rayo Vallecano de Madrid",
+    "kickoff": "2026-12-12T15:15:00+00:00",
+    "p": 0.5863849448986143,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "5a48880befd52700647b": {
+    "fixture_id": 564784,
+    "market": "Ф1 +1.5",
+    "home": "Villarreal CF",
+    "away": "Rayo Vallecano de Madrid",
+    "kickoff": "2026-12-12T15:15:00+00:00",
+    "p": 0.8345084234704516,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "7152cf5d0b8510e52f87": {
+    "fixture_id": 564784,
+    "market": "Ф1 -1.5",
+    "home": "Villarreal CF",
+    "away": "Rayo Vallecano de Madrid",
+    "kickoff": "2026-12-12T15:15:00+00:00",
+    "p": 0.2066902669811645,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "c8e8fead830a1a8f6c08": {
+    "fixture_id": 564784,
+    "market": "Ф2 +1.5",
+    "home": "Villarreal CF",
+    "away": "Rayo Vallecano de Madrid",
+    "kickoff": "2026-12-12T15:15:00+00:00",
+    "p": 0.7933097330188355,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2e1a1166cd819ee87c63": {
+    "fixture_id": 564784,
+    "market": "Ф2 -1.5",
+    "home": "Villarreal CF",
+    "away": "Rayo Vallecano de Madrid",
+    "kickoff": "2026-12-12T15:15:00+00:00",
+    "p": 0.16549157652954838,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "5cffee8620c06df58015": {
+    "fixture_id": 558804,
+    "market": "ТБ 0.5 1Т",
+    "home": "FC Utrecht",
+    "away": "Fortuna Sittard",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.7209704195393838,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "43efe436a7e7b9377db3": {
+    "fixture_id": 558804,
+    "market": "ТБ 2.5",
+    "home": "FC Utrecht",
+    "away": "Fortuna Sittard",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.6536885314077331,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "13da9f36af6fa54250ea": {
+    "fixture_id": 558804,
+    "market": "Обе забьют",
+    "home": "FC Utrecht",
+    "away": "Fortuna Sittard",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.6483078644748013,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "83cbb9a50c10e6fd9e6c": {
+    "fixture_id": 558804,
+    "market": "Ф1 +1.5",
+    "home": "FC Utrecht",
+    "away": "Fortuna Sittard",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.7717826225292164,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "0795bda735a799d48b41": {
+    "fixture_id": 558804,
+    "market": "Ф1 -1.5",
+    "home": "FC Utrecht",
+    "away": "Fortuna Sittard",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.1867959025158857,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "d06db78ab91a6497831e": {
+    "fixture_id": 558804,
+    "market": "Ф2 +1.5",
+    "home": "FC Utrecht",
+    "away": "Fortuna Sittard",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.8132040974841143,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "77d55f9930e4a533998b": {
+    "fixture_id": 558804,
+    "market": "Ф2 -1.5",
+    "home": "FC Utrecht",
+    "away": "Fortuna Sittard",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.22821737747078363,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "9bb98fb7d670d1090790": {
+    "fixture_id": 567380,
+    "market": "ТБ 0.5 1Т",
+    "home": "GD Estoril Praia",
+    "away": "CD Santa Clara",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.6728187641881189,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "3946fc17f541b818128a": {
+    "fixture_id": 567380,
+    "market": "ТБ 2.5",
+    "home": "GD Estoril Praia",
+    "away": "CD Santa Clara",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.5192411540439554,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "33257754a23610f1904f": {
+    "fixture_id": 567380,
+    "market": "Обе забьют",
+    "home": "GD Estoril Praia",
+    "away": "CD Santa Clara",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.4980043058612932,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "26cf42f28d11a341841f": {
+    "fixture_id": 567380,
+    "market": "Ф1 +1.5",
+    "home": "GD Estoril Praia",
+    "away": "CD Santa Clara",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.6910263122247444,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "25b895622e1a5b5004df": {
+    "fixture_id": 567380,
+    "market": "Ф1 -1.5",
+    "home": "GD Estoril Praia",
+    "away": "CD Santa Clara",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.055171529919521296,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "173b0d6e35235a33cc92": {
+    "fixture_id": 567380,
+    "market": "Ф2 +1.5",
+    "home": "GD Estoril Praia",
+    "away": "CD Santa Clara",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.9448284700804787,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a6f765c4445dbe93ee26": {
+    "fixture_id": 567380,
+    "market": "Ф2 -1.5",
+    "home": "GD Estoril Praia",
+    "away": "CD Santa Clara",
+    "kickoff": "2026-12-12T15:30:00+00:00",
+    "p": 0.3089736877752556,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "55d525f7083245dba49c": {
+    "fixture_id": 559596,
+    "market": "ТБ 0.5 1Т",
+    "home": "Paris Saint-Germain FC",
+    "away": "Paris FC",
+    "kickoff": "2026-12-12T16:15:00+00:00",
+    "p": 0.6839273963656807,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "00a701b77eb506aecd54": {
+    "fixture_id": 559596,
+    "market": "ТБ 2.5",
+    "home": "Paris Saint-Germain FC",
+    "away": "Paris FC",
+    "kickoff": "2026-12-12T16:15:00+00:00",
+    "p": 0.5498761556960026,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "cceb1b05db780f0ab0c9": {
+    "fixture_id": 559596,
+    "market": "Обе забьют",
+    "home": "Paris Saint-Germain FC",
+    "away": "Paris FC",
+    "kickoff": "2026-12-12T16:15:00+00:00",
+    "p": 0.5466397561746328,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "b3bf4a3e03e75ae0c94a": {
+    "fixture_id": 559596,
+    "market": "Ф1 +1.5",
+    "home": "Paris Saint-Germain FC",
+    "away": "Paris FC",
+    "kickoff": "2026-12-12T16:15:00+00:00",
+    "p": 0.890349590841218,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a4e448c84343c94bb9c5": {
+    "fixture_id": 559596,
+    "market": "Ф1 -1.5",
+    "home": "Paris Saint-Germain FC",
+    "away": "Paris FC",
+    "kickoff": "2026-12-12T16:15:00+00:00",
+    "p": 0.2756616844588819,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "dc19488da7cbba21afcd": {
+    "fixture_id": 559596,
+    "market": "Ф2 +1.5",
+    "home": "Paris Saint-Germain FC",
+    "away": "Paris FC",
+    "kickoff": "2026-12-12T16:15:00+00:00",
+    "p": 0.724338315541118,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "65897230ea388a8b2145": {
+    "fixture_id": 559596,
+    "market": "Ф2 -1.5",
+    "home": "Paris Saint-Germain FC",
+    "away": "Paris FC",
+    "kickoff": "2026-12-12T16:15:00+00:00",
+    "p": 0.10965040915878199,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "720c43fe57b830591fbc": {
+    "fixture_id": 558492,
+    "market": "ТБ 0.5 1Т",
+    "home": "US Lecce",
+    "away": "US Sassuolo Calcio",
+    "kickoff": "2026-12-12T17:00:00+00:00",
+    "p": 0.7380414508808069,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a519623f18141bd9c166": {
+    "fixture_id": 558492,
+    "market": "ТБ 2.5",
+    "home": "US Lecce",
+    "away": "US Sassuolo Calcio",
+    "kickoff": "2026-12-12T17:00:00+00:00",
+    "p": 0.5203397838980797,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "3746d21aa2d5e1b05587": {
+    "fixture_id": 558492,
+    "market": "Обе забьют",
+    "home": "US Lecce",
+    "away": "US Sassuolo Calcio",
+    "kickoff": "2026-12-12T17:00:00+00:00",
+    "p": 0.47890861913268423,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "80fe5ff77621da6597bb": {
+    "fixture_id": 558492,
+    "market": "Ф1 +1.5",
+    "home": "US Lecce",
+    "away": "US Sassuolo Calcio",
+    "kickoff": "2026-12-12T17:00:00+00:00",
+    "p": 0.8405294177033881,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "edcad5d7234f08018239": {
+    "fixture_id": 558492,
+    "market": "Ф1 -1.5",
+    "home": "US Lecce",
+    "away": "US Sassuolo Calcio",
+    "kickoff": "2026-12-12T17:00:00+00:00",
+    "p": 0.19260949816145495,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "7b7537317255a30ed8b9": {
+    "fixture_id": 558492,
+    "market": "Ф2 +1.5",
+    "home": "US Lecce",
+    "away": "US Sassuolo Calcio",
+    "kickoff": "2026-12-12T17:00:00+00:00",
+    "p": 0.807390501838545,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f45cdf51aa5260d8cedb": {
+    "fixture_id": 558492,
+    "market": "Ф2 -1.5",
+    "home": "US Lecce",
+    "away": "US Sassuolo Calcio",
+    "kickoff": "2026-12-12T17:00:00+00:00",
+    "p": 0.15947058229661193,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "55eab2b8039234607f40": {
+    "fixture_id": 565892,
+    "market": "ТБ 0.5 1Т",
+    "home": "Borussia Mönchengladbach",
+    "away": "Eintracht Frankfurt",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.7710999029961639,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "cd8bf166b4971f092464": {
+    "fixture_id": 565892,
+    "market": "ТБ 2.5",
+    "home": "Borussia Mönchengladbach",
+    "away": "Eintracht Frankfurt",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.656862728395026,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "53583bd91d19c2a4542d": {
+    "fixture_id": 565892,
+    "market": "Обе забьют",
+    "home": "Borussia Mönchengladbach",
+    "away": "Eintracht Frankfurt",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.626395848512334,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "93f37fe94da0a6309f10": {
+    "fixture_id": 565892,
+    "market": "Ф1 +1.5",
+    "home": "Borussia Mönchengladbach",
+    "away": "Eintracht Frankfurt",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.8024243117114347,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "9e0cbf196721b0d3b0b9": {
+    "fixture_id": 565892,
+    "market": "Ф1 -1.5",
+    "home": "Borussia Mönchengladbach",
+    "away": "Eintracht Frankfurt",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.20443138963441843,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "292a4101652be9ec28b2": {
+    "fixture_id": 565892,
+    "market": "Ф2 +1.5",
+    "home": "Borussia Mönchengladbach",
+    "away": "Eintracht Frankfurt",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.7955686103655816,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "1d4cf5222b0b681ba34e": {
+    "fixture_id": 565892,
+    "market": "Ф2 -1.5",
+    "home": "Borussia Mönchengladbach",
+    "away": "Eintracht Frankfurt",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.1975756882885653,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "0545c92b06094617fdc0": {
+    "fixture_id": 564779,
+    "market": "ТБ 0.5 1Т",
+    "home": "Málaga CF",
+    "away": "FC Barcelona",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.7784917865336982,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "24f9de8e9a6a6eb4a054": {
+    "fixture_id": 564779,
+    "market": "ТБ 2.5",
+    "home": "Málaga CF",
+    "away": "FC Barcelona",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.6015454144519975,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "1adb9e7700490ba54b48": {
+    "fixture_id": 564779,
+    "market": "Обе забьют",
+    "home": "Málaga CF",
+    "away": "FC Barcelona",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.5863849448986143,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "111e45ac1d6050068926": {
+    "fixture_id": 564779,
+    "market": "Ф1 +1.5",
+    "home": "Málaga CF",
+    "away": "FC Barcelona",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.45102963777451793,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "65ea2572b58f93f00af3": {
+    "fixture_id": 564779,
+    "market": "Ф1 -1.5",
+    "home": "Málaga CF",
+    "away": "FC Barcelona",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.040663434989958704,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "3e21a51f2ba6b549221a": {
+    "fixture_id": 564779,
+    "market": "Ф2 +1.5",
+    "home": "Málaga CF",
+    "away": "FC Barcelona",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.9593365650100413,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "e2e72aa9942265364078": {
+    "fixture_id": 564779,
+    "market": "Ф2 -1.5",
+    "home": "Málaga CF",
+    "away": "FC Barcelona",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.548970362225482,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "91b76687b875c610a077": {
+    "fixture_id": 560689,
+    "market": "ТБ 0.5 1Т",
+    "home": "Manchester City FC",
+    "away": "Chelsea FC",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.7387050569326477,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "50fc8b321940ae435827": {
+    "fixture_id": 560689,
+    "market": "ТБ 2.5",
+    "home": "Manchester City FC",
+    "away": "Chelsea FC",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.5584078964183039,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "629a65b3f187d7120abf": {
+    "fixture_id": 560689,
+    "market": "Обе забьют",
+    "home": "Manchester City FC",
+    "away": "Chelsea FC",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.5570786061588331,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "01404115d549ecc67fc7": {
+    "fixture_id": 560689,
+    "market": "Ф1 +1.5",
+    "home": "Manchester City FC",
+    "away": "Chelsea FC",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.8791154767749334,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f8a2f39a71c2e79d50ab": {
+    "fixture_id": 560689,
+    "market": "Ф1 -1.5",
+    "home": "Manchester City FC",
+    "away": "Chelsea FC",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.29523720705274276,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "dc10b5a473c3d54f9299": {
+    "fixture_id": 560689,
+    "market": "Ф2 +1.5",
+    "home": "Manchester City FC",
+    "away": "Chelsea FC",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.7047627929472573,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "5b5f71382aef09ca8fbb": {
+    "fixture_id": 560689,
+    "market": "Ф2 -1.5",
+    "home": "Manchester City FC",
+    "away": "Chelsea FC",
+    "kickoff": "2026-12-12T17:30:00+00:00",
+    "p": 0.1208845232250666,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "fa05d0b56f3342c34023": {
+    "fixture_id": 558809,
+    "market": "ТБ 0.5 1Т",
+    "home": "SC Heerenveen",
+    "away": "Go Ahead Eagles",
+    "kickoff": "2026-12-12T17:45:00+00:00",
+    "p": 0.7483063696973704,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "41d4e44c52cc8d58bcb3": {
+    "fixture_id": 558809,
+    "market": "ТБ 2.5",
+    "home": "SC Heerenveen",
+    "away": "Go Ahead Eagles",
+    "kickoff": "2026-12-12T17:45:00+00:00",
+    "p": 0.6419389054627467,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "798ea990ed913cac73e6": {
+    "fixture_id": 558809,
+    "market": "Обе забьют",
+    "home": "SC Heerenveen",
+    "away": "Go Ahead Eagles",
+    "kickoff": "2026-12-12T17:45:00+00:00",
+    "p": 0.6483078644748013,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "4076c4bfb7c12a99fd8d": {
+    "fixture_id": 558809,
+    "market": "Ф1 +1.5",
+    "home": "SC Heerenveen",
+    "away": "Go Ahead Eagles",
+    "kickoff": "2026-12-12T17:45:00+00:00",
+    "p": 0.9000183091600445,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "40151eee1a8e7d557787": {
+    "fixture_id": 558809,
+    "market": "Ф1 -1.5",
+    "home": "SC Heerenveen",
+    "away": "Go Ahead Eagles",
+    "kickoff": "2026-12-12T17:45:00+00:00",
+    "p": 0.33102355113887794,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "450a15f5c32e3e90a98f": {
+    "fixture_id": 558809,
+    "market": "Ф2 +1.5",
+    "home": "SC Heerenveen",
+    "away": "Go Ahead Eagles",
+    "kickoff": "2026-12-12T17:45:00+00:00",
+    "p": 0.6689764488611221,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f0e73a462c26548b51b4": {
+    "fixture_id": 558809,
+    "market": "Ф2 -1.5",
+    "home": "SC Heerenveen",
+    "away": "Go Ahead Eagles",
+    "kickoff": "2026-12-12T17:45:00+00:00",
+    "p": 0.09998169083995545,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2212d7db249cb5c04785": {
+    "fixture_id": 567374,
+    "market": "ТБ 0.5 1Т",
+    "home": "CS Marítimo",
+    "away": "Rio Ave FC",
+    "kickoff": "2026-12-12T18:00:00+00:00",
+    "p": 0.6640982041716026,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a485ffd73cc0914bf2d3": {
+    "fixture_id": 567374,
+    "market": "ТБ 2.5",
+    "home": "CS Marítimo",
+    "away": "Rio Ave FC",
+    "kickoff": "2026-12-12T18:00:00+00:00",
+    "p": 0.5391242967305153,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "7630f582b4c1b4ab94d6": {
+    "fixture_id": 567374,
+    "market": "Обе забьют",
+    "home": "CS Marítimo",
+    "away": "Rio Ave FC",
+    "kickoff": "2026-12-12T18:00:00+00:00",
+    "p": 0.4980043058612932,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a56ad0b73dda8c4670bf": {
+    "fixture_id": 567374,
+    "market": "Ф1 +1.5",
+    "home": "CS Marítimo",
+    "away": "Rio Ave FC",
+    "kickoff": "2026-12-12T18:00:00+00:00",
+    "p": 0.7991339319960047,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a67f99083b9e61060150": {
+    "fixture_id": 567374,
+    "market": "Ф1 -1.5",
+    "home": "CS Marítimo",
+    "away": "Rio Ave FC",
+    "kickoff": "2026-12-12T18:00:00+00:00",
+    "p": 0.14109552779526174,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "d2402e55f86abc3b5bc5": {
+    "fixture_id": 567374,
+    "market": "Ф2 +1.5",
+    "home": "CS Marítimo",
+    "away": "Rio Ave FC",
+    "kickoff": "2026-12-12T18:00:00+00:00",
+    "p": 0.8589044722047383,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "2e1e1892572b46ca7a6f": {
+    "fixture_id": 567374,
+    "market": "Ф2 -1.5",
+    "home": "CS Marítimo",
+    "away": "Rio Ave FC",
+    "kickoff": "2026-12-12T18:00:00+00:00",
+    "p": 0.2008660680039953,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "251cc52547627649cb82": {
+    "fixture_id": 559598,
+    "market": "ТБ 0.5 1Т",
+    "home": "Stade Brestois 29",
+    "away": "ES Troyes AC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.7537340217177579,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "6a5afb5f46fb119cb69b": {
+    "fixture_id": 559598,
+    "market": "ТБ 2.5",
+    "home": "Stade Brestois 29",
+    "away": "ES Troyes AC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.5399981431558368,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "7ad079586e602d285291": {
+    "fixture_id": 559598,
+    "market": "Обе забьют",
+    "home": "Stade Brestois 29",
+    "away": "ES Troyes AC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.5466397561746328,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "e34fedc0f94f1e6b8302": {
+    "fixture_id": 559598,
+    "market": "Ф1 +1.5",
+    "home": "Stade Brestois 29",
+    "away": "ES Troyes AC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.8983204322062758,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "ae2982e4138fd5967c54": {
+    "fixture_id": 559598,
+    "market": "Ф1 -1.5",
+    "home": "Stade Brestois 29",
+    "away": "ES Troyes AC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.2702347946733413,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "c6ea98fadd9374b503fc": {
+    "fixture_id": 559598,
+    "market": "Ф2 +1.5",
+    "home": "Stade Brestois 29",
+    "away": "ES Troyes AC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.7297652053266587,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "c656c9bea91c78020b7d": {
+    "fixture_id": 559598,
+    "market": "Ф2 -1.5",
+    "home": "Stade Brestois 29",
+    "away": "ES Troyes AC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.10167956779372422,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "ad442ae09b6d88c4905b": {
+    "fixture_id": 559597,
+    "market": "ТБ 0.5 1Т",
+    "home": "Angers SCO",
+    "away": "RC Strasbourg Alsace",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.750116325322025,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "4016a92b35634f67ef52": {
+    "fixture_id": 559597,
+    "market": "ТБ 2.5",
+    "home": "Angers SCO",
+    "away": "RC Strasbourg Alsace",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.5687676694527284,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "c332e0d663a147cde6e3": {
+    "fixture_id": 559597,
+    "market": "Обе забьют",
+    "home": "Angers SCO",
+    "away": "RC Strasbourg Alsace",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.5466397561746328,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "6215c463274eeaf48cc8": {
+    "fixture_id": 559597,
+    "market": "Ф1 +1.5",
+    "home": "Angers SCO",
+    "away": "RC Strasbourg Alsace",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.7194889371396653,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "16497874b7bedfb6aeb8": {
+    "fixture_id": 559597,
+    "market": "Ф1 -1.5",
+    "home": "Angers SCO",
+    "away": "RC Strasbourg Alsace",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.12881680260385858,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "3861fdd2a74e5d25c81e": {
+    "fixture_id": 559597,
+    "market": "Ф2 +1.5",
+    "home": "Angers SCO",
+    "away": "RC Strasbourg Alsace",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.8711831973961415,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "5a328ce4118ddabc216f": {
+    "fixture_id": 559597,
+    "market": "Ф2 -1.5",
+    "home": "Angers SCO",
+    "away": "RC Strasbourg Alsace",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.28051106286033467,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "0420582ba1f71046af97": {
+    "fixture_id": 559599,
+    "market": "ТБ 0.5 1Т",
+    "home": "Le Havre AC",
+    "away": "Le Mans FC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.7217666326892221,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "604f552814305014b062": {
+    "fixture_id": 559599,
+    "market": "ТБ 2.5",
+    "home": "Le Havre AC",
+    "away": "Le Mans FC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.5471536846325433,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "df543ee804c8744288c8": {
+    "fixture_id": 559599,
+    "market": "Обе забьют",
+    "home": "Le Havre AC",
+    "away": "Le Mans FC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.5466397561746328,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "652824da6f6c42936693": {
+    "fixture_id": 559599,
+    "market": "Ф1 +1.5",
+    "home": "Le Havre AC",
+    "away": "Le Mans FC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.7702066423107955,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f01936ab36921ebba8c3": {
+    "fixture_id": 559599,
+    "market": "Ф1 -1.5",
+    "home": "Le Havre AC",
+    "away": "Le Mans FC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.13758460162044323,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "17bb982294e1f7a5cccb": {
+    "fixture_id": 559599,
+    "market": "Ф2 +1.5",
+    "home": "Le Havre AC",
+    "away": "Le Mans FC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.8624153983795568,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "0c6f759612076bc98d19": {
+    "fixture_id": 559599,
+    "market": "Ф2 -1.5",
+    "home": "Le Havre AC",
+    "away": "Le Mans FC",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.2297933576892045,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "4c2f8fba34ee66468eea": {
+    "fixture_id": 558490,
+    "market": "ТБ 0.5 1Т",
+    "home": "Como 1907",
+    "away": "Bologna FC 1909",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.6371828860389376,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "8ebed88f3a3221e35f3a": {
+    "fixture_id": 558490,
+    "market": "ТБ 2.5",
+    "home": "Como 1907",
+    "away": "Bologna FC 1909",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.5083984872480027,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "9e4635fbe3689a7730da": {
+    "fixture_id": 558490,
+    "market": "Обе забьют",
+    "home": "Como 1907",
+    "away": "Bologna FC 1909",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.47890861913268423,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "7d5835bcfe66b8d4dca4": {
+    "fixture_id": 558490,
+    "market": "Ф1 +1.5",
+    "home": "Como 1907",
+    "away": "Bologna FC 1909",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.9165328299353207,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "463d69dfa2f582a92db3": {
+    "fixture_id": 558490,
+    "market": "Ф1 -1.5",
+    "home": "Como 1907",
+    "away": "Bologna FC 1909",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.28089347060665104,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "e1be6a3854705434dfb5": {
+    "fixture_id": 558490,
+    "market": "Ф2 +1.5",
+    "home": "Como 1907",
+    "away": "Bologna FC 1909",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.719106529393349,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "dfbbe6842869a5f54fd6": {
+    "fixture_id": 558490,
+    "market": "Ф2 -1.5",
+    "home": "Como 1907",
+    "away": "Bologna FC 1909",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.0834671700646793,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f0760be551d2afd35ac4": {
+    "fixture_id": 559595,
+    "market": "ТБ 0.5 1Т",
+    "home": "OGC Nice",
+    "away": "Racing Club de Lens",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.7570126641326973,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "8e45b237fbaff1ad3050": {
+    "fixture_id": 559595,
+    "market": "ТБ 2.5",
+    "home": "OGC Nice",
+    "away": "Racing Club de Lens",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.5609588385098073,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "64332f9b400faa6e0e5d": {
+    "fixture_id": 559595,
+    "market": "Обе забьют",
+    "home": "OGC Nice",
+    "away": "Racing Club de Lens",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.5466397561746328,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "c2aa7644d622063588d3": {
+    "fixture_id": 559595,
+    "market": "Ф1 +1.5",
+    "home": "OGC Nice",
+    "away": "Racing Club de Lens",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.8446309998913172,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "0c7da19e381eab1c4272": {
+    "fixture_id": 559595,
+    "market": "Ф1 -1.5",
+    "home": "OGC Nice",
+    "away": "Racing Club de Lens",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.23060002636436985,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "8ef45e0e23334f19cf69": {
+    "fixture_id": 559595,
+    "market": "Ф2 +1.5",
+    "home": "OGC Nice",
+    "away": "Racing Club de Lens",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.7693999736356302,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "11d00360329a7b7e5a48": {
+    "fixture_id": 559595,
+    "market": "Ф2 -1.5",
+    "home": "OGC Nice",
+    "away": "Racing Club de Lens",
+    "kickoff": "2026-12-12T19:45:00+00:00",
+    "p": 0.15536900010868282,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "db2499bc307800670201": {
+    "fixture_id": 564785,
+    "market": "ТБ 0.5 1Т",
+    "home": "Real Betis Balompié",
+    "away": "Real Racing Club de Santander",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.7379202730904196,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "b82f76964607f1ad8a5d": {
+    "fixture_id": 564785,
+    "market": "ТБ 2.5",
+    "home": "Real Betis Balompié",
+    "away": "Real Racing Club de Santander",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.5733108476209972,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "ffca3349998ed6f2934d": {
+    "fixture_id": 564785,
+    "market": "Обе забьют",
+    "home": "Real Betis Balompié",
+    "away": "Real Racing Club de Santander",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.5863849448986143,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f11912732d9e455e5c56": {
+    "fixture_id": 564785,
+    "market": "Ф1 +1.5",
+    "home": "Real Betis Balompié",
+    "away": "Real Racing Club de Santander",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.8969170037986476,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "e6e72c2c0fcdfdd9b1d4": {
+    "fixture_id": 564785,
+    "market": "Ф1 -1.5",
+    "home": "Real Betis Balompié",
+    "away": "Real Racing Club de Santander",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.32511797301863327,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "8c812805be84200d4582": {
+    "fixture_id": 564785,
+    "market": "Ф2 +1.5",
+    "home": "Real Betis Balompié",
+    "away": "Real Racing Club de Santander",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.6748820269813667,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "98eb196ca0737429117d": {
+    "fixture_id": 564785,
+    "market": "Ф2 -1.5",
+    "home": "Real Betis Balompié",
+    "away": "Real Racing Club de Santander",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.10308299620135242,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "4d1e493e829664bce9e8": {
+    "fixture_id": 558802,
+    "market": "ТБ 0.5 1Т",
+    "home": "PEC Zwolle",
+    "away": "SBV Excelsior",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.7588217826679586,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a26b9caa69d48fa45020": {
+    "fixture_id": 558802,
+    "market": "ТБ 2.5",
+    "home": "PEC Zwolle",
+    "away": "SBV Excelsior",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.6392643474663158,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "aec293f88123506fecf4": {
+    "fixture_id": 558802,
+    "market": "Обе забьют",
+    "home": "PEC Zwolle",
+    "away": "SBV Excelsior",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.6483078644748013,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "202a98746ce821b089b1": {
+    "fixture_id": 558802,
+    "market": "Ф1 +1.5",
+    "home": "PEC Zwolle",
+    "away": "SBV Excelsior",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.7442691756890041,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "ef2f405fdfba8f4b1df6": {
+    "fixture_id": 558802,
+    "market": "Ф1 -1.5",
+    "home": "PEC Zwolle",
+    "away": "SBV Excelsior",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.14418169900419078,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "a60903eaeea380f7ea7a": {
+    "fixture_id": 558802,
+    "market": "Ф2 +1.5",
+    "home": "PEC Zwolle",
+    "away": "SBV Excelsior",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.8558183009958092,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "f0938e65b612ab2fcd9a": {
+    "fixture_id": 558802,
+    "market": "Ф2 -1.5",
+    "home": "PEC Zwolle",
+    "away": "SBV Excelsior",
+    "kickoff": "2026-12-12T20:00:00+00:00",
+    "p": 0.2557308243109959,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "5a8b9be3b451bbd57116": {
+    "fixture_id": 567376,
+    "market": "ТБ 0.5 1Т",
+    "home": "Gil Vicente FC",
+    "away": "Sporting Clube de Portugal",
+    "kickoff": "2026-12-12T20:30:00+00:00",
+    "p": 0.6595708061269767,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "b46ec4567baef67e83ac": {
+    "fixture_id": 567376,
+    "market": "ТБ 2.5",
+    "home": "Gil Vicente FC",
+    "away": "Sporting Clube de Portugal",
+    "kickoff": "2026-12-12T20:30:00+00:00",
+    "p": 0.5285662354393558,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "e46a485575bc5d3015c5": {
+    "fixture_id": 567376,
+    "market": "Обе забьют",
+    "home": "Gil Vicente FC",
+    "away": "Sporting Clube de Portugal",
+    "kickoff": "2026-12-12T20:30:00+00:00",
+    "p": 0.4980043058612932,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "c2f1d8cd90e1927434df": {
+    "fixture_id": 567376,
+    "market": "Ф1 +1.5",
+    "home": "Gil Vicente FC",
+    "away": "Sporting Clube de Portugal",
+    "kickoff": "2026-12-12T20:30:00+00:00",
+    "p": 0.7606421492014565,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "b5029028b1ce158ccb0c": {
+    "fixture_id": 567376,
+    "market": "Ф1 -1.5",
+    "home": "Gil Vicente FC",
+    "away": "Sporting Clube de Portugal",
+    "kickoff": "2026-12-12T20:30:00+00:00",
+    "p": 0.09968584878498235,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "4dfb9513dc45bfe6f648": {
+    "fixture_id": 567376,
+    "market": "Ф2 +1.5",
+    "home": "Gil Vicente FC",
+    "away": "Sporting Clube de Portugal",
+    "kickoff": "2026-12-12T20:30:00+00:00",
+    "p": 0.9003141512150177,
+    "created": "2026-12-07T01:04:41.184509+00:00",
+    "result": null,
+    "result_source": null,
+    "model_version": "V33.1",
+    "settlement_issue": "upcoming"
+  },
+  "18703f372d9088ea7945": {
+    "fixture_id": 567376,
+    "market": "Ф2 -1.5",
+    "home": "Gil Vicente FC",
+    "away": "Sporting Clube de Portugal",
+    "kickoff": "2026-12-12T20:30:00+00:00",
+    "p": 0.23935785079854355,
+    "created": "2026-12-07T01:04:41.184509+00:00",
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
