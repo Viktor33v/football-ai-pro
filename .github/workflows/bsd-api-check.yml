@@ -13,170 +13,174 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - name: BSD Historical Coverage
+      - name: Compare BSD Schedule
         env:
           BSD_API_TOKEN: ${{ secrets.BSD_API_TOKEN }}
         shell: python
         run: |
           import os
           import json
+          import re
+          import unicodedata
           import urllib.request
-          import urllib.error
           import urllib.parse
+          from datetime import datetime, timezone, timedelta
           from collections import Counter
 
-          base = "https://sports.bzzoiro.com/api/v2/"
           token = os.environ["BSD_API_TOKEN"]
+          base = "https://sports.bzzoiro.com/api/v2/"
+          now = datetime.now(timezone.utc)
           calls = 0
 
-          def get(path, params=None):
+          def get(path, params):
               global calls
-              if calls >= 150:
-                  raise SystemExit("Request limit reached")
+              if calls >= 50:
+                  raise SystemExit("Request limit")
               calls += 1
-              url = base + path
-              if params:
-                  url += "?" + urllib.parse.urlencode(params)
-              req = urllib.request.Request(
-                  url,
-                  headers={
-                      "Authorization": "Token " + token,
-                      "Accept": "application/json"
-                  }
-              )
-              try:
-                  with urllib.request.urlopen(req, timeout=15) as r:
-                      return json.load(r)
-              except urllib.error.HTTPError as e:
-                  print(path, "HTTP", e.code)
-                  if e.code in (401, 403, 429):
-                      raise SystemExit("Access or quota error")
-              except Exception as e:
-                  print(path, type(e).__name__)
-              return {}
-
-          def rows(data):
-              if isinstance(data, list):
-                  return data
-              return data.get("results", [])
-
-          leagues = {}
-          for offset in range(0, 500, 50):
-              d = get("leagues/", {
-                  "limit": 50, "offset": offset
+              url = base + path + "?" + urllib.parse.urlencode(params)
+              req = urllib.request.Request(url, headers={
+                  "Authorization": "Token " + token,
+                  "Accept": "application/json"
               })
-              for league in rows(d):
-                  leagues[league["id"]] = league
-              if not isinstance(d, dict) or not d.get("next"):
-                  break
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  return json.load(r)
 
-          countries = (
-              "england", "germany", "spain", "italy",
-              "france", "netherlands", "portugal"
+          def dt(value):
+              return datetime.fromisoformat(
+                  value.replace("Z", "+00:00")
+              )
+
+          def norm(value):
+              value = unicodedata.normalize(
+                  "NFKD", str(value or "").lower()
+              )
+              value = "".join(
+                  c for c in value
+                  if not unicodedata.combining(c)
+              )
+              words = re.findall(r"[a-z0-9]+", value)
+              return " ".join(
+                  w for w in words
+                  if w not in ("fc", "cf", "afc", "sc", "ac", "us")
+              )
+
+          def names(value):
+              if isinstance(value, dict):
+                  return {
+                      norm(value.get(k))
+                      for k in ("name", "short_name", "full_name")
+                      if value.get(k)
+                  }
+              return {norm(value)} - {""}
+
+          url = (
+              "https://raw.githubusercontent.com/"
+              "Viktor33v/football-ai-pro/main/state/snapshot.json"
           )
+          with urllib.request.urlopen(url, timeout=20) as r:
+              snapshot = json.load(r)
 
-          print("CATALOG")
-          for lid, league in leagues.items():
-              country = str(league.get("country", "")).lower()
-              name = str(league.get("name", ""))
-              if country in countries or "portug" in name.lower():
-                  print(lid, name, country)
+          print("Snapshot:", snapshot.get("created"))
 
-          selected = {1, 3, 4, 5, 6, 7, 10}
-          for lid, league in leagues.items():
-              name = str(league.get("name", "")).lower()
-              country = str(league.get("country", "")).lower()
-              if country == "portugal" and any(
-                  x in name for x in (
-                      "primeira", "liga portugal", "liga nos"
-                  )
-              ) and not any(
-                  x in name for x in ("2", "women", "u19")
-              ):
-                  selected.add(lid)
+          mapping = {
+              "PL": 1, "PPL": 2, "PD": 3,
+              "SA": 4, "BL1": 5, "FL1": 6,
+              "CL": 7, "DED": 10, "ELC": 12,
+              "BL2": 94
+          }
 
-          totals = Counter()
+          fixtures = {}
+          for row in snapshot["rows"]:
+              try:
+                  kickoff = dt(row["kickoff"])
+                  if now < kickoff <= now + timedelta(days=7):
+                      fixtures.setdefault(
+                          row["fixture_id"], row
+                      )
+              except (KeyError, ValueError, TypeError):
+                  continue
 
-          for lid in sorted(selected)[:10]:
-              for year in (2024, 2025, 2026):
-                  start = f"{year}-08-01"
-                  end = f"{year}-12-07"
+          print("Future unique fixtures:", len(fixtures))
+          print("Competition codes:", dict(Counter(
+              r.get("competition") for r in fixtures.values()
+          )))
 
+          cache = {}
+          for code in sorted({
+              r.get("competition") for r in fixtures.values()
+              if r.get("competition") in mapping
+          }):
+              events = {}
+              for offset in range(0, 200, 50):
                   d = get("events/", {
-                      "league_id": lid,
-                      "status": "finished",
-                      "date_from": start,
-                      "date_to": end,
-                      "limit": 50
+                      "league_id": mapping[code],
+                      "status": "upcoming",
+                      "date_from": now.date().isoformat(),
+                      "date_to": (
+                          now + timedelta(days=7)
+                      ).date().isoformat(),
+                      "limit": 50,
+                      "offset": offset
                   })
+                  for e in d.get("results", []):
+                      if str(e.get("league_id")) == str(mapping[code]):
+                          events[e["id"]] = e
+                  if not d.get("next"):
+                      break
+              cache[code] = list(events.values())
 
-                  matches = {}
-                  for m in rows(d):
-                      date = str(m.get("event_date", ""))[:10]
-                      if start <= date <= end and str(
-                          m.get("league_id")
-                      ) == str(lid):
-                          matches[m["id"]] = m
+          counts = Counter()
+          for row in fixtures.values():
+              code = row.get("competition")
+              schedule = row.get("schedule") or {}
+              old = schedule.get("status", "unknown")
+              counts["old_" + old] += 1
 
-                  print("\nLEAGUE", lid, "YEAR", year)
-                  print("Valid first page:", len(matches))
-                  print("API reported count:", d.get("count"))
-                  print("More pages:", bool(d.get("next")))
+              if code not in cache:
+                  counts["unsupported_league"] += 1
+                  continue
 
-                  counts = Counter()
-                  for eid, m in list(matches.items())[:3]:
-                      counts["sample"] += 1
-                      scores = [
-                          m.get("home_score_ht"),
-                          m.get("away_score_ht"),
-                          m.get("home_score"),
-                          m.get("away_score")
-                      ]
-                      if all(
-                          type(v) is int and v >= 0
-                          for v in scores
-                      ) and scores[0] <= scores[2] and scores[1] <= scores[3]:
-                          counts["valid_scores"] += 1
+              home = (
+                  names(row.get("home")) |
+                  names(row.get("home_short"))
+              )
+              away = (
+                  names(row.get("away")) |
+                  names(row.get("away_short"))
+              )
 
-                      data = get(f"events/{eid}/stats/")
-                      stats = data.get("stats") or {}
+              candidates = [
+                  e for e in cache[code]
+                  if home & names(e.get("home_team"))
+                  and away & names(e.get("away_team"))
+              ]
 
-                      for field in (
-                          "corner_kicks",
-                          "yellow_cards",
-                          "expected_goals"
-                      ):
-                          valid = True
-                          consistent = True
-                          for side in ("home", "away"):
-                              values = [
-                                  (stats.get(side) or {}).get(field),
-                                  ((stats.get("first_half") or {})
-                                   .get(side) or {}).get(field),
-                                  ((stats.get("second_half") or {})
-                                   .get(side) or {}).get(field)
-                              ]
-                              if not all(
-                                  type(v) in (int, float) and v >= 0
-                                  for v in values
-                              ):
-                                  valid = False
-                                  continue
+              exact = []
+              for e in candidates:
+                  try:
+                      delta = abs((
+                          dt(e["event_date"]) -
+                          dt(row["kickoff"])
+                      ).total_seconds())
+                      if delta < 60:
+                          exact.append(e)
+                  except (KeyError, ValueError, TypeError):
+                      continue
 
-                              tolerance = 0.03 if field == "expected_goals" else 0
-                              if abs(values[0] - values[1] - values[2]) > tolerance:
-                                  consistent = False
+              if len(exact) == 1:
+                  counts["exact_match"] += 1
+                  counts["exact_old_" + old] += 1
+                  print("MATCH", row["fixture_id"],
+                        exact[0]["id"], code, old)
+              elif len(exact) > 1:
+                  counts["ambiguous"] += 1
+              elif candidates:
+                  counts["time_mismatch"] += 1
+              else:
+                  counts["name_not_matched"] += 1
 
-                          if valid:
-                              counts[field + "_available"] += 1
-                              if consistent:
-                                  counts[field + "_consistent"] += 1
-
-                  print("Coverage:", dict(counts))
-                  totals.update(counts)
-
-          print("\nTOTAL COVERAGE:", dict(totals))
-          print("Total API calls:", calls)
+          print("SUMMARY:", dict(counts))
+          print("BSD API calls:", calls)
           
