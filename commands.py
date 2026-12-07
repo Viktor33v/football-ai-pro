@@ -58,7 +58,7 @@ from btts_demo_status import DEMO_JOURNAL, DEMO_LOCK, DEMO_STATUS, status_lines
 from smart import LABELS
 from handicaps import HANDICAPS
 from schedule import BISHKEK, BLOCKED_VERIFICATION, csv_schedule_key, league_team_key, schedule_key, team_key
-from bookmaker import MIN_PUBLIC_PRICE, current_quote, quote_description, timestamp
+from bookmaker import MIN_PUBLIC_PRICE, current_quote, quote_description, quote_matches_fixture, timestamp
 from model_versions import VERSION, VERSIONS, tag_legacy
 from priced_audit import minimum_profitable, report as priced_report
 
@@ -280,7 +280,7 @@ REJECTION_LABELS = {
 }
 
 
-def rejection_reasons(row, snapshot, now, *, market=None, quality_failed=False):
+def rejection_reasons(row, snapshot, now, *, market=None, quality_failed=False, require_exact_quote=False):
     failures = {}
     if (row.get("schedule") or {}).get("status") != "verified":
         failures["schedule"] = ["нет независимого подтверждения времени начала"]
@@ -290,7 +290,7 @@ def rejection_reasons(row, snapshot, now, *, market=None, quality_failed=False):
     if details:
         failures["quality"] = details
     quote = current_quote(row, now, market)
-    if not quote:
+    if not quote or (require_exact_quote and not quote_matches_fixture(row, quote, now, market)):
         failures["market"] = ["нет свежей котировки на точный исход"]
     else:
         price = float(quote["price"])
@@ -300,6 +300,16 @@ def rejection_reasons(row, snapshot, now, *, market=None, quality_failed=False):
         elif type(p) not in (int, float) or not isfinite(p) or not 0 < p < 1 or p * price <= 1:
             failures["market"] = ["положительное расчётное ожидание не подтверждено"]
     return failures
+
+
+def strict_rejection_reasons(row, snapshot, now):
+    market = row["market"]
+    diagnostics = snapshot.get("diagnostics", {}).get(market, {})
+    records = snapshot.get("calibration", {}).get("markets", {}).get(market)
+    quality = reliability(calibration_summary(records, 0, 100), diagnostics,
+                          row.get("sample"), snapshot.get("created"), now)
+    return rejection_reasons(row, snapshot, now, require_exact_quote=True,
+                             quality_failed=not quality["status"].startswith("🟢"))
 
 
 def rejection_summary(counts):
@@ -929,7 +939,6 @@ def today_quality():
     snapshot_age_hours=(now-created).total_seconds()/3600
     target=now.astimezone(local).date()
     candidates=[]
-    seen=set()
     rejected = Counter()
     for r in reconcile(snap.get("rows",[])):
         try:
@@ -937,25 +946,15 @@ def today_quality():
             p=r["p"]
             if k.tzinfo is None or k<=now or not math.isfinite(p) or not 0<p<1: continue
             if k>now+timedelta(hours=24) and k.astimezone(local).date()!=target: continue
-            key=(canonical(r["home"]),canonical(r["away"]),k.isoformat(),r["market"])
-            if key in seen: continue
-            seen.add(key)
         except (KeyError,TypeError,ValueError): continue
-        d=snap.get("diagnostics",{}).get(r["market"],{})
-        q=reliability(calibration_summary(snap.get("calibration",{}).get("markets",{}).get(r["market"]),0,100),d,r.get("sample"),snap.get("created"),now)
-        e=baseline_evidence(d)
-        level=None
-        failures = rejection_reasons(r, snap, now,
-                                     quality_failed=not q["status"].startswith("🟢") or not e["status"].startswith("🟢"))
+        failures = strict_rejection_reasons(r, snap, now)
         rejected.update(failures.keys())
         if not failures:
-            level="strict"
-        if level: candidates.append((r,k,level))
+            candidates.append((r,k))
     today=[x for x in candidates if x[1].astimezone(local).date()==target]
     fallback=not today
     pool=([x for x in candidates if now<x[1]<=now+timedelta(hours=24)] if fallback else today)
-    strict=[r for r,k,level in pool if level=="strict"]
-    research=[r for r,k,level in pool if level=="research"]
+    strict=[r for r,k in pool]
     lines=[f"⚽ {PRODUCT} • Прогнозы сегодня • Бишкек • "+target.strftime("%d.%m.%Y"),
            "Только будущие матчи с известным временем.",
            f"Снимок данных: {created.astimezone(local).strftime('%d.%m %H:%M')} Бишкек ({snapshot_age_hours:.1f} ч назад)."]
@@ -999,7 +998,7 @@ def best_today():
     for r in reconcile(snap["rows"]):
         if not r.get("kickoff"): continue
         k=datetime.fromisoformat(r["kickoff"])
-        if k>now and k.astimezone(local).date()==now.astimezone(local).date() and eligible(r,snap): rows.append(r)
+        if k>now and k.astimezone(local).date()==now.astimezone(local).date() and not strict_rejection_reasons(r,snap,now): rows.append(r)
     lines=[f"{PRODUCT} • кандидаты сегодня (Бишкек) • ДЕМО","Снимок: "+snap["created"]]
     for r in sorted(rows,key=lambda x:x["p"],reverse=True)[:10]:
         lines.append(f"{ru_team(r['home'])} — {ru_team(r['away'])} | {r['market']} {displayed_probability(r)} | {schedule_description([r])} | {line_description(r)}")
@@ -1018,7 +1017,7 @@ def shortlist_candidates(snapshot, now):
         market = row["market"]
         counts = markets.setdefault(market, Counter())
         counts["reviewed"] += 1
-        failures = rejection_reasons(row, snapshot, now)
+        failures = strict_rejection_reasons(row, snapshot, now)
         if failures:
             rejected.update(failures.keys())
             counts.update(failures.keys())
@@ -1292,7 +1291,7 @@ def answer(msg):
         rs=[r for r in rs if query_match(q,r)]
     elif cmd in ("/today","/tomorrow"):
         target=(now.astimezone(local).date()+timedelta(days=cmd=="/tomorrow")).isoformat()
-        rs=[r for r in rs if r.get("kickoff") and day(r)==target and not rejection_reasons(r, snap, now)]
+        rs=[r for r in rs if r.get("kickoff") and day(r)==target and not strict_rejection_reasons(r, snap, now)]
     elif cmd in SECTION_MARKETS:
         rs = [r for r in rs if r["market"] in SECTION_MARKETS[cmd] and r["selected"]]
     elif cmd == "/cards":

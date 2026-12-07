@@ -61,7 +61,8 @@ class MarketSectionTests(TestCase):
                 self.assertIn("Временно недоступно: отсутствует достоверная статистика", result)
 
     def test_shortlist_prioritizes_main_markets_over_higher_handicap_probabilities(self):
-        with patch.object(commands, "local_load", return_value=self.snapshot):
+        with (patch.object(commands, "local_load", return_value=self.snapshot),
+              patch.object(commands, "strict_rejection_reasons", return_value={})):
             output = commands.shortlist()
         for market in commands.MARKET_ORDER:
             if market in commands.UNAVAILABLE_MARKETS:
@@ -85,7 +86,8 @@ class MarketSectionTests(TestCase):
             row["bookmaker_quote"]["kickoff"] = kickoff.isoformat()
         for i in range(12):
             self.snapshot["rows"].append(dict(self.snapshot["rows"][-1], home=f"High {i}", p=.99))
-        with patch.object(commands, "local_load", return_value=self.snapshot):
+        with (patch.object(commands, "local_load", return_value=self.snapshot),
+              patch.object(commands, "strict_rejection_reasons", return_value={})):
             output = commands.answer("Завтра")
         for market in commands.MARKET_ORDER:
             self.assertIn(f"\n{market}\n", output)

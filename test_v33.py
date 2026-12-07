@@ -312,7 +312,8 @@ class V33Tests(TestCase):
             books = [dict(key="pinnacle", markets=[rejected]), dict(key="onexbet", markets=[line])]
             return [dict(event, bookmakers=books)], (1, 499, 1)
 
-        snapshot = {"rows": rows, "diagnostics": {"Ф1 +1.5": {"n": 200, "model": .21, "baseline": .24}}}
+        snapshot = {"rows": rows, "diagnostics": {"Ф1 +1.5": {"n": 200, "model": .21, "baseline": .24}},
+                    "calibration": {"markets": {"Ф1 +1.5": [(.8, y) for y in [1]*240+[0]*60]}}}
         before, _, market = shortlist_candidates(snapshot, self.now)
         self.assertEqual(len(before), 0)
         self.assertEqual(market["Ф1 +1.5"]["market_only"], 2)

@@ -134,7 +134,8 @@ class BookmakerTests(TestCase):
         self.assertEqual(self.attach(), 1)
         stats = {"n": 200, "model": .18, "baseline": .20}
         snapshot = {"created": self.now.isoformat(), "rows": [self.row],
-                    "diagnostics": {"Ф1 +1.5": stats}}
+                    "diagnostics": {"Ф1 +1.5": stats},
+                    "calibration": {"markets": {"Ф1 +1.5": [(.8, y) for y in [1]*240+[0]*60]}}}
         with patch.object(commands, "local_load", return_value=snapshot):
             self.assertIn("ПСЖ", commands.shortlist())
             for expected, changes in (
@@ -164,3 +165,50 @@ class BookmakerTests(TestCase):
                 self.assertIn("market", commands.rejection_reasons(self.row, snapshot, self.now))
         with patch.dict(self.row["bookmaker_quote"], price=1.20):
             self.assertFalse(commands.rejection_reasons(self.row, snapshot, self.now))
+
+    def test_strict_views_share_minimum_and_all_gates(self):
+        self.now = datetime(2026, 12, 7, 8, tzinfo=timezone.utc)
+        cases = ((1.145, {}, False), (1.19, {}, False), (1.20, {}, True),
+                 (None, {}, False), (1.20, {"schedule": {}}, False),
+                 (1.20, {"sample": [9, 20]}, False), (1.20, {"p": .80}, False),
+                 (1.20, {"p": 1/1.20}, False),
+                 (1.20, {"wrong_line": True}, False),
+                 (1.20, {"missing_calibration": True}, False),
+                 (1.20, {"unverifiable": True}, False),
+                 (1.20, {"duplicate_unpriced_first": True}, True))
+        for days in (0, 1):
+            kickoff = self.now + timedelta(days=days, hours=3)
+            self.row.update(kickoff=kickoff.isoformat(), date=kickoff.date().isoformat())
+            self.event.update(commence_time=self.row["kickoff"])
+            self.response.update(commence_time=self.row["kickoff"])
+            market = self.response["bookmakers"][0]["markets"][0]
+            market["last_update"] = self.now.isoformat()
+            market["outcomes"] = [dict(name=self.row["home"], point=1.5, price=1.20)]
+            self.assertEqual(self.attach(), 1)
+            confirmed = self.row["bookmaker_quote"]
+            for price, overrides, expected in cases:
+                with self.subTest(days=days, price=price, overrides=overrides):
+                    row = dict(self.row, **overrides)
+                    quote = dict(confirmed, price=price)
+                    if overrides.get("wrong_line"):
+                        quote["line"] = 2.5
+                    if overrides.get("unverifiable"):
+                        quote = {key: quote[key] for key in
+                                 ("source", "market", "bookmaker", "kickoff", "updated_at", "price")}
+                    row["bookmaker_quote"] = quote if price is not None else None
+                    snapshot = {"created": self.now.isoformat(), "rows": [row],
+                                "diagnostics": {"Ф1 +1.5": {"n": 200, "model": .18, "baseline": .2}},
+                                "calibration": {"markets": {"Ф1 +1.5": [(.8, y) for y in [1]*240+[0]*60]}}}
+                    if overrides.get("duplicate_unpriced_first"):
+                        snapshot["rows"].insert(0, dict(row, bookmaker_quote=None))
+                    if overrides.get("missing_calibration"):
+                        snapshot.pop("calibration")
+                    with (patch.object(commands, "load", return_value=snapshot),
+                          patch.object(commands, "datetime", wraps=datetime) as clock):
+                        clock.now.return_value = self.now
+                        self.assertEqual("ПСЖ" in commands.answer("Завтра" if days else "Сегодня"), expected)
+                        self.assertEqual("ПСЖ" in commands.answer("/shortlist"), expected)
+                        if not days:
+                            self.assertEqual("ПСЖ" in commands.answer("/best"), expected)
+                        if price is None:
+                            self.assertIn("ПСЖ", commands.answer("Фора"))
