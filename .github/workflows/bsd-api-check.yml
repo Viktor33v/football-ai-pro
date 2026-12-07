@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: BSD League Coverage
+      - name: BSD Historical Coverage
         env:
           BSD_API_TOKEN: ${{ secrets.BSD_API_TOKEN }}
         shell: python
@@ -25,12 +25,11 @@ jobs:
           import urllib.request
           import urllib.error
           import urllib.parse
-          from datetime import datetime, timezone, timedelta
+          from collections import Counter
 
           base = "https://sports.bzzoiro.com/api/v2/"
           token = os.environ["BSD_API_TOKEN"]
           calls = 0
-          now = datetime.now(timezone.utc)
 
           def get(path, params=None):
               global calls
@@ -52,7 +51,7 @@ jobs:
                       return json.load(r)
               except urllib.error.HTTPError as e:
                   print(path, "HTTP", e.code)
-                  if e.code in (401, 429):
+                  if e.code in (401, 403, 429):
                       raise SystemExit("Access or quota error")
               except Exception as e:
                   print(path, type(e).__name__)
@@ -63,119 +62,121 @@ jobs:
                   return data
               return data.get("results", [])
 
-          leagues = []
+          leagues = {}
           for offset in range(0, 500, 50):
-              data = get("leagues/", {
+              d = get("leagues/", {
                   "limit": 50, "offset": offset
               })
-              leagues.extend(rows(data))
-              if not data.get("next"):
+              for league in rows(d):
+                  leagues[league["id"]] = league
+              if not isinstance(d, dict) or not d.get("next"):
                   break
 
-          targets = {
-              "england": ["premier league"],
-              "germany": ["bundesliga"],
-              "spain": ["la liga", "laliga"],
-              "italy": ["serie a"],
-              "france": ["ligue 1"],
-              "netherlands": ["eredivisie"],
-              "portugal": ["primeira liga", "liga portugal"]
-          }
+          countries = (
+              "england", "germany", "spain", "italy",
+              "france", "netherlands", "portugal"
+          )
 
-          selected = {}
-          for league in leagues:
+          print("CATALOG")
+          for lid, league in leagues.items():
+              country = str(league.get("country", "")).lower()
+              name = str(league.get("name", ""))
+              if country in countries or "portug" in name.lower():
+                  print(lid, name, country)
+
+          selected = {1, 3, 4, 5, 6, 7, 10}
+          for lid, league in leagues.items():
               name = str(league.get("name", "")).lower()
               country = str(league.get("country", "")).lower()
-              if league.get("is_women"):
-                  continue
-              for nation, names in targets.items():
-                  if country == nation and name in names:
-                      selected[nation] = league
-              if name in ("uefa champions league",
-                          "champions league"):
-                  selected["champions league"] = league
+              if country == "portugal" and any(
+                  x in name for x in (
+                      "primeira", "liga portugal", "liga nos"
+                  )
+              ) and not any(
+                  x in name for x in ("2", "women", "u19")
+              ):
+                  selected.add(lid)
 
-          print("Leagues discovered:", len(leagues))
-          print("Targets matched:", list(selected))
+          totals = Counter()
 
-          for key, league in selected.items():
-              lid = league["id"]
-              print("\nLEAGUE:", key, lid)
+          for lid in sorted(selected)[:10]:
+              for year in (2024, 2025, 2026):
+                  start = f"{year}-08-01"
+                  end = f"{year}-12-07"
 
-              for status in ("finished", "upcoming"):
-                  start = now - timedelta(days=30)
-                  end = now
-                  if status == "upcoming":
-                      start = now
-                      end = now + timedelta(days=7)
-
-                  data = get("events/", {
+                  d = get("events/", {
                       "league_id": lid,
-                      "status": status,
-                      "date_from": start.date().isoformat(),
-                      "date_to": end.date().isoformat(),
+                      "status": "finished",
+                      "date_from": start,
+                      "date_to": end,
                       "limit": 50
                   })
 
-                  matches = []
-                  for m in rows(data):
-                      try:
-                          dt = datetime.fromisoformat(
-                              m["event_date"].replace("Z", "+00:00")
-                          )
-                          if start <= dt <= end and str(
-                              m.get("league_id")
-                          ) == str(lid):
-                              matches.append(m)
-                      except (ValueError, KeyError, TypeError):
-                          continue
+                  matches = {}
+                  for m in rows(d):
+                      date = str(m.get("event_date", ""))[:10]
+                      if start <= date <= end and str(
+                          m.get("league_id")
+                      ) == str(lid):
+                          matches[m["id"]] = m
 
-                  print(status, "valid matches:", len(matches))
+                  print("\nLEAGUE", lid, "YEAR", year)
+                  print("Valid first page:", len(matches))
+                  print("API reported count:", d.get("count"))
+                  print("More pages:", bool(d.get("next")))
 
-                  for m in matches[:3]:
-                      eid = m["id"]
-                      print("Event:", eid, m["event_date"])
-                      print("HT:", m.get("home_score_ht"),
-                            m.get("away_score_ht"))
-                      print("FT:", m.get("home_score"),
-                            m.get("away_score"))
+                  counts = Counter()
+                  for eid, m in list(matches.items())[:3]:
+                      counts["sample"] += 1
+                      scores = [
+                          m.get("home_score_ht"),
+                          m.get("away_score_ht"),
+                          m.get("home_score"),
+                          m.get("away_score")
+                      ]
+                      if all(
+                          type(v) is int and v >= 0
+                          for v in scores
+                      ) and scores[0] <= scores[2] and scores[1] <= scores[3]:
+                          counts["valid_scores"] += 1
 
-                      if status == "finished":
-                          d = get(f"events/{eid}/stats/")
-                          stats = d.get("stats") or {}
+                      data = get(f"events/{eid}/stats/")
+                      stats = data.get("stats") or {}
 
-                          for period in (
-                              "full", "first_half", "second_half"
-                          ):
-                              s = stats if period == "full" else (
-                                  stats.get(period) or {}
-                              )
-                              for field in (
-                                  "corner_kicks",
-                                  "yellow_cards",
-                                  "expected_goals"
+                      for field in (
+                          "corner_kicks",
+                          "yellow_cards",
+                          "expected_goals"
+                      ):
+                          valid = True
+                          consistent = True
+                          for side in ("home", "away"):
+                              values = [
+                                  (stats.get(side) or {}).get(field),
+                                  ((stats.get("first_half") or {})
+                                   .get(side) or {}).get(field),
+                                  ((stats.get("second_half") or {})
+                                   .get(side) or {}).get(field)
+                              ]
+                              if not all(
+                                  type(v) in (int, float) and v >= 0
+                                  for v in values
                               ):
-                                  print(
-                                      period, field,
-                                      (s.get("home") or {}).get(field),
-                                      (s.get("away") or {}).get(field)
-                                  )
-                      else:
-                          d = get(f"events/{eid}/odds/")
-                          odds = d.get("odds") or {}
-                          print("Odds markets:", [
-                              k for k, v in odds.items()
-                              if v is not None
-                          ])
-                          print("Over 2.5:", odds.get("over_25_goals"))
-                          print("BTTS:", odds.get("btts_yes"))
-                          print("Odds updated:", d.get("last_update_at"))
+                                  valid = False
+                                  continue
 
-                          d = get(f"events/{eid}/lineups/")
-                          print("Lineup status:", d.get("lineup_status"))
-                          print("Lineup updated:", d.get("updated_at"))
-                          print("Unavailable players present:",
-                                bool(d.get("unavailable_players")))
+                              tolerance = 0.03 if field == "expected_goals" else 0
+                              if abs(values[0] - values[1] - values[2]) > tolerance:
+                                  consistent = False
 
+                          if valid:
+                              counts[field + "_available"] += 1
+                              if consistent:
+                                  counts[field + "_consistent"] += 1
+
+                  print("Coverage:", dict(counts))
+                  totals.update(counts)
+
+          print("\nTOTAL COVERAGE:", dict(totals))
           print("Total API calls:", calls)
           
