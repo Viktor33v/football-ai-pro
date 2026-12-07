@@ -47,7 +47,7 @@ def profile(history, team, venue, window, league_rates):
     return output
 
 
-def walk(archive, end=END, *, history=None, extra_features=None):
+def walk(archive, end=END, *, history=None, extra_features=None, future=()):
     """Use the same daily score embargo, eligibility and league prior as production."""
     history = MatchHistory() if history is None else history
     days = defaultdict(list)
@@ -67,17 +67,27 @@ def walk(archive, end=END, *, history=None, extra_features=None):
             raise ValueError(f"Duplicate archive fixture ID {fixture}")
         seen.add(fixture)
         days[kickoff.date()].append((kickoff, fixture, match, score))
+    for match in future:
+        kickoff = kickoff_utc(match.get("utcDate"))
+        fixture = match["id"]
+        if (not kickoff or kickoff.date() < end or fixture in seen
+                or match.get("status") not in {"TIMED", "SCHEDULED"}):
+            raise ValueError("Expected a distinct future scheduled fixture")
+        seen.add(fixture)
+        days[kickoff.date()].append((kickoff, fixture, match, None))
     pending = deque()
     records = []
     for day, games in sorted(days.items()):
         while pending and pending[0][0] < day - timedelta(days=1):
             history.add_day(pending.popleft()[1])
         staged = []
-        for _, fixture, match, (h, a, _, _) in sorted(games):
+        for _, fixture, match, score in sorted(games):
             home, away = (match[f"{side}Team"]["id"] for side in ("home", "away"))
             league = match["competition"]["id"]
             code = match["competition"]["code"]
-            staged.append(history.stage(home, away, league, h, a))
+            if score is not None:
+                h, a = score[:2]
+                staged.append(history.stage(home, away, league, h, a))
             if code not in DOMESTIC:
                 skipped["history_only_other_league"] += 1
                 continue
@@ -100,7 +110,7 @@ def walk(archive, end=END, *, history=None, extra_features=None):
                 inputs[window] = [baseline, *rates[window], *(value for part in (*hp, *ap) for value in part)]
             rates["ensemble"] = tuple(mean(pair[i] for pair in rates.values()) for i in (0, 1))
             inputs["ensemble"] = [value for window in FORM_WINDOWS for value in inputs[window]]
-            record = dict(day=day, id=fixture, league=code, baseline=baseline, score=(h, a),
+            record = dict(day=day, id=fixture, league=code, baseline=baseline, score=score[:2] if score is not None else None,
                           rates=rates, inputs=inputs)
             if extra_features is not None:
                 record.update(extra_features(history, home, away, league))

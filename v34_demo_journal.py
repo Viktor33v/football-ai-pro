@@ -29,11 +29,15 @@ def database(path):
     return db
 
 
-def collect(path, rows, now):
+def collect(path, rows, now, *, provenance=None):
     """Record supplied frozen predictions backed by an independent schedule."""
     lock, digest = cohort()
     added = 0
     with closing(database(path)) as db, db:
+        if provenance:
+            db.execute("""CREATE TABLE IF NOT EXISTS provenance(
+                fixture INTEGER, market TEXT, model TEXT, lock TEXT, evidence TEXT NOT NULL,
+                PRIMARY KEY(fixture,market,model,lock))""")
         for row in rows:
             fid, market, model = (row.get(k) for k in ("fixture_id","market","model"))
             kickoff = timestamp(row.get("kickoff"))
@@ -46,17 +50,25 @@ def collect(path, rows, now):
                     and row.get("model_lock")==digest and (row.get("schedule") or {}).get("status")=="verified"
                     and captured and kickoff and timestamp(lock["starts_at"])<=captured<=now<kickoff):
                 continue
-            added += db.execute("""INSERT OR IGNORE INTO forecasts
+            inserted = db.execute("""INSERT OR IGNORE INTO forecasts
                                   VALUES (?,?,?,?,?,?,?,?,NULL,NULL)""",
                                (fid,market,model,league,kickoff.isoformat(),captured.isoformat(),digest,p)).rowcount
+            if inserted and provenance:
+                db.execute("INSERT INTO provenance VALUES(?,?,?,?,?)",
+                           (fid, market, model, digest, provenance))
+            added += inserted
     return added
 
 
-def settle(path, archive, now):
+def settle(path, archive, now, *, provenance=None):
     """Only regular-time goal and handicap outcomes are settled by this adapter."""
     changed = 0
     with closing(database(path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
+        if provenance:
+            db.execute("""CREATE TABLE IF NOT EXISTS settlement_provenance(
+                fixture INTEGER, market TEXT, model TEXT, lock TEXT, evidence TEXT NOT NULL,
+                PRIMARY KEY(fixture,market,model,lock))""")
         pending = list(db.execute("SELECT fixture,market,model,league,kickoff,observed,lock FROM forecasts WHERE result IS NULL"))
         for fid,market,model,league,kickoff,observed,digest in pending:
             match = archive.get(str(fid)) or {}
@@ -85,9 +97,13 @@ def settle(path, archive, now):
                 y = int(h+a>=1)
             else:
                 continue
-            changed += db.execute("""UPDATE forecasts SET result=?, settled=?
+            updated = db.execute("""UPDATE forecasts SET result=?, settled=?
                                   WHERE fixture=? AND market=? AND model=? AND lock=? AND result IS NULL""",
                                   (y,now.isoformat(),fid,market,model,digest)).rowcount
+            if updated and provenance:
+                db.execute("INSERT INTO settlement_provenance VALUES(?,?,?,?,?)",
+                           (fid, market, model, digest, provenance))
+            changed += updated
     return changed
 
 
@@ -103,7 +119,7 @@ if __name__ == "__main__":
     parser.add_argument("operation",choices=("collect","settle","status","lock"))
     parser.add_argument("input",type=Path,nargs="?")
     args = parser.parse_args()
-    if args.database.suffix not in {".sqlite",".sqlite3"} or "state" in args.database.resolve().parts:
+    if args.database.suffix not in {".sqlite",".sqlite3"} or "state" in args.database.resolve().parts or args.database.name.endswith(".v341-demo.sqlite3"):
         parser.error("Use a separate SQLite file outside all published state folders")
     if args.operation in {"collect","settle"}:
         if not args.input:

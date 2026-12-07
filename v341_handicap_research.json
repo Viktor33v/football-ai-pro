@@ -1,0 +1,16 @@
+{
+  "revision": "ece1aefa2b153bf19b1d2456018d681b6afbd875",
+  "state": "incomplete_lock",
+  "poisson_window": 20,
+  "poisson_weight": 1.0,
+  "dixon_rho": -0.055,
+  "gamma_parameters": [0.96, 24, 24, 1.0],
+  "gamma_weight": 1.0,
+  "elo_initial": 1500,
+  "elo_home_advantage": 55,
+  "elo_update_factor": 20,
+  "elo_weight": 1.0,
+  "elo_form_weight": 1.0,
+  "elo_form_fitted_coefficients": null,
+  "reference_calibration_enabled": false
+}

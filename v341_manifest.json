@@ -1,0 +1,79 @@
+{
+  "release_enabled": false,
+  "schema": "football-ai-pro-v34.1-demo-v1",
+  "sets": {
+    "ЖК ТБ 3.5": {
+      "parameters": "v34_cards_diagnostics.json#params,mix",
+      "state": "blocked"
+    },
+    "Обе забьют": {
+      "parameters": "v341_goal_lock.json#btts",
+      "state": "collector_ready"
+    },
+    "ТБ 0.5 1Т": {
+      "parameters": "v34_first_half_lock.json",
+      "state": "collector_ready"
+    },
+    "ТБ 2.5": {
+      "parameters": "v341_goal_lock.json#totals",
+      "state": "collector_ready"
+    },
+    "Угловые 1Т ТБ 3.5": {
+      "parameters": "v34_corners_diagnostics.json#half.config",
+      "state": "blocked"
+    },
+    "Угловые ТБ 8.5": {
+      "parameters": "v34_corners_diagnostics.json#full.config",
+      "state": "blocked"
+    },
+    "Ф1 +1.5": {
+      "parameters": "v341_handicap_research.json",
+      "revision": "ece1aefa2b153bf19b1d2456018d681b6afbd875",
+      "state": "blocked"
+    },
+    "Ф1 -1.5": {
+      "parameters": "v341_handicap_research.json",
+      "revision": "ece1aefa2b153bf19b1d2456018d681b6afbd875",
+      "state": "blocked"
+    },
+    "Ф2 +1.5": {
+      "parameters": "v341_handicap_research.json",
+      "revision": "ece1aefa2b153bf19b1d2456018d681b6afbd875",
+      "state": "blocked"
+    },
+    "Ф2 -1.5": {
+      "parameters": "v341_handicap_research.json",
+      "revision": "ece1aefa2b153bf19b1d2456018d681b6afbd875",
+      "state": "blocked"
+    }
+  },
+  "sha256": {
+    "audit_btts_leagues.py": "7403c7f2ecc0b008573c5c25c3e77c4ce3af867639dea19b4148844f60e299c3",
+    "audit_btts_prospective.py": "02f467cf98f7d2c1ad8723b1b10ab7f2413fa467df3741c4a7701ecfb367e480",
+    "audit_btts_v34.py": "2f038a887c5b4269c243cd9402f461359c95ca6080f6a6d90c058b31ba6efea4",
+    "audit_cards_stage7.py": "40d0e24a1731ed2cc3770bc1ef597eaae6cb64fee21f37395eaa8977536fbacc",
+    "audit_corners_stage6.py": "713b76ef4d9f47434a54efdb33d8272acd20252ff8981b775bfea2cbe1b34b1b",
+    "audit_half_v34.py": "fc8025b93abfd319a921afc5eba8796c457a30a3a518577dbfeeb84a89aa53fe",
+    "audit_totals_v34.py": "16efed048d95234f7d57afacff00f2adfcb4b67d8b4bc2eb5b13b86a74ac7873",
+    "bookmaker.py": "1d77ae0a9d29cf8b085e89ec8f8605765571f9868f72d3b6df56535f7caa5c44",
+    "bot.py": "7f492b691dfb91ed140540e8f0d22a601aea1f2e65ff1ce08e4de8ca010beebe",
+    "btts.py": "e7d15c6a02ad8f687aa1dfb5d40371684727b1bd6cf45beffd2863a0ec432e5e",
+    "btts_demo_status.py": "c15dd99d2cec3d443247a5db1986d234351782b79035d4d3e0453547212c1c7a",
+    "btts_v31.py": "eb51bade2e669fe914421f062dc65e33e780d50f5fb56877ce6ea76f10feb1c3",
+    "calibration.py": "ae3543ae9ccb5503b03f94546ef998f59a9151118d7e95da5bc827789331407a",
+    "forward28.py": "1390ec70822274828732a3a4932fe96c581388f7345687629c55d85e57f13f61",
+    "handicaps.py": "e76f16c5f1f50e42388e1a9904edebd5a96056aebc474e19b31cf1a8f05cb78b",
+    "schedule.py": "e5b36646bde73fe256c0e929e5a7c3306d5f3900b55d62abf60315bbfb6960dc",
+    "smart.py": "8fd6c3a5d9db9cc0e8e08d5085a560cd62c2c7fe2c194dc25e41c3ecea9267b3",
+    "team_ru.py": "7733541625941e02b7bdbb207b0fa0bae723f2015094ef69e42be69f6415b383",
+    "v341_collect.py": "af91933e95dd82c7091b14d865729ebd986093edf7435c2f047feeff99853844",
+    "v341_goal_lock.json": "e2651ef88b4d0f6390c4ef20ef0dfae18525dcfd8c6e8c73701d2baaf81f6353",
+    "v341_handicap_research.json": "b8cd5830a5496d0e7ff1f27521b02d863635ebdf8784b0f55495760194638c42",
+    "v34_cards_diagnostics.json": "50fa32efba89e1c2896b7b449fc638bc887e1de841adc758990b4a4a1d924fb0",
+    "v34_corners_diagnostics.json": "032d1cd879dfefb456dc364fdaee7f5fd11d28d6df77330aad754394d8e8f6a8",
+    "v34_demo_cohorts.json": "574cf846d4f057796b8ed65b886b35798bcf4e2e32dda8af2021518f9e4bccec",
+    "v34_demo_journal.py": "75053e368bf51ee056e2dff579c0d08e6895102eee4e752ff24e8dd70fb0a8f5",
+    "v34_first_half_lock.json": "7cd0567521c10be49f38969f28049ba616c587ad787b3116f8d938592814a9cc"
+  },
+  "start_utc": "2026-12-07T00:00:00+00:00"
+}
