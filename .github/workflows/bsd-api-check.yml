@@ -13,9 +13,9 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: BSD Extended Test
+      - name: BSD League Coverage
         env:
           BSD_API_TOKEN: ${{ secrets.BSD_API_TOKEN }}
         shell: python
@@ -24,102 +24,158 @@ jobs:
           import json
           import urllib.request
           import urllib.error
+          import urllib.parse
+          from datetime import datetime, timezone, timedelta
 
-          token = os.environ["BSD_API_TOKEN"]
           base = "https://sports.bzzoiro.com/api/v2/"
+          token = os.environ["BSD_API_TOKEN"]
           calls = 0
+          now = datetime.now(timezone.utc)
 
-          def get(path):
+          def get(path, params=None):
               global calls
-              if calls >= 40:
+              if calls >= 150:
                   raise SystemExit("Request limit reached")
               calls += 1
+              url = base + path
+              if params:
+                  url += "?" + urllib.parse.urlencode(params)
               req = urllib.request.Request(
-                  base + path,
+                  url,
                   headers={
                       "Authorization": "Token " + token,
                       "Accept": "application/json"
                   }
               )
               try:
-                  with urllib.request.urlopen(req, timeout=10) as r:
-                      data = json.load(r)
-                      print(path, "HTTP", r.status)
-                      return data
+                  with urllib.request.urlopen(req, timeout=15) as r:
+                      return json.load(r)
               except urllib.error.HTTPError as e:
                   print(path, "HTTP", e.code)
                   if e.code in (401, 429):
                       raise SystemExit("Access or quota error")
               except Exception as e:
                   print(path, type(e).__name__)
-              return None
+              return {}
 
           def rows(data):
               if isinstance(data, list):
                   return data
-              if isinstance(data, dict):
-                  return data.get("results", [])
-              return []
+              return data.get("results", [])
 
-          def schema(data, depth=0):
-              if depth >= 4:
-                  return type(data).__name__
-              if isinstance(data, dict):
-                  return {
-                      k: schema(v, depth + 1)
-                      for k, v in data.items()
-                  }
-              if isinstance(data, list):
-                  return {
-                      "count": len(data),
-                      "item": schema(data[0], depth + 1)
-                      if data else None
-                  }
-              return type(data).__name__
+          leagues = []
+          for offset in range(0, 500, 50):
+              data = get("leagues/", {
+                  "limit": 50, "offset": offset
+              })
+              leagues.extend(rows(data))
+              if not data.get("next"):
+                  break
 
-          for status in ("finished", "upcoming"):
-              data = get("events/?status=" + status)
-              matches = rows(data)
-              print("Status:", status, "Count:", len(matches))
+          targets = {
+              "england": ["premier league"],
+              "germany": ["bundesliga"],
+              "spain": ["la liga", "laliga"],
+              "italy": ["serie a"],
+              "france": ["ligue 1"],
+              "netherlands": ["eredivisie"],
+              "portugal": ["primeira liga", "liga portugal"]
+          }
 
-              selected = []
-              leagues = set()
+          selected = {}
+          for league in leagues:
+              name = str(league.get("name", "")).lower()
+              country = str(league.get("country", "")).lower()
+              if league.get("is_women"):
+                  continue
+              for nation, names in targets.items():
+                  if country == nation and name in names:
+                      selected[nation] = league
+              if name in ("uefa champions league",
+                          "champions league"):
+                  selected["champions league"] = league
 
-              for m in matches:
-                  league = m.get("league_id")
-                  if league in leagues:
-                      continue
-                  if not str(m.get("id", "")).isdigit():
-                      continue
-                  leagues.add(league)
-                  selected.append(m)
-                  if len(selected) >= 3:
-                      break
+          print("Leagues discovered:", len(leagues))
+          print("Targets matched:", list(selected))
 
-              for m in selected:
-                  event_id = m["id"]
-                  print("Event:", event_id)
-                  print("Date:", m.get("event_date"))
-                  print("Season:", m.get("season_id"))
-                  print("League:", m.get("league_id"))
-                  print("HT available:",
-                        m.get("home_score_ht") is not None
-                        and m.get("away_score_ht") is not None)
-                  print("Has xG:", m.get("has_xg"))
+          for key, league in selected.items():
+              lid = league["id"]
+              print("\nLEAGUE:", key, lid)
 
-                  endpoints = [
-                      "stats", "incidents", "commentary",
-                      "odds", "lineups", "availability"
-                  ]
+              for status in ("finished", "upcoming"):
+                  start = now - timedelta(days=30)
+                  end = now
+                  if status == "upcoming":
+                      start = now
+                      end = now + timedelta(days=7)
 
-                  for endpoint in endpoints:
-                      result = get(
-                          f"events/{event_id}/{endpoint}/"
-                      )
-                      if result is not None:
-                          print(json.dumps(
-                              schema(result),
-                              ensure_ascii=True
-                          ))
+                  data = get("events/", {
+                      "league_id": lid,
+                      "status": status,
+                      "date_from": start.date().isoformat(),
+                      "date_to": end.date().isoformat(),
+                      "limit": 50
+                  })
+
+                  matches = []
+                  for m in rows(data):
+                      try:
+                          dt = datetime.fromisoformat(
+                              m["event_date"].replace("Z", "+00:00")
+                          )
+                          if start <= dt <= end and str(
+                              m.get("league_id")
+                          ) == str(lid):
+                              matches.append(m)
+                      except (ValueError, KeyError, TypeError):
+                          continue
+
+                  print(status, "valid matches:", len(matches))
+
+                  for m in matches[:3]:
+                      eid = m["id"]
+                      print("Event:", eid, m["event_date"])
+                      print("HT:", m.get("home_score_ht"),
+                            m.get("away_score_ht"))
+                      print("FT:", m.get("home_score"),
+                            m.get("away_score"))
+
+                      if status == "finished":
+                          d = get(f"events/{eid}/stats/")
+                          stats = d.get("stats") or {}
+
+                          for period in (
+                              "full", "first_half", "second_half"
+                          ):
+                              s = stats if period == "full" else (
+                                  stats.get(period) or {}
+                              )
+                              for field in (
+                                  "corner_kicks",
+                                  "yellow_cards",
+                                  "expected_goals"
+                              ):
+                                  print(
+                                      period, field,
+                                      (s.get("home") or {}).get(field),
+                                      (s.get("away") or {}).get(field)
+                                  )
+                      else:
+                          d = get(f"events/{eid}/odds/")
+                          odds = d.get("odds") or {}
+                          print("Odds markets:", [
+                              k for k, v in odds.items()
+                              if v is not None
+                          ])
+                          print("Over 2.5:", odds.get("over_25_goals"))
+                          print("BTTS:", odds.get("btts_yes"))
+                          print("Odds updated:", d.get("last_update_at"))
+
+                          d = get(f"events/{eid}/lineups/")
+                          print("Lineup status:", d.get("lineup_status"))
+                          print("Lineup updated:", d.get("updated_at"))
+                          print("Unavailable players present:",
+                                bool(d.get("unavailable_players")))
 
           print("Total API calls:", calls)
+          
