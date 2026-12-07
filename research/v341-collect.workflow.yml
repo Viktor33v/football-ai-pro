@@ -1,17 +1,9 @@
-# Inactive template. Install and call only after approval.
+# Inactive template. Install under .github/workflows only after separate approval.
 name: V34.1 prospective journal
 on:
-  workflow_call:
-    inputs:
-      publication_sha:
-        required: true
-        type: string
-      collector_sha:
-        required: true
-        type: string
-    secrets:
-      journal_passphrase:
-        required: true
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
@@ -19,36 +11,45 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.repository == 'Viktor33v/football-ai-pro'
+    if: github.repository == 'Viktor33v/football-ai-pro' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
+    env:
+      # Set to the full audited research commit before installation.
+      COLLECTOR_SHA: SET_AUDITED_RESEARCH_SHA
     steps:
-      - uses: actions/checkout@v4
+      - name: Read dedicated state branch
+        uses: actions/checkout@v4
         with:
-          ref: v341-prospective-state
+          ref: refs/heads/v341-prospective-state
           path: journal
-      - uses: actions/checkout@v4
+      - name: Read frozen collector
+        uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.collector_sha }}
+          ref: ${{ env.COLLECTOR_SHA }}
           path: collector
           persist-credentials: false
-      - name: Collect from the existing publication
+      - name: Collect from the newest existing publication
         env:
-          PUBLICATION_SHA: ${{ inputs.publication_sha }}
-          JOURNAL_PASSPHRASE: ${{ secrets.journal_passphrase }}
+          JOURNAL_PASSPHRASE: ${{ secrets.V341_JOURNAL_PASSPHRASE }}
         run: |
           set -euo pipefail
-          [[ "$PUBLICATION_SHA" =~ ^[0-9a-f]{40}$ ]]
-          # The publisher supplies its exact successful publication revision.
-          git -C journal fetch --no-tags --depth=12 origin main
-          git -C journal merge-base --is-ancestor "$PUBLICATION_SHA" FETCH_HEAD
-          git -C collector fetch --no-tags ../journal "$PUBLICATION_SHA"
-          PYTHONDONTWRITEBYTECODE=1 python collector/v341_daily.py "$PWD/journal" "$PUBLICATION_SHA" |
+          [[ "$COLLECTOR_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(git -C collector rev-parse HEAD)" == "$COLLECTOR_SHA" ]]
+          [[ "$(git -C journal symbolic-ref --short HEAD)" == v341-prospective-state ]]
+          git -C journal fetch --no-tags --depth=64 origin refs/heads/main
+          main=$(git -C journal rev-parse FETCH_HEAD)
+          publication=$(git -C journal log --first-parent -1 --format=%H "$main" -- state/snapshot.json)
+          [[ "$publication" =~ ^[0-9a-f]{40}$ ]]
+          git -C journal cat-file -e "$publication:state/snapshot.json"
+          git -C journal cat-file -e "$publication:state/v28_results.json"
+          git -C collector fetch --no-tags ../journal "$publication"
+          PYTHONDONTWRITEBYTECODE=1 python collector/v341_daily.py "$PWD/journal" "$publication" |
             tee -a "$GITHUB_STEP_SUMMARY"
           git -C journal config user.name 'github-actions[bot]'
           git -C journal config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git -C journal add -- daily.json research.v341-demo.sqlite3.gpg
           if ! git -C journal diff --cached --quiet; then
             git -C journal commit -m 'Collect V34.1 prospective observations'
-            git -C journal push origin HEAD:refs/heads/v341-prospective-state
+            git -C journal -c push.followTags=false push origin HEAD:refs/heads/v341-prospective-state
           fi
