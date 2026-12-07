@@ -1,0 +1,87 @@
+# Inactive template. Install and call only after approval.
+name: V34.1 prospective journal
+on:
+  workflow_call:
+    inputs:
+      publication_sha:
+        required: true
+        type: string
+      collector_sha:
+        required: true
+        type: string
+    secrets:
+      journal_passphrase:
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: v341-prospective-journal
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'Viktor33v/football-ai-pro'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v341-prospective-state
+          path: journal
+      - name: Check daily marker and free-run eligibility
+        id: due
+        working-directory: journal
+        env:
+          PUBLICATION_SHA: ${{ inputs.publication_sha }}
+          COLLECTOR_SHA: ${{ inputs.collector_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$PUBLICATION_SHA" =~ ^[0-9a-f]{40}$ && "$COLLECTOR_SHA" =~ ^[0-9a-f]{40}$ ]]
+          today=$(date -u +%F)
+          if [[ -f collected.utc && "$(cat collected.utc)" == "$today" ]]; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+            echo "day=$today" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.due.outputs.run == 'true'
+        with:
+          ref: ${{ inputs.collector_sha }}
+          path: collector
+          persist-credentials: false
+      - name: Collect from the existing publication
+        if: steps.due.outputs.run == 'true'
+        env:
+          PUBLICATION_SHA: ${{ inputs.publication_sha }}
+          COLLECTION_DAY: ${{ steps.due.outputs.day }}
+          JOURNAL_PASSPHRASE: ${{ secrets.journal_passphrase }}
+        run: |
+          set -euo pipefail
+          # The publication job supplies its exact new SHA. Fetch main once.
+          git -C journal fetch --no-tags --depth=12 origin main
+          git -C journal merge-base --is-ancestor "$PUBLICATION_SHA" FETCH_HEAD
+          # Make objects available to the isolated collector without credentials.
+          git -C collector fetch --no-tags ../journal "$PUBLICATION_SHA"
+          : "${JOURNAL_PASSPHRASE:?Missing journal encryption secret}"
+          umask 077
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          export GNUPGHOME="$scratch/gnupg"
+          mkdir -m 700 "$GNUPGHOME"
+          database="$scratch/research.v341-demo.sqlite3"
+          encrypted=journal/research.v341-demo.sqlite3.gpg
+          if [[ -e "$encrypted" ]]; then
+            printf '%s\n' "$JOURNAL_PASSPHRASE" | gpg --batch --pinentry-mode loopback \
+              --passphrase-fd 0 --output "$database" --decrypt "$encrypted"
+          elif [[ -e journal/collected.utc ]]; then
+            exit 1
+          fi
+          PYTHONDONTWRITEBYTECODE=1 python collector/v341_collect.py "$database" "$PUBLICATION_SHA"
+          printf '%s\n' "$JOURNAL_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-fd 0 --cipher-algo AES256 --symmetric --output "$encrypted" "$database"
+          printf '%s\n' "$COLLECTION_DAY" > journal/collected.utc
+          git -C journal config user.name 'github-actions[bot]'
+          git -C journal config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C journal add -- collected.utc research.v341-demo.sqlite3.gpg
+          git -C journal commit -m 'Collect V34.1 prospective observations'
+          git -C journal push origin HEAD:refs/heads/v341-prospective-state

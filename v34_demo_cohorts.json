@@ -26,28 +26,40 @@
       "logistic"
     ],
     "Ф1 +1.5": [
+      "league",
       "reference",
       "poisson",
+      "dixon_coles",
       "gamma_poisson",
-      "elo"
+      "elo",
+      "elo_form"
     ],
     "Ф1 -1.5": [
+      "league",
       "reference",
       "poisson",
+      "dixon_coles",
       "gamma_poisson",
-      "elo"
+      "elo",
+      "elo_form"
     ],
     "Ф2 +1.5": [
+      "league",
       "reference",
       "poisson",
+      "dixon_coles",
       "gamma_poisson",
-      "elo"
+      "elo",
+      "elo_form"
     ],
     "Ф2 -1.5": [
+      "league",
       "reference",
       "poisson",
+      "dixon_coles",
       "gamma_poisson",
-      "elo"
+      "elo",
+      "elo_form"
     ],
     "Угловые ТБ 8.5": [
       "reference",

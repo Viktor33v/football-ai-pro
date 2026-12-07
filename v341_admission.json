@@ -1,0 +1,51 @@
+{
+  "schema": "football-ai-pro-v341-prospective-v2",
+  "enabled": false,
+  "cohort_start_utc": "2026-12-07T00:00:00+00:00",
+  "cohort_end_exclusive_utc": "2027-07-15T00:00:00+00:00",
+  "minimum_distinct_settled_fixtures_per_league_market": 100,
+  "minimum_complete_utc_blocks": 12,
+  "block_days": 14,
+  "paired_bootstrap_draws": 100000,
+  "bootstrap_seed": 341,
+  "familywise_alpha": 0.05,
+  "adjustment": "Bonferroni over registered comparisons, including untestable cells",
+  "minimum_adjusted_lower_confidence_bound_brier_gain": 0.002,
+  "reference_policy": "Same fixture, market, league and cycle. Compare against all registered baselines available for that market. Require no worsening of Log Loss or ECE against each.",
+  "ece_bin_edges": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1
+  ],
+  "provenance_required": true,
+  "retraining_on_confirmation": false,
+  "public_interim_results": "counts_only",
+  "automatic_promotion": false,
+  "registered_goal_leagues": [
+    "PL",
+    "ELC",
+    "BL1",
+    "PD",
+    "SA",
+    "FL1",
+    "DED",
+    "PPL"
+  ],
+  "registered_handicap_leagues": [
+    "PL",
+    "BL1",
+    "PD",
+    "SA",
+    "FL1"
+  ],
+  "registered_comparisons_per_family": {
+    "Обе забьют": 32,
+    "ТБ 2.5": 40,
+    "ТБ 0.5 1Т": 64,
+    "handicaps_all_four": 200
+  },
+  "registered_comparison_count": 336
+}

@@ -1,6 +1,6 @@
 {
   "release_enabled": false,
-  "schema": "football-ai-pro-v34.1-demo-v1",
+  "schema": "football-ai-pro-v34.1-demo-v2",
   "sets": {
     "ЖК ТБ 3.5": {
       "parameters": "v34_cards_diagnostics.json#params,mix",
@@ -29,22 +29,22 @@
     "Ф1 +1.5": {
       "parameters": "v341_handicap_research.json",
       "revision": "ece1aefa2b153bf19b1d2456018d681b6afbd875",
-      "state": "blocked"
+      "state": "collector_ready"
     },
     "Ф1 -1.5": {
       "parameters": "v341_handicap_research.json",
       "revision": "ece1aefa2b153bf19b1d2456018d681b6afbd875",
-      "state": "blocked"
+      "state": "collector_ready"
     },
     "Ф2 +1.5": {
       "parameters": "v341_handicap_research.json",
       "revision": "ece1aefa2b153bf19b1d2456018d681b6afbd875",
-      "state": "blocked"
+      "state": "collector_ready"
     },
     "Ф2 -1.5": {
       "parameters": "v341_handicap_research.json",
       "revision": "ece1aefa2b153bf19b1d2456018d681b6afbd875",
-      "state": "blocked"
+      "state": "collector_ready"
     }
   },
   "sha256": {
@@ -66,13 +66,16 @@
     "schedule.py": "e5b36646bde73fe256c0e929e5a7c3306d5f3900b55d62abf60315bbfb6960dc",
     "smart.py": "8fd6c3a5d9db9cc0e8e08d5085a560cd62c2c7fe2c194dc25e41c3ecea9267b3",
     "team_ru.py": "7733541625941e02b7bdbb207b0fa0bae723f2015094ef69e42be69f6415b383",
-    "v341_collect.py": "af91933e95dd82c7091b14d865729ebd986093edf7435c2f047feeff99853844",
+    "v341_admission.json": "ce99c9e277520095850f0aefe40af94de75816556f3e31f4869dca0d31ce1994",
+    "v341_collect.py": "7db61803f2f0cd07ed87604e5dac9f596916a3281eb1bc5d5d5956addf48f603",
+    "v341_freeze_handicaps.py": "ad4879573c7573aed283a6d16dae546249752736ab4afdc9e92d8da25865509e",
     "v341_goal_lock.json": "e2651ef88b4d0f6390c4ef20ef0dfae18525dcfd8c6e8c73701d2baaf81f6353",
-    "v341_handicap_research.json": "b8cd5830a5496d0e7ff1f27521b02d863635ebdf8784b0f55495760194638c42",
+    "v341_handicap_research.json": "8f7526f36953f15e0bdd31fd999df20c0ab258fb669d96f615d4802ea116bd9f",
+    "v341_handicaps.py": "5d6028c618daae5048e4a009ce59e2cbebd415ea5703f486b61edbfba188127f",
     "v34_cards_diagnostics.json": "50fa32efba89e1c2896b7b449fc638bc887e1de841adc758990b4a4a1d924fb0",
     "v34_corners_diagnostics.json": "032d1cd879dfefb456dc364fdaee7f5fd11d28d6df77330aad754394d8e8f6a8",
-    "v34_demo_cohorts.json": "574cf846d4f057796b8ed65b886b35798bcf4e2e32dda8af2021518f9e4bccec",
-    "v34_demo_journal.py": "75053e368bf51ee056e2dff579c0d08e6895102eee4e752ff24e8dd70fb0a8f5",
+    "v34_demo_cohorts.json": "fea6dd63eb67c2c434202722dba57e6f37237c27c6c8c4a8ee8600bb8a93402e",
+    "v34_demo_journal.py": "44182692e57940391cefec34e342bafd0445d12c0e85841740267d215e8a906e",
     "v34_first_half_lock.json": "7cd0567521c10be49f38969f28049ba616c587ad787b3116f8d938592814a9cc"
   },
   "start_utc": "2026-12-07T00:00:00+00:00"

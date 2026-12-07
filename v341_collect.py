@@ -13,6 +13,8 @@ import subprocess
 import audit_btts_v34 as btts
 import audit_half_v34 as half
 import audit_totals_v34 as totals
+import v341_handicaps as handicaps
+from handicaps import HANDICAPS
 from bookmaker import timestamp
 from schedule import league_team_key
 from v34_demo_journal import cohort, collect, counts, settle
@@ -83,7 +85,7 @@ def fixtures(snapshot, archive, now):
     return output
 
 
-def calculate(archive, future, now, goals, half_lock):
+def calculate(archive, future, now, goals, half_lock, handicap_lock):
     end = now.date()
     _, cohort_hash = cohort()
     times = {match["id"]: match["utcDate"] for match in future}
@@ -114,6 +116,9 @@ def calculate(archive, future, now, goals, half_lock):
         estimates.update({family: 1 - probabilities[0]
                           for family, probabilities in row["distributions"].items()})
         yield from rows(row["fixture_id"], row["league"], "ТБ 0.5 1Т", estimates)
+    for fid, league, families in handicaps.prospective(archive, future, now, handicap_lock):
+        for number, (market, _, _) in HANDICAPS.items():
+            yield from rows(fid, league, market, {name: values[number] for name, values in families.items()})
 
 
 def published_inputs(revision):
@@ -145,25 +150,32 @@ def run(database, revision):
     now = datetime.now(timezone.utc)
     if now < timestamp(manifest["start_utc"]):
         raise ValueError("Prospective cohort has not started")
-    future = fixtures(snapshot, archive, now)
+    protocol = json.loads((ROOT / "v341_admission.json").read_bytes())
+    closing_time = timestamp(protocol["cohort_end_exclusive_utc"])
+    future = fixtures(snapshot, archive, now) if now < closing_time else []
     goals = json.loads((ROOT / "v341_goal_lock.json").read_bytes())
     half_lock = json.loads((ROOT / "v34_first_half_lock.json").read_bytes())
+    handicap_lock = json.loads((ROOT / "v341_handicap_research.json").read_bytes())
     published_day = timestamp(snapshot["created"]).date()
     history = {key: match for key, match in archive.items()
                if (kickoff := timestamp(match.get("utcDate"))) and kickoff.date() < published_day}
     evidence = json.dumps(dict(schema=manifest["schema"], manifest_sha256=checksum,
-                               published_revision=revision, archive_sha256=digest(archive_raw),
+                               published_revision=revision, fixture_teams={
+                                   f["id"]: [f[s]["id"] for s in ("homeTeam", "awayTeam")] for f in future},
+                               archive_sha256=digest(archive_raw),
                                snapshot_sha256=digest(snapshot_raw),
                                snapshot_created=snapshot["created"], issuance_started=now.isoformat(),
                                python=platform.python_version()),
                           sort_keys=True)
-    proposals = list(calculate(history, future, now, goals, half_lock))
+    proposals = list(calculate(history, future, now, goals, half_lock, handicap_lock)) if future else []
     observed = datetime.now(timezone.utc)
     for row in proposals:
         row["created"] = observed.isoformat()
+    if observed >= closing_time:
+        proposals = []
     bind_database(database, checksum)
     added = collect(database, proposals, observed, provenance=evidence)
-    settled = settle(database, archive, datetime.now(timezone.utc), provenance=evidence)
+    settled = settle(database, archive, datetime.now(timezone.utc), provenance=evidence, verify_teams=True)
     return dict(verified_fixtures=len(future), added=added, settled=settled, totals=counts(database))
 
 

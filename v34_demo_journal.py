@@ -60,7 +60,7 @@ def collect(path, rows, now, *, provenance=None):
     return added
 
 
-def settle(path, archive, now, *, provenance=None):
+def settle(path, archive, now, *, provenance=None, verify_teams=False):
     """Only regular-time goal and handicap outcomes are settled by this adapter."""
     changed = 0
     with closing(database(path)) as db, db:
@@ -78,6 +78,14 @@ def settle(path, archive, now, *, provenance=None):
                     or not actual or not timestamp(observed)<actual<now
                     or not same_kickoff_minute(expected,actual)):
                 continue
+            if verify_teams:
+                origin = db.execute("""SELECT evidence FROM provenance
+                                       WHERE fixture=? AND market=? AND model=? AND lock=?""",
+                                    (fid, market, model, digest)).fetchone()
+                expected = json.loads(origin[0]).get("fixture_teams", {}).get(str(fid)) if origin else None
+                actual_ids = [(match.get(side) or {}).get("id") for side in ("homeTeam", "awayTeam")]
+                if expected != actual_ids or not all(type(team) is int for team in actual_ids):
+                    continue
             goals = regular_full_score(match)
             if goals is None:
                 continue
