@@ -16651,7 +16651,8 @@
     "index": 1,
     "created": "2026-11-30T01:06:03.572202+00:00",
     "result": null,
-    "model_version": "V32"
+    "model_version": "V32",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"POR_1_primeira-liga\", \"2026-12-05\", \"SC Braga\", \"FC Arouca\", 1, \"V32\"]": {
     "league": "POR_1_primeira-liga",
@@ -16870,7 +16871,8 @@
     "index": 1,
     "created": "2026-11-30T01:06:03.572202+00:00",
     "result": null,
-    "model_version": "V32"
+    "model_version": "V32",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"GER_2_2-bundesliga\", \"2026-12-05\", \"1. FC Nürnberg\", \"VfL Bochum\", 1, \"V32\"]": {
     "league": "GER_2_2-bundesliga",
@@ -17960,7 +17962,8 @@
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
     "result": null,
-    "model_version": "V33"
+    "model_version": "V33",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ITA_1_serie-a\", \"2026-12-11\", \"Udinese\", \"Frosinone\", 0, \"V33\"]": {
     "league": "ITA_1_serie-a",
@@ -19030,7 +19033,8 @@
     "index": 1,
     "created": "2026-12-04T13:18:47.083999+00:00",
     "result": null,
-    "model_version": "V33"
+    "model_version": "V33",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-12-09\", \"Rayo Vallecano\", \"Athletic Club\", 1, \"V33\"]": {
     "league": "ESP_1_la-liga",
@@ -19312,7 +19316,8 @@
     "index": 1,
     "created": "2026-12-04T13:18:47.083999+00:00",
     "result": null,
-    "model_version": "V33"
+    "model_version": "V33",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_1_premier-league\", \"2026-12-06\", \"Spurs\", \"Arsenal\", 0, \"V33.1\"]": {
     "league": "ENG_1_premier-league",
@@ -19684,7 +19689,8 @@
       "source": "TheSportsDB"
     },
     "competition": "SA",
-    "kickoff_verified_at": "2026-12-06T01:03:11.764580+00:00"
+    "kickoff_verified_at": "2026-12-06T01:03:11.764580+00:00",
+    "settlement_issue": "unconfirmed_result_fixture"
   },
   "[\"corners\", \"ITA_1_serie-a\", \"2026-12-11\", \"Udinese\", \"Frosinone\", 0, \"V33.1\"]": {
     "league": "ITA_1_serie-a",
@@ -20721,7 +20727,8 @@
     "index": 1,
     "created": "2026-12-04T19:04:59.821946+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-12-09\", \"Rayo Vallecano\", \"Athletic Club\", 1, \"V33.1\"]": {
     "league": "ESP_1_la-liga",
@@ -21003,7 +21010,8 @@
     "index": 1,
     "created": "2026-12-04T19:04:59.821946+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ESP_1_la-liga\", \"2026-12-12\", \"Villarreal CF\", \"Rayo Vallecano\", 0, \"V33.1\"]": {
     "league": "ESP_1_la-liga",
