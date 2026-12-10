@@ -17182,9 +17182,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
+    "result": 0,
     "model_version": "V32",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Millwall\", \"Sheffield United\", 0, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17203,9 +17204,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V32",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Queens Park Rangers\", \"Wolverhampton Wanderers\", 0, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17224,9 +17226,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V32",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"West Bromwich Albion\", \"Cardiff City\", 0, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17245,9 +17248,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V32",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"West Ham United\", \"Middlesbrough\", 0, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17266,9 +17270,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-01T01:31:38.721700+00:00",
-    "result": null,
+    "result": 0,
     "model_version": "V32",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Blackburn Rovers\", \"Norwich City\", 2, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17289,7 +17294,7 @@
     "created": "2026-12-01T01:31:38.721700+00:00",
     "result": null,
     "model_version": "V32",
-    "settlement_issue": "missing_corner_stats"
+    "settlement_issue": "missing_first_half_corners"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Millwall\", \"Sheffield United\", 2, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17310,7 +17315,7 @@
     "created": "2026-12-01T01:31:38.721700+00:00",
     "result": null,
     "model_version": "V32",
-    "settlement_issue": "missing_corner_stats"
+    "settlement_issue": "missing_first_half_corners"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"West Bromwich Albion\", \"Cardiff City\", 2, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17331,7 +17336,7 @@
     "created": "2026-12-01T01:31:38.721700+00:00",
     "result": null,
     "model_version": "V32",
-    "settlement_issue": "missing_corner_stats"
+    "settlement_issue": "missing_first_half_corners"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Wrexham\", \"Charlton Athletic\", 2, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17352,7 +17357,7 @@
     "created": "2026-12-01T01:31:38.721700+00:00",
     "result": null,
     "model_version": "V32",
-    "settlement_issue": "missing_corner_stats"
+    "settlement_issue": "missing_first_half_corners"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Birmingham City\", \"Watford\", 2, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17373,7 +17378,7 @@
     "created": "2026-12-01T01:31:38.721700+00:00",
     "result": null,
     "model_version": "V32",
-    "settlement_issue": "missing_corner_stats"
+    "settlement_issue": "missing_first_half_corners"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"West Ham United\", \"Middlesbrough\", 2, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17394,7 +17399,7 @@
     "created": "2026-12-01T01:31:38.721700+00:00",
     "result": null,
     "model_version": "V32",
-    "settlement_issue": "missing_corner_stats"
+    "settlement_issue": "missing_first_half_corners"
   },
   "[\"corners\", \"TUR_1_super-lig\", \"2026-12-06\", \"Besiktas\", \"Samsunspor\", 0, \"V32\"]": {
     "league": "TUR_1_super-lig",
@@ -17457,9 +17462,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-02T01:53:21.164177+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V32",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Lincoln City\", \"Stoke City\", 0, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17478,9 +17484,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-02T01:53:21.164177+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V32",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Preston North End\", \"Portsmouth\", 0, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17499,9 +17506,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-02T01:53:21.164177+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V32",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Southampton\", \"Burnley\", 0, \"V32\"]": {
     "league": "ENG_2_championship",
@@ -17520,9 +17528,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-02T01:53:21.164177+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V32",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-12-09\", \"Rayo Vallecano\", \"Athletic Club\", 1, \"V32\"]": {
     "league": "ESP_1_la-liga",
@@ -17544,7 +17553,7 @@
     "created": "2026-12-02T01:53:21.164177+00:00",
     "result": null,
     "model_version": "V32",
-    "settlement_issue": "fixture_not_found"
+    "settlement_issue": "missing_card_stats"
   },
   "[\"corners\", \"ITA_1_serie-a\", \"2026-12-11\", \"Udinese\", \"Frosinone\", 0, \"V32\"]": {
     "league": "ITA_1_serie-a",
@@ -17797,7 +17806,7 @@
     "created": "2026-12-04T13:18:47.083999+00:00",
     "result": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_not_found"
+    "settlement_issue": "missing_corner_stats"
   },
   "[\"corners\", \"GER_1_bundesliga\", \"2026-12-05\", \"1. FC Union Berlin\", \"Hamburger SV\", 0, \"V33\"]": {
     "league": "GER_1_bundesliga",
@@ -18676,9 +18685,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 0,
     "model_version": "V33",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Millwall\", \"Sheffield United\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -18697,9 +18707,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Queens Park Rangers\", \"Wolverhampton Wanderers\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -18718,9 +18729,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Swansea City\", \"Bolton Wanderers\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -18739,9 +18751,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"West Bromwich Albion\", \"Cardiff City\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -18760,9 +18773,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Wrexham\", \"Charlton Athletic\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -18781,9 +18795,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Birmingham City\", \"Watford\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -18802,9 +18817,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 0,
     "model_version": "V33",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"West Ham United\", \"Middlesbrough\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -18823,9 +18839,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 0,
     "model_version": "V33",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Derby County\", \"Bristol City\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -18844,9 +18861,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Lincoln City\", \"Stoke City\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -18865,9 +18883,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Preston North End\", \"Portsmouth\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -18886,9 +18905,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Southampton\", \"Burnley\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -18907,9 +18927,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T13:18:47.083999+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-11\", \"Bolton Wanderers\", \"Wrexham\", 0, \"V33\"]": {
     "league": "ENG_2_championship",
@@ -19316,7 +19337,7 @@
     "created": "2026-12-04T13:18:47.083999+00:00",
     "result": null,
     "model_version": "V33",
-    "settlement_issue": "fixture_not_found"
+    "settlement_issue": "missing_card_stats"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-12-11\", \"Elche CF\", \"Sevilla FC\", 1, \"V33\"]": {
     "league": "ESP_1_la-liga",
@@ -19684,7 +19705,7 @@
     "created": "2026-12-04T19:04:59.821946+00:00",
     "result": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_not_found"
+    "settlement_issue": "missing_corner_stats"
   },
   "[\"corners\", \"GER_1_bundesliga\", \"2026-12-05\", \"1. FC Union Berlin\", \"Hamburger SV\", 0, \"V33.1\"]": {
     "league": "GER_1_bundesliga",
@@ -20432,9 +20453,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 0,
     "model_version": "V33.1",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Millwall\", \"Sheffield United\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -20453,9 +20475,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33.1",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Queens Park Rangers\", \"Wolverhampton Wanderers\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -20474,9 +20497,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33.1",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Swansea City\", \"Bolton Wanderers\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -20495,9 +20519,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33.1",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"West Bromwich Albion\", \"Cardiff City\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -20516,9 +20541,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33.1",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Wrexham\", \"Charlton Athletic\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -20537,9 +20563,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33.1",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"Birmingham City\", \"Watford\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -20558,9 +20585,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 0,
     "model_version": "V33.1",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-08\", \"West Ham United\", \"Middlesbrough\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -20579,9 +20607,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 0,
     "model_version": "V33.1",
-    "settlement_issue": "missing_corner_stats"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Derby County\", \"Bristol City\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -20600,9 +20629,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Lincoln City\", \"Stoke City\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -20621,9 +20651,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Preston North End\", \"Portsmouth\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -20642,9 +20673,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-09\", \"Southampton\", \"Burnley\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -20663,9 +20695,10 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-04T19:04:59.821946+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-10T19:20:20.154652+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-11\", \"Bolton Wanderers\", \"Wrexham\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -21081,7 +21114,7 @@
     "created": "2026-12-04T19:04:59.821946+00:00",
     "result": null,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_not_found"
+    "settlement_issue": "missing_card_stats"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-12-11\", \"Elche CF\", \"Sevilla FC\", 1, \"V33.1\"]": {
     "league": "ESP_1_la-liga",

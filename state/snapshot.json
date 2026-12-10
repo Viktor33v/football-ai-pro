@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-10T13:42:21.279826+00:00",
+  "created": "2026-12-10T19:20:12.488551+00:00",
   "model_version": "V33.1",
   "rows": [
     {
@@ -278,14 +278,14 @@
         "bookmaker": "1xBet",
         "market": "Ф1 +1.5",
         "price": 1.26,
-        "updated_at": "2026-12-10T13:40:39+00:00",
+        "updated_at": "2026-12-10T19:18:43+00:00",
         "provider_market_key": "alternate_spreads",
         "updated_at_scope": "market",
         "side": "home_team",
         "line": 1.5,
         "provider_outcome": "Udinese",
         "kickoff": "2026-12-11T19:45:00+00:00",
-        "received_at": "2026-12-10T13:42:24.155812+00:00",
+        "received_at": "2026-12-10T19:20:14.579097+00:00",
         "source_event_id": "1b63a3566be0565c98f62582f98a34e3",
         "bookmaker_key": "onexbet",
         "fixture_id": 558491,
@@ -343,14 +343,14 @@
         "bookmaker": "1xBet",
         "market": "Ф2 +1.5",
         "price": 1.11,
-        "updated_at": "2026-12-10T13:40:39+00:00",
+        "updated_at": "2026-12-10T19:18:43+00:00",
         "provider_market_key": "alternate_spreads",
         "updated_at_scope": "market",
         "side": "away_team",
         "line": 1.5,
         "provider_outcome": "Frosinone",
         "kickoff": "2026-12-11T19:45:00+00:00",
-        "received_at": "2026-12-10T13:42:24.155812+00:00",
+        "received_at": "2026-12-10T19:20:14.579097+00:00",
         "source_event_id": "1b63a3566be0565c98f62582f98a34e3",
         "bookmaker_key": "onexbet",
         "fixture_id": 558491,
@@ -538,182 +538,6 @@
       "selected": false
     },
     {
-      "fixture_id": 564783,
-      "home": "Elche CF",
-      "away": "Sevilla FC",
-      "home_short": "Elche",
-      "away_short": "Sevilla FC",
-      "date": "2026-12-11",
-      "kickoff": "2026-12-11T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.710767343307962,
-      "selected": true
-    },
-    {
-      "fixture_id": 564783,
-      "home": "Elche CF",
-      "away": "Sevilla FC",
-      "home_short": "Elche",
-      "away_short": "Sevilla FC",
-      "date": "2026-12-11",
-      "kickoff": "2026-12-11T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.560893539162973,
-      "selected": false
-    },
-    {
-      "fixture_id": 564783,
-      "home": "Elche CF",
-      "away": "Sevilla FC",
-      "home_short": "Elche",
-      "away_short": "Sevilla FC",
-      "date": "2026-12-11",
-      "kickoff": "2026-12-11T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5913975645510556,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 564783,
-      "home": "Elche CF",
-      "away": "Sevilla FC",
-      "home_short": "Elche",
-      "away_short": "Sevilla FC",
-      "date": "2026-12-11",
-      "kickoff": "2026-12-11T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.7443969546232678,
-      "selected": true
-    },
-    {
-      "fixture_id": 564783,
-      "home": "Elche CF",
-      "away": "Sevilla FC",
-      "home_short": "Elche",
-      "away_short": "Sevilla FC",
-      "date": "2026-12-11",
-      "kickoff": "2026-12-11T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.12708837251577204,
-      "selected": false
-    },
-    {
-      "fixture_id": 564783,
-      "home": "Elche CF",
-      "away": "Sevilla FC",
-      "home_short": "Elche",
-      "away_short": "Sevilla FC",
-      "date": "2026-12-11",
-      "kickoff": "2026-12-11T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.8729116274842279,
-      "selected": true
-    },
-    {
-      "fixture_id": 564783,
-      "home": "Elche CF",
-      "away": "Sevilla FC",
-      "home_short": "Elche",
-      "away_short": "Sevilla FC",
-      "date": "2026-12-11",
-      "kickoff": "2026-12-11T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.2556030453767322,
-      "selected": false
-    },
-    {
       "fixture_id": 562006,
       "home": "Bolton Wanderers FC",
       "away": "Wrexham AFC",
@@ -887,6 +711,182 @@
       ],
       "market": "Ф2 -1.5",
       "p": 0.19579815690157032,
+      "selected": false
+    },
+    {
+      "fixture_id": 564783,
+      "home": "Elche CF",
+      "away": "Sevilla FC",
+      "home_short": "Elche",
+      "away_short": "Sevilla FC",
+      "date": "2026-12-11",
+      "kickoff": "2026-12-11T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.710767343307962,
+      "selected": true
+    },
+    {
+      "fixture_id": 564783,
+      "home": "Elche CF",
+      "away": "Sevilla FC",
+      "home_short": "Elche",
+      "away_short": "Sevilla FC",
+      "date": "2026-12-11",
+      "kickoff": "2026-12-11T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.560893539162973,
+      "selected": false
+    },
+    {
+      "fixture_id": 564783,
+      "home": "Elche CF",
+      "away": "Sevilla FC",
+      "home_short": "Elche",
+      "away_short": "Sevilla FC",
+      "date": "2026-12-11",
+      "kickoff": "2026-12-11T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5913975645510556,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 564783,
+      "home": "Elche CF",
+      "away": "Sevilla FC",
+      "home_short": "Elche",
+      "away_short": "Sevilla FC",
+      "date": "2026-12-11",
+      "kickoff": "2026-12-11T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.7443969546232678,
+      "selected": true
+    },
+    {
+      "fixture_id": 564783,
+      "home": "Elche CF",
+      "away": "Sevilla FC",
+      "home_short": "Elche",
+      "away_short": "Sevilla FC",
+      "date": "2026-12-11",
+      "kickoff": "2026-12-11T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.12708837251577204,
+      "selected": false
+    },
+    {
+      "fixture_id": 564783,
+      "home": "Elche CF",
+      "away": "Sevilla FC",
+      "home_short": "Elche",
+      "away_short": "Sevilla FC",
+      "date": "2026-12-11",
+      "kickoff": "2026-12-11T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.8729116274842279,
+      "selected": true
+    },
+    {
+      "fixture_id": 564783,
+      "home": "Elche CF",
+      "away": "Sevilla FC",
+      "home_short": "Elche",
+      "away_short": "Sevilla FC",
+      "date": "2026-12-11",
+      "kickoff": "2026-12-11T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.2556030453767322,
       "selected": false
     },
     {
@@ -1066,11 +1066,11 @@
       "selected": false
     },
     {
-      "fixture_id": 562003,
-      "home": "Preston North End FC",
-      "away": "Middlesbrough FC",
-      "home_short": "Preston NE",
-      "away_short": "Middlesbrough",
+      "fixture_id": 562004,
+      "home": "Queens Park Rangers FC",
+      "away": "Watford FC",
+      "home_short": "QPR",
+      "away_short": "Watford",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1087,15 +1087,15 @@
         20
       ],
       "market": "ТБ 0.5 1Т",
-      "p": 0.6791143685433148,
-      "selected": false
+      "p": 0.745368461689778,
+      "selected": true
     },
     {
-      "fixture_id": 562003,
-      "home": "Preston North End FC",
-      "away": "Middlesbrough FC",
-      "home_short": "Preston NE",
-      "away_short": "Middlesbrough",
+      "fixture_id": 562004,
+      "home": "Queens Park Rangers FC",
+      "away": "Watford FC",
+      "home_short": "QPR",
+      "away_short": "Watford",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1112,15 +1112,15 @@
         20
       ],
       "market": "ТБ 2.5",
-      "p": 0.5306206660035727,
+      "p": 0.5141213717425839,
       "selected": false
     },
     {
-      "fixture_id": 562003,
-      "home": "Preston North End FC",
-      "away": "Middlesbrough FC",
-      "home_short": "Preston NE",
-      "away_short": "Middlesbrough",
+      "fixture_id": 562004,
+      "home": "Queens Park Rangers FC",
+      "away": "Watford FC",
+      "home_short": "QPR",
+      "away_short": "Watford",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1142,11 +1142,11 @@
       "btts_source": "league"
     },
     {
-      "fixture_id": 562003,
-      "home": "Preston North End FC",
-      "away": "Middlesbrough FC",
-      "home_short": "Preston NE",
-      "away_short": "Middlesbrough",
+      "fixture_id": 562004,
+      "home": "Queens Park Rangers FC",
+      "away": "Watford FC",
+      "home_short": "QPR",
+      "away_short": "Watford",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1163,15 +1163,15 @@
         20
       ],
       "market": "Ф1 +1.5",
-      "p": 0.7167267328669279,
+      "p": 0.9305469291862657,
       "selected": true
     },
     {
-      "fixture_id": 562003,
-      "home": "Preston North End FC",
-      "away": "Middlesbrough FC",
-      "home_short": "Preston NE",
-      "away_short": "Middlesbrough",
+      "fixture_id": 562004,
+      "home": "Queens Park Rangers FC",
+      "away": "Watford FC",
+      "home_short": "QPR",
+      "away_short": "Watford",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1188,15 +1188,15 @@
         20
       ],
       "market": "Ф1 -1.5",
-      "p": 0.09237602546079202,
+      "p": 0.29509807260968507,
       "selected": false
     },
     {
-      "fixture_id": 562003,
-      "home": "Preston North End FC",
-      "away": "Middlesbrough FC",
-      "home_short": "Preston NE",
-      "away_short": "Middlesbrough",
+      "fixture_id": 562004,
+      "home": "Queens Park Rangers FC",
+      "away": "Watford FC",
+      "home_short": "QPR",
+      "away_short": "Watford",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1213,15 +1213,15 @@
         20
       ],
       "market": "Ф2 +1.5",
-      "p": 0.907623974539208,
+      "p": 0.704901927390315,
       "selected": true
     },
     {
-      "fixture_id": 562003,
-      "home": "Preston North End FC",
-      "away": "Middlesbrough FC",
-      "home_short": "Preston NE",
-      "away_short": "Middlesbrough",
+      "fixture_id": 562004,
+      "home": "Queens Park Rangers FC",
+      "away": "Watford FC",
+      "home_short": "QPR",
+      "away_short": "Watford",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1238,7 +1238,7 @@
         20
       ],
       "market": "Ф2 -1.5",
-      "p": 0.2832732671330721,
+      "p": 0.06945307081373431,
       "selected": false
     },
     {
@@ -1418,11 +1418,11 @@
       "selected": false
     },
     {
-      "fixture_id": 562004,
-      "home": "Queens Park Rangers FC",
-      "away": "Watford FC",
-      "home_short": "QPR",
-      "away_short": "Watford",
+      "fixture_id": 562003,
+      "home": "Preston North End FC",
+      "away": "Middlesbrough FC",
+      "home_short": "Preston NE",
+      "away_short": "Middlesbrough",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1439,15 +1439,15 @@
         20
       ],
       "market": "ТБ 0.5 1Т",
-      "p": 0.745368461689778,
-      "selected": true
+      "p": 0.6791143685433148,
+      "selected": false
     },
     {
-      "fixture_id": 562004,
-      "home": "Queens Park Rangers FC",
-      "away": "Watford FC",
-      "home_short": "QPR",
-      "away_short": "Watford",
+      "fixture_id": 562003,
+      "home": "Preston North End FC",
+      "away": "Middlesbrough FC",
+      "home_short": "Preston NE",
+      "away_short": "Middlesbrough",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1464,15 +1464,15 @@
         20
       ],
       "market": "ТБ 2.5",
-      "p": 0.5141213717425839,
+      "p": 0.5306206660035727,
       "selected": false
     },
     {
-      "fixture_id": 562004,
-      "home": "Queens Park Rangers FC",
-      "away": "Watford FC",
-      "home_short": "QPR",
-      "away_short": "Watford",
+      "fixture_id": 562003,
+      "home": "Preston North End FC",
+      "away": "Middlesbrough FC",
+      "home_short": "Preston NE",
+      "away_short": "Middlesbrough",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1494,11 +1494,11 @@
       "btts_source": "league"
     },
     {
-      "fixture_id": 562004,
-      "home": "Queens Park Rangers FC",
-      "away": "Watford FC",
-      "home_short": "QPR",
-      "away_short": "Watford",
+      "fixture_id": 562003,
+      "home": "Preston North End FC",
+      "away": "Middlesbrough FC",
+      "home_short": "Preston NE",
+      "away_short": "Middlesbrough",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1515,15 +1515,15 @@
         20
       ],
       "market": "Ф1 +1.5",
-      "p": 0.9305469291862657,
+      "p": 0.7167267328669279,
       "selected": true
     },
     {
-      "fixture_id": 562004,
-      "home": "Queens Park Rangers FC",
-      "away": "Watford FC",
-      "home_short": "QPR",
-      "away_short": "Watford",
+      "fixture_id": 562003,
+      "home": "Preston North End FC",
+      "away": "Middlesbrough FC",
+      "home_short": "Preston NE",
+      "away_short": "Middlesbrough",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1540,15 +1540,15 @@
         20
       ],
       "market": "Ф1 -1.5",
-      "p": 0.29509807260968507,
+      "p": 0.09237602546079202,
       "selected": false
     },
     {
-      "fixture_id": 562004,
-      "home": "Queens Park Rangers FC",
-      "away": "Watford FC",
-      "home_short": "QPR",
-      "away_short": "Watford",
+      "fixture_id": 562003,
+      "home": "Preston North End FC",
+      "away": "Middlesbrough FC",
+      "home_short": "Preston NE",
+      "away_short": "Middlesbrough",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1565,15 +1565,15 @@
         20
       ],
       "market": "Ф2 +1.5",
-      "p": 0.704901927390315,
+      "p": 0.907623974539208,
       "selected": true
     },
     {
-      "fixture_id": 562004,
-      "home": "Queens Park Rangers FC",
-      "away": "Watford FC",
-      "home_short": "QPR",
-      "away_short": "Watford",
+      "fixture_id": 562003,
+      "home": "Preston North End FC",
+      "away": "Middlesbrough FC",
+      "home_short": "Preston NE",
+      "away_short": "Middlesbrough",
       "date": "2026-12-12",
       "kickoff": "2026-12-12T12:30:00+00:00",
       "competition": "ELC",
@@ -1590,7 +1590,7 @@
         20
       ],
       "market": "Ф2 -1.5",
-      "p": 0.06945307081373431,
+      "p": 0.2832732671330721,
       "selected": false
     },
     {
@@ -1922,161 +1922,6 @@
       ],
       "market": "Ф2 -1.5",
       "p": 0.09298040386364026,
-      "selected": false
-    },
-    {
-      "fixture_id": 565887,
-      "home": "Borussia Dortmund",
-      "away": "FC Augsburg",
-      "home_short": "Dortmund",
-      "away_short": "Augsburg",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T14:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.7538911367176329,
-      "selected": true
-    },
-    {
-      "fixture_id": 565887,
-      "home": "Borussia Dortmund",
-      "away": "FC Augsburg",
-      "home_short": "Dortmund",
-      "away_short": "Augsburg",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T14:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.6538001439381299,
-      "selected": true
-    },
-    {
-      "fixture_id": 565887,
-      "home": "Borussia Dortmund",
-      "away": "FC Augsburg",
-      "home_short": "Dortmund",
-      "away_short": "Augsburg",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T14:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.6265492474048371,
-      "selected": true,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 565887,
-      "home": "Borussia Dortmund",
-      "away": "FC Augsburg",
-      "home_short": "Dortmund",
-      "away_short": "Augsburg",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T14:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.8508909339002755,
-      "selected": true
-    },
-    {
-      "fixture_id": 565887,
-      "home": "Borussia Dortmund",
-      "away": "FC Augsburg",
-      "home_short": "Dortmund",
-      "away_short": "Augsburg",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T14:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.2554090609166918,
-      "selected": false
-    },
-    {
-      "fixture_id": 565887,
-      "home": "Borussia Dortmund",
-      "away": "FC Augsburg",
-      "home_short": "Dortmund",
-      "away_short": "Augsburg",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T14:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.7445909390833082,
-      "selected": true
-    },
-    {
-      "fixture_id": 565887,
-      "home": "Borussia Dortmund",
-      "away": "FC Augsburg",
-      "home_short": "Dortmund",
-      "away_short": "Augsburg",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T14:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.14910906609972452,
       "selected": false
     },
     {
@@ -2601,20 +2446,17 @@
       "selected": false
     },
     {
-      "fixture_id": 562009,
-      "home": "Portsmouth FC",
-      "away": "Birmingham City FC",
-      "home_short": "Portsmouth",
-      "away_short": "Birmingham",
+      "fixture_id": 565887,
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "home_short": "Dortmund",
+      "away_short": "Augsburg",
       "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
+      "kickoff": "2026-12-12T14:30:00+00:00",
+      "competition": "BL1",
       "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
       },
       "group": "goals",
       "sample": [
@@ -2622,24 +2464,21 @@
         20
       ],
       "market": "ТБ 0.5 1Т",
-      "p": 0.7228208089587242,
+      "p": 0.7538911367176329,
       "selected": true
     },
     {
-      "fixture_id": 562009,
-      "home": "Portsmouth FC",
-      "away": "Birmingham City FC",
-      "home_short": "Portsmouth",
-      "away_short": "Birmingham",
+      "fixture_id": 565887,
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "home_short": "Dortmund",
+      "away_short": "Augsburg",
       "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
+      "kickoff": "2026-12-12T14:30:00+00:00",
+      "competition": "BL1",
       "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
       },
       "group": "goals",
       "sample": [
@@ -2647,24 +2486,21 @@
         20
       ],
       "market": "ТБ 2.5",
-      "p": 0.5183887555498969,
-      "selected": false
+      "p": 0.6538001439381299,
+      "selected": true
     },
     {
-      "fixture_id": 562009,
-      "home": "Portsmouth FC",
-      "away": "Birmingham City FC",
-      "home_short": "Portsmouth",
-      "away_short": "Birmingham",
+      "fixture_id": 565887,
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "home_short": "Dortmund",
+      "away_short": "Augsburg",
       "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
+      "kickoff": "2026-12-12T14:30:00+00:00",
+      "competition": "BL1",
       "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
       },
       "group": "goals",
       "sample": [
@@ -2672,25 +2508,22 @@
         20
       ],
       "market": "Обе забьют",
-      "p": 0.5687931923362551,
-      "selected": false,
+      "p": 0.6265492474048371,
+      "selected": true,
       "btts_source": "league"
     },
     {
-      "fixture_id": 562009,
-      "home": "Portsmouth FC",
-      "away": "Birmingham City FC",
-      "home_short": "Portsmouth",
-      "away_short": "Birmingham",
+      "fixture_id": 565887,
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "home_short": "Dortmund",
+      "away_short": "Augsburg",
       "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
+      "kickoff": "2026-12-12T14:30:00+00:00",
+      "competition": "BL1",
       "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
       },
       "group": "goals",
       "sample": [
@@ -2698,24 +2531,21 @@
         20
       ],
       "market": "Ф1 +1.5",
-      "p": 0.7973817278795691,
+      "p": 0.8508909339002755,
       "selected": true
     },
     {
-      "fixture_id": 562009,
-      "home": "Portsmouth FC",
-      "away": "Birmingham City FC",
-      "home_short": "Portsmouth",
-      "away_short": "Birmingham",
+      "fixture_id": 565887,
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "home_short": "Dortmund",
+      "away_short": "Augsburg",
       "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
+      "kickoff": "2026-12-12T14:30:00+00:00",
+      "competition": "BL1",
       "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
       },
       "group": "goals",
       "sample": [
@@ -2723,24 +2553,21 @@
         20
       ],
       "market": "Ф1 -1.5",
-      "p": 0.13037371957489022,
+      "p": 0.2554090609166918,
       "selected": false
     },
     {
-      "fixture_id": 562009,
-      "home": "Portsmouth FC",
-      "away": "Birmingham City FC",
-      "home_short": "Portsmouth",
-      "away_short": "Birmingham",
+      "fixture_id": 565887,
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "home_short": "Dortmund",
+      "away_short": "Augsburg",
       "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
+      "kickoff": "2026-12-12T14:30:00+00:00",
+      "competition": "BL1",
       "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
       },
       "group": "goals",
       "sample": [
@@ -2748,24 +2575,42 @@
         20
       ],
       "market": "Ф2 +1.5",
-      "p": 0.8696262804251098,
-      "selected": true
+      "p": 0.7445909390833082,
+      "selected": true,
+      "bookmaker_quote": {
+        "source": "The Odds API",
+        "bookmaker": "1xBet",
+        "market": "Ф2 +1.5",
+        "price": 1.66,
+        "updated_at": "2026-12-10T19:19:34+00:00",
+        "provider_market_key": "spreads",
+        "updated_at_scope": "market",
+        "side": "away_team",
+        "line": 1.5,
+        "provider_outcome": "Augsburg",
+        "kickoff": "2026-12-12T14:30:00Z",
+        "received_at": "2026-12-10T19:20:20.150938+00:00",
+        "source_event_id": "d8cb57580af2597eaa8fff65dce6c22f",
+        "bookmaker_key": "onexbet",
+        "fixture_id": 565887,
+        "provider_kickoff": "2026-12-12T14:30:00Z",
+        "provider_sport_key": "soccer_germany_bundesliga",
+        "provider_home": "Borussia Dortmund",
+        "provider_away": "Augsburg"
+      }
     },
     {
-      "fixture_id": 562009,
-      "home": "Portsmouth FC",
-      "away": "Birmingham City FC",
-      "home_short": "Portsmouth",
-      "away_short": "Birmingham",
+      "fixture_id": 565887,
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "home_short": "Dortmund",
+      "away_short": "Augsburg",
       "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
+      "kickoff": "2026-12-12T14:30:00+00:00",
+      "competition": "BL1",
       "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
       },
       "group": "goals",
       "sample": [
@@ -2773,697 +2618,7 @@
         20
       ],
       "market": "Ф2 -1.5",
-      "p": 0.20261827212043093,
-      "selected": false
-    },
-    {
-      "fixture_id": 560691,
-      "home": "Fulham FC",
-      "away": "Brentford FC",
-      "home_short": "Fulham",
-      "away_short": "Brentford",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.6959159435528751,
-      "selected": false
-    },
-    {
-      "fixture_id": 560691,
-      "home": "Fulham FC",
-      "away": "Brentford FC",
-      "home_short": "Fulham",
-      "away_short": "Brentford",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.503416942926626,
-      "selected": false
-    },
-    {
-      "fixture_id": 560691,
-      "home": "Fulham FC",
-      "away": "Brentford FC",
-      "home_short": "Fulham",
-      "away_short": "Brentford",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5547040097534544,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 560691,
-      "home": "Fulham FC",
-      "away": "Brentford FC",
-      "home_short": "Fulham",
-      "away_short": "Brentford",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.8104609680877493,
-      "selected": true
-    },
-    {
-      "fixture_id": 560691,
-      "home": "Fulham FC",
-      "away": "Brentford FC",
-      "home_short": "Fulham",
-      "away_short": "Brentford",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.12791878110316743,
-      "selected": false
-    },
-    {
-      "fixture_id": 560691,
-      "home": "Fulham FC",
-      "away": "Brentford FC",
-      "home_short": "Fulham",
-      "away_short": "Brentford",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.8720812188968325,
-      "selected": true
-    },
-    {
-      "fixture_id": 560691,
-      "home": "Fulham FC",
-      "away": "Brentford FC",
-      "home_short": "Fulham",
-      "away_short": "Brentford",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.18953903191225074,
-      "selected": false
-    },
-    {
-      "fixture_id": 562001,
-      "home": "Charlton Athletic FC",
-      "away": "Swansea City AFC",
-      "home_short": "Charlton",
-      "away_short": "Swansea",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.7444812926233872,
-      "selected": true
-    },
-    {
-      "fixture_id": 562001,
-      "home": "Charlton Athletic FC",
-      "away": "Swansea City AFC",
-      "home_short": "Charlton",
-      "away_short": "Swansea",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5267216388470917,
-      "selected": false
-    },
-    {
-      "fixture_id": 562001,
-      "home": "Charlton Athletic FC",
-      "away": "Swansea City AFC",
-      "home_short": "Charlton",
-      "away_short": "Swansea",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5687931923362551,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 562001,
-      "home": "Charlton Athletic FC",
-      "away": "Swansea City AFC",
-      "home_short": "Charlton",
-      "away_short": "Swansea",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.8096317466313891,
-      "selected": true
-    },
-    {
-      "fixture_id": 562001,
-      "home": "Charlton Athletic FC",
-      "away": "Swansea City AFC",
-      "home_short": "Charlton",
-      "away_short": "Swansea",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.15236687235284188,
-      "selected": false
-    },
-    {
-      "fixture_id": 562001,
-      "home": "Charlton Athletic FC",
-      "away": "Swansea City AFC",
-      "home_short": "Charlton",
-      "away_short": "Swansea",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.8476331276471581,
-      "selected": true
-    },
-    {
-      "fixture_id": 562001,
-      "home": "Charlton Athletic FC",
-      "away": "Swansea City AFC",
-      "home_short": "Charlton",
-      "away_short": "Swansea",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.19036825336861085,
-      "selected": false
-    },
-    {
-      "fixture_id": 562011,
-      "home": "Wolverhampton Wanderers FC",
-      "away": "Millwall FC",
-      "home_short": "Wolverhampton",
-      "away_short": "Millwall",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.7214514118489268,
-      "selected": true
-    },
-    {
-      "fixture_id": 562011,
-      "home": "Wolverhampton Wanderers FC",
-      "away": "Millwall FC",
-      "home_short": "Wolverhampton",
-      "away_short": "Millwall",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5398698496018688,
-      "selected": false
-    },
-    {
-      "fixture_id": 562011,
-      "home": "Wolverhampton Wanderers FC",
-      "away": "Millwall FC",
-      "home_short": "Wolverhampton",
-      "away_short": "Millwall",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5687931923362551,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 562011,
-      "home": "Wolverhampton Wanderers FC",
-      "away": "Millwall FC",
-      "home_short": "Wolverhampton",
-      "away_short": "Millwall",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.916362086227614,
-      "selected": true
-    },
-    {
-      "fixture_id": 562011,
-      "home": "Wolverhampton Wanderers FC",
-      "away": "Millwall FC",
-      "home_short": "Wolverhampton",
-      "away_short": "Millwall",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.3186155758006549,
-      "selected": false
-    },
-    {
-      "fixture_id": 562011,
-      "home": "Wolverhampton Wanderers FC",
-      "away": "Millwall FC",
-      "home_short": "Wolverhampton",
-      "away_short": "Millwall",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.6813844241993451,
-      "selected": true
-    },
-    {
-      "fixture_id": 562011,
-      "home": "Wolverhampton Wanderers FC",
-      "away": "Millwall FC",
-      "home_short": "Wolverhampton",
-      "away_short": "Millwall",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.08363791377238605,
-      "selected": false
-    },
-    {
-      "fixture_id": 562008,
-      "home": "Blackburn Rovers FC",
-      "away": "Derby County FC",
-      "home_short": "Blackburn",
-      "away_short": "Derby County",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.7060661373341921,
-      "selected": true
-    },
-    {
-      "fixture_id": 562008,
-      "home": "Blackburn Rovers FC",
-      "away": "Derby County FC",
-      "home_short": "Blackburn",
-      "away_short": "Derby County",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5318966339539002,
-      "selected": false
-    },
-    {
-      "fixture_id": 562008,
-      "home": "Blackburn Rovers FC",
-      "away": "Derby County FC",
-      "home_short": "Blackburn",
-      "away_short": "Derby County",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5687931923362551,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 562008,
-      "home": "Blackburn Rovers FC",
-      "away": "Derby County FC",
-      "home_short": "Blackburn",
-      "away_short": "Derby County",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.9103619629416732,
-      "selected": true
-    },
-    {
-      "fixture_id": 562008,
-      "home": "Blackburn Rovers FC",
-      "away": "Derby County FC",
-      "home_short": "Blackburn",
-      "away_short": "Derby County",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.29087448933936555,
-      "selected": false
-    },
-    {
-      "fixture_id": 562008,
-      "home": "Blackburn Rovers FC",
-      "away": "Derby County FC",
-      "home_short": "Blackburn",
-      "away_short": "Derby County",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.7091255106606345,
-      "selected": true
-    },
-    {
-      "fixture_id": 562008,
-      "home": "Blackburn Rovers FC",
-      "away": "Derby County FC",
-      "home_short": "Blackburn",
-      "away_short": "Derby County",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.08963803705832685,
+      "p": 0.14910906609972452,
       "selected": false
     },
     {
@@ -4361,6 +3516,872 @@
       "selected": false
     },
     {
+      "fixture_id": 562008,
+      "home": "Blackburn Rovers FC",
+      "away": "Derby County FC",
+      "home_short": "Blackburn",
+      "away_short": "Derby County",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.7060661373341921,
+      "selected": true
+    },
+    {
+      "fixture_id": 562008,
+      "home": "Blackburn Rovers FC",
+      "away": "Derby County FC",
+      "home_short": "Blackburn",
+      "away_short": "Derby County",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5318966339539002,
+      "selected": false
+    },
+    {
+      "fixture_id": 562008,
+      "home": "Blackburn Rovers FC",
+      "away": "Derby County FC",
+      "home_short": "Blackburn",
+      "away_short": "Derby County",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5687931923362551,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 562008,
+      "home": "Blackburn Rovers FC",
+      "away": "Derby County FC",
+      "home_short": "Blackburn",
+      "away_short": "Derby County",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.9103619629416732,
+      "selected": true
+    },
+    {
+      "fixture_id": 562008,
+      "home": "Blackburn Rovers FC",
+      "away": "Derby County FC",
+      "home_short": "Blackburn",
+      "away_short": "Derby County",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.29087448933936555,
+      "selected": false
+    },
+    {
+      "fixture_id": 562008,
+      "home": "Blackburn Rovers FC",
+      "away": "Derby County FC",
+      "home_short": "Blackburn",
+      "away_short": "Derby County",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.7091255106606345,
+      "selected": true
+    },
+    {
+      "fixture_id": 562008,
+      "home": "Blackburn Rovers FC",
+      "away": "Derby County FC",
+      "home_short": "Blackburn",
+      "away_short": "Derby County",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.08963803705832685,
+      "selected": false
+    },
+    {
+      "fixture_id": 562009,
+      "home": "Portsmouth FC",
+      "away": "Birmingham City FC",
+      "home_short": "Portsmouth",
+      "away_short": "Birmingham",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.7228208089587242,
+      "selected": true
+    },
+    {
+      "fixture_id": 562009,
+      "home": "Portsmouth FC",
+      "away": "Birmingham City FC",
+      "home_short": "Portsmouth",
+      "away_short": "Birmingham",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5183887555498969,
+      "selected": false
+    },
+    {
+      "fixture_id": 562009,
+      "home": "Portsmouth FC",
+      "away": "Birmingham City FC",
+      "home_short": "Portsmouth",
+      "away_short": "Birmingham",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5687931923362551,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 562009,
+      "home": "Portsmouth FC",
+      "away": "Birmingham City FC",
+      "home_short": "Portsmouth",
+      "away_short": "Birmingham",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.7973817278795691,
+      "selected": true
+    },
+    {
+      "fixture_id": 562009,
+      "home": "Portsmouth FC",
+      "away": "Birmingham City FC",
+      "home_short": "Portsmouth",
+      "away_short": "Birmingham",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.13037371957489022,
+      "selected": false
+    },
+    {
+      "fixture_id": 562009,
+      "home": "Portsmouth FC",
+      "away": "Birmingham City FC",
+      "home_short": "Portsmouth",
+      "away_short": "Birmingham",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.8696262804251098,
+      "selected": true
+    },
+    {
+      "fixture_id": 562009,
+      "home": "Portsmouth FC",
+      "away": "Birmingham City FC",
+      "home_short": "Portsmouth",
+      "away_short": "Birmingham",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.20261827212043093,
+      "selected": false
+    },
+    {
+      "fixture_id": 560691,
+      "home": "Fulham FC",
+      "away": "Brentford FC",
+      "home_short": "Fulham",
+      "away_short": "Brentford",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.6959159435528751,
+      "selected": false
+    },
+    {
+      "fixture_id": 560691,
+      "home": "Fulham FC",
+      "away": "Brentford FC",
+      "home_short": "Fulham",
+      "away_short": "Brentford",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.503416942926626,
+      "selected": false
+    },
+    {
+      "fixture_id": 560691,
+      "home": "Fulham FC",
+      "away": "Brentford FC",
+      "home_short": "Fulham",
+      "away_short": "Brentford",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5547040097534544,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 560691,
+      "home": "Fulham FC",
+      "away": "Brentford FC",
+      "home_short": "Fulham",
+      "away_short": "Brentford",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.8104609680877493,
+      "selected": true
+    },
+    {
+      "fixture_id": 560691,
+      "home": "Fulham FC",
+      "away": "Brentford FC",
+      "home_short": "Fulham",
+      "away_short": "Brentford",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.12791878110316743,
+      "selected": false
+    },
+    {
+      "fixture_id": 560691,
+      "home": "Fulham FC",
+      "away": "Brentford FC",
+      "home_short": "Fulham",
+      "away_short": "Brentford",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.8720812188968325,
+      "selected": true
+    },
+    {
+      "fixture_id": 560691,
+      "home": "Fulham FC",
+      "away": "Brentford FC",
+      "home_short": "Fulham",
+      "away_short": "Brentford",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.18953903191225074,
+      "selected": false
+    },
+    {
+      "fixture_id": 562001,
+      "home": "Charlton Athletic FC",
+      "away": "Swansea City AFC",
+      "home_short": "Charlton",
+      "away_short": "Swansea",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.7444812926233872,
+      "selected": true
+    },
+    {
+      "fixture_id": 562001,
+      "home": "Charlton Athletic FC",
+      "away": "Swansea City AFC",
+      "home_short": "Charlton",
+      "away_short": "Swansea",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5267216388470917,
+      "selected": false
+    },
+    {
+      "fixture_id": 562001,
+      "home": "Charlton Athletic FC",
+      "away": "Swansea City AFC",
+      "home_short": "Charlton",
+      "away_short": "Swansea",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5687931923362551,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 562001,
+      "home": "Charlton Athletic FC",
+      "away": "Swansea City AFC",
+      "home_short": "Charlton",
+      "away_short": "Swansea",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.8096317466313891,
+      "selected": true
+    },
+    {
+      "fixture_id": 562001,
+      "home": "Charlton Athletic FC",
+      "away": "Swansea City AFC",
+      "home_short": "Charlton",
+      "away_short": "Swansea",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.15236687235284188,
+      "selected": false
+    },
+    {
+      "fixture_id": 562001,
+      "home": "Charlton Athletic FC",
+      "away": "Swansea City AFC",
+      "home_short": "Charlton",
+      "away_short": "Swansea",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.8476331276471581,
+      "selected": true
+    },
+    {
+      "fixture_id": 562001,
+      "home": "Charlton Athletic FC",
+      "away": "Swansea City AFC",
+      "home_short": "Charlton",
+      "away_short": "Swansea",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.19036825336861085,
+      "selected": false
+    },
+    {
+      "fixture_id": 562011,
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Millwall FC",
+      "home_short": "Wolverhampton",
+      "away_short": "Millwall",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.7214514118489268,
+      "selected": true
+    },
+    {
+      "fixture_id": 562011,
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Millwall FC",
+      "home_short": "Wolverhampton",
+      "away_short": "Millwall",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5398698496018688,
+      "selected": false
+    },
+    {
+      "fixture_id": 562011,
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Millwall FC",
+      "home_short": "Wolverhampton",
+      "away_short": "Millwall",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5687931923362551,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 562011,
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Millwall FC",
+      "home_short": "Wolverhampton",
+      "away_short": "Millwall",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.916362086227614,
+      "selected": true
+    },
+    {
+      "fixture_id": 562011,
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Millwall FC",
+      "home_short": "Wolverhampton",
+      "away_short": "Millwall",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.3186155758006549,
+      "selected": false
+    },
+    {
+      "fixture_id": 562011,
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Millwall FC",
+      "home_short": "Wolverhampton",
+      "away_short": "Millwall",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.6813844241993451,
+      "selected": true
+    },
+    {
+      "fixture_id": 562011,
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Millwall FC",
+      "home_short": "Wolverhampton",
+      "away_short": "Millwall",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.08363791377238605,
+      "selected": false
+    },
+    {
       "fixture_id": 564784,
       "home": "Villarreal CF",
       "away": "Rayo Vallecano de Madrid",
@@ -4513,182 +4534,6 @@
       ],
       "market": "Ф2 -1.5",
       "p": 0.16768354351120351,
-      "selected": false
-    },
-    {
-      "fixture_id": 567380,
-      "home": "GD Estoril Praia",
-      "away": "CD Santa Clara",
-      "home_short": "Estoril Praia",
-      "away_short": "Santa Clara",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:30:00+00:00",
-      "competition": "PPL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.6723076643528643,
-      "selected": false
-    },
-    {
-      "fixture_id": 567380,
-      "home": "GD Estoril Praia",
-      "away": "CD Santa Clara",
-      "home_short": "Estoril Praia",
-      "away_short": "Santa Clara",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:30:00+00:00",
-      "competition": "PPL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5196630191484871,
-      "selected": false
-    },
-    {
-      "fixture_id": 567380,
-      "home": "GD Estoril Praia",
-      "away": "CD Santa Clara",
-      "home_short": "Estoril Praia",
-      "away_short": "Santa Clara",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:30:00+00:00",
-      "competition": "PPL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5011391161235276,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 567380,
-      "home": "GD Estoril Praia",
-      "away": "CD Santa Clara",
-      "home_short": "Estoril Praia",
-      "away_short": "Santa Clara",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:30:00+00:00",
-      "competition": "PPL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.6908730746944399,
-      "selected": true
-    },
-    {
-      "fixture_id": 567380,
-      "home": "GD Estoril Praia",
-      "away": "CD Santa Clara",
-      "home_short": "Estoril Praia",
-      "away_short": "Santa Clara",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:30:00+00:00",
-      "competition": "PPL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.05335322372627942,
-      "selected": false
-    },
-    {
-      "fixture_id": 567380,
-      "home": "GD Estoril Praia",
-      "away": "CD Santa Clara",
-      "home_short": "Estoril Praia",
-      "away_short": "Santa Clara",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:30:00+00:00",
-      "competition": "PPL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.9466467762737206,
-      "selected": true
-    },
-    {
-      "fixture_id": 567380,
-      "home": "GD Estoril Praia",
-      "away": "CD Santa Clara",
-      "home_short": "Estoril Praia",
-      "away_short": "Santa Clara",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T15:30:00+00:00",
-      "competition": "PPL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.3091269253055601,
       "selected": false
     },
     {
@@ -4872,6 +4717,182 @@
       ],
       "market": "Ф2 -1.5",
       "p": 0.23611269703755078,
+      "selected": false
+    },
+    {
+      "fixture_id": 567380,
+      "home": "GD Estoril Praia",
+      "away": "CD Santa Clara",
+      "home_short": "Estoril Praia",
+      "away_short": "Santa Clara",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:30:00+00:00",
+      "competition": "PPL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.6723076643528643,
+      "selected": false
+    },
+    {
+      "fixture_id": 567380,
+      "home": "GD Estoril Praia",
+      "away": "CD Santa Clara",
+      "home_short": "Estoril Praia",
+      "away_short": "Santa Clara",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:30:00+00:00",
+      "competition": "PPL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5196630191484871,
+      "selected": false
+    },
+    {
+      "fixture_id": 567380,
+      "home": "GD Estoril Praia",
+      "away": "CD Santa Clara",
+      "home_short": "Estoril Praia",
+      "away_short": "Santa Clara",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:30:00+00:00",
+      "competition": "PPL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5011391161235276,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 567380,
+      "home": "GD Estoril Praia",
+      "away": "CD Santa Clara",
+      "home_short": "Estoril Praia",
+      "away_short": "Santa Clara",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:30:00+00:00",
+      "competition": "PPL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.6908730746944399,
+      "selected": true
+    },
+    {
+      "fixture_id": 567380,
+      "home": "GD Estoril Praia",
+      "away": "CD Santa Clara",
+      "home_short": "Estoril Praia",
+      "away_short": "Santa Clara",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:30:00+00:00",
+      "competition": "PPL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.05335322372627942,
+      "selected": false
+    },
+    {
+      "fixture_id": 567380,
+      "home": "GD Estoril Praia",
+      "away": "CD Santa Clara",
+      "home_short": "Estoril Praia",
+      "away_short": "Santa Clara",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:30:00+00:00",
+      "competition": "PPL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.9466467762737206,
+      "selected": true
+    },
+    {
+      "fixture_id": 567380,
+      "home": "GD Estoril Praia",
+      "away": "CD Santa Clara",
+      "home_short": "Estoril Praia",
+      "away_short": "Santa Clara",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T15:30:00+00:00",
+      "competition": "PPL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.3091269253055601,
       "selected": false
     },
     {
@@ -5206,6 +5227,337 @@
       "selected": false
     },
     {
+      "fixture_id": 565892,
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "home_short": "M'gladbach",
+      "away_short": "Frankfurt",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "BL1",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.771676891844429,
+      "selected": true
+    },
+    {
+      "fixture_id": 565892,
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "home_short": "M'gladbach",
+      "away_short": "Frankfurt",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "BL1",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.6569980676854038,
+      "selected": true
+    },
+    {
+      "fixture_id": 565892,
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "home_short": "M'gladbach",
+      "away_short": "Frankfurt",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "BL1",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.6265492474048371,
+      "selected": true,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 565892,
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "home_short": "M'gladbach",
+      "away_short": "Frankfurt",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "BL1",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.8024563760513774,
+      "selected": true
+    },
+    {
+      "fixture_id": 565892,
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "home_short": "M'gladbach",
+      "away_short": "Frankfurt",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "BL1",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.20447033558784025,
+      "selected": false
+    },
+    {
+      "fixture_id": 565892,
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "home_short": "M'gladbach",
+      "away_short": "Frankfurt",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "BL1",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.7955296644121598,
+      "selected": true
+    },
+    {
+      "fixture_id": 565892,
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "home_short": "M'gladbach",
+      "away_short": "Frankfurt",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "BL1",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.19754362394862257,
+      "selected": false
+    },
+    {
+      "fixture_id": 564779,
+      "home": "Málaga CF",
+      "away": "FC Barcelona",
+      "home_short": "Málaga",
+      "away_short": "Barça",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.7801650414549384,
+      "selected": true
+    },
+    {
+      "fixture_id": 564779,
+      "home": "Málaga CF",
+      "away": "FC Barcelona",
+      "home_short": "Málaga",
+      "away_short": "Barça",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.6092083737012373,
+      "selected": true
+    },
+    {
+      "fixture_id": 564779,
+      "home": "Málaga CF",
+      "away": "FC Barcelona",
+      "home_short": "Málaga",
+      "away_short": "Barça",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5913975645510556,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 564779,
+      "home": "Málaga CF",
+      "away": "FC Barcelona",
+      "home_short": "Málaga",
+      "away_short": "Barça",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.4346379962520292,
+      "selected": false
+    },
+    {
+      "fixture_id": 564779,
+      "home": "Málaga CF",
+      "away": "FC Barcelona",
+      "home_short": "Málaga",
+      "away_short": "Barça",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.03884585141678443,
+      "selected": false
+    },
+    {
+      "fixture_id": 564779,
+      "home": "Málaga CF",
+      "away": "FC Barcelona",
+      "home_short": "Málaga",
+      "away_short": "Barça",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.9611541485832156,
+      "selected": true
+    },
+    {
+      "fixture_id": 564779,
+      "home": "Málaga CF",
+      "away": "FC Barcelona",
+      "home_short": "Málaga",
+      "away_short": "Barça",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T17:30:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.5653620037479707,
+      "selected": false
+    },
+    {
       "fixture_id": 560689,
       "home": "Manchester City FC",
       "away": "Chelsea FC",
@@ -5386,337 +5738,6 @@
       ],
       "market": "Ф2 -1.5",
       "p": 0.12075961838696236,
-      "selected": false
-    },
-    {
-      "fixture_id": 564779,
-      "home": "Málaga CF",
-      "away": "FC Barcelona",
-      "home_short": "Málaga",
-      "away_short": "Barça",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        15,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.7801650414549384,
-      "selected": true
-    },
-    {
-      "fixture_id": 564779,
-      "home": "Málaga CF",
-      "away": "FC Barcelona",
-      "home_short": "Málaga",
-      "away_short": "Barça",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        15,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.6092083737012373,
-      "selected": true
-    },
-    {
-      "fixture_id": 564779,
-      "home": "Málaga CF",
-      "away": "FC Barcelona",
-      "home_short": "Málaga",
-      "away_short": "Barça",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        15,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5913975645510556,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 564779,
-      "home": "Málaga CF",
-      "away": "FC Barcelona",
-      "home_short": "Málaga",
-      "away_short": "Barça",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        15,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.4346379962520292,
-      "selected": false
-    },
-    {
-      "fixture_id": 564779,
-      "home": "Málaga CF",
-      "away": "FC Barcelona",
-      "home_short": "Málaga",
-      "away_short": "Barça",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        15,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.03884585141678443,
-      "selected": false
-    },
-    {
-      "fixture_id": 564779,
-      "home": "Málaga CF",
-      "away": "FC Barcelona",
-      "home_short": "Málaga",
-      "away_short": "Barça",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        15,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.9611541485832156,
-      "selected": true
-    },
-    {
-      "fixture_id": 564779,
-      "home": "Málaga CF",
-      "away": "FC Barcelona",
-      "home_short": "Málaga",
-      "away_short": "Barça",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        15,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.5653620037479707,
-      "selected": false
-    },
-    {
-      "fixture_id": 565892,
-      "home": "Borussia Mönchengladbach",
-      "away": "Eintracht Frankfurt",
-      "home_short": "M'gladbach",
-      "away_short": "Frankfurt",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.771676891844429,
-      "selected": true
-    },
-    {
-      "fixture_id": 565892,
-      "home": "Borussia Mönchengladbach",
-      "away": "Eintracht Frankfurt",
-      "home_short": "M'gladbach",
-      "away_short": "Frankfurt",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.6569980676854038,
-      "selected": true
-    },
-    {
-      "fixture_id": 565892,
-      "home": "Borussia Mönchengladbach",
-      "away": "Eintracht Frankfurt",
-      "home_short": "M'gladbach",
-      "away_short": "Frankfurt",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.6265492474048371,
-      "selected": true,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 565892,
-      "home": "Borussia Mönchengladbach",
-      "away": "Eintracht Frankfurt",
-      "home_short": "M'gladbach",
-      "away_short": "Frankfurt",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.8024563760513774,
-      "selected": true
-    },
-    {
-      "fixture_id": 565892,
-      "home": "Borussia Mönchengladbach",
-      "away": "Eintracht Frankfurt",
-      "home_short": "M'gladbach",
-      "away_short": "Frankfurt",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.20447033558784025,
-      "selected": false
-    },
-    {
-      "fixture_id": 565892,
-      "home": "Borussia Mönchengladbach",
-      "away": "Eintracht Frankfurt",
-      "home_short": "M'gladbach",
-      "away_short": "Frankfurt",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.7955296644121598,
-      "selected": true
-    },
-    {
-      "fixture_id": 565892,
-      "home": "Borussia Mönchengladbach",
-      "away": "Eintracht Frankfurt",
-      "home_short": "M'gladbach",
-      "away_short": "Frankfurt",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T17:30:00+00:00",
-      "competition": "BL1",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.19754362394862257,
       "selected": false
     },
     {
@@ -6079,6 +6100,182 @@
       "selected": false
     },
     {
+      "fixture_id": 559598,
+      "home": "Stade Brestois 29",
+      "away": "ES Troyes AC",
+      "home_short": "Brest",
+      "away_short": "Troyes",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T19:45:00+00:00",
+      "competition": "FL1",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        13
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.755418811517861,
+      "selected": true
+    },
+    {
+      "fixture_id": 559598,
+      "home": "Stade Brestois 29",
+      "away": "ES Troyes AC",
+      "home_short": "Brest",
+      "away_short": "Troyes",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T19:45:00+00:00",
+      "competition": "FL1",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        13
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5487758708050655,
+      "selected": false
+    },
+    {
+      "fixture_id": 559598,
+      "home": "Stade Brestois 29",
+      "away": "ES Troyes AC",
+      "home_short": "Brest",
+      "away_short": "Troyes",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T19:45:00+00:00",
+      "competition": "FL1",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        13
+      ],
+      "market": "Обе забьют",
+      "p": 0.5516769839160307,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 559598,
+      "home": "Stade Brestois 29",
+      "away": "ES Troyes AC",
+      "home_short": "Brest",
+      "away_short": "Troyes",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T19:45:00+00:00",
+      "competition": "FL1",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        13
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.8973335365304118,
+      "selected": true
+    },
+    {
+      "fixture_id": 559598,
+      "home": "Stade Brestois 29",
+      "away": "ES Troyes AC",
+      "home_short": "Brest",
+      "away_short": "Troyes",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T19:45:00+00:00",
+      "competition": "FL1",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        13
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.27810687644891346,
+      "selected": false
+    },
+    {
+      "fixture_id": 559598,
+      "home": "Stade Brestois 29",
+      "away": "ES Troyes AC",
+      "home_short": "Brest",
+      "away_short": "Troyes",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T19:45:00+00:00",
+      "competition": "FL1",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        13
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.7218931235510866,
+      "selected": true
+    },
+    {
+      "fixture_id": 559598,
+      "home": "Stade Brestois 29",
+      "away": "ES Troyes AC",
+      "home_short": "Brest",
+      "away_short": "Troyes",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T19:45:00+00:00",
+      "competition": "FL1",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        13
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.10266646346958819,
+      "selected": false
+    },
+    {
       "fixture_id": 558490,
       "home": "Como 1907",
       "away": "Bologna FC 1909",
@@ -6215,14 +6412,14 @@
         "bookmaker": "1xBet",
         "market": "Ф2 +1.5",
         "price": 1.57,
-        "updated_at": "2026-12-10T13:42:24+00:00",
+        "updated_at": "2026-12-10T19:19:41+00:00",
         "provider_market_key": "spreads",
         "updated_at_scope": "market",
         "side": "away_team",
         "line": 1.5,
         "provider_outcome": "Bologna",
         "kickoff": "2026-12-12T19:45:00Z",
-        "received_at": "2026-12-10T13:42:26.480669+00:00",
+        "received_at": "2026-12-10T19:20:18.211876+00:00",
         "source_event_id": "2b8890e5bd604e0c0a81a306d2e26db5",
         "bookmaker_key": "onexbet",
         "fixture_id": 558490,
@@ -6741,358 +6938,6 @@
       "selected": false
     },
     {
-      "fixture_id": 559598,
-      "home": "Stade Brestois 29",
-      "away": "ES Troyes AC",
-      "home_short": "Brest",
-      "away_short": "Troyes",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T19:45:00+00:00",
-      "competition": "FL1",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        13
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.755418811517861,
-      "selected": true
-    },
-    {
-      "fixture_id": 559598,
-      "home": "Stade Brestois 29",
-      "away": "ES Troyes AC",
-      "home_short": "Brest",
-      "away_short": "Troyes",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T19:45:00+00:00",
-      "competition": "FL1",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        13
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5487758708050655,
-      "selected": false
-    },
-    {
-      "fixture_id": 559598,
-      "home": "Stade Brestois 29",
-      "away": "ES Troyes AC",
-      "home_short": "Brest",
-      "away_short": "Troyes",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T19:45:00+00:00",
-      "competition": "FL1",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        13
-      ],
-      "market": "Обе забьют",
-      "p": 0.5516769839160307,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 559598,
-      "home": "Stade Brestois 29",
-      "away": "ES Troyes AC",
-      "home_short": "Brest",
-      "away_short": "Troyes",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T19:45:00+00:00",
-      "competition": "FL1",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        13
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.8973335365304118,
-      "selected": true
-    },
-    {
-      "fixture_id": 559598,
-      "home": "Stade Brestois 29",
-      "away": "ES Troyes AC",
-      "home_short": "Brest",
-      "away_short": "Troyes",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T19:45:00+00:00",
-      "competition": "FL1",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        13
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.27810687644891346,
-      "selected": false
-    },
-    {
-      "fixture_id": 559598,
-      "home": "Stade Brestois 29",
-      "away": "ES Troyes AC",
-      "home_short": "Brest",
-      "away_short": "Troyes",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T19:45:00+00:00",
-      "competition": "FL1",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        13
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.7218931235510866,
-      "selected": true
-    },
-    {
-      "fixture_id": 559598,
-      "home": "Stade Brestois 29",
-      "away": "ES Troyes AC",
-      "home_short": "Brest",
-      "away_short": "Troyes",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T19:45:00+00:00",
-      "competition": "FL1",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        13
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.10266646346958819,
-      "selected": false
-    },
-    {
-      "fixture_id": 564785,
-      "home": "Real Betis Balompié",
-      "away": "Real Racing Club de Santander",
-      "home_short": "Real Betis",
-      "away_short": "Santander",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        15
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.7414860035868305,
-      "selected": true
-    },
-    {
-      "fixture_id": 564785,
-      "home": "Real Betis Balompié",
-      "away": "Real Racing Club de Santander",
-      "home_short": "Real Betis",
-      "away_short": "Santander",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        15
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5845239224941591,
-      "selected": false
-    },
-    {
-      "fixture_id": 564785,
-      "home": "Real Betis Balompié",
-      "away": "Real Racing Club de Santander",
-      "home_short": "Real Betis",
-      "away_short": "Santander",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        15
-      ],
-      "market": "Обе забьют",
-      "p": 0.5913975645510556,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 564785,
-      "home": "Real Betis Balompié",
-      "away": "Real Racing Club de Santander",
-      "home_short": "Real Betis",
-      "away_short": "Santander",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        15
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.8926521099315167,
-      "selected": true
-    },
-    {
-      "fixture_id": 564785,
-      "home": "Real Betis Balompié",
-      "away": "Real Racing Club de Santander",
-      "home_short": "Real Betis",
-      "away_short": "Santander",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        15
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.3320086343105391,
-      "selected": false
-    },
-    {
-      "fixture_id": 564785,
-      "home": "Real Betis Balompié",
-      "away": "Real Racing Club de Santander",
-      "home_short": "Real Betis",
-      "away_short": "Santander",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        15
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.6679913656894609,
-      "selected": true
-    },
-    {
-      "fixture_id": 564785,
-      "home": "Real Betis Balompié",
-      "away": "Real Racing Club de Santander",
-      "home_short": "Real Betis",
-      "away_short": "Santander",
-      "date": "2026-12-12",
-      "kickoff": "2026-12-12T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        15
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.10734789006848333,
-      "selected": false
-    },
-    {
       "fixture_id": 558802,
       "home": "PEC Zwolle",
       "away": "SBV Excelsior",
@@ -7273,6 +7118,182 @@
       ],
       "market": "Ф2 -1.5",
       "p": 0.2555716527887457,
+      "selected": false
+    },
+    {
+      "fixture_id": 564785,
+      "home": "Real Betis Balompié",
+      "away": "Real Racing Club de Santander",
+      "home_short": "Real Betis",
+      "away_short": "Santander",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        15
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.7414860035868305,
+      "selected": true
+    },
+    {
+      "fixture_id": 564785,
+      "home": "Real Betis Balompié",
+      "away": "Real Racing Club de Santander",
+      "home_short": "Real Betis",
+      "away_short": "Santander",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        15
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5845239224941591,
+      "selected": false
+    },
+    {
+      "fixture_id": 564785,
+      "home": "Real Betis Balompié",
+      "away": "Real Racing Club de Santander",
+      "home_short": "Real Betis",
+      "away_short": "Santander",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        15
+      ],
+      "market": "Обе забьют",
+      "p": 0.5913975645510556,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 564785,
+      "home": "Real Betis Balompié",
+      "away": "Real Racing Club de Santander",
+      "home_short": "Real Betis",
+      "away_short": "Santander",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        15
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.8926521099315167,
+      "selected": true
+    },
+    {
+      "fixture_id": 564785,
+      "home": "Real Betis Balompié",
+      "away": "Real Racing Club de Santander",
+      "home_short": "Real Betis",
+      "away_short": "Santander",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        15
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.3320086343105391,
+      "selected": false
+    },
+    {
+      "fixture_id": 564785,
+      "home": "Real Betis Balompié",
+      "away": "Real Racing Club de Santander",
+      "home_short": "Real Betis",
+      "away_short": "Santander",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        15
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.6679913656894609,
+      "selected": true
+    },
+    {
+      "fixture_id": 564785,
+      "home": "Real Betis Balompié",
+      "away": "Real Racing Club de Santander",
+      "home_short": "Real Betis",
+      "away_short": "Santander",
+      "date": "2026-12-12",
+      "kickoff": "2026-12-12T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        15
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.10734789006848333,
       "selected": false
     },
     {
@@ -7966,6 +7987,189 @@
       "selected": false
     },
     {
+      "fixture_id": 558806,
+      "home": "Willem II Tilburg",
+      "away": "ADO Den Haag",
+      "home_short": "Willem II",
+      "away_short": "Den Haag",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T13:30:00+00:00",
+      "competition": "DED",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        14
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.7490406622702795,
+      "selected": true
+    },
+    {
+      "fixture_id": 558806,
+      "home": "Willem II Tilburg",
+      "away": "ADO Den Haag",
+      "home_short": "Willem II",
+      "away_short": "Den Haag",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T13:30:00+00:00",
+      "competition": "DED",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        14
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.6493727218057888,
+      "selected": true
+    },
+    {
+      "fixture_id": 558806,
+      "home": "Willem II Tilburg",
+      "away": "ADO Den Haag",
+      "home_short": "Willem II",
+      "away_short": "Den Haag",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T13:30:00+00:00",
+      "competition": "DED",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        14
+      ],
+      "market": "Обе забьют",
+      "p": 0.6474077728399454,
+      "selected": true,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 558806,
+      "home": "Willem II Tilburg",
+      "away": "ADO Den Haag",
+      "home_short": "Willem II",
+      "away_short": "Den Haag",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T13:30:00+00:00",
+      "competition": "DED",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        14
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.7426673813604779,
+      "selected": true
+    },
+    {
+      "fixture_id": 558806,
+      "home": "Willem II Tilburg",
+      "away": "ADO Den Haag",
+      "home_short": "Willem II",
+      "away_short": "Den Haag",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T13:30:00+00:00",
+      "competition": "DED",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        14
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.15127962091810435,
+      "selected": false
+    },
+    {
+      "fixture_id": 558806,
+      "home": "Willem II Tilburg",
+      "away": "ADO Den Haag",
+      "home_short": "Willem II",
+      "away_short": "Den Haag",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T13:30:00+00:00",
+      "competition": "DED",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        14
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.8487203790818957,
+      "selected": true
+    },
+    {
+      "fixture_id": 558806,
+      "home": "Willem II Tilburg",
+      "away": "ADO Den Haag",
+      "home_short": "Willem II",
+      "away_short": "Den Haag",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T13:30:00+00:00",
+      "competition": "DED",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        15,
+        14
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.25733261863952206,
+      "selected": false
+    },
+    {
       "fixture_id": 558803,
       "home": "FC Groningen",
       "away": "Feyenoord Rotterdam",
@@ -8149,171 +8353,366 @@
       "selected": false
     },
     {
-      "fixture_id": 558806,
-      "home": "Willem II Tilburg",
-      "away": "ADO Den Haag",
-      "home_short": "Willem II",
-      "away_short": "Den Haag",
+      "fixture_id": 558495,
+      "home": "FC Internazionale Milano",
+      "away": "Torino FC",
+      "home_short": "Inter",
+      "away_short": "Torino",
       "date": "2026-12-13",
-      "kickoff": "2026-12-13T13:30:00+00:00",
-      "competition": "DED",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "SA",
       "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
+        "status": "verified",
+        "source": "SportsEvents24"
       },
       "group": "goals",
       "sample": [
-        15,
-        14
+        20,
+        20
       ],
       "market": "ТБ 0.5 1Т",
-      "p": 0.7490406622702795,
+      "p": 0.7267550896237742,
       "selected": true
     },
     {
-      "fixture_id": 558806,
-      "home": "Willem II Tilburg",
-      "away": "ADO Den Haag",
-      "home_short": "Willem II",
-      "away_short": "Den Haag",
+      "fixture_id": 558495,
+      "home": "FC Internazionale Milano",
+      "away": "Torino FC",
+      "home_short": "Inter",
+      "away_short": "Torino",
       "date": "2026-12-13",
-      "kickoff": "2026-12-13T13:30:00+00:00",
-      "competition": "DED",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "SA",
       "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
+        "status": "verified",
+        "source": "SportsEvents24"
       },
       "group": "goals",
       "sample": [
-        15,
-        14
+        20,
+        20
       ],
       "market": "ТБ 2.5",
-      "p": 0.6493727218057888,
-      "selected": true
-    },
-    {
-      "fixture_id": 558806,
-      "home": "Willem II Tilburg",
-      "away": "ADO Den Haag",
-      "home_short": "Willem II",
-      "away_short": "Den Haag",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T13:30:00+00:00",
-      "competition": "DED",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        15,
-        14
-      ],
-      "market": "Обе забьют",
-      "p": 0.6474077728399454,
-      "selected": true,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 558806,
-      "home": "Willem II Tilburg",
-      "away": "ADO Den Haag",
-      "home_short": "Willem II",
-      "away_short": "Den Haag",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T13:30:00+00:00",
-      "competition": "DED",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        15,
-        14
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.7426673813604779,
-      "selected": true
-    },
-    {
-      "fixture_id": 558806,
-      "home": "Willem II Tilburg",
-      "away": "ADO Den Haag",
-      "home_short": "Willem II",
-      "away_short": "Den Haag",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T13:30:00+00:00",
-      "competition": "DED",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        15,
-        14
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.15127962091810435,
+      "p": 0.5520483738158268,
       "selected": false
     },
     {
-      "fixture_id": 558806,
-      "home": "Willem II Tilburg",
-      "away": "ADO Den Haag",
-      "home_short": "Willem II",
-      "away_short": "Den Haag",
+      "fixture_id": 558495,
+      "home": "FC Internazionale Milano",
+      "away": "Torino FC",
+      "home_short": "Inter",
+      "away_short": "Torino",
       "date": "2026-12-13",
-      "kickoff": "2026-12-13T13:30:00+00:00",
-      "competition": "DED",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "SA",
       "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
+        "status": "verified",
+        "source": "SportsEvents24"
       },
       "group": "goals",
       "sample": [
-        15,
-        14
+        20,
+        20
       ],
-      "market": "Ф2 +1.5",
-      "p": 0.8487203790818957,
+      "market": "Обе забьют",
+      "p": 0.4801990339058091,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 558495,
+      "home": "FC Internazionale Milano",
+      "away": "Torino FC",
+      "home_short": "Inter",
+      "away_short": "Torino",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "SA",
+      "schedule": {
+        "status": "verified",
+        "source": "SportsEvents24"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.9109489882185876,
       "selected": true
     },
     {
-      "fixture_id": 558806,
-      "home": "Willem II Tilburg",
-      "away": "ADO Den Haag",
-      "home_short": "Willem II",
-      "away_short": "Den Haag",
+      "fixture_id": 558495,
+      "home": "FC Internazionale Milano",
+      "away": "Torino FC",
+      "home_short": "Inter",
+      "away_short": "Torino",
       "date": "2026-12-13",
-      "kickoff": "2026-12-13T13:30:00+00:00",
-      "competition": "DED",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "SA",
+      "schedule": {
+        "status": "verified",
+        "source": "SportsEvents24"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.3481523146956852,
+      "selected": false
+    },
+    {
+      "fixture_id": 558495,
+      "home": "FC Internazionale Milano",
+      "away": "Torino FC",
+      "home_short": "Inter",
+      "away_short": "Torino",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "SA",
+      "schedule": {
+        "status": "verified",
+        "source": "SportsEvents24"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.6518476853043148,
+      "selected": true,
+      "bookmaker_quote": {
+        "source": "The Odds API",
+        "bookmaker": "1xBet",
+        "market": "Ф2 +1.5",
+        "price": 2.26,
+        "updated_at": "2026-12-10T19:19:41+00:00",
+        "provider_market_key": "spreads",
+        "updated_at_scope": "market",
+        "side": "away_team",
+        "line": 1.5,
+        "provider_outcome": "Torino",
+        "kickoff": "2026-12-13T14:00:00+00:00",
+        "received_at": "2026-12-10T19:20:18.211876+00:00",
+        "source_event_id": "a58eaac8980a07528ed33f8cca1c581b",
+        "bookmaker_key": "onexbet",
+        "fixture_id": 558495,
+        "provider_kickoff": "2026-12-13T14:00:00Z",
+        "provider_sport_key": "soccer_italy_serie_a",
+        "provider_home": "Inter Milan",
+        "provider_away": "Torino"
+      }
+    },
+    {
+      "fixture_id": 558495,
+      "home": "FC Internazionale Milano",
+      "away": "Torino FC",
+      "home_short": "Inter",
+      "away_short": "Torino",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "SA",
+      "schedule": {
+        "status": "verified",
+        "source": "SportsEvents24"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.08905101178141239,
+      "selected": false
+    },
+    {
+      "fixture_id": 560682,
+      "home": "Sunderland AFC",
+      "away": "Nottingham Forest FC",
+      "home_short": "Sunderland",
+      "away_short": "Nottingham",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.7068686324754925,
+      "selected": true
+    },
+    {
+      "fixture_id": 560682,
+      "home": "Sunderland AFC",
+      "away": "Nottingham Forest FC",
+      "home_short": "Sunderland",
+      "away_short": "Nottingham",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5076094702217911,
+      "selected": false
+    },
+    {
+      "fixture_id": 560682,
+      "home": "Sunderland AFC",
+      "away": "Nottingham Forest FC",
+      "home_short": "Sunderland",
+      "away_short": "Nottingham",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5547040097534544,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 560682,
+      "home": "Sunderland AFC",
+      "away": "Nottingham Forest FC",
+      "home_short": "Sunderland",
+      "away_short": "Nottingham",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.772076843111554,
+      "selected": true
+    },
+    {
+      "fixture_id": 560682,
+      "home": "Sunderland AFC",
+      "away": "Nottingham Forest FC",
+      "home_short": "Sunderland",
+      "away_short": "Nottingham",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.10554217667985244,
+      "selected": false
+    },
+    {
+      "fixture_id": 560682,
+      "home": "Sunderland AFC",
+      "away": "Nottingham Forest FC",
+      "home_short": "Sunderland",
+      "away_short": "Nottingham",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.8944578233201476,
+      "selected": true
+    },
+    {
+      "fixture_id": 560682,
+      "home": "Sunderland AFC",
+      "away": "Nottingham Forest FC",
+      "home_short": "Sunderland",
+      "away_short": "Nottingham",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.227923156888446,
+      "selected": false
+    },
+    {
+      "fixture_id": 560688,
+      "home": "Arsenal FC",
+      "away": "AFC Bournemouth",
+      "home_short": "Arsenal",
+      "away_short": "Bournemouth",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
       "schedule": {
         "status": "kickoff_only",
         "source": "OpenLigaDB",
@@ -8324,11 +8723,168 @@
       },
       "group": "goals",
       "sample": [
-        15,
-        14
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.7055669366636498,
+      "selected": true
+    },
+    {
+      "fixture_id": 560688,
+      "home": "Arsenal FC",
+      "away": "AFC Bournemouth",
+      "home_short": "Arsenal",
+      "away_short": "Bournemouth",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5094490374328011,
+      "selected": false
+    },
+    {
+      "fixture_id": 560688,
+      "home": "Arsenal FC",
+      "away": "AFC Bournemouth",
+      "home_short": "Arsenal",
+      "away_short": "Bournemouth",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5547040097534544,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 560688,
+      "home": "Arsenal FC",
+      "away": "AFC Bournemouth",
+      "home_short": "Arsenal",
+      "away_short": "Bournemouth",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.8829582283641364,
+      "selected": true
+    },
+    {
+      "fixture_id": 560688,
+      "home": "Arsenal FC",
+      "away": "AFC Bournemouth",
+      "home_short": "Arsenal",
+      "away_short": "Bournemouth",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.2146460090636706,
+      "selected": false
+    },
+    {
+      "fixture_id": 560688,
+      "home": "Arsenal FC",
+      "away": "AFC Bournemouth",
+      "home_short": "Arsenal",
+      "away_short": "Bournemouth",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.7853539909363294,
+      "selected": true
+    },
+    {
+      "fixture_id": 560688,
+      "home": "Arsenal FC",
+      "away": "AFC Bournemouth",
+      "home_short": "Arsenal",
+      "away_short": "Bournemouth",
+      "date": "2026-12-13",
+      "kickoff": "2026-12-13T14:00:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "kickoff_only",
+        "source": "OpenLigaDB",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
       ],
       "market": "Ф2 -1.5",
-      "p": 0.25733261863952206,
+      "p": 0.1170417716358636,
       "selected": false
     },
     {
@@ -8864,541 +9420,6 @@
       ],
       "market": "Ф2 -1.5",
       "p": 0.3182680040400393,
-      "selected": false
-    },
-    {
-      "fixture_id": 558495,
-      "home": "FC Internazionale Milano",
-      "away": "Torino FC",
-      "home_short": "Inter",
-      "away_short": "Torino",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "SA",
-      "schedule": {
-        "status": "verified",
-        "source": "SportsEvents24"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.7267550896237742,
-      "selected": true
-    },
-    {
-      "fixture_id": 558495,
-      "home": "FC Internazionale Milano",
-      "away": "Torino FC",
-      "home_short": "Inter",
-      "away_short": "Torino",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "SA",
-      "schedule": {
-        "status": "verified",
-        "source": "SportsEvents24"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5520483738158268,
-      "selected": false
-    },
-    {
-      "fixture_id": 558495,
-      "home": "FC Internazionale Milano",
-      "away": "Torino FC",
-      "home_short": "Inter",
-      "away_short": "Torino",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "SA",
-      "schedule": {
-        "status": "verified",
-        "source": "SportsEvents24"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.4801990339058091,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 558495,
-      "home": "FC Internazionale Milano",
-      "away": "Torino FC",
-      "home_short": "Inter",
-      "away_short": "Torino",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "SA",
-      "schedule": {
-        "status": "verified",
-        "source": "SportsEvents24"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.9109489882185876,
-      "selected": true
-    },
-    {
-      "fixture_id": 558495,
-      "home": "FC Internazionale Milano",
-      "away": "Torino FC",
-      "home_short": "Inter",
-      "away_short": "Torino",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "SA",
-      "schedule": {
-        "status": "verified",
-        "source": "SportsEvents24"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.3481523146956852,
-      "selected": false
-    },
-    {
-      "fixture_id": 558495,
-      "home": "FC Internazionale Milano",
-      "away": "Torino FC",
-      "home_short": "Inter",
-      "away_short": "Torino",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "SA",
-      "schedule": {
-        "status": "verified",
-        "source": "SportsEvents24"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.6518476853043148,
-      "selected": true,
-      "bookmaker_quote": {
-        "source": "The Odds API",
-        "bookmaker": "1xBet",
-        "market": "Ф2 +1.5",
-        "price": 2.26,
-        "updated_at": "2026-12-10T13:42:24+00:00",
-        "provider_market_key": "spreads",
-        "updated_at_scope": "market",
-        "side": "away_team",
-        "line": 1.5,
-        "provider_outcome": "Torino",
-        "kickoff": "2026-12-13T14:00:00+00:00",
-        "received_at": "2026-12-10T13:42:26.480669+00:00",
-        "source_event_id": "a58eaac8980a07528ed33f8cca1c581b",
-        "bookmaker_key": "onexbet",
-        "fixture_id": 558495,
-        "provider_kickoff": "2026-12-13T14:00:00Z",
-        "provider_sport_key": "soccer_italy_serie_a",
-        "provider_home": "Inter Milan",
-        "provider_away": "Torino"
-      }
-    },
-    {
-      "fixture_id": 558495,
-      "home": "FC Internazionale Milano",
-      "away": "Torino FC",
-      "home_short": "Inter",
-      "away_short": "Torino",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "SA",
-      "schedule": {
-        "status": "verified",
-        "source": "SportsEvents24"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.08905101178141239,
-      "selected": false
-    },
-    {
-      "fixture_id": 560682,
-      "home": "Sunderland AFC",
-      "away": "Nottingham Forest FC",
-      "home_short": "Sunderland",
-      "away_short": "Nottingham",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.7068686324754925,
-      "selected": true
-    },
-    {
-      "fixture_id": 560682,
-      "home": "Sunderland AFC",
-      "away": "Nottingham Forest FC",
-      "home_short": "Sunderland",
-      "away_short": "Nottingham",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5076094702217911,
-      "selected": false
-    },
-    {
-      "fixture_id": 560682,
-      "home": "Sunderland AFC",
-      "away": "Nottingham Forest FC",
-      "home_short": "Sunderland",
-      "away_short": "Nottingham",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5547040097534544,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 560682,
-      "home": "Sunderland AFC",
-      "away": "Nottingham Forest FC",
-      "home_short": "Sunderland",
-      "away_short": "Nottingham",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.772076843111554,
-      "selected": true
-    },
-    {
-      "fixture_id": 560682,
-      "home": "Sunderland AFC",
-      "away": "Nottingham Forest FC",
-      "home_short": "Sunderland",
-      "away_short": "Nottingham",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.10554217667985244,
-      "selected": false
-    },
-    {
-      "fixture_id": 560682,
-      "home": "Sunderland AFC",
-      "away": "Nottingham Forest FC",
-      "home_short": "Sunderland",
-      "away_short": "Nottingham",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.8944578233201476,
-      "selected": true
-    },
-    {
-      "fixture_id": 560682,
-      "home": "Sunderland AFC",
-      "away": "Nottingham Forest FC",
-      "home_short": "Sunderland",
-      "away_short": "Nottingham",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.227923156888446,
-      "selected": false
-    },
-    {
-      "fixture_id": 560688,
-      "home": "Arsenal FC",
-      "away": "AFC Bournemouth",
-      "home_short": "Arsenal",
-      "away_short": "Bournemouth",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.7055669366636498,
-      "selected": true
-    },
-    {
-      "fixture_id": 560688,
-      "home": "Arsenal FC",
-      "away": "AFC Bournemouth",
-      "home_short": "Arsenal",
-      "away_short": "Bournemouth",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5094490374328011,
-      "selected": false
-    },
-    {
-      "fixture_id": 560688,
-      "home": "Arsenal FC",
-      "away": "AFC Bournemouth",
-      "home_short": "Arsenal",
-      "away_short": "Bournemouth",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5547040097534544,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 560688,
-      "home": "Arsenal FC",
-      "away": "AFC Bournemouth",
-      "home_short": "Arsenal",
-      "away_short": "Bournemouth",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.8829582283641364,
-      "selected": true
-    },
-    {
-      "fixture_id": 560688,
-      "home": "Arsenal FC",
-      "away": "AFC Bournemouth",
-      "home_short": "Arsenal",
-      "away_short": "Bournemouth",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.2146460090636706,
-      "selected": false
-    },
-    {
-      "fixture_id": 560688,
-      "home": "Arsenal FC",
-      "away": "AFC Bournemouth",
-      "home_short": "Arsenal",
-      "away_short": "Bournemouth",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.7853539909363294,
-      "selected": true
-    },
-    {
-      "fixture_id": 560688,
-      "home": "Arsenal FC",
-      "away": "AFC Bournemouth",
-      "home_short": "Arsenal",
-      "away_short": "Bournemouth",
-      "date": "2026-12-13",
-      "kickoff": "2026-12-13T14:00:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "kickoff_only",
-        "source": "OpenLigaDB",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.1170417716358636,
       "selected": false
     },
     {
@@ -10930,14 +10951,14 @@
         "bookmaker": "1xBet",
         "market": "Ф1 +1.5",
         "price": 1.55,
-        "updated_at": "2026-12-10T13:42:24+00:00",
+        "updated_at": "2026-12-10T19:19:41+00:00",
         "provider_market_key": "spreads",
         "updated_at_scope": "market",
         "side": "home_team",
         "line": 1.5,
         "provider_outcome": "Parma",
         "kickoff": "2026-12-13T17:00:00+00:00",
-        "received_at": "2026-12-10T13:42:26.480669+00:00",
+        "received_at": "2026-12-10T19:20:18.211876+00:00",
         "source_event_id": "f6f4ca507cfce97686f1805091e6e4d2",
         "bookmaker_key": "onexbet",
         "fixture_id": 558493,
@@ -12950,6 +12971,182 @@
       "selected": false
     },
     {
+      "fixture_id": 564778,
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "home_short": "Espanyol",
+      "away_short": "Celta",
+      "date": "2026-12-14",
+      "kickoff": "2026-12-14T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.6108537971704352,
+      "selected": false
+    },
+    {
+      "fixture_id": 564778,
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "home_short": "Espanyol",
+      "away_short": "Celta",
+      "date": "2026-12-14",
+      "kickoff": "2026-12-14T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.49783119966914946,
+      "selected": false
+    },
+    {
+      "fixture_id": 564778,
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "home_short": "Espanyol",
+      "away_short": "Celta",
+      "date": "2026-12-14",
+      "kickoff": "2026-12-14T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5913975645510556,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 564778,
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "home_short": "Espanyol",
+      "away_short": "Celta",
+      "date": "2026-12-14",
+      "kickoff": "2026-12-14T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.886271272638832,
+      "selected": true
+    },
+    {
+      "fixture_id": 564778,
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "home_short": "Espanyol",
+      "away_short": "Celta",
+      "date": "2026-12-14",
+      "kickoff": "2026-12-14T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.158618914697554,
+      "selected": false
+    },
+    {
+      "fixture_id": 564778,
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "home_short": "Espanyol",
+      "away_short": "Celta",
+      "date": "2026-12-14",
+      "kickoff": "2026-12-14T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.841381085302446,
+      "selected": true
+    },
+    {
+      "fixture_id": 564778,
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "home_short": "Espanyol",
+      "away_short": "Celta",
+      "date": "2026-12-14",
+      "kickoff": "2026-12-14T20:00:00+00:00",
+      "competition": "PD",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "unavailable",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.11372872736116801,
+      "selected": false
+    },
+    {
       "fixture_id": 560684,
       "home": "Hull City AFC",
       "away": "Tottenham Hotspur FC",
@@ -13130,182 +13327,6 @@
       ],
       "market": "Ф2 -1.5",
       "p": 0.11544879766725102,
-      "selected": false
-    },
-    {
-      "fixture_id": 564778,
-      "home": "RCD Espanyol de Barcelona",
-      "away": "RC Celta de Vigo",
-      "home_short": "Espanyol",
-      "away_short": "Celta",
-      "date": "2026-12-14",
-      "kickoff": "2026-12-14T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.6108537971704352,
-      "selected": false
-    },
-    {
-      "fixture_id": 564778,
-      "home": "RCD Espanyol de Barcelona",
-      "away": "RC Celta de Vigo",
-      "home_short": "Espanyol",
-      "away_short": "Celta",
-      "date": "2026-12-14",
-      "kickoff": "2026-12-14T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.49783119966914946,
-      "selected": false
-    },
-    {
-      "fixture_id": 564778,
-      "home": "RCD Espanyol de Barcelona",
-      "away": "RC Celta de Vigo",
-      "home_short": "Espanyol",
-      "away_short": "Celta",
-      "date": "2026-12-14",
-      "kickoff": "2026-12-14T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5913975645510556,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 564778,
-      "home": "RCD Espanyol de Barcelona",
-      "away": "RC Celta de Vigo",
-      "home_short": "Espanyol",
-      "away_short": "Celta",
-      "date": "2026-12-14",
-      "kickoff": "2026-12-14T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.886271272638832,
-      "selected": true
-    },
-    {
-      "fixture_id": 564778,
-      "home": "RCD Espanyol de Barcelona",
-      "away": "RC Celta de Vigo",
-      "home_short": "Espanyol",
-      "away_short": "Celta",
-      "date": "2026-12-14",
-      "kickoff": "2026-12-14T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.158618914697554,
-      "selected": false
-    },
-    {
-      "fixture_id": 564778,
-      "home": "RCD Espanyol de Barcelona",
-      "away": "RC Celta de Vigo",
-      "home_short": "Espanyol",
-      "away_short": "Celta",
-      "date": "2026-12-14",
-      "kickoff": "2026-12-14T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.841381085302446,
-      "selected": true
-    },
-    {
-      "fixture_id": 564778,
-      "home": "RCD Espanyol de Barcelona",
-      "away": "RC Celta de Vigo",
-      "home_short": "Espanyol",
-      "away_short": "Celta",
-      "date": "2026-12-14",
-      "kickoff": "2026-12-14T20:00:00+00:00",
-      "competition": "PD",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "unavailable",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.11372872736116801,
       "selected": false
     },
     {
@@ -15100,12 +15121,12 @@
       "date": "2026-12-11",
       "home": "Bolton Wanderers",
       "away": "Wrexham",
-      "p": 0.7005465986747326,
-      "baseline": 0.6739130434782609,
-      "expected": 10.321052631578947,
+      "p": 0.7027593310698081,
+      "baseline": 0.6722689075630253,
+      "expected": 10.383333333333333,
       "sample": [
-        19,
-        19
+        20,
+        20
       ],
       "group": "corners",
       "market": "Угловые ТБ 8.5",
@@ -15117,12 +15138,12 @@
       "date": "2026-12-12",
       "home": "Preston North End",
       "away": "Middlesbrough",
-      "p": 0.7199569647700854,
-      "baseline": 0.6739130434782609,
-      "expected": 10.836466165413535,
+      "p": 0.7165374007814309,
+      "baseline": 0.6722689075630253,
+      "expected": 10.748872180451128,
       "sample": [
         19,
-        19
+        20
       ],
       "group": "corners",
       "market": "Угловые ТБ 8.5",
@@ -15134,12 +15155,12 @@
       "date": "2026-12-12",
       "home": "Queens Park Rangers",
       "away": "Watford",
-      "p": 0.6895905694400419,
-      "baseline": 0.6739130434782609,
-      "expected": 10.043233082706767,
+      "p": 0.680904916097619,
+      "baseline": 0.6722689075630253,
+      "expected": 9.833333333333332,
       "sample": [
-        19,
-        19
+        20,
+        20
       ],
       "group": "corners",
       "market": "Угловые ТБ 8.5",
@@ -15151,12 +15172,12 @@
       "date": "2026-12-12",
       "home": "Stoke City",
       "away": "West Bromwich Albion",
-      "p": 0.7090180341833656,
-      "baseline": 0.6739130434782609,
-      "expected": 10.542105263157895,
+      "p": 0.7100423429023528,
+      "baseline": 0.6722689075630253,
+      "expected": 10.574561403508772,
       "sample": [
         19,
-        19
+        20
       ],
       "group": "corners",
       "market": "Угловые ТБ 8.5",
@@ -15168,11 +15189,11 @@
       "date": "2026-12-12",
       "home": "Blackburn Rovers",
       "away": "Derby County",
-      "p": 0.7258868000321461,
-      "baseline": 0.6739130434782609,
-      "expected": 11.00062656641604,
+      "p": 0.7186412727551308,
+      "baseline": 0.6722689075630253,
+      "expected": 10.806140350877193,
       "sample": [
-        19,
+        20,
         19
       ],
       "group": "corners",
@@ -15185,11 +15206,11 @@
       "date": "2026-12-12",
       "home": "Cardiff City",
       "away": "Southampton",
-      "p": 0.732556770701744,
-      "baseline": 0.6739130434782609,
-      "expected": 11.189473684210526,
+      "p": 0.7332408531104815,
+      "baseline": 0.6722689075630253,
+      "expected": 11.215350877192982,
       "sample": [
-        19,
+        20,
         19
       ],
       "group": "corners",
@@ -15202,12 +15223,12 @@
       "date": "2026-12-12",
       "home": "Charlton Athletic",
       "away": "Swansea City",
-      "p": 0.6964357611581835,
-      "baseline": 0.6739130434782609,
-      "expected": 10.215789473684211,
+      "p": 0.6985606502206476,
+      "baseline": 0.6722689075630253,
+      "expected": 10.275,
       "sample": [
-        19,
-        19
+        20,
+        20
       ],
       "group": "corners",
       "market": "Угловые ТБ 8.5",
@@ -15219,12 +15240,12 @@
       "date": "2026-12-12",
       "home": "Portsmouth",
       "away": "Birmingham City",
-      "p": 0.7170754949057132,
-      "baseline": 0.6739130434782609,
-      "expected": 10.757894736842106,
+      "p": 0.7147139536370484,
+      "baseline": 0.6722689075630253,
+      "expected": 10.69956140350877,
       "sample": [
         19,
-        19
+        20
       ],
       "group": "corners",
       "market": "Угловые ТБ 8.5",
@@ -15236,11 +15257,11 @@
       "date": "2026-12-12",
       "home": "Sheffield United",
       "away": "Burnley",
-      "p": 0.6649138153779799,
-      "baseline": 0.6739130434782609,
-      "expected": 9.446365914786968,
+      "p": 0.665878355803726,
+      "baseline": 0.6722689075630253,
+      "expected": 9.47312030075188,
       "sample": [
-        19,
+        20,
         19
       ],
       "group": "corners",
@@ -15253,11 +15274,11 @@
       "date": "2026-12-12",
       "home": "West Ham United",
       "away": "Bristol City",
-      "p": 0.7421626153352274,
-      "baseline": 0.6739130434782609,
-      "expected": 11.469924812030074,
+      "p": 0.7364799387670968,
+      "baseline": 0.6722689075630253,
+      "expected": 11.309147869674186,
       "sample": [
-        19,
+        20,
         19
       ],
       "group": "corners",
@@ -15270,12 +15291,12 @@
       "date": "2026-12-12",
       "home": "Wolverhampton Wanderers",
       "away": "Millwall",
-      "p": 0.7258643999581348,
-      "baseline": 0.6739130434782609,
-      "expected": 11.000000000000002,
+      "p": 0.7265443689300155,
+      "baseline": 0.6722689075630253,
+      "expected": 11.024999999999999,
       "sample": [
-        19,
-        19
+        20,
+        20
       ],
       "group": "corners",
       "market": "Угловые ТБ 8.5",
@@ -15287,12 +15308,12 @@
       "date": "2026-12-13",
       "home": "Lincoln City",
       "away": "Norwich City",
-      "p": 0.6813698617208064,
-      "baseline": 0.6739130434782609,
-      "expected": 9.840225563909772,
+      "p": 0.6771181249558365,
+      "baseline": 0.6722689075630253,
+      "expected": 9.741290726817041,
       "sample": [
         19,
-        19
+        20
       ],
       "group": "corners",
       "market": "Угловые ТБ 8.5",
@@ -17159,14 +17180,14 @@
       "date": "2026-12-11",
       "home": "Bolton Wanderers",
       "away": "Wrexham",
-      "p": 0.44575166372688346,
-      "baseline": 0.5173913043478261,
-      "expected": 3.310008507371326,
+      "p": 0.4431861816431597,
+      "baseline": 0.5126050420168067,
+      "expected": 3.3017418247037345,
       "sample": [
-        19,
-        19
+        20,
+        20
       ],
-      "fouls": 20.842105263157894,
+      "fouls": 20.9,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17177,14 +17198,14 @@
       "date": "2026-12-12",
       "home": "Preston North End",
       "away": "Middlesbrough",
-      "p": 0.5401180280376566,
-      "baseline": 0.5173913043478261,
-      "expected": 3.904701508353972,
+      "p": 0.5410040834582868,
+      "baseline": 0.5126050420168067,
+      "expected": 3.918614790625037,
       "sample": [
         19,
-        19
+        20
       ],
-      "fouls": 22.210526315789473,
+      "fouls": 22.189473684210526,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17195,14 +17216,14 @@
       "date": "2026-12-12",
       "home": "Queens Park Rangers",
       "away": "Watford",
-      "p": 0.6241204055640788,
-      "baseline": 0.5173913043478261,
-      "expected": 4.511834361183858,
+      "p": 0.6107247503895157,
+      "baseline": 0.5126050420168067,
+      "expected": 4.416561184459832,
       "sample": [
-        19,
-        19
+        20,
+        20
       ],
-      "fouls": 21.0,
+      "fouls": 21.05,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17213,14 +17234,14 @@
       "date": "2026-12-12",
       "home": "Stoke City",
       "away": "West Bromwich Albion",
-      "p": 0.5335228664640957,
-      "baseline": 0.5173913043478261,
-      "expected": 3.860932594644506,
+      "p": 0.5304269190419931,
+      "baseline": 0.5126050420168067,
+      "expected": 3.8484068666913256,
       "sample": [
         19,
-        19
+        20
       ],
-      "fouls": 23.315789473684212,
+      "fouls": 23.54736842105263,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17231,14 +17252,14 @@
       "date": "2026-12-12",
       "home": "Blackburn Rovers",
       "away": "Derby County",
-      "p": 0.5861615506015401,
-      "baseline": 0.5173913043478261,
-      "expected": 4.224324338344383,
+      "p": 0.5873471455964802,
+      "baseline": 0.5126050420168067,
+      "expected": 4.241641753164369,
       "sample": [
-        19,
+        20,
         19
       ],
-      "fouls": 23.36842105263158,
+      "fouls": 23.397368421052633,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17249,14 +17270,14 @@
       "date": "2026-12-12",
       "home": "Cardiff City",
       "away": "Southampton",
-      "p": 0.527876221377205,
-      "baseline": 0.5173913043478261,
-      "expected": 3.8237956363410004,
+      "p": 0.5247838046277122,
+      "baseline": 0.5126050420168067,
+      "expected": 3.811393813308108,
       "sample": [
-        19,
+        20,
         19
       ],
-      "fouls": 18.789473684210527,
+      "fouls": 18.984210526315792,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17267,14 +17288,14 @@
       "date": "2026-12-12",
       "home": "Charlton Athletic",
       "away": "Swansea City",
-      "p": 0.5140308725813196,
-      "baseline": 0.5173913043478261,
-      "expected": 3.733954475188563,
+      "p": 0.5081561829236105,
+      "baseline": 0.5126050420168067,
+      "expected": 3.703961209866336,
       "sample": [
-        19,
-        19
+        20,
+        20
       ],
-      "fouls": 22.789473684210527,
+      "fouls": 22.4,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17285,14 +17306,14 @@
       "date": "2026-12-12",
       "home": "Portsmouth",
       "away": "Birmingham City",
-      "p": 0.5190187424964409,
-      "baseline": 0.5173913043478261,
-      "expected": 3.766129768537251,
+      "p": 0.5177871649061574,
+      "baseline": 0.5126050420168067,
+      "expected": 3.7659031890822674,
       "sample": [
         19,
-        19
+        20
       ],
-      "fouls": 23.36842105263158,
+      "fouls": 23.328947368421055,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17303,14 +17324,14 @@
       "date": "2026-12-12",
       "home": "Sheffield United",
       "away": "Burnley",
-      "p": 0.5669219762826924,
-      "baseline": 0.5173913043478261,
-      "expected": 4.087485968024733,
+      "p": 0.5622717122571388,
+      "baseline": 0.5126050420168067,
+      "expected": 4.063453599929669,
       "sample": [
-        19,
+        20,
         19
       ],
-      "fouls": 20.789473684210527,
+      "fouls": 20.542105263157893,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17321,14 +17342,14 @@
       "date": "2026-12-12",
       "home": "West Ham United",
       "away": "Bristol City",
-      "p": 0.4776443120356548,
-      "baseline": 0.5173913043478261,
-      "expected": 3.504765535956983,
+      "p": 0.46237833649116283,
+      "baseline": 0.5126050420168067,
+      "expected": 3.418285438934272,
       "sample": [
-        19,
+        20,
         19
       ],
-      "fouls": 22.36842105263158,
+      "fouls": 22.205263157894734,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17339,14 +17360,14 @@
       "date": "2026-12-12",
       "home": "Wolverhampton Wanderers",
       "away": "Millwall",
-      "p": 0.5687257270565008,
-      "baseline": 0.5173913043478261,
-      "expected": 4.100098457260834,
+      "p": 0.5673269188876503,
+      "baseline": 0.5126050420168067,
+      "expected": 4.098682182935442,
       "sample": [
-        19,
-        19
+        20,
+        20
       ],
-      "fouls": 24.736842105263158,
+      "fouls": 24.75,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17357,14 +17378,14 @@
       "date": "2026-12-13",
       "home": "Lincoln City",
       "away": "Norwich City",
-      "p": 0.5381474054092615,
-      "baseline": 0.5173913043478261,
-      "expected": 3.8915776282812296,
+      "p": 0.5430582165879678,
+      "baseline": 0.5126050420168067,
+      "expected": 3.9323823496913883,
       "sample": [
         19,
-        19
+        20
       ],
-      "fouls": 23.421052631578945,
+      "fouls": 23.61842105263158,
       "group": "cards",
       "market": "ЖК ТБ 3.5",
       "selected": false,
@@ -17570,21 +17591,21 @@
       "baseline": 0.24462724782942005
     },
     "Угловые ТБ 8.5": {
-      "n": 340,
-      "model": 0.21539963015141653,
-      "baseline": 0.220374427783917
+      "n": 346,
+      "model": 0.21242322701488847,
+      "baseline": 0.21740491207889145
     },
     "ЖК ТБ 3.5": {
-      "n": 340,
-      "model": 0.23279008539277843,
-      "baseline": 0.2373818512709969
+      "n": 346,
+      "model": 0.2320463325883503,
+      "baseline": 0.23786296228297044
     }
   },
   "unavailable_markets": {
     "Угловые 1Т ТБ 3.5": "Временно недоступно: отсутствует достоверная статистика"
   },
   "calibration": {
-    "created": "2026-12-10T13:35:37.097411+00:00",
+    "created": "2026-12-10T19:13:28.032494+00:00",
     "markets": {
       "ТБ 0.5 1Т": [
         [
@@ -39834,30 +39855,6 @@
       ],
       "Угловые ТБ 8.5": [
         [
-          0.608545,
-          1
-        ],
-        [
-          0.741498,
-          0
-        ],
-        [
-          0.553274,
-          0
-        ],
-        [
-          0.680291,
-          0
-        ],
-        [
-          0.715148,
-          0
-        ],
-        [
-          0.786836,
-          1
-        ],
-        [
           0.613119,
           1
         ],
@@ -41192,33 +41189,57 @@
         [
           0.504218,
           0
+        ],
+        [
+          0.711892,
+          0
+        ],
+        [
+          0.724922,
+          1
+        ],
+        [
+          0.697998,
+          1
+        ],
+        [
+          0.649641,
+          1
+        ],
+        [
+          0.745551,
+          1
+        ],
+        [
+          0.676881,
+          1
+        ],
+        [
+          0.669815,
+          0
+        ],
+        [
+          0.726402,
+          0
+        ],
+        [
+          0.730265,
+          1
+        ],
+        [
+          0.695711,
+          1
+        ],
+        [
+          0.699319,
+          1
+        ],
+        [
+          0.693782,
+          1
         ]
       ],
       "ЖК ТБ 3.5": [
-        [
-          0.690979,
-          1
-        ],
-        [
-          0.4982,
-          0
-        ],
-        [
-          0.4952,
-          1
-        ],
-        [
-          0.384953,
-          1
-        ],
-        [
-          0.599882,
-          0
-        ],
-        [
-          0.59351,
-          1
-        ],
         [
           0.513405,
           1
@@ -42554,6 +42575,54 @@
         [
           0.755994,
           1
+        ],
+        [
+          0.571325,
+          1
+        ],
+        [
+          0.588371,
+          1
+        ],
+        [
+          0.512594,
+          0
+        ],
+        [
+          0.491587,
+          0
+        ],
+        [
+          0.508248,
+          0
+        ],
+        [
+          0.542975,
+          0
+        ],
+        [
+          0.628767,
+          1
+        ],
+        [
+          0.484265,
+          0
+        ],
+        [
+          0.494949,
+          0
+        ],
+        [
+          0.562015,
+          1
+        ],
+        [
+          0.554084,
+          1
+        ],
+        [
+          0.52822,
+          1
         ]
       ]
     }
@@ -43049,60 +43118,40 @@
     }
   },
   "history_comparison": {
-    "previous_created": "2026-12-10T07:52:48.772428+00:00",
+    "previous_created": "2026-12-10T13:42:21.279826+00:00",
     "markets": {
-      "ТБ 0.5 1Т": {
-        "previous": 790,
-        "current": 794
+      "Угловые ТБ 8.5": {
+        "previous": 340,
+        "current": 346
       },
-      "ТБ 2.5": {
-        "previous": 790,
-        "current": 794
-      },
-      "Ф1 +1.5": {
-        "previous": 790,
-        "current": 794
-      },
-      "Ф1 -1.5": {
-        "previous": 790,
-        "current": 794
-      },
-      "Ф2 +1.5": {
-        "previous": 790,
-        "current": 794
-      },
-      "Ф2 -1.5": {
-        "previous": 790,
-        "current": 794
-      },
-      "Обе забьют": {
-        "previous": 790,
-        "current": 794
+      "ЖК ТБ 3.5": {
+        "previous": 340,
+        "current": 346
       }
     }
   },
   "odds_audit": {
-    "status": "no_exact_quotes",
-    "events_checked": 8,
-    "credits_requested": 3,
-    "credits_charged": 3,
+    "status": "quotes_received",
+    "events_checked": 11,
+    "credits_requested": 4,
+    "credits_charged": 4,
     "quotes_by_market": {
       "Ф1 +1.5": 2,
-      "Ф2 +1.5": 3
+      "Ф2 +1.5": 4
     },
     "requests_by_endpoint": {
       "event": 1,
-      "league": 2
+      "league": 3
     },
     "eligible_fixtures": 16,
     "eligible_rows": 52,
     "rejections": {
-      "wrong_line": 11,
-      "wrong_side": 11,
-      "discovery_teams_not_found": 4
+      "discovery_teams_not_found": 4,
+      "wrong_line": 15,
+      "wrong_side": 15
     },
-    "provider_used": 141,
-    "provider_remaining": 359,
+    "provider_used": 145,
+    "provider_remaining": 355,
     "alternate_bookmakers": [
       {
         "fixture_id": 558491,
@@ -43223,6 +43272,132 @@
         ]
       },
       {
+        "fixture_id": 559595,
+        "market": "Ф1 +1.5",
+        "bookmaker": "pinnacle",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 559595,
+        "market": "Ф1 +1.5",
+        "bookmaker": "marathonbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 559595,
+        "market": "Ф1 +1.5",
+        "bookmaker": "onexbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 559595,
+        "market": "Ф1 +1.5",
+        "bookmaker": "betfair_sb_uk",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 559595,
+        "market": "Ф1 +1.5",
+        "bookmaker": "unibet_nl",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 559595,
+        "market": "Ф1 +1.5",
+        "bookmaker": "williamhill",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 559595,
+        "market": "Ф2 +1.5",
+        "bookmaker": "pinnacle",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 559595,
+        "market": "Ф2 +1.5",
+        "bookmaker": "marathonbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 559595,
+        "market": "Ф2 +1.5",
+        "bookmaker": "onexbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 559595,
+        "market": "Ф2 +1.5",
+        "bookmaker": "betfair_sb_uk",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 559595,
+        "market": "Ф2 +1.5",
+        "bookmaker": "unibet_nl",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 559595,
+        "market": "Ф2 +1.5",
+        "bookmaker": "williamhill",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
         "fixture_id": 558492,
         "market": "Ф1 +1.5",
         "bookmaker": "pinnacle",
@@ -43970,7 +44145,7 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565886,
         "market": "Ф1 +1.5",
         "bookmaker": "pinnacle",
         "key": "spreads",
@@ -43981,7 +44156,7 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565886,
         "market": "Ф1 +1.5",
         "bookmaker": "marathonbet",
         "key": "spreads",
@@ -43992,7 +44167,7 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565886,
         "market": "Ф1 +1.5",
         "bookmaker": "onexbet",
         "key": "spreads",
@@ -44003,7 +44178,7 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565886,
         "market": "Ф1 +1.5",
         "bookmaker": "betfair_sb_uk",
         "key": "spreads",
@@ -44013,7 +44188,7 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565886,
         "market": "Ф1 +1.5",
         "bookmaker": "unibet_nl",
         "key": "spreads",
@@ -44023,7 +44198,7 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565886,
         "market": "Ф1 +1.5",
         "bookmaker": "williamhill",
         "key": "spreads",
@@ -44033,7 +44208,70 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565887,
+        "market": "Ф1 +1.5",
+        "bookmaker": "pinnacle",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 565887,
+        "market": "Ф1 +1.5",
+        "bookmaker": "marathonbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 565887,
+        "market": "Ф1 +1.5",
+        "bookmaker": "onexbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 565887,
+        "market": "Ф1 +1.5",
+        "bookmaker": "betfair_sb_uk",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 565887,
+        "market": "Ф1 +1.5",
+        "bookmaker": "unibet_nl",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 565887,
+        "market": "Ф1 +1.5",
+        "bookmaker": "williamhill",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 565887,
         "market": "Ф2 +1.5",
         "bookmaker": "pinnacle",
         "key": "spreads",
@@ -44044,7 +44282,127 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565887,
+        "market": "Ф2 +1.5",
+        "bookmaker": "marathonbet",
+        "key": "spreads",
+        "exact": true,
+        "reasons": []
+      },
+      {
+        "fixture_id": 565887,
+        "market": "Ф2 +1.5",
+        "bookmaker": "onexbet",
+        "key": "spreads",
+        "exact": true,
+        "reasons": []
+      },
+      {
+        "fixture_id": 565887,
+        "market": "Ф2 +1.5",
+        "bookmaker": "betfair_sb_uk",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 565887,
+        "market": "Ф2 +1.5",
+        "bookmaker": "unibet_nl",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 565887,
+        "market": "Ф2 +1.5",
+        "bookmaker": "williamhill",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 565892,
+        "market": "Ф1 +1.5",
+        "bookmaker": "pinnacle",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 565892,
+        "market": "Ф1 +1.5",
+        "bookmaker": "marathonbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 565892,
+        "market": "Ф1 +1.5",
+        "bookmaker": "onexbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 565892,
+        "market": "Ф1 +1.5",
+        "bookmaker": "betfair_sb_uk",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 565892,
+        "market": "Ф1 +1.5",
+        "bookmaker": "unibet_nl",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 565892,
+        "market": "Ф1 +1.5",
+        "bookmaker": "williamhill",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 565892,
+        "market": "Ф2 +1.5",
+        "bookmaker": "pinnacle",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 565892,
         "market": "Ф2 +1.5",
         "bookmaker": "marathonbet",
         "key": "spreads",
@@ -44055,7 +44413,7 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565892,
         "market": "Ф2 +1.5",
         "bookmaker": "onexbet",
         "key": "spreads",
@@ -44066,7 +44424,7 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565892,
         "market": "Ф2 +1.5",
         "bookmaker": "betfair_sb_uk",
         "key": "spreads",
@@ -44076,7 +44434,7 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565892,
         "market": "Ф2 +1.5",
         "bookmaker": "unibet_nl",
         "key": "spreads",
@@ -44086,7 +44444,7 @@
         ]
       },
       {
-        "fixture_id": 559595,
+        "fixture_id": 565892,
         "market": "Ф2 +1.5",
         "bookmaker": "williamhill",
         "key": "spreads",
@@ -44095,8 +44453,7 @@
           "bookmaker_missing"
         ]
       }
-    ],
-    "provider_error": "request_failed"
+    ]
   },
   "priced_audit": {
     "V32": {
@@ -44130,8 +44487,8 @@
         "settled": 0
       },
       "Ф2 +1.5": {
-        "quoted": 22,
-        "qualified": 18,
+        "quoted": 23,
+        "qualified": 19,
         "settled": 14
       }
     }
