@@ -21569,7 +21569,15 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 558804,
+    "kickoff": "2026-12-12T15:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB и OpenLigaDB"
+    },
+    "competition": "DED",
+    "kickoff_verified_at": "2026-12-11T01:27:09.336951+00:00"
   },
   "[\"corners\", \"NED_1_eredivisie\", \"2026-12-12\", \"sc Heerenveen\", \"Go Ahead Eagles\", 0, \"V33.1\"]": {
     "league": "NED_1_eredivisie",
@@ -21589,7 +21597,15 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 558809,
+    "kickoff": "2026-12-12T17:45:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB и OpenLigaDB"
+    },
+    "competition": "DED",
+    "kickoff_verified_at": "2026-12-11T01:27:09.336951+00:00"
   },
   "[\"corners\", \"NED_1_eredivisie\", \"2026-12-12\", \"PEC Zwolle\", \"Excelsior Rotterdam\", 0, \"V33.1\"]": {
     "league": "NED_1_eredivisie",
@@ -22782,6 +22798,146 @@
     "selected": true,
     "index": 1,
     "created": "2026-12-09T07:44:49.236603+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"GER_1_bundesliga\", \"2026-12-18\", \"FC Bayern München\", \"SV Werder Bremen\", 0, \"V33.1\"]": {
+    "league": "GER_1_bundesliga",
+    "date": "2026-12-18",
+    "home": "FC Bayern München",
+    "away": "SV Werder Bremen",
+    "p": 0.7146308777782571,
+    "baseline": 0.6818181818181818,
+    "expected": 10.719696969696969,
+    "sample": [
+      12,
+      12
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-11T01:27:09.336951+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ITA_1_serie-a\", \"2026-12-18\", \"Frosinone\", \"Lazio\", 0, \"V33.1\"]": {
+    "league": "ITA_1_serie-a",
+    "date": "2026-12-18",
+    "home": "Frosinone",
+    "away": "Lazio",
+    "p": 0.7078747425212565,
+    "baseline": 0.6338028169014085,
+    "expected": 11.340888278388277,
+    "sample": [
+      14,
+      14
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-11T01:27:09.336951+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"NED_1_eredivisie\", \"2026-12-18\", \"Telstar\", \"Willem II\", 0, \"V33.1\"]": {
+    "league": "NED_1_eredivisie",
+    "date": "2026-12-18",
+    "home": "Telstar",
+    "away": "Willem II",
+    "p": 0.7019042107941311,
+    "baseline": 0.6911764705882353,
+    "expected": 10.474358974358974,
+    "sample": [
+      15,
+      15
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-11T01:27:09.336951+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"BEL_1_pro-league\", \"2026-12-18\", \"Antwerp\", \"OH Leuven\", 0, \"V33.1\"]": {
+    "league": "BEL_1_pro-league",
+    "date": "2026-12-18",
+    "home": "Antwerp",
+    "away": "OH Leuven",
+    "p": 0.7356230800064172,
+    "baseline": 0.6554621848739496,
+    "expected": 11.582750582750583,
+    "sample": [
+      13,
+      13
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-11T01:27:09.336951+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2026-12-18\", \"West Bromwich Albion\", \"Sheffield United\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2026-12-18",
+    "home": "West Bromwich Albion",
+    "away": "Sheffield United",
+    "p": 0.7207057613262627,
+    "baseline": 0.6776859504132231,
+    "expected": 10.808333333333334,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-11T01:27:09.336951+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"GER_2_2-bundesliga\", \"2026-12-18\", \"1. FC Nürnberg\", \"VfL Osnabrück\", 0, \"V33.1\"]": {
+    "league": "GER_2_2-bundesliga",
+    "date": "2026-12-18",
+    "home": "1. FC Nürnberg",
+    "away": "VfL Osnabrück",
+    "p": 0.7604615600365845,
+    "baseline": 0.7578125,
+    "expected": 10.7639652014652,
+    "sample": [
+      14,
+      14
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-11T01:27:09.336951+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"GER_2_2-bundesliga\", \"2026-12-18\", \"Energie Cottbus\", \"Holstein Kiel\", 0, \"V33.1\"]": {
+    "league": "GER_2_2-bundesliga",
+    "date": "2026-12-18",
+    "home": "Energie Cottbus",
+    "away": "Holstein Kiel",
+    "p": 0.7883943452025179,
+    "baseline": 0.7578125,
+    "expected": 11.636904761904761,
+    "sample": [
+      14,
+      14
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-11T01:27:09.336951+00:00",
     "result": null,
     "model_version": "V33.1"
   }
