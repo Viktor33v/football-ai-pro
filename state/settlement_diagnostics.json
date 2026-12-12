@@ -1,13 +1,14 @@
 {
-  "created": "2026-12-12T07:28:19.740184+00:00",
+  "created": "2026-12-12T13:10:49.212628+00:00",
   "issues": {
     "missing_first_half_corners": 119,
-    "fixture_not_found": 33,
-    "missing_card_stats": 3,
-    "missing_corner_stats": 2
+    "fixture_not_found": 10,
+    "missing_card_stats": 9,
+    "missing_corner_stats": 19
   },
   "handicaps": {
-    "result_not_final": 32,
-    "upcoming": 284
+    "result_not_final": 28,
+    "fixture_absent": 16,
+    "upcoming": 268
   }
 }

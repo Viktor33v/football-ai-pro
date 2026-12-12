@@ -46526,10 +46526,11 @@
     "kickoff": "2026-12-11T20:00:00+00:00",
     "p": 0.7302046323575222,
     "created": "2026-12-06T01:03:11.764580+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-12T13:10:55.687445+00:00",
+    "actual_kickoff": "2026-12-11T20:00:00+00:00"
   },
   "4d44d6a843ff16054717": {
     "fixture_id": 562006,
@@ -46539,10 +46540,11 @@
     "kickoff": "2026-12-11T20:00:00+00:00",
     "p": 0.5349107011066889,
     "created": "2026-12-06T01:03:11.764580+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-12T13:10:55.687445+00:00",
+    "actual_kickoff": "2026-12-11T20:00:00+00:00"
   },
   "fe9af55ea80684c9b551": {
     "fixture_id": 562006,
@@ -46552,10 +46554,11 @@
     "kickoff": "2026-12-11T20:00:00+00:00",
     "p": 0.5671656271656272,
     "created": "2026-12-06T01:03:11.764580+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-12T13:10:55.687445+00:00",
+    "actual_kickoff": "2026-12-11T20:00:00+00:00"
   },
   "20b477e2fd0d0fae6e4c": {
     "fixture_id": 562006,
@@ -46565,10 +46568,11 @@
     "kickoff": "2026-12-11T20:00:00+00:00",
     "p": 0.7951857837320832,
     "created": "2026-12-06T01:03:11.764580+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-12T13:10:55.687445+00:00",
+    "actual_kickoff": "2026-12-11T20:00:00+00:00"
   },
   "de1922925b74bb6b06bd": {
     "fixture_id": 562006,
@@ -46578,10 +46582,11 @@
     "kickoff": "2026-12-11T20:00:00+00:00",
     "p": 0.1514349591518213,
     "created": "2026-12-06T01:03:11.764580+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-12T13:10:55.687445+00:00",
+    "actual_kickoff": "2026-12-11T20:00:00+00:00"
   },
   "4b7339e3c217e39415b4": {
     "fixture_id": 562006,
@@ -46591,10 +46596,11 @@
     "kickoff": "2026-12-11T20:00:00+00:00",
     "p": 0.8485650408481786,
     "created": "2026-12-06T01:03:11.764580+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-12T13:10:55.687445+00:00",
+    "actual_kickoff": "2026-12-11T20:00:00+00:00"
   },
   "f5ef9f51e238ad102f0a": {
     "fixture_id": 562006,
@@ -46604,10 +46610,11 @@
     "kickoff": "2026-12-11T20:00:00+00:00",
     "p": 0.20481421626791685,
     "created": "2026-12-06T01:03:11.764580+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-12T13:10:55.687445+00:00",
+    "actual_kickoff": "2026-12-11T20:00:00+00:00"
   },
   "08a744c066fb7464dcb4": {
     "fixture_id": 564783,
@@ -46809,7 +46816,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "f96166e7c2860b351bba": {
     "fixture_id": 562004,
@@ -46822,7 +46829,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "36d16ec4ea696e8e3da5": {
     "fixture_id": 562004,
@@ -46835,7 +46842,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "03aaaf2b83bcafee7d53": {
     "fixture_id": 562004,
@@ -46848,7 +46855,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "3ca290f59b96f65d24ba": {
     "fixture_id": 562004,
@@ -46861,7 +46868,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "2654e5eb9a9cbc904413": {
     "fixture_id": 562004,
@@ -46874,7 +46881,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "30d554ae96d3e4b0f81e": {
     "fixture_id": 562004,
@@ -46887,7 +46894,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "d1375e34000cf00e1872": {
     "fixture_id": 562003,
@@ -46900,7 +46907,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "e596f9e2aedecd282056": {
     "fixture_id": 562003,
@@ -46913,7 +46920,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "c600fc65e5cbe01a649c": {
     "fixture_id": 562003,
@@ -46926,7 +46933,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "fc5d98e21f5e1ea7b682": {
     "fixture_id": 562003,
@@ -46939,7 +46946,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "3e2cc7c6edb8b433199b": {
     "fixture_id": 562003,
@@ -46952,7 +46959,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "f3d25dccd7022c0f583d": {
     "fixture_id": 562003,
@@ -46965,7 +46972,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "d528fc3ec2c69a3d5493": {
     "fixture_id": 562003,
@@ -46978,7 +46985,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "03033ee04976ea2db7e2": {
     "fixture_id": 562005,
@@ -46991,7 +46998,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "71f42873bce8d50e905e": {
     "fixture_id": 562005,
@@ -47004,7 +47011,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "1856f98d252143cd15eb": {
     "fixture_id": 562005,
@@ -47017,7 +47024,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "66005ce3a039cf12ea04": {
     "fixture_id": 562005,
@@ -47030,7 +47037,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "ec0cf3695c57033a4501": {
     "fixture_id": 562005,
@@ -47043,7 +47050,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "f2e1c5a4db57a0348de7": {
     "fixture_id": 562005,
@@ -47056,7 +47063,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "5ff7caeade4d0c5f706f": {
     "fixture_id": 562005,
@@ -47069,7 +47076,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "aa2b61fc1721d8d10fed": {
     "fixture_id": 564782,
@@ -47082,7 +47089,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "1a09ef44180efbe535d2": {
     "fixture_id": 564782,
@@ -47095,7 +47102,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "dd8ca4364217c5fa12f4": {
     "fixture_id": 564782,
@@ -47108,7 +47115,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "cccc00f9d131cc1c385e": {
     "fixture_id": 564782,
@@ -47121,7 +47128,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "fe24a073eaf64f4499a6": {
     "fixture_id": 564782,
@@ -47134,7 +47141,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "d3df095f82a440c7a2b3": {
     "fixture_id": 564782,
@@ -47147,7 +47154,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "2189e5a82af164e4f5cf": {
     "fixture_id": 564782,
@@ -47160,7 +47167,7 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "fixture_absent"
   },
   "631b4fe5f169078fbe43": {
     "fixture_id": 558494,
@@ -49018,7 +49025,30 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "upcoming",
+    "priced_forecast": {
+      "source": "The Odds API",
+      "bookmaker": "Pinnacle",
+      "market": "ТБ 0.5 1Т",
+      "price": 1.36,
+      "updated_at": "2026-12-12T13:10:44+00:00",
+      "provider_market_key": "alternate_totals_h1",
+      "updated_at_scope": "market",
+      "side": "Over",
+      "line": 0.5,
+      "provider_outcome": "Over",
+      "kickoff": "2026-12-12T17:00:00+00:00",
+      "received_at": "2026-12-12T13:10:52.883468+00:00",
+      "source_event_id": "56d607f7a2c1f59158ac8ebddcad0d49",
+      "bookmaker_key": "pinnacle",
+      "fixture_id": 558492,
+      "provider_kickoff": "2026-12-12T17:00:00Z",
+      "provider_sport_key": "soccer_italy_serie_a",
+      "provider_home": "Lecce",
+      "provider_away": "Sassuolo",
+      "p": 0.7382392289371983,
+      "qualified": false
+    }
   },
   "a519623f18141bd9c166": {
     "fixture_id": 558492,
