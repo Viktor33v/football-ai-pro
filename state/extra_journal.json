@@ -21428,7 +21428,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ESP_1_la-liga\", \"2026-12-12\", \"Real Betis\", \"R. Racing Club\", 0, \"V33.1\"]": {
     "league": "ESP_1_la-liga",
@@ -21448,7 +21449,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"GER_1_bundesliga\", \"2026-12-12\", \"1. FC Köln\", \"RB Leipzig\", 0, \"V33.1\"]": {
     "league": "GER_1_bundesliga",
@@ -21468,7 +21470,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"GER_1_bundesliga\", \"2026-12-12\", \"Borussia Dortmund\", \"FC Augsburg\", 0, \"V33.1\"]": {
     "league": "GER_1_bundesliga",
@@ -21496,7 +21499,9 @@
       "source": "TheSportsDB и OpenLigaDB"
     },
     "competition": "BL1",
-    "kickoff_verified_at": "2026-12-10T01:32:41.590918+00:00"
+    "kickoff_verified_at": "2026-12-10T01:32:41.590918+00:00",
+    "actual_kickoff": "2026-12-12T14:30:00+00:00",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"GER_1_bundesliga\", \"2026-12-12\", \"SC Paderborn 07\", \"SV 07 Elversberg\", 0, \"V33.1\"]": {
     "league": "GER_1_bundesliga",
@@ -21516,7 +21521,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"GER_1_bundesliga\", \"2026-12-12\", \"VfB Stuttgart\", \"1. FC Union Berlin\", 0, \"V33.1\"]": {
     "league": "GER_1_bundesliga",
@@ -21544,7 +21550,9 @@
       "source": "TheSportsDB и OpenLigaDB"
     },
     "competition": "BL1",
-    "kickoff_verified_at": "2026-12-10T01:32:41.590918+00:00"
+    "kickoff_verified_at": "2026-12-10T01:32:41.590918+00:00",
+    "actual_kickoff": "2026-12-12T14:30:00+00:00",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"GER_1_bundesliga\", \"2026-12-12\", \"Borussia Mönchengladbach\", \"Eintracht Frankfurt\", 0, \"V33.1\"]": {
     "league": "GER_1_bundesliga",
@@ -21572,7 +21580,8 @@
       "source": "TheSportsDB и OpenLigaDB"
     },
     "competition": "BL1",
-    "kickoff_verified_at": "2026-12-10T01:32:41.590918+00:00"
+    "kickoff_verified_at": "2026-12-10T01:32:41.590918+00:00",
+    "settlement_issue": "unconfirmed_result_fixture"
   },
   "[\"corners\", \"NED_1_eredivisie\", \"2026-12-12\", \"FC Utrecht\", \"Fortuna Sittard\", 0, \"V33.1\"]": {
     "league": "NED_1_eredivisie",
@@ -21600,7 +21609,9 @@
       "source": "TheSportsDB и OpenLigaDB"
     },
     "competition": "DED",
-    "kickoff_verified_at": "2026-12-11T01:27:09.336951+00:00"
+    "kickoff_verified_at": "2026-12-11T01:27:09.336951+00:00",
+    "actual_kickoff": "2026-12-12T15:30:00+00:00",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"NED_1_eredivisie\", \"2026-12-12\", \"sc Heerenveen\", \"Go Ahead Eagles\", 0, \"V33.1\"]": {
     "league": "NED_1_eredivisie",
@@ -21628,7 +21639,9 @@
       "source": "TheSportsDB и OpenLigaDB"
     },
     "competition": "DED",
-    "kickoff_verified_at": "2026-12-11T01:27:09.336951+00:00"
+    "kickoff_verified_at": "2026-12-11T01:27:09.336951+00:00",
+    "actual_kickoff": "2026-12-12T17:45:00+00:00",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"NED_1_eredivisie\", \"2026-12-12\", \"PEC Zwolle\", \"Excelsior Rotterdam\", 0, \"V33.1\"]": {
     "league": "NED_1_eredivisie",
@@ -21648,7 +21661,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"BEL_1_pro-league\", \"2026-12-12\", \"KV Kortrijk\", \"Lommel SK\", 0, \"V33.1\"]": {
     "league": "BEL_1_pro-league",
@@ -21668,7 +21682,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"BEL_1_pro-league\", \"2026-12-12\", \"RAAL La Louvière\", \"Antwerp\", 0, \"V33.1\"]": {
     "league": "BEL_1_pro-league",
@@ -21688,7 +21703,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"BEL_1_pro-league\", \"2026-12-12\", \"Waasland-Beveren\", \"Cercle Brugge KSV\", 0, \"V33.1\"]": {
     "league": "BEL_1_pro-league",
@@ -21708,7 +21724,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"BEL_1_pro-league\", \"2026-12-12\", \"Zulte-Waregem\", \"Standard Liege\", 0, \"V33.1\"]": {
     "league": "BEL_1_pro-league",
@@ -21728,7 +21745,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-12\", \"Preston North End\", \"Middlesbrough\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -21748,7 +21766,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-12\", \"Queens Park Rangers\", \"Watford\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -21768,7 +21787,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-12\", \"Stoke City\", \"West Bromwich Albion\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -21788,7 +21808,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-12\", \"Blackburn Rovers\", \"Derby County\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -21808,7 +21829,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-12\", \"Cardiff City\", \"Southampton\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -21828,7 +21850,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-12\", \"Charlton Athletic\", \"Swansea City\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -21848,7 +21871,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-12\", \"Portsmouth\", \"Birmingham City\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -21868,7 +21892,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-12\", \"Sheffield United\", \"Burnley\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -21888,7 +21913,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-12\", \"West Ham United\", \"Bristol City\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -21908,7 +21934,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-12\", \"Wolverhampton Wanderers\", \"Millwall\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -21928,7 +21955,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"GER_2_2-bundesliga\", \"2026-12-12\", \"Eintracht Braunschweig\", \"Karlsruher SC\", 0, \"V33.1\"]": {
     "league": "GER_2_2-bundesliga",
@@ -21948,7 +21976,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "missing_corner_stats"
   },
   "[\"corners\", \"GER_2_2-bundesliga\", \"2026-12-12\", \"Hertha BSC\", \"SV Darmstadt 98\", 0, \"V33.1\"]": {
     "league": "GER_2_2-bundesliga",
@@ -21968,7 +21997,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "missing_corner_stats"
   },
   "[\"corners\", \"GER_2_2-bundesliga\", \"2026-12-12\", \"Holstein Kiel\", \"Hannover 96\", 0, \"V33.1\"]": {
     "league": "GER_2_2-bundesliga",
@@ -21988,7 +22018,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "missing_corner_stats"
   },
   "[\"corners\", \"GER_2_2-bundesliga\", \"2026-12-12\", \"Dynamo Dresden\", \"Energie Cottbus\", 0, \"V33.1\"]": {
     "league": "GER_2_2-bundesliga",
@@ -22008,7 +22039,8 @@
     "index": 0,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-12-12\", \"Villarreal CF\", \"Rayo Vallecano\", 1, \"V33.1\"]": {
     "league": "ESP_1_la-liga",
@@ -22029,7 +22061,8 @@
     "index": 1,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-12-12\", \"Real Betis\", \"R. Racing Club\", 1, \"V33.1\"]": {
     "league": "ESP_1_la-liga",
@@ -22050,7 +22083,8 @@
     "index": 1,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"POR_1_primeira-liga\", \"2026-12-12\", \"Estoril Praia\", \"Santa Clara\", 1, \"V33.1\"]": {
     "league": "POR_1_primeira-liga",
@@ -22071,7 +22105,8 @@
     "index": 1,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"GRE_1_super-league\", \"2026-12-12\", \"Kalamata\", \"Panetolikos\", 1, \"V33.1\"]": {
     "league": "GRE_1_super-league",
@@ -22092,7 +22127,8 @@
     "index": 1,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"GRE_1_super-league\", \"2026-12-12\", \"Iraklis\", \"Aris\", 1, \"V33.1\"]": {
     "league": "GRE_1_super-league",
@@ -22113,7 +22149,8 @@
     "index": 1,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"GRE_1_super-league\", \"2026-12-12\", \"Levadiakos\", \"Asteras Tripoli\", 1, \"V33.1\"]": {
     "league": "GRE_1_super-league",
@@ -22134,7 +22171,8 @@
     "index": 1,
     "created": "2026-12-05T01:15:15.105972+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_1_premier-league\", \"2026-12-13\", \"Brighton\", \"Everton\", 0, \"V33.1\"]": {
     "league": "ENG_1_premier-league",
@@ -22732,7 +22770,9 @@
       "source": "TheSportsDB и SportsEvents24"
     },
     "competition": "SA",
-    "kickoff_verified_at": "2026-12-10T01:32:41.590918+00:00"
+    "kickoff_verified_at": "2026-12-10T01:32:41.590918+00:00",
+    "actual_kickoff": "2026-12-12T17:00:00+00:00",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"POR_1_primeira-liga\", \"2026-12-12\", \"Marítimo M.\", \"Rio Ave FC\", 1, \"V33.1\"]": {
     "league": "POR_1_primeira-liga",
@@ -22753,7 +22793,8 @@
     "index": 1,
     "created": "2026-12-08T13:15:49.184226+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ITA_1_serie-a\", \"2026-12-12\", \"Cagliari\", \"Venezia\", 0, \"V33.1\"]": {
     "league": "ITA_1_serie-a",
@@ -22773,7 +22814,8 @@
     "index": 0,
     "created": "2026-12-09T07:44:49.236603+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ITA_1_serie-a\", \"2026-12-12\", \"Como\", \"Bologna\", 0, \"V33.1\"]": {
     "league": "ITA_1_serie-a",
@@ -22801,7 +22843,9 @@
       "source": "TheSportsDB и SportsEvents24"
     },
     "competition": "SA",
-    "kickoff_verified_at": "2026-12-10T01:32:41.590918+00:00"
+    "kickoff_verified_at": "2026-12-10T01:32:41.590918+00:00",
+    "actual_kickoff": "2026-12-12T19:45:00+00:00",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"GRE_1_super-league\", \"2026-12-16\", \"Atromitos\", \"AEK Athens\", 1, \"V33.1\"]": {
     "league": "GRE_1_super-league",
@@ -23789,6 +23833,555 @@
     "selected": true,
     "index": 1,
     "created": "2026-12-12T01:25:47.849229+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ESP_1_la-liga\", \"2026-12-20\", \"Rayo Vallecano\", \"Málaga CF\", 0, \"V33.1\"]": {
+    "league": "ESP_1_la-liga",
+    "date": "2026-12-20",
+    "home": "Rayo Vallecano",
+    "away": "Málaga CF",
+    "p": 0.6775338597788064,
+    "baseline": 0.5882352941176471,
+    "expected": 10.747252747252748,
+    "sample": [
+      14,
+      15
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ESP_1_la-liga\", \"2026-12-20\", \"RC Deportivo\", \"Real Madrid\", 0, \"V33.1\"]": {
+    "league": "ESP_1_la-liga",
+    "date": "2026-12-20",
+    "home": "RC Deportivo",
+    "away": "Real Madrid",
+    "p": 0.6696396469590774,
+    "baseline": 0.5882352941176471,
+    "expected": 10.547123015873016,
+    "sample": [
+      15,
+      16
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"GER_1_bundesliga\", \"2026-12-20\", \"SC Freiburg\", \"VfB Stuttgart\", 0, \"V33.1\"]": {
+    "league": "GER_1_bundesliga",
+    "date": "2026-12-20",
+    "home": "SC Freiburg",
+    "away": "VfB Stuttgart",
+    "p": 0.7012046210472471,
+    "baseline": 0.6818181818181818,
+    "expected": 10.368055555555555,
+    "sample": [
+      12,
+      12
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"GER_1_bundesliga\", \"2026-12-20\", \"1. FC Union Berlin\", \"TSG Hoffenheim\", 0, \"V33.1\"]": {
+    "league": "GER_1_bundesliga",
+    "date": "2026-12-20",
+    "home": "1. FC Union Berlin",
+    "away": "TSG Hoffenheim",
+    "p": 0.6906904263959689,
+    "baseline": 0.6818181818181818,
+    "expected": 10.102272727272727,
+    "sample": [
+      12,
+      12
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"GER_1_bundesliga\", \"2026-12-20\", \"FC Schalke 04\", \"Borussia Mönchengladbach\", 0, \"V33.1\"]": {
+    "league": "GER_1_bundesliga",
+    "date": "2026-12-20",
+    "home": "FC Schalke 04",
+    "away": "Borussia Mönchengladbach",
+    "p": 0.6855865465837738,
+    "baseline": 0.6818181818181818,
+    "expected": 9.9760101010101,
+    "sample": [
+      12,
+      12
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ITA_1_serie-a\", \"2026-12-20\", \"Fiorentina\", \"Bologna\", 0, \"V33.1\"]": {
+    "league": "ITA_1_serie-a",
+    "date": "2026-12-20",
+    "home": "Fiorentina",
+    "away": "Bologna",
+    "p": 0.6637581451948603,
+    "baseline": 0.6338028169014085,
+    "expected": 10.217261904761905,
+    "sample": [
+      14,
+      14
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ITA_1_serie-a\", \"2026-12-20\", \"Atalanta\", \"Napoli\", 0, \"V33.1\"]": {
+    "league": "ITA_1_serie-a",
+    "date": "2026-12-20",
+    "home": "Atalanta",
+    "away": "Napoli",
+    "p": 0.6829013857364619,
+    "baseline": 0.6338028169014085,
+    "expected": 10.6875,
+    "sample": [
+      14,
+      14
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"NED_1_eredivisie\", \"2026-12-20\", \"N.E.C. Nijmegen\", \"ADO Den Haag\", 0, \"V33.1\"]": {
+    "league": "NED_1_eredivisie",
+    "date": "2026-12-20",
+    "home": "N.E.C. Nijmegen",
+    "away": "ADO Den Haag",
+    "p": 0.6917738209172957,
+    "baseline": 0.6911764705882353,
+    "expected": 10.219322344322345,
+    "sample": [
+      15,
+      14
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"NED_1_eredivisie\", \"2026-12-20\", \"Feyenoord\", \"FC Twente\", 0, \"V33.1\"]": {
+    "league": "NED_1_eredivisie",
+    "date": "2026-12-20",
+    "home": "Feyenoord",
+    "away": "FC Twente",
+    "p": 0.6972294230703806,
+    "baseline": 0.6911764705882353,
+    "expected": 10.355769230769232,
+    "sample": [
+      15,
+      15
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"NED_1_eredivisie\", \"2026-12-20\", \"Go Ahead Eagles\", \"Ajax\", 0, \"V33.1\"]": {
+    "league": "NED_1_eredivisie",
+    "date": "2026-12-20",
+    "home": "Go Ahead Eagles",
+    "away": "Ajax",
+    "p": 0.7001847546970215,
+    "baseline": 0.6911764705882353,
+    "expected": 10.430555555555555,
+    "sample": [
+      15,
+      15
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"NED_1_eredivisie\", \"2026-12-20\", \"PSV\", \"PEC Zwolle\", 0, \"V33.1\"]": {
+    "league": "NED_1_eredivisie",
+    "date": "2026-12-20",
+    "home": "PSV",
+    "away": "PEC Zwolle",
+    "p": 0.7377708377202765,
+    "baseline": 0.6911764705882353,
+    "expected": 11.444444444444445,
+    "sample": [
+      15,
+      15
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"BEL_1_pro-league\", \"2026-12-20\", \"Standard Liege\", \"Anderlecht\", 0, \"V33.1\"]": {
+    "league": "BEL_1_pro-league",
+    "date": "2026-12-20",
+    "home": "Standard Liege",
+    "away": "Anderlecht",
+    "p": 0.7190640254808093,
+    "baseline": 0.6554621848739496,
+    "expected": 11.108974358974358,
+    "sample": [
+      13,
+      13
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"BEL_1_pro-league\", \"2026-12-20\", \"Sint-Truidense\", \"KV Kortrijk\", 0, \"V33.1\"]": {
+    "league": "BEL_1_pro-league",
+    "date": "2026-12-20",
+    "home": "Sint-Truidense",
+    "away": "KV Kortrijk",
+    "p": 0.6673072193526018,
+    "baseline": 0.6554621848739496,
+    "expected": 9.782051282051283,
+    "sample": [
+      13,
+      13
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"BEL_1_pro-league\", \"2026-12-20\", \"Union St.-Gilloise\", \"Club Brugge\", 0, \"V33.1\"]": {
+    "league": "BEL_1_pro-league",
+    "date": "2026-12-20",
+    "home": "Union St.-Gilloise",
+    "away": "Club Brugge",
+    "p": 0.7298235305217337,
+    "baseline": 0.6554621848739496,
+    "expected": 11.41346153846154,
+    "sample": [
+      13,
+      13
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"BEL_1_pro-league\", \"2026-12-20\", \"KVC Westerlo\", \"KAA Gent\", 0, \"V33.1\"]": {
+    "league": "BEL_1_pro-league",
+    "date": "2026-12-20",
+    "home": "KVC Westerlo",
+    "away": "KAA Gent",
+    "p": 0.6587571336991229,
+    "baseline": 0.6554621848739496,
+    "expected": 9.580128205128206,
+    "sample": [
+      13,
+      13
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"GER_2_2-bundesliga\", \"2026-12-20\", \"1. FC Heidenheim 1846\", \"Eintracht Braunschweig\", 0, \"V33.1\"]": {
+    "league": "GER_2_2-bundesliga",
+    "date": "2026-12-20",
+    "home": "1. FC Heidenheim 1846",
+    "away": "Eintracht Braunschweig",
+    "p": 0.7957656726369483,
+    "baseline": 0.7578125,
+    "expected": 11.886904761904763,
+    "sample": [
+      14,
+      14
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"GER_2_2-bundesliga\", \"2026-12-20\", \"Hannover 96\", \"1. FC Kaiserslautern\", 0, \"V33.1\"]": {
+    "league": "GER_2_2-bundesliga",
+    "date": "2026-12-20",
+    "home": "Hannover 96",
+    "away": "1. FC Kaiserslautern",
+    "p": 0.7462637177940734,
+    "baseline": 0.7578125,
+    "expected": 10.357142857142858,
+    "sample": [
+      14,
+      14
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"GER_2_2-bundesliga\", \"2026-12-20\", \"SV Darmstadt 98\", \"SpVgg Greuther Fürth\", 0, \"V33.1\"]": {
+    "league": "GER_2_2-bundesliga",
+    "date": "2026-12-20",
+    "home": "SV Darmstadt 98",
+    "away": "SpVgg Greuther Fürth",
+    "p": 0.8026457000948433,
+    "baseline": 0.7578125,
+    "expected": 12.129120879120878,
+    "sample": [
+      14,
+      14
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"ESP_1_la-liga\", \"2026-12-20\", \"Rayo Vallecano\", \"Málaga CF\", 1, \"V33.1\"]": {
+    "league": "ESP_1_la-liga",
+    "date": "2026-12-20",
+    "home": "Rayo Vallecano",
+    "away": "Málaga CF",
+    "p": 0.6538226127677774,
+    "baseline": 0.6797385620915033,
+    "expected": 4.426685979989715,
+    "sample": [
+      14,
+      15
+    ],
+    "fouls": 24.371428571428574,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"ESP_1_la-liga\", \"2026-12-20\", \"Deportivo Alavés\", \"Elche CF\", 1, \"V33.1\"]": {
+    "league": "ESP_1_la-liga",
+    "date": "2026-12-20",
+    "home": "Deportivo Alavés",
+    "away": "Elche CF",
+    "p": 0.674975575347414,
+    "baseline": 0.6797385620915033,
+    "expected": 4.594450579266011,
+    "sample": [
+      15,
+      15
+    ],
+    "fouls": 27.066666666666666,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"ESP_1_la-liga\", \"2026-12-20\", \"Getafe CF\", \"Levante UD\", 1, \"V33.1\"]": {
+    "league": "ESP_1_la-liga",
+    "date": "2026-12-20",
+    "home": "Getafe CF",
+    "away": "Levante UD",
+    "p": 0.6711554025343038,
+    "baseline": 0.6797385620915033,
+    "expected": 4.563441573357676,
+    "sample": [
+      15,
+      15
+    ],
+    "fouls": 25.4,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"POR_1_primeira-liga\", \"2026-12-20\", \"Estrela Amadora\", \"Marítimo M.\", 1, \"V33.1\"]": {
+    "league": "POR_1_primeira-liga",
+    "date": "2026-12-20",
+    "home": "Estrela Amadora",
+    "away": "Marítimo M.",
+    "p": 0.6897699153839888,
+    "baseline": 0.6694915254237288,
+    "expected": 4.73976257807072,
+    "sample": [
+      13,
+      12
+    ],
+    "fouls": 27.71794871794872,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"POR_1_primeira-liga\", \"2026-12-20\", \"Santa Clara\", \"Vitória SC\", 1, \"V33.1\"]": {
+    "league": "POR_1_primeira-liga",
+    "date": "2026-12-20",
+    "home": "Santa Clara",
+    "away": "Vitória SC",
+    "p": 0.75673326153302,
+    "baseline": 0.6694915254237288,
+    "expected": 5.392460815047022,
+    "sample": [
+      13,
+      13
+    ],
+    "fouls": 31.384615384615383,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"GRE_1_super-league\", \"2026-12-20\", \"Olympiacos\", \"Panetolikos\", 1, \"V33.1\"]": {
+    "league": "GRE_1_super-league",
+    "date": "2026-12-20",
+    "home": "Olympiacos",
+    "away": "Panetolikos",
+    "p": 0.6890492993932148,
+    "baseline": 0.6703296703296703,
+    "expected": 4.731779118699347,
+    "sample": [
+      12,
+      13
+    ],
+    "fouls": 30.576923076923077,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"GRE_1_super-league\", \"2026-12-20\", \"Panathinaikos\", \"Iraklis\", 1, \"V33.1\"]": {
+    "league": "GRE_1_super-league",
+    "date": "2026-12-20",
+    "home": "Panathinaikos",
+    "away": "Iraklis",
+    "p": 0.662679305576437,
+    "baseline": 0.6703296703296703,
+    "expected": 4.5144085537163186,
+    "sample": [
+      13,
+      13
+    ],
+    "fouls": 33.69230769230769,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"GRE_1_super-league\", \"2026-12-20\", \"OFI Crete\", \"Kalamata\", 1, \"V33.1\"]": {
+    "league": "GRE_1_super-league",
+    "date": "2026-12-20",
+    "home": "OFI Crete",
+    "away": "Kalamata",
+    "p": 0.7008568425296655,
+    "baseline": 0.6703296703296703,
+    "expected": 4.834920759501821,
+    "sample": [
+      13,
+      13
+    ],
+    "fouls": 27.07692307692308,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-13T01:36:51.929328+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"GRE_1_super-league\", \"2026-12-20\", \"Aris\", \"AEK Athens\", 1, \"V33.1\"]": {
+    "league": "GRE_1_super-league",
+    "date": "2026-12-20",
+    "home": "Aris",
+    "away": "AEK Athens",
+    "p": 0.6610987964581674,
+    "baseline": 0.6703296703296703,
+    "expected": 4.501884175887886,
+    "sample": [
+      13,
+      11
+    ],
+    "fouls": 31.034965034965033,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-13T01:36:51.929328+00:00",
     "result": null,
     "model_version": "V33.1"
   }
