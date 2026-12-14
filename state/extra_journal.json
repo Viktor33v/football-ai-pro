@@ -23751,7 +23751,15 @@
     "index": 1,
     "created": "2026-12-12T01:25:47.849229+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 564791,
+    "kickoff": "2026-12-19T15:15:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB"
+    },
+    "competition": "PD",
+    "kickoff_verified_at": "2026-12-14T13:53:43.284424+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-12-19\", \"CA Osasuna\", \"Villarreal CF\", 1, \"V33.1\"]": {
     "league": "ESP_1_la-liga",
