@@ -22706,7 +22706,8 @@
     "index": 1,
     "created": "2026-12-07T01:04:41.184509+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"GRE_1_super-league\", \"2026-12-14\", \"Kifisia\", \"OFI Crete\", 1, \"V33.1\"]": {
     "league": "GRE_1_super-league",
@@ -22727,7 +22728,8 @@
     "index": 1,
     "created": "2026-12-07T01:04:41.184509+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ESP_1_la-liga\", \"2026-12-13\", \"Real Sociedad\", \"Getafe CF\", 0, \"V33.1\"]": {
     "league": "ESP_1_la-liga",
@@ -23189,7 +23191,15 @@
     "index": 0,
     "created": "2026-12-12T01:25:47.849229+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 565896,
+    "kickoff": "2026-12-19T14:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB и OpenLigaDB"
+    },
+    "competition": "BL1",
+    "kickoff_verified_at": "2026-12-15T01:30:14.006905+00:00"
   },
   "[\"corners\", \"GER_1_bundesliga\", \"2026-12-19\", \"FC Augsburg\", \"SC Paderborn 07\", 0, \"V33.1\"]": {
     "league": "GER_1_bundesliga",
@@ -23209,7 +23219,15 @@
     "index": 0,
     "created": "2026-12-12T01:25:47.849229+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 565901,
+    "kickoff": "2026-12-19T14:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB и OpenLigaDB"
+    },
+    "competition": "BL1",
+    "kickoff_verified_at": "2026-12-15T01:30:14.006905+00:00"
   },
   "[\"corners\", \"GER_1_bundesliga\", \"2026-12-19\", \"SV 07 Elversberg\", \"Hamburger SV\", 0, \"V33.1\"]": {
     "league": "GER_1_bundesliga",
@@ -23329,7 +23347,15 @@
     "index": 0,
     "created": "2026-12-12T01:25:47.849229+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 558793,
+    "kickoff": "2026-12-19T17:45:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB и OpenLigaDB"
+    },
+    "competition": "DED",
+    "kickoff_verified_at": "2026-12-15T01:30:14.006905+00:00"
   },
   "[\"corners\", \"NED_1_eredivisie\", \"2026-12-19\", \"FC Utrecht\", \"sc Heerenveen\", 0, \"V33.1\"]": {
     "league": "NED_1_eredivisie",
@@ -23349,7 +23375,15 @@
     "index": 0,
     "created": "2026-12-12T01:25:47.849229+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 558799,
+    "kickoff": "2026-12-19T20:00:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB и OpenLigaDB"
+    },
+    "competition": "DED",
+    "kickoff_verified_at": "2026-12-15T01:30:14.006905+00:00"
   },
   "[\"corners\", \"BEL_1_pro-league\", \"2026-12-19\", \"Waasland-Beveren\", \"KV Mechelen\", 0, \"V33.1\"]": {
     "league": "BEL_1_pro-league",
@@ -24005,7 +24039,15 @@
     "index": 0,
     "created": "2026-12-13T01:36:51.929328+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 558484,
+    "kickoff": "2026-12-20T11:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "SportsEvents24"
+    },
+    "competition": "SA",
+    "kickoff_verified_at": "2026-12-15T01:30:14.006905+00:00"
   },
   "[\"corners\", \"ITA_1_serie-a\", \"2026-12-20\", \"Atalanta\", \"Napoli\", 0, \"V33.1\"]": {
     "league": "ITA_1_serie-a",
@@ -24453,6 +24495,27 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-14T01:29:59.998256+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"POR_1_primeira-liga\", \"2026-12-22\", \"SC Braga\", \"Académico\", 1, \"V33.1\"]": {
+    "league": "POR_1_primeira-liga",
+    "date": "2026-12-22",
+    "home": "SC Braga",
+    "away": "Académico",
+    "p": 0.7176153679020879,
+    "baseline": 0.6694915254237288,
+    "expected": 4.990632363886071,
+    "sample": [
+      13,
+      13
+    ],
+    "fouls": 27.230769230769234,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-15T01:30:14.006905+00:00",
     "result": null,
     "model_version": "V33.1"
   }
