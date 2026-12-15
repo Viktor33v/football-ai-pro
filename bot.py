@@ -6,7 +6,7 @@ from collections import defaultdict
 
 from model_versions import VERSION
 
-APP_VERSION = "V33.2"
+APP_VERSION = "V33.3"
 PRODUCT = f"Football AI PRO {APP_VERSION}"
 
 MAX_GAMES=20
@@ -36,12 +36,14 @@ def send(chat,text):
         raise RuntimeError(f"Telegram HTTP {e.code}") from None
 
 def report():
+    from schedule import load_upcoming
+
     now=datetime.now(timezone.utc)
     today=now.date()
     past=[]
     for offset in range(1,211,7):
         past.extend(api("matches?dateFrom="+str(today-timedelta(days=offset+6))+"&dateTo="+str(today-timedelta(days=offset)))["matches"])
-    upcoming=api("matches?dateFrom="+str(today)+"&dateTo="+str(today+timedelta(days=6)))["matches"]
+    upcoming, _ = load_upcoming(now, api)
     stats=defaultdict(list)
     venue=defaultdict(list)
     for m in sorted({m["id"]:m for m in past}.values(),key=lambda m:m["utcDate"]):
@@ -69,7 +71,7 @@ def report():
         p=[prob(half,1),prob(home+away,3),prob(home,1)*prob(away,1)]
         rows.append((m,kickoff,p,min(MAX_GAMES,len(stats[a])),min(MAX_GAMES,len(stats[b])),home,away))
     rows.sort(key=lambda r:r[2][0],reverse=True)
-    lines=[f"⚽ {PRODUCT} • ДЕМО · автономная модель","Горизонт: 7 календарных дней UTC. История: 210 дней; до 20 матчей на команду, минимум 12. Сортировка по ТБ 0.5 1Т. Вероятности модели не откалиброваны; это не гарантия.",f"Матчей от API: {len(upcoming)} | с достаточной выборкой: {len(rows)}"]
+    lines=[f"⚽ {PRODUCT} • ДЕМО · автономная модель","Горизонт: 7 календарных дней по Бишкеку. История: 210 дней; до 20 матчей на команду, минимум 12. Сортировка по ТБ 0.5 1Т. Вероятности модели не откалиброваны; это не гарантия.",f"Матчей от API: {len(upcoming)} | с достаточной выборкой: {len(rows)}"]
     labels=["ТБ 0.5 1Т","ТБ 2.5","Обе забьют"]
     records=[]
     for m,k,p,na,nb,h,a in rows:

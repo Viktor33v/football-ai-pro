@@ -100,6 +100,34 @@ def settle_extra(record, completed, ambiguous, results, soccer, now, source_issu
     record.pop("settlement_issue", None)
 
 
+
+def publication_funnel(rows, context, checked_at):
+    from bookmaker import current_quote, exact_quote_identity
+    from commands import daily_forecast_gates, daily_quality_failure, future_kickoff, reasons
+
+    counts = Counter(calculated=len(rows))
+    for row in rows:
+        if not future_kickoff(row, checked_at):
+            continue
+        counts["future_with_time"] += 1
+        if (row.get("schedule") or {}).get("status") != "verified":
+            continue
+        counts["verified_schedule"] += 1
+        if reasons(row, context) or daily_quality_failure(row, context, checked_at):
+            continue
+        counts["confirmed_quality"] += 1
+        quote = current_quote(row, checked_at)
+        if not quote or not exact_quote_identity(row, quote):
+            continue
+        counts["fresh_exact_quote"] += 1
+        if quote["price"] < 1.20:
+            continue
+        counts["minimum_price"] += 1
+        if not daily_forecast_gates(row, context, checked_at):
+            counts["strict_positive_ev"] += 1
+    return {key: counts[key] for key in ("calculated", "future_with_time", "verified_schedule",
+            "confirmed_quality", "fresh_exact_quote", "minimum_price", "strict_positive_ev")}
+
 def run():
     now=datetime.now(timezone.utc); today=now.date().isoformat()
     os.makedirs("state",exist_ok=True)
@@ -240,5 +268,7 @@ def run():
          diagnostics=diagnostics, unavailable_markets=corners.UNAVAILABLE_MARKETS, calibration=calibration, history_coverage=load("history_coverage.json", {}),
          history_comparison={"previous_created":previous.get("created"),"markets":changes},
          odds_audit=odds_audit, priced_audit=summary(goal_audit, journal),
+         forecast_pipeline=publication_funnel(rows, {"diagnostics": diagnostics,
+             "calibration": calibration, "created": now.isoformat()}, checked_at),
          handicap_settlement=dict(handicap)))
 if __name__=="__main__": run()

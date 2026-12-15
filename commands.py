@@ -58,7 +58,7 @@ from btts_demo_status import DEMO_JOURNAL, DEMO_LOCK, DEMO_STATUS, status_lines
 from smart import LABELS
 from handicaps import HANDICAPS
 from schedule import BISHKEK, BLOCKED_VERIFICATION, csv_schedule_key, league_team_key, schedule_key, team_key
-from bookmaker import current_quote, quote_description, timestamp
+from bookmaker import FRESHNESS, current_quote, exact_quote_identity, quote_description, timestamp
 from model_versions import VERSION, VERSIONS, tag_legacy
 from priced_audit import minimum_profitable, report as priced_report
 
@@ -465,6 +465,17 @@ def status_report():
     verified = sum((r.get("schedule") or {}).get("status") == "verified" for r in upcoming.values())
     lines = [*identity, f"Версия снимка: {snapshot_version(s)}",f"Снимок: {created.astimezone(BISHKEK):%d.%m.%Y %H:%M} Бишкек",f"Возраст: {age:.1f} ч",f"Рынков с метриками: {len(s.get('diagnostics',{}))}/{6+len(HANDICAPS)}",f"Команд с формой: {len(f.get('teams',[]))}","ВНИМАНИЕ: данные старше 30 часов" if age>30 else "Возраст снимка в пределах 30 часов",f"Предстоящие матчи: {len(upcoming)}. Время начала подтверждено независимыми источниками у {verified}."]
     lines.extend(f"{market} — {reason}" for market, reason in UNAVAILABLE_MARKETS.items())
+    fixture_steps = s.get("history_coverage", {}).get("fixture_pipeline")
+    if fixture_steps:
+        lines.append(f"Календарь · API {fixture_steps['api_rows']} → в окне Бишкека {fixture_steps['in_local_window']} "
+                     f"→ активных {fixture_steps['active_future']} → после сверки {fixture_steps['after_schedule_veto']} "
+                     f"→ с историей {fixture_steps['with_model_history']}.")
+    stages = s.get("forecast_pipeline")
+    if stages:
+        lines.append(f"Прогнозы · рассчитано {stages['calculated']} → со временем {stages['future_with_time']} "
+                     f"→ расписание {stages['verified_schedule']} → качество {stages['confirmed_quality']} "
+                     f"→ котировка {stages['fresh_exact_quote']} → цена от 1.20 {stages['minimum_price']} "
+                     f"→ EV > 0 {stages['strict_positive_ev']}.")
     if s.get("odds_audit"):
         audit = s["odds_audit"]
         quotes = sum(audit.get("quotes_by_market", {}).values())
@@ -872,82 +883,113 @@ def reliable_predictions():
     return "\n".join(lines)
 
 
-def today_quality():
-    """Today's fixtures: strict picks first, research-only candidates separately."""
-    import math
-    snap=load("state/snapshot.json",{})
-    if not snap: return "Нет базы прогнозов."
-    now=datetime.now(timezone.utc)
-    local=BISHKEK
-    try:
-        created=datetime.fromisoformat(snap["created"])
-        if created.tzinfo is None or not 0<=(now-created).total_seconds()<=108000:
-            return "База прогнозов устарела. Обнови данные."
-    except (ValueError,TypeError,KeyError):
-        return "Некорректная дата базы прогнозов."
-    snapshot_age_hours=(now-created).total_seconds()/3600
-    target=now.astimezone(local).date()
-    candidates=[]
-    seen=set()
-    rejected = Counter()
-    for r in reconcile(snap.get("rows",[])):
-        try:
-            k=datetime.fromisoformat(r["kickoff"])
-            p=r["p"]
-            if k.tzinfo is None or k<=now or not math.isfinite(p) or not 0<p<1: continue
-            if k>now+timedelta(hours=24) and k.astimezone(local).date()!=target: continue
-            key=(canonical(r["home"]),canonical(r["away"]),k.isoformat(),r["market"])
-            if key in seen: continue
-            seen.add(key)
-        except (KeyError,TypeError,ValueError): continue
-        d=snap.get("diagnostics",{}).get(r["market"],{})
-        q=reliability(calibration_summary(snap.get("calibration",{}).get("markets",{}).get(r["market"]),0,100),d,r.get("sample"),snap.get("created"),now)
-        e=baseline_evidence(d)
-        level=None
-        failures = rejection_reasons(r, snap, now,
-                                     quality_failed=not q["status"].startswith("🟢") or not e["status"].startswith("🟢"))
-        rejected.update(failures.keys())
-        if not failures:
-            level="strict"
-        if level: candidates.append((r,k,level))
-    today=[x for x in candidates if x[1].astimezone(local).date()==target]
-    fallback=not today
-    pool=([x for x in candidates if now<x[1]<=now+timedelta(hours=24)] if fallback else today)
-    strict=[r for r,k,level in pool if level=="strict"]
-    research=[r for r,k,level in pool if level=="research"]
-    lines=[f"⚽ {PRODUCT} • Прогнозы сегодня • Бишкек • "+target.strftime("%d.%m.%Y"),
-           "Только будущие матчи с известным временем.",
-           f"Снимок данных: {created.astimezone(local).strftime('%d.%m %H:%M')} Бишкек ({snapshot_age_hours:.1f} ч назад)."]
-    if snapshot_age_hours>6:
-        lines.append("⚠️ Снимок старше 6 часов: проверь обновление данных перед анализом.")
-    if fallback:
-        lines.append("Сегодня подходящих прогнозов нет. Проверяю ближайшие 24 часа от текущего момента (включая часть завтрашнего дня).")
-    lines.append("🟢 Строгий отбор по историческим метрикам")
-    def append_rows(rows, mark, limit):
-        fixtures = set()
-        count = 0
-        for market, ranked in market_sections(rows, MARKET_ORDER, limit):
-            # Reserve places for the main markets before considering handicaps.
-            for r in ranked:
-                key = fixture_key(r)
-                if key in fixtures:
-                    continue
-                fixtures.add(key)
-                k = datetime.fromisoformat(r["kickoff"]).astimezone(local).strftime("%d.%m %H:%M")
-                lines.append(f"{mark} {k} | {ru_team(r['home'])} — {ru_team(r['away'])} | {market}: {displayed_probability(r)} | {schedule_description([r])} | {line_description(r)}")
-                count += 1
-                break
-            if count >= limit:
-                break
-        return count
-    if not append_rows(strict,"🟢",8): lines.append("Нет прогнозов, прошедших строгий отбор.")
-    lines.append("Исследовательские оценки доступны отдельно в командах рынков.")
-    if fallback and not pool: lines.append("На ближайшие 24 часа подходящих прогнозов также нет.")
-    if rejected:
-        lines.append("Причины отклонения в проверенном периоде")
-        lines.extend(rejection_summary(rejected))
-    lines.append("Вероятность — оценка модели, не гарантия. Без коэффициентов доходность неизвестна.")
+def daily_quality_failure(row, snapshot, now):
+    market = row["market"]
+    diag = snapshot.get("diagnostics", {}).get(market, {})
+    historical = snapshot.get("calibration", {}).get("markets", {}).get(market)
+    quality = reliability(calibration_summary(historical, 0, 100), diag,
+                          row.get("sample"), snapshot.get("created"), now)
+    return not quality["status"].startswith("🟢") or not baseline_evidence(diag)["status"].startswith("🟢")
+
+
+def daily_forecast_gates(row, snapshot, now):
+    quality_failed = daily_quality_failure(row, snapshot, now)
+    failed = rejection_reasons(row, snapshot, now, quality_failed=quality_failed)
+    quote = current_quote(row, now)
+    if not quote or not exact_quote_identity(row, quote):
+        stored = row.get("bookmaker_quote") or {}
+        updated = timestamp(stored.get("updated_at"))
+        expired = updated and exact_quote_identity(row, stored) and now - updated > FRESHNESS
+        failed["market"] = ["котировка истекла" if expired else "коэффициент не подтверждён"]
+    return failed
+
+
+def today_quality(days_ahead=0):
+    """Display strict decisions and a separate research list for one local day."""
+    snapshot = load(SNAPSHOT, {})
+    if not snapshot:
+        return "Нет базы прогнозов."
+    now = datetime.now(timezone.utc)
+    created = timestamp(snapshot.get("created"))
+    if not created or not timedelta(0) <= now-created <= timedelta(hours=30):
+        return "База прогнозов устарела или имеет некорректную дату. Обнови данные."
+    day = now.astimezone(BISHKEK).date() + timedelta(days=days_ahead)
+    strict, research = [], []
+    counts = Counter()
+    for row in reconcile(snapshot.get("rows", [])):
+        kickoff = timestamp(row.get("kickoff"))
+        if not kickoff:
+            if row.get("date") == day.isoformat():
+                counts["missing_time"] += 1
+            continue
+        if kickoff.astimezone(BISHKEK).date() != day:
+            continue
+        counts["dated"] += 1
+        if kickoff <= now:
+            continue
+        counts["future"] += 1
+        if (row.get("schedule") or {}).get("status") != "verified":
+            counts["missing_time"] += 1
+            continue
+        counts["verified"] += 1
+        p = row.get("p")
+        if type(p) not in (int, float) or not 0 < p < 1:
+            counts["missing_probability"] += 1
+            continue
+        failed = daily_forecast_gates(row, snapshot, now)
+        counts.update(failed.keys())
+        if failed:
+            research.append(dict(row, demo_rejections=failed))
+        else:
+            strict.append(row)
+
+    title = "Завтра" if days_ahead else "Сегодня"
+    lines = [f"⚽ {PRODUCT} • {title} • {day:%d.%m.%Y} Бишкек",
+             f"Снимок {created.astimezone(BISHKEK):%d.%m %H:%M} Бишкек",
+             "🟢 Строгий отбор"]
+
+    def render(rows, limit):
+        ranked = [row for _, group in market_sections(rows, MARKET_ORDER, 2) for row in group][:limit]
+        for row in ranked:
+            kickoff = timestamp(row["kickoff"]).astimezone(BISHKEK)
+            line = (f"{kickoff:%H:%M} | {ru_team(row['home'])} — {ru_team(row['away'])} | "
+                    f"{row['market']}: {displayed_probability(row)}")
+            if failed := row.get("demo_rejections"):
+                details = []
+                if "quality" in failed:
+                    details.append("преимущество не подтверждено")
+                details.extend(failed.get("market", []))
+                line += " | " + ", ".join(details)
+            else:
+                line += " | " + quote_description(row, now)
+            lines.append(line)
+
+    if strict:
+        render(strict, 6)
+    else:
+        lines.append("Нет прогнозов, прошедших строгий отбор.")
+    lines.append("🔎 Исследовательские прогнозы • ДЕМО")
+    if research:
+        render(research, 6)
+    else:
+        lines.append("Нет исследовательских прогнозов на эту дату.")
+    if not counts["future"] and not counts["missing_time"]:
+        calendar_day = (snapshot.get("history_coverage", {}).get("fixture_pipeline", {})
+                        .get("by_bishkek_date", {}).get(day.isoformat(), {}))
+        if calendar_day.get("active"):
+            lines.append("В календаре есть матчи, но опубликованных оценок с пригодной историей нет.")
+        else:
+            lines.append("В снимке нет будущих матчей на эту дату.")
+    if counts["missing_time"]:
+        lines.append(f"Строк без подтверждённого времени начала — {counts['missing_time']}.")
+    if counts["missing_probability"]:
+        lines.append(f"Строк без пригодной оценки — {counts['missing_probability']}.")
+    if counts["quality"]:
+        lines.append(f"Недостаточно подтверждённое качество — {counts['quality']} строк.")
+    if counts["market"]:
+        lines.append(f"Котировки истекли или не прошли проверку — {counts['market']} строк.")
     return "\n".join(lines)
+
 
 def best_today():
     snap=load("state/snapshot.json",{})
@@ -1163,7 +1205,7 @@ def answer(msg):
     cmd,_,arg=msg.strip().partition(" "); cmd=cmd.split("@")[0].lower()
     helptext=f"⚽ {PRODUCT} • ДЕМО\n/today — сегодня\n/tomorrow — завтра\n/top — 10 по вероятности\n/goals — голы\n/btts — обе забьют\n/handicap — фора\n/corners — угловые\n/cards — ЖК\n/stats — журнал\n/match Arsenal — поиск по названию (русский или латиница)\nРежим ДЕМО. /bank — виртуальный банк.\n/bank_reset — новый цикл\n/bank_history — история циклов"
     if cmd in ("/start","/help"): return helptext+f"\n/form Бавария — последние 5 матчей\n/tactic 4-3-3 4-2-3-1 — история схем\n/analyze Бавария - Кёльн — полный анализ\n/performance — проходимость 7/30/90 дней\n/shortlist — кандидаты на 7 дней\n/best — фильтр на сегодня\n/status — состояние базы\n/h2h Бавария - Кёльн — доступные очные встречи\n/form Бавария; 20 — форма до 20 матчей\n/half — тест 1Т\n/odds 73.5 1.50 — демо расчёт\n/forward {VERSION} — статистика версии\n/roi {VERSION} — доходность по версии"
-    if cmd=="/today": return today_quality()
+    if cmd in ("/today", "/tomorrow"): return today_quality(int(cmd == "/tomorrow"))
     if cmd=="/bank": return bank_report()
     if cmd in ("/paper_list","/paper_add","/paper_open","/paper_settle"): return paper_commands(cmd,arg)
     if cmd in ("/bank_reset","/bank_confirm","/bank_history"): return bank_admin(cmd,arg)
@@ -1249,9 +1291,6 @@ def answer(msg):
         q=arg.strip() if cmd=="/match" else msg.strip()
         if not q: return "Пример: /match Bayern"
         rs=[r for r in rs if query_match(q,r)]
-    elif cmd in ("/today","/tomorrow"):
-        target=(now.astimezone(local).date()+timedelta(days=cmd=="/tomorrow")).isoformat()
-        rs=[r for r in rs if r.get("kickoff") and day(r)==target and not rejection_reasons(r, snap, now)]
     elif cmd in SECTION_MARKETS:
         rs = [r for r in rs if r["market"] in SECTION_MARKETS[cmd] and r["selected"]]
     elif cmd == "/cards":
@@ -1287,9 +1326,9 @@ def answer(msg):
         rs=unique
         lines.append("Один рынок на матч. Приоритет — историческое преимущество по Brier (от 100 проверок), затем вероятность.")
         lines.append("Это исследовательский отбор: даже положительный исторический Brier не доказывает точность будущих прогнозов.")
-    if cmd in SECTION_MARKETS or cmd == "/tomorrow":
-        markets = MARKET_ORDER if cmd == "/tomorrow" else SECTION_MARKETS[cmd]
-        limit = 2 if cmd == "/tomorrow" else 5
+    if cmd in SECTION_MARKETS:
+        markets = SECTION_MARKETS[cmd]
+        limit = 5
         for market, rows in market_sections(rs, markets, limit):
             lines.append(f"\n{market}")
             if market in UNAVAILABLE_MARKETS:

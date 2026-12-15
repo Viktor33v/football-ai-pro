@@ -4,7 +4,7 @@ from datetime import datetime,timezone,timedelta
 from bot import PRODUCT, api,prob,send
 from backtest import LABELS as LEGACY_LABELS
 from handicaps import HANDICAPS, outcomes, probabilities
-from schedule import screen_fixtures
+from schedule import BISHKEK, load_upcoming, screen_fixtures
 from calibration import validate_walk_forward
 from btts import individual_model, matchup_rates
 from forward28 import regular_full_score
@@ -228,6 +228,8 @@ def goal_forecasts(history, upcoming, now, *, team_challengers=False):
         )
     return candidates, {i: result[1] for i, result in calibrated.items()}, btts, audit
 
+
+
 def run():
     now=datetime.now(timezone.utc); today=now.date()
     cache_path = "state/v28_results.json"
@@ -237,7 +239,7 @@ def run():
             cached = json.load(f)
     archive, raw, coverage = collect_history(today, cached)
     print("История голов:", json.dumps(coverage, ensure_ascii=False))
-    upcoming=api("matches?dateFrom="+str(today)+"&dateTo="+str(today+timedelta(days=6)))["matches"]
+    upcoming, pipeline = load_upcoming(now, api)
     for match in upcoming:
         if regular_full_score(match) and (match["id"] not in archive or completed_score(match) is not None
                                          or completed_score(archive[match["id"]]) is None):
@@ -248,9 +250,20 @@ def run():
             with open(path, encoding="utf-8") as f:
                 pending.extend(json.load(f).values())
     reconcile_pending_results(now, archive, pending)
-    upcoming, verification, blocked = screen_fixtures(upcoming, now)
+    upcoming, verification, blocked = screen_fixtures(upcoming, now, counts=pipeline)
     candidates, goal_test, btts, audit = goal_forecasts(raw.values(), upcoming, now)
     print("BTTS chronological holdout:", json.dumps(btts))
+    days = defaultdict(Counter)
+    for match in upcoming:
+        kickoff = datetime.fromisoformat(match["utcDate"])
+        day = kickoff.astimezone(BISHKEK).date().isoformat()
+        days[day]["active"] += 1
+        days[day]["verified"] += verification[match["id"]]["status"] == "verified"
+    for _, kickoff, _, _ in candidates:
+        days[kickoff.astimezone(BISHKEK).date().isoformat()]["with_model_history"] += 1
+    pipeline["by_bishkek_date"] = dict(sorted(days.items()))
+    pipeline["with_model_history"] = len(candidates)
+    coverage["fixture_pipeline"] = pipeline
     coverage["btts_holdout"] = btts
     coverage["schedule_confirmation"] = dict(Counter(
         evidence.get("source", "unknown") for evidence in verification.values()

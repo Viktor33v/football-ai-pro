@@ -92,7 +92,7 @@ class FilterTests(unittest.TestCase):
         self.snap["diagnostics"]["Обе забьют"]={"n":1015,"model":.2429,"baseline":.2439}
         with patch.object(commands,"load",return_value=self.snap):
             out=commands.answer("Прогнозы сегодня")
-        self.assertIn("Прогнозы сегодня",out)
+        self.assertIn("Сегодня",out)
         self.assertIn("Строгий отбор",out)
         self.assertNotIn("Предварительный анализ",out)
         self.assertNotIn(f"{commands.ru_team(self.snap['rows'][0]['home'])} — {commands.ru_team(self.snap['rows'][0]['away'])}",out)

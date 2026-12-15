@@ -69,9 +69,35 @@ def current_quote(row, now, market=None):
             and isinstance(quote.get("bookmaker"), str) and quote["bookmaker"].strip()
             and timestamp(quote.get("kickoff")) == kickoff and kickoff and kickoff > now
             and recent(quote.get("updated_at"), now) and decimal_price(quote.get("price"))):
-        return quote
+        identity_fields = ("provider_sport_key", "provider_home", "provider_away", "provider_kickoff")
+        if not any(key in quote for key in identity_fields) or exact_quote_identity(row, quote, market):
+            return quote
     return None
 
+
+
+def exact_quote_identity(row, quote, market=None):
+    """Recheck the provider evidence stored alongside a snapshot quote."""
+    spec = MARKETS.get(market or row.get("market"))
+    sport = SPORTS.get(row.get("competition"))
+    if not (spec and sport and quote.get("provider_sport_key") == sport
+            and type(row.get("fixture_id")) is int and quote.get("fixture_id") == row["fixture_id"]
+            and quote.get("source_event_id") and timestamp(quote.get("received_at"))
+            and quote.get("updated_at_scope") == "market"
+            and quote.get("provider_market_key") in spec[0]
+            and (quote.get("side"), quote.get("line")) == spec[1:]):
+        return False
+    event = dict(home_team=quote.get("provider_home"), away_team=quote.get("provider_away"),
+                 commence_time=quote.get("provider_kickoff"), sport_key=sport)
+    side = spec[1]
+    actual = quote.get("provider_outcome")
+    if side in ("home_team", "away_team"):
+        code = row["competition"]
+        name = league_team_key(code, actual)
+        matches_side = bool(name and name == league_team_key(code, event[side]))
+    else:
+        matches_side = actual == side
+    return matches_side and match_event(row, [event]) is not None
 
 def discover_event(fixture, events):
     kickoff = timestamp(fixture.get("kickoff"))

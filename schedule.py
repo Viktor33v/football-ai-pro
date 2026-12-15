@@ -4,9 +4,9 @@ import json
 import os
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -25,6 +25,29 @@ ESPN_LEAGUES = {
 
 
 BISHKEK = timezone(timedelta(hours=6), "Бишкек")
+
+
+def bishkek_calendar_window(now):
+    start = datetime.combine(now.astimezone(ZoneInfo("Asia/Bishkek")).date(),
+                             time.min, ZoneInfo("Asia/Bishkek"))
+    return start.astimezone(timezone.utc), (start + timedelta(days=7)).astimezone(timezone.utc)
+
+
+def load_upcoming(now, reader):
+    start, end = bishkek_calendar_window(now)
+    last_utc_date = (end - timedelta(microseconds=1)).date()
+    response = reader(f"matches?dateFrom={start.date()}&dateTo={last_utc_date}")["matches"]
+    timed = []
+    for match in response:
+        try:
+            kickoff = datetime.fromisoformat(match.get("utcDate"))
+        except (ValueError, TypeError):
+            continue
+        if kickoff.tzinfo is not None:
+            timed.append((match, kickoff))
+    eligible = [match for match, kickoff in timed if start <= kickoff < end]
+    return eligible, dict(window_start=start.isoformat(), window_end_exclusive=end.isoformat(),
+                          api_rows=len(response), valid_kickoff=len(timed), in_local_window=len(eligible))
 
 
 ACTIVE_PRIMARY = {"TIMED", "SCHEDULED"}
@@ -391,10 +414,11 @@ def verify_independently(fixtures, espn=None, openliga=verify_openliga, sportsdb
     return result
 
 
-def screen_fixtures(matches, now, verifier=verify_independently):
+def screen_fixtures(matches, now, verifier=verify_independently, *, counts=None):
     by_id = defaultdict(dict)
     by_key = defaultdict(set)
     blocked = set()
+    valid_rows = 0
     for match in matches:
         try:
             kickoff = datetime.fromisoformat(match["utcDate"])
@@ -412,10 +436,12 @@ def screen_fixtures(matches, now, verifier=verify_independently):
         key = schedule_key(code, kickoff.date().isoformat(), home, away)
         if not all(key[2:]) or key[2] == key[3]:
             continue
+        valid_rows += 1
         by_id[fixture_id][kickoff, key, match.get("status")] = match
         by_key[key].add(fixture_id)
 
     upcoming = []
+    unique_ids = 0
     keys = {}
     evidence = {}
     for fixture_id, rows in by_id.items():
@@ -423,15 +449,23 @@ def screen_fixtures(matches, now, verifier=verify_independently):
             evidence[fixture_id] = {"status": "ambiguous", "source": "football-data.org"}
             blocked.update(key for _, key, _ in rows)
             continue
+        unique_ids += 1
         (kickoff, key, status), match = next(iter(rows.items()))
         if status not in ACTIVE_PRIMARY or kickoff <= now:
             blocked.add(key)
             continue
         keys[fixture_id] = key
         upcoming.append((match, kickoff))
+    if counts is not None:
+        counts.update(valid_identity_rows=valid_rows, unambiguous_fixtures=unique_ids,
+                      active_future=len(upcoming))
     evidence.update(verifier(upcoming))
     for fixture_id, key in keys.items():
         if evidence[fixture_id]["status"] in BLOCKED_VERIFICATION:
             blocked.add(key)
     active = [match for match, _ in upcoming if keys[match["id"]] not in blocked]
+    if counts is not None:
+        counts.update(schedule_status=dict(Counter(item["status"] for item in evidence.values())),
+                      after_schedule_veto=len(active),
+                      schedule_confirmed=sum(evidence[m["id"]]["status"] == "verified" for m in active))
     return active, evidence, sorted(blocked)
