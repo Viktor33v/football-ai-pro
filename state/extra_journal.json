@@ -24636,5 +24636,67 @@
     "result": null,
     "model_version": "V33.1",
     "kickoff_verified_at": "2026-12-15T19:21:19.323856+00:00"
+  },
+  "[\"corners\", \"ENG_1_premier-league\", \"2026-12-20\", \"Arsenal\", \"Man Utd\", 0, \"V33.1\"]": {
+    "league": "ENG_1_premier-league",
+    "date": "2026-12-20",
+    "home": "Arsenal",
+    "away": "Man Utd",
+    "p": 0.6505014477600878,
+    "baseline": 0.6118421052631579,
+    "expected": 10.206196581196581,
+    "sample": [
+      15,
+      15
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-16T01:06:31.527580+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"POR_1_primeira-liga\", \"2026-12-20\", \"CD Nacional\", \"Moreirense FC\", 1, \"V33.1\"]": {
+    "league": "POR_1_primeira-liga",
+    "date": "2026-12-20",
+    "home": "CD Nacional",
+    "away": "Moreirense FC",
+    "p": 0.6502640718208603,
+    "baseline": 0.6850393700787402,
+    "expected": 4.389233219989247,
+    "sample": [
+      14,
+      14
+    ],
+    "fouls": 25.285714285714285,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-16T01:06:31.527580+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"GRE_1_super-league\", \"2026-12-23\", \"Olympiacos\", \"AEK Athens\", 1, \"V33.1\"]": {
+    "league": "GRE_1_super-league",
+    "date": "2026-12-23",
+    "home": "Olympiacos",
+    "away": "AEK Athens",
+    "p": 0.6514207812028224,
+    "baseline": 0.673469387755102,
+    "expected": 4.420254136138887,
+    "sample": [
+      13,
+      12
+    ],
+    "fouls": 31.608974358974358,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-16T01:06:31.527580+00:00",
+    "result": null,
+    "model_version": "V33.1"
   }
 }
