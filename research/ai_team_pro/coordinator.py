@@ -2,13 +2,14 @@
 import base64
 import json
 import os
+import re
 import time
 import urllib.request
 from datetime import datetime, timezone
 from decimal import Decimal
 from urllib.error import HTTPError
 
-from benchmark import PROMPT, parse, validate
+from benchmark import PROMPT, parse, score, validate
 
 MODELS = ("nvidia/nemotron-3-ultra-550b-a55b:free", "recursive/flint-v1.1:free",
           "google/gemma-4-31b-it:free")
@@ -29,7 +30,7 @@ def request(url, token=None, body=None, method=None):
         headers["Authorization"] = "Bearer " + token
     data = None if body is None else json.dumps(body, allow_nan=False).encode()
     req = urllib.request.Request(url, data, headers, method=method)
-    with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as response:
+    with urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect()).open(req, timeout=60) as response:
         return parse(response.read(16_000_000), parse_float=Decimal)
 
 
@@ -41,6 +42,10 @@ def reserve():
     token = os.environ["GITHUB_TOKEN"]
     file = request(LEDGER + "?ref=research%2Fai-team-pro", token)
     counts = parse(base64.b64decode(file["content"]))
+    if type(counts) is not dict or any(
+            datetime.strptime(k, "%Y-%m-%d").date().isoformat() != k
+            or type(v) is not int or not 0 <= v <= 32 for k, v in counts.items()):
+        raise RuntimeError("invalid ledger")
     day = today()
     used = counts.get(day, 0)
     if type(used) is not int or not 0 <= used < 32:
@@ -50,12 +55,18 @@ def reserve():
     # GitHub rejects stale blob SHAs. Never send a request after a failed write.
     result = request(LEDGER, token, dict(branch=BRANCH, sha=file["sha"], content=data,
                      message="[skip render] Reserve AI benchmark attempt"), "PUT")
-    if not result["commit"]["sha"] or today() != day:
+    if (not result["commit"]["sha"] or today() != day
+            or result["content"]["sha"] == file["sha"]):
         raise RuntimeError("reservation unconfirmed")
 
 
+    print("Reserved", day, used+1, result["commit"]["sha"], flush=True)
+
+
 def zero(value):
-    return type(value) in (int, float, str, Decimal) and Decimal(str(value)).is_zero()
+    return (type(value) in (int, float, str, Decimal)
+            and re.fullmatch(r"0(?:[.]0+)?(?:[eE][+-]?[0-9]+)?", str(value)) is not None
+            and Decimal(str(value)).is_zero())
 
 
 def run():
@@ -63,15 +74,18 @@ def run():
     if not key.strip():
         raise ValueError("empty key")
     passed = 0
-    for model in MODELS:
+    for index, model in enumerate(MODELS):
+        print("Checking", model, flush=True)
         reserve()
         catalog = request(API + "/models")["data"]
-        entry, = [row for row in catalog if row["id"] == model]
-        prices = entry["pricing"]
-        if (not model.endswith(":free") or type(prices) is not dict
-                or not {"prompt", "completion"} <= prices.keys()
-                or not all(map(zero, prices.values()))):
-            raise ValueError("unverified prices")
+        for candidate in MODELS[index:]:
+            entry, = [row for row in catalog if row["id"] == candidate]
+            prices = entry["pricing"]
+            if (not candidate.endswith(":free") or type(prices) is not dict
+                    or not {"prompt", "completion"} <= prices.keys()
+                    or not all(map(zero, prices.values()))):
+                raise ValueError("unverified prices")
+        print("Zero prices verified", *MODELS[index:], flush=True)
         body = dict(model=model, messages=[dict(role="user", content=PROMPT)],
                     max_tokens=4096, provider=dict(allow_fallbacks=False,
                     max_price=dict(prompt=0, completion=0, request=0)))
@@ -84,11 +98,13 @@ def run():
             raise ValueError("unconfirmed response")
         choice, = result["choices"]
         answer = choice["message"]["content"]
+        metrics = score(answer, choice["finish_reason"] == "stop")
+        print(model, json.dumps(metrics), flush=True)
         try:
             if type(answer) is not str or choice["finish_reason"] != "stop":
                 raise ValueError("invalid completion")
             validate(answer)
-        except ValueError:
+        except (ValueError, RecursionError):
             status = "FAIL"
         else:
             status = "PASS"

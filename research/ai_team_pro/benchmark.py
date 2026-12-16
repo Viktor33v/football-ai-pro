@@ -90,3 +90,31 @@ and cards (3.2 over 3.5). Probabilities in [0,1]. No code or prose."""
 
 if __name__ == "__main__":
     print(json.dumps(reference(), indent=2))
+
+
+def score(answer, finished):
+    """Report only trusted names and metrics, never model-supplied text."""
+    expected = reference()
+    try:
+        x = parse(answer, parse_float=float) if type(answer) is str else {}
+    except (ValueError, RecursionError):
+        x = {}
+    if type(x) is not dict:
+        x = {}
+    valid = {k: x[k] for k in expected if type(x.get(k)) in (int, float)
+             and -10 <= x[k] <= 10 and math.isfinite(x[k])}
+    hits = [k for k, v in valid.items() if abs(v-expected[k]) <= 5e-7]
+    consistent = 0
+    if len(valid) == len(expected):
+        checks = [
+            x['home']+x['away']+x['draw']-1,
+            x['over25']+x['under25']-1,
+            x['home_minus1_win']+x['home_minus1_push']-x['home'],
+            x['away_plus05']+x['home']-1,
+            x['dnb_fair']*x['home']+x['draw']-1,
+            .8*x['home']-x['away']-x['dnb_ev'],
+            x['draw']-x['dnb_push'],
+            x['away_plus05']-x['home_minus1_loss']]
+        consistent = sum(abs(v) <= 5e-7 for v in checks)
+    return dict(hits=len(hits), correct=hits, identities=consistent,
+                format_ok=finished and x.keys() == expected.keys() == valid.keys())

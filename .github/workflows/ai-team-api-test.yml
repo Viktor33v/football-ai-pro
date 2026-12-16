@@ -17,9 +17,12 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest -v
         working-directory: research/ai_team_pro
+      - name: Read persisted quota
+        working-directory: research/ai_team_pro
+        run: python3 -c 'import json; print(json.load(open("quota.json")))'
   live:
     needs: offline
-    if: github.run_attempt == 1 && github.event.head_commit.message == '[skip render] Run AI TEAM PRO live'
+    if: github.run_attempt == 1 && github.event.before == '325e598146d42656b1f88521fb996555289e69ae' && github.event.head_commit.message == '[skip render] Run AI TEAM PRO live'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -64,7 +64,7 @@ class Runner(unittest.TestCase):
             if method == 'PUT':
                 self.assertEqual(body['branch'], c.BRANCH)
                 self.state = json.loads(base64.b64decode(body['content']))
-                return dict(commit=dict(sha='new'))
+                return dict(commit=dict(sha='new'), content=dict(sha='changed'))
             return dict(content=base64.b64encode(json.dumps(self.state).encode()), sha='old')
         self.calls.append(url)
         if body is None:
@@ -125,3 +125,38 @@ class Runner(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 c.run()
         self.assertFalse(self.calls)
+
+    def test_all_prices_before_first_post(self):
+        rows = [dict(id=m, pricing=dict(prompt='0', completion='0')) for m in c.MODELS]
+        rows[-1]['pricing']['internal_reasoning'] = '0.002'
+        with patch.object(c, 'reserve'), patch.object(c, 'request', return_value=dict(data=rows)) as req:
+            with self.assertRaises(ValueError):
+                c.run()
+            req.assert_called_once_with(c.API + '/models')
+
+    def test_same_task(self):
+        with patch.object(c, 'request', wraps=self.fake) as req:
+            self.assertTrue(c.run())
+            posts = [call.args[2] for call in req.call_args_list if call.args[0].endswith('/chat/completions')]
+            self.assertEqual(tuple(p['model'] for p in posts), c.MODELS)
+            for body in posts:
+                self.assertEqual(body['messages'], [dict(role='user', content=b.PROMPT)])
+                self.assertNotIn('models', body)
+                for value in b.reference().values():
+                    self.assertNotIn(str(value), b.PROMPT)
+
+    def test_scores(self):
+        p = b.reference()
+        result = b.score(json.dumps(p), True)
+        self.assertEqual((20, 8, True), (result['hits'], result['identities'], result['format_ok']))
+        p['home'] = .6
+        result = b.score(json.dumps(p), True)
+        self.assertEqual(result['hits'], 19)
+        self.assertLess(result['identities'], 8)
+        self.assertFalse(b.score('{"a": NaN}', True)['format_ok'])
+
+    def test_catalog_429(self):
+        with patch.object(c, 'reserve'), patch.object(c, 'request', side_effect=HTTPError('',429,'',{},None)) as req:
+            with self.assertRaises(HTTPError):
+                c.run()
+            self.assertEqual(req.call_count, 1)
