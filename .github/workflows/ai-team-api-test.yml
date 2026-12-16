@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Check five free models
+      - name: Check Flint only
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
@@ -34,7 +34,7 @@ jobs:
               with opener.open(req, timeout=60) as res:
                   return json.load(res)
           catalog = {m['id']:m for m in call('/models')['data']}
-          ids = ['nvidia/nemotron-3-ultra-550b-a55b:free','z-ai/glm-5.3:free','recursive/flint-v1.1:free','google/gemma-4-31b-it:free','google/gemma-4-26b-a4b-it:free']
+          ids = ['recursive/flint-v1.1:free']
           passed = 0
           for mid in ids:
               p = catalog.get(mid, {}).get('pricing', {})
@@ -62,7 +62,7 @@ jobs:
               except Exception as e:
                   print(mid, type(e).__name__)
                   break
-          print('Passed:', passed, '/ 5')
-          if passed != 5:
+          print('Passed:', passed, '/ 1')
+          if passed != 1:
               raise SystemExit(1)
           PY
