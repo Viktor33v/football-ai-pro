@@ -20,19 +20,3 @@ jobs:
       - name: Read persisted quota
         working-directory: research/ai_team_pro
         run: python3 -c 'import json; print(json.load(open("quota.json")))'
-  live:
-    needs: offline
-    if: github.run_attempt == 1 && github.event.before == '325e598146d42656b1f88521fb996555289e69ae' && github.event.head_commit.message == '[skip render] Run AI TEAM PRO live'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: python3 coordinator.py --live
-        working-directory: research/ai_team_pro
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
