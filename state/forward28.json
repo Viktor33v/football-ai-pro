@@ -54315,10 +54315,11 @@
     "kickoff": "2026-12-14T20:00:00+00:00",
     "p": 0.6152628064346215,
     "created": "2026-12-09T07:44:49.236603+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-16T06:54:08.349813+00:00",
+    "actual_kickoff": "2026-12-14T20:00:00+00:00"
   },
   "e312e4b2a3c8d94ecfa7": {
     "fixture_id": 560684,
@@ -54328,10 +54329,11 @@
     "kickoff": "2026-12-14T20:00:00+00:00",
     "p": 0.47975933944126736,
     "created": "2026-12-09T07:44:49.236603+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-16T06:54:08.349813+00:00",
+    "actual_kickoff": "2026-12-14T20:00:00+00:00"
   },
   "956b0184700fec3d2514": {
     "fixture_id": 560684,
@@ -54341,10 +54343,11 @@
     "kickoff": "2026-12-14T20:00:00+00:00",
     "p": 0.5546836900568952,
     "created": "2026-12-09T07:44:49.236603+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-16T06:54:08.349813+00:00",
+    "actual_kickoff": "2026-12-14T20:00:00+00:00"
   },
   "b302c2fe92ad936d5dce": {
     "fixture_id": 560684,
@@ -54354,10 +54357,9 @@
     "kickoff": "2026-12-14T20:00:00+00:00",
     "p": 0.884551202332749,
     "created": "2026-12-09T07:44:49.236603+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final",
     "priced_forecast": {
       "source": "The Odds API",
       "bookmaker": "1xBet",
@@ -54380,7 +54382,9 @@
       "provider_away": "Tottenham Hotspur",
       "p": 0.8844715772672183,
       "qualified": false
-    }
+    },
+    "settled_at": "2026-12-16T06:54:08.349813+00:00",
+    "actual_kickoff": "2026-12-14T20:00:00+00:00"
   },
   "342ec8210b78a8ce0471": {
     "fixture_id": 560684,
@@ -54390,10 +54394,11 @@
     "kickoff": "2026-12-14T20:00:00+00:00",
     "p": 0.16165953783794312,
     "created": "2026-12-09T07:44:49.236603+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 1,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-16T06:54:08.349813+00:00",
+    "actual_kickoff": "2026-12-14T20:00:00+00:00"
   },
   "b9f6db80492991175f28": {
     "fixture_id": 560684,
@@ -54403,10 +54408,11 @@
     "kickoff": "2026-12-14T20:00:00+00:00",
     "p": 0.8383404621620569,
     "created": "2026-12-09T07:44:49.236603+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-16T06:54:08.349813+00:00",
+    "actual_kickoff": "2026-12-14T20:00:00+00:00"
   },
   "99f2bcd35a269e75436e": {
     "fixture_id": 560684,
@@ -54416,10 +54422,11 @@
     "kickoff": "2026-12-14T20:00:00+00:00",
     "p": 0.11544879766725102,
     "created": "2026-12-09T07:44:49.236603+00:00",
-    "result": null,
-    "result_source": null,
+    "result": 0,
+    "result_source": "football-data.org/v4",
     "model_version": "V33.1",
-    "settlement_issue": "result_not_final"
+    "settled_at": "2026-12-16T06:54:08.349813+00:00",
+    "actual_kickoff": "2026-12-14T20:00:00+00:00"
   },
   "382f8bb9442cd884ecb4": {
     "fixture_id": 567381,
