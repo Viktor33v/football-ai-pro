@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Check Flint only
+      - name: Check Gemma 31B only
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
@@ -34,7 +34,7 @@ jobs:
               with opener.open(req, timeout=60) as res:
                   return json.load(res)
           catalog = {m['id']:m for m in call('/models')['data']}
-          ids = ['recursive/flint-v1.1:free']
+          ids = ['google/gemma-4-31b-it:free']
           passed = 0
           for mid in ids:
               p = catalog.get(mid, {}).get('pricing', {})
