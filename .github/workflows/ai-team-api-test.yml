@@ -1,68 +1,35 @@
-name: AI TEAM PRO - API Test
+name: AI TEAM PRO - synthetic benchmark
 on:
   push:
     branches: [research/ai-team-pro]
-    paths: [.github/workflows/ai-team-api-test.yml]
+    paths: ['research/ai_team_pro/**', '.github/workflows/ai-team-api-test.yml']
 permissions:
   contents: read
+concurrency:
+  group: research-ai-team-pro
+  cancel-in-progress: false
 jobs:
-  smoke:
-    if: github.run_attempt == 1
+  offline:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
     steps:
-      - name: Check Gemma 26B only
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+        working-directory: research/ai_team_pro
+  live:
+    needs: offline
+    if: github.run_attempt == 1 && github.event.head_commit.message == '[skip render] Run AI TEAM PRO live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 coordinator.py --live
+        working-directory: research/ai_team_pro
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: |
-          python - <<'PY'
-          import os, json, urllib.request, urllib.error
-          from decimal import Decimal
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args, **kwargs):
-                  return None
-          opener = urllib.request.build_opener(NoRedirect())
-          base = 'https://openrouter.ai/api/v1'
-          key = os.environ['OPENROUTER_API_KEY']
-          if not key:
-              raise SystemExit('Missing secret')
-          def call(path, body=None):
-              headers = {'Content-Type':'application/json'}
-              if body is not None:
-                  headers['Authorization'] = 'Bearer ' + key
-              req = urllib.request.Request(base+path, data=None if body is None else json.dumps(body).encode(), headers=headers)
-              with opener.open(req, timeout=60) as res:
-                  return json.load(res)
-          catalog = {m['id']:m for m in call('/models')['data']}
-          ids = ['google/gemma-4-26b-a4b-it:free']
-          passed = 0
-          for mid in ids:
-              p = catalog.get(mid, {}).get('pricing', {})
-              try:
-                  free = mid.endswith(':free') and 'prompt' in p and 'completion' in p and all(Decimal(str(v)) == 0 for v in p.values())
-              except Exception:
-                  free = False
-              if not free:
-                  print(mid, 'SKIP: free pricing not confirmed')
-                  continue
-              try:
-                  result = call('/chat/completions', {'model':mid,'messages':[{'role':'user','content':'What is 17 + 25? Reply only with 42.'}],'max_tokens':512,'provider':{'allow_fallbacks':False,'max_price':{'prompt':0,'completion':0}}})
-                  usage = result.get('usage') or {}
-                  cost = usage.get('cost')
-                  answer = result['choices'][0]['message']['content']
-                  ok = not result.get('error') and isinstance(answer,str) and answer.strip() == '42' and cost is not None and Decimal(str(cost)) == 0
-                  print(mid, 'PASS' if ok else 'FAIL: answer or zero cost not confirmed')
-                  passed += int(ok)
-                  if cost is None or Decimal(str(cost)) != 0:
-                      break
-              except urllib.error.HTTPError as e:
-                  print(mid, 'HTTP', e.code)
-                  if e.code in (401,402,403,429):
-                      break
-              except Exception as e:
-                  print(mid, type(e).__name__)
-                  break
-          print('Passed:', passed, '/ 1')
-          if passed != 1:
-              raise SystemExit(1)
-          PY
+          GITHUB_TOKEN: ${{ github.token }}
