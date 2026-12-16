@@ -40,13 +40,13 @@ def reference():
 
 
 def reject(*_):
-    raise ValueError("invalid JSON number or duplicate key")
+    raise ValueError("nonfinite")
 
 
 def unique(pairs):
     result = dict(pairs)
     if len(result) != len(pairs):
-        reject()
+        raise ValueError("duplicate_key")
     return result
 
 
@@ -92,20 +92,12 @@ if __name__ == "__main__":
     print(json.dumps(reference(), indent=2))
 
 
-def score(answer, finished):
+def numeric_score(x):
     """Report only trusted names and metrics, never model-supplied text."""
     expected = reference()
-    try:
-        x = parse(answer, parse_float=float) if type(answer) is str else {}
-    except (ValueError, RecursionError):
-        x = {}
-    if type(x) is not dict:
-        x = {}
-    valid = {k: x[k] for k in expected if type(x.get(k)) in (int, float)
-             and -10 <= x[k] <= 10 and math.isfinite(x[k])}
-    hits = [k for k, v in valid.items() if abs(v-expected[k]) <= 5e-7]
+    hits = [k for k, v in x.items() if abs(v-expected[k]) <= 5e-7]
     consistent = 0
-    if len(valid) == len(expected):
+    if len(x) == len(expected):
         checks = [
             x['home']+x['away']+x['draw']-1,
             x['over25']+x['under25']-1,
@@ -117,4 +109,95 @@ def score(answer, finished):
             x['away_plus05']-x['home_minus1_loss']]
         consistent = sum(abs(v) <= 5e-7 for v in checks)
     return dict(hits=len(hits), correct=hits, identities=consistent,
-                format_ok=finished and x.keys() == expected.keys() == valid.keys())
+                format_ok=True)
+
+
+STAGES = (
+    ("shape", "Return only JSON with numeric fields a=1, b=2, c=3.",
+     dict(a=1, b=2, c=3)),
+    ("math", """Return only numeric JSON with nine decimal places.
+sum: 17+25. product: 7*8. ratio: 3/8. fair: reciprocal of 0.625.
+ev: expected net profit on a unit stake with decimal odds 1.80,
+win probability .45, refund .25 and loss .30.""",
+     dict(sum=17+25, product=7*8, ratio=3/8, fair=1/.625, ev=.45*.8-.30)),
+    ("full", PROMPT, reference()),
+)
+
+
+def schema(stage):
+    name, _, fields = STAGES[stage]
+    return dict(type="json_schema", json_schema=dict(name=name, strict=True, schema={
+        "type": "object", "properties": {k: {"type": "number"} for k in fields},
+        "required": list(fields), "additionalProperties": False}))
+
+
+def diagnose(choice, stage=2):
+    """Only fixed labels, known field names and counts may leave this function."""
+    name, _, fields = STAGES[stage]
+    if type(choice) is not dict:
+        choice = {}
+    msg = choice.get("message")
+    msg = msg if type(msg) is dict else {}
+    raw = msg.get("content")
+    finish = choice.get("finish_reason")
+    if finish not in ("stop", "length", "error", "content_filter", "tool_calls", None):
+        finish = "unknown"
+    out = dict(stage=name, finish_reason=finish, has_content="content" in msg,
+               has_reasoning=any(bool(msg.get(k)) for k in ("reasoning", "reasoning_details")),
+               chars=len(raw) if type(raw) is str else 0, structure="unknown",
+               status="NOT_EVALUATED", hits=None, identities=None, format_ok=False)
+
+    def fail(category, reason):
+        return dict(out, category=category, reason=reason)
+
+    if type(raw) is str and raw.strip():
+        out["structure"] = {"{": "object_prefix", "[": "array_prefix"}.get(raw.lstrip()[0], "text")
+    if finish == "length":
+        return fail("LIMIT", "max_tokens")
+    if raw is None or (type(raw) is str and not raw.strip()):
+        return fail("EMPTY", "empty_content" if "content" in msg else "missing_content")
+    if finish != "stop":
+        return fail("FORMAT", "unfinished")
+    if type(raw) is not str:
+        return fail("FORMAT", "content_type")
+    if raw.strip().startswith("```"):
+        return fail("FORMAT", "markdown")
+    try:
+        x = parse(raw)
+    except json.JSONDecodeError as exc:
+        cut = exc.pos >= len(raw.rstrip()) or exc.msg.startswith("Unterminated")
+        return fail("FORMAT", "truncated_json" if cut else "invalid_json")
+    except (ValueError, RecursionError) as exc:
+        return fail("FORMAT", str(exc) if str(exc) in ("duplicate_key", "nonfinite") else "invalid_json")
+    out["structure"] = {dict: "object", list: "array"}.get(type(x), "scalar")
+    if type(x) is not dict:
+        return fail("FORMAT", "not_object")
+    out.update(field_count=len(x), missing=sorted(fields.keys()-x.keys()),
+               unexpected_count=len(x.keys()-fields.keys()))
+    if out["missing"] or out["unexpected_count"]:
+        return fail("FORMAT", "field_set")
+    for key in fields:
+        v = x[key]
+        if type(v) not in (int, float):
+            return fail("FORMAT", "wrong_type_" + key)
+        if type(v) is float and not math.isfinite(v):
+            return fail("FORMAT", "nonfinite")
+    wrong = [k for k, v in fields.items() if abs(x[k]) > 1e100 or abs(x[k]-v) > 5e-7]
+    out.update(format_ok=True, wrong=wrong)
+    if stage == 0:
+        return dict(out, status="FAIL" if wrong else "PASS", reason="literal" if wrong else "ok",
+                    category="FORMAT" if wrong else "OK", format_ok=not wrong)
+    out["hits"] = len(fields)-len(wrong)
+    if stage == 2 and all(abs(v) <= 1e100 for v in x.values()):
+        out.update(numeric_score(x))
+        if not wrong:
+            try:
+                validate(raw)
+            except ValueError:
+                return dict(out, status="FAIL", category="ARITHMETIC", reason="inconsistent")
+    return dict(out, status="FAIL" if wrong else "PASS",
+                category="ARITHMETIC" if wrong else "OK", reason="values" if wrong else "ok")
+
+
+def score(answer, finished):
+    return diagnose(dict(message=dict(content=answer), finish_reason="stop" if finished else None))

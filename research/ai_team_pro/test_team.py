@@ -55,7 +55,7 @@ class Runner(unittest.TestCase):
         self.calls = []
         self.cost = '0'
         self.price = '0'
-        self.answers = [json.dumps(b.reference())]*32
+        self.answers = [json.dumps(fields) for _, _, fields in b.STAGES for _ in c.MODELS]*5
         self.enterContext(patch.dict(c.os.environ, OPENROUTER_API_KEY='fake', GITHUB_TOKEN='test'))
         self.enterContext(patch.object(c, 'request', self.fake))
 
@@ -69,7 +69,7 @@ class Runner(unittest.TestCase):
         self.calls.append(url)
         if body is None:
             self.assertIsNone(token)
-            return dict(data=[dict(id=m, pricing=dict(prompt=0, completion='0', request=self.price))
+            return dict(data=[dict(id=m, supported_parameters=["response_format","structured_outputs"], pricing=dict(prompt=0, completion='0', request=self.price))
                               for m in c.MODELS])
         self.assertIs(body['provider']['allow_fallbacks'], False)
         self.assertEqual(set(body['provider']['max_price'].values()), {0})
@@ -80,14 +80,15 @@ class Runner(unittest.TestCase):
                     choices=[dict(finish_reason='stop', message=dict(content=answer))])
 
     def test_persistence(self):
-        for _ in range(5):
-            self.assertTrue(c.run())
+        self.assertTrue(c.run())
+        self.state[c.today()] = 31
         with self.assertRaises(RuntimeError):
             c.run()
-        self.assertEqual(len(self.calls), 32)
+        self.assertEqual(len(self.calls), 19)
+        self.assertEqual(self.state[c.today()], 32)
         with patch.object(c, 'today', return_value='2099-01-02'):
             self.assertTrue(c.run())
-        self.assertEqual(self.state['2099-01-02'], 6)
+        self.assertEqual(self.state['2099-01-02'], 18)
 
     def test_429(self):
         self.answers[0] = HTTPError('', 429, '', {}, None)
@@ -97,7 +98,7 @@ class Runner(unittest.TestCase):
         self.assertEqual(self.state[c.today()], 2)
 
     def test_no_vote(self):
-        self.answers[:2] = ['{}', '{}']
+        self.answers[:3] = ['{}']*3
         self.assertFalse(c.run())
         self.assertEqual(len(self.calls), 6)
 
@@ -138,9 +139,11 @@ class Runner(unittest.TestCase):
         with patch.object(c, 'request', wraps=self.fake) as req:
             self.assertTrue(c.run())
             posts = [call.args[2] for call in req.call_args_list if call.args[0].endswith('/chat/completions')]
-            self.assertEqual(tuple(p['model'] for p in posts), c.MODELS)
-            for body in posts:
-                self.assertEqual(body['messages'], [dict(role='user', content=b.PROMPT)])
+            self.assertEqual(tuple(p['model'] for p in posts), c.MODELS*3)
+            for i, body in enumerate(posts):
+                self.assertEqual(body["response_format"], b.schema(i//3))
+                self.assertTrue(body["provider"]["require_parameters"])
+                self.assertEqual(body['messages'], [dict(role='user', content=b.STAGES[i//3][1])])
                 self.assertNotIn('models', body)
                 for value in b.reference().values():
                     self.assertNotIn(str(value), b.PROMPT)
@@ -160,3 +163,16 @@ class Runner(unittest.TestCase):
             with self.assertRaises(HTTPError):
                 c.run()
             self.assertEqual(req.call_count, 1)
+
+    def test_gates(self):
+        # First model fails shape, second fails arithmetic. Only the third reaches full.
+        shape, math, full = [json.dumps(fields) for _, _, fields in b.STAGES]
+        bad = json.dumps(dict(b.STAGES[1][2], product=0))
+        self.answers = ['{}', shape, shape, bad, math, full]
+        with patch.object(c, 'request', wraps=self.fake) as req:
+            self.assertFalse(c.run())
+            posts = [call.args[2] for call in req.call_args_list
+                     if call.args[0].endswith('/chat/completions')]
+            self.assertEqual([p['model'] for p in posts], list(c.MODELS+c.MODELS[1:]+c.MODELS[2:]))
+            self.assertEqual([len(p['response_format']['json_schema']['schema']['required'])
+                              for p in posts], [3, 3, 3, 5, 5, 20])
