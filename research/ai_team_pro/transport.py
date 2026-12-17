@@ -1,7 +1,9 @@
-"""V0.5 offline gate. Only fixed HTTPS operations, no ambient proxy or redirects."""
+"""V0.6 offline gate. Only fixed HTTPS operations, no ambient proxy or redirects."""
 import http.client
 import json
 import os
+import re
+import ssl
 import subprocess
 import sys
 import time
@@ -42,6 +44,20 @@ def remaining(end):
     if not 0 < left <= 120:
         raise Stop("deadline")
     return left
+
+
+def credential(name, value):
+    # Reject control characters, placeholders and credentials for a different host.
+    pattern = {"GITHUB_TOKEN": r"github_pat_[A-Za-z0-9_]{40,240}",
+               "OPENROUTER_API_KEY": r"sk-or-v1-[a-fA-F0-9]{64}"}
+    if name not in pattern or type(value) is not str or not re.fullmatch(pattern[name], value):
+        raise Stop("credential_invalid")
+    return value
+
+
+def preflight(source):
+    return {name: credential(name, source.get(name))
+            for name in ("GITHUB_TOKEN", "OPENROUTER_API_KEY")}
 
 
 def retry_seconds(value):
@@ -87,17 +103,24 @@ def exchange(op, body, credentials, end, day):
     if not LIVE_ENABLED:
         raise Stop("live_locked")
     host, method, path, name = ROUTES[op]
-    headers = {"Content-Type": "application/json", "Cache-Control": "no-cache"}
+    headers = {"Content-Type": "application/json", "Cache-Control": "no-cache",
+               "User-Agent": "AI-Team-Pro/0.6", "Accept": "application/json"}
+    if host == GITHUB:
+        headers["Accept"] = "application/vnd.github+json"
+        headers["X-GitHub-Api-Version"] = "2026-03-10"
     if name:
-        if set(credentials) != {name} or not credentials[name].strip():
+        if set(credentials) != {name}:
             raise Stop("credential_scope")
-        headers["Authorization"] = "Bearer " + credentials[name]
+        headers["Authorization"] = "Bearer " + credential(name, credentials[name])
     elif credentials:
         raise Stop("credential_scope")
     if op == "write" and (not isinstance(body, dict) or body.get("branch") != BRANCH):
         raise Stop("branch_denied")
     data = None if body is None else json.dumps(body, allow_nan=False).encode()
-    conn = http.client.HTTPSConnection(host, timeout=remaining(end))
+    context = ssl.create_default_context()
+    if not context.check_hostname or context.verify_mode != ssl.CERT_REQUIRED:
+        raise Stop("tls_policy")
+    conn = http.client.HTTPSConnection(host, timeout=remaining(end), context=context)
     try:
         conn.connect()
         remaining(end)
@@ -133,19 +156,25 @@ def worker():
         sys.stdout.buffer.write(b"OK\n" + raw)
     except Stop as exc:
         print(json.dumps([exc.code, exc.retry_after]))
+    except ssl.SSLCertVerificationError:
+        print('["tls_certificate", null]')
     except Exception:
         print('["transport_failed", null]')
 
 
-def request(op, end, body=None, day=None):
+def request(op, end, body=None, day=None, *, source=None):
     if op not in ROUTES:
         raise Stop("route_denied")
     if not LIVE_ENABLED:
         raise Stop("live_locked")
     name = ROUTES[op][3]
-    credentials = {name: os.environ.get(name, "")} if name else {}
+    if source is None:
+        raise Stop("approval_missing")
+    credentials = {name: credential(name, source.get(name))} if name else {}
     payload = json.dumps([op, body, credentials, end, day], allow_nan=False).encode()
-    cmd = [sys.executable, "-B", "-S", str(Path(__file__).resolve())]
+    cmd = [sys.executable, "-I", "-B", "-S", "-c",
+           "import sys; sys.path.insert(0,sys.argv[1]); import transport; transport.worker()",
+           str(Path(__file__).resolve().parent)]
     raw = bounded(cmd, payload, end)
     if not raw.startswith(b"OK\n"):
         code, seconds = decode(raw)

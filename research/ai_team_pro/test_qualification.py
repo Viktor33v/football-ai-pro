@@ -9,12 +9,18 @@ import benchmark as b
 import coordinator as c
 import ledger as l
 from transport import Stop
+from registry import slot_id
 
 DAY = "2030-01-02"
 
 
+def fixture_credentials():
+    return dict(zip(("GITHUB_TOKEN", "OPENROUTER_API_KEY"),
+                    ("github_"+"pat_"+"g"*80, "sk-"+"or-v1-"+"a"*64)))
+
+
 def empty():
-    return dict(version=5, days={}, runs={})
+    return dict(version=6, days={}, runs={})
 
 
 class Memory:
@@ -58,10 +64,12 @@ class Simulation:
                 raise ans
             if ans is not None:
                 raw = ans
-        return dict(model=body['model'], usage=dict(cost="0"),
+        return dict(model=body['model'], usage=dict(cost="0", is_byok=False),
                     choices=[dict(finish_reason="stop", message=dict(content=raw))])
 
     def run(self, **kw):
+        kw.setdefault("one_slot", False)  # retain batch regression checks using the simulator only
+        kw.setdefault("credentials", fixture_credentials())
         return c.run(store=self.store, clock=lambda: self.day, send=self.send, **kw)
 
 
@@ -139,7 +147,7 @@ class Qualification(unittest.TestCase):
         for response, reason in [
             ({}, "cost_unconfirmed"),
             (dict(usage=dict(cost=.00001)), "cost_unconfirmed"),
-            (dict(usage=dict(cost=0), model="wrong"), "model_mismatch"),
+            (dict(usage=dict(cost=0, is_byok=False), model="wrong"), "model_mismatch"),
             (dict(usage=dict(cost=0, is_byok=True)), "byok_unconfirmed"),
             (dict(error=dict(code=429)), "router_429")]:
             with self.assertRaisesRegex(Stop, reason):
@@ -169,7 +177,7 @@ class Qualification(unittest.TestCase):
         sim.rows[1]['pricing']['completion'] = "1"
         result = sim.run()
         self.assertEqual(result['passed'], [c.MODELS[0], c.MODELS[2]])
-        self.assertEqual(result['results']['1:math'][0]['status'], "PENDING")
+        self.assertEqual(result['results'][slot_id(c.MODELS[1], "math")][0]['status'], "PENDING")
         self.assertEqual(len(sim.posts), 5)
 
     def test_resume_after_not_evaluated(self):
@@ -216,15 +224,15 @@ class LedgerTests(unittest.TestCase):
     def test_bad_counter(self):
         for used in (False, -1, 33, '0', None):
             with self.assertRaisesRegex(Stop, 'ledger_invalid'):
-                l.load_state(l.encode(dict(version=5, days={DAY: used}, runs={})))
+                l.load_state(l.encode(dict(version=6, days={DAY: used}, runs={})))
         for raw in (b'{}', b'null', b'{', b'{"version":5,"version":5,"days":{},"runs":{}}',
-                    b'{"version":5,"days":{},"runs":{"2030-01-02":{"0:math":[{}]}}}'):
+                    b'{"version":5,"days":{},"runs":{"2030-01-02":{slot_id(c.MODELS[0], "math"):[{}]}}}'):
             with self.assertRaisesRegex(Stop, "ledger_invalid"):
                 l.load_state(raw)
 
     def test_quota_at_30(self):
         sim = Simulation()
-        sim.store = Memory(dict(version=5, days={DAY:30}, runs={}))
+        sim.store = Memory(dict(version=6, days={DAY:30}, runs={}))
         with self.assertRaisesRegex(Stop, 'quota'):
             sim.run()
         self.assertEqual(len(sim.posts), 2)
@@ -232,7 +240,7 @@ class LedgerTests(unittest.TestCase):
 
     def test_rotation(self):
         sim = Simulation()
-        sim.store = Memory(dict(version=5, days={"2000-01-01": 32}, runs={}))
+        sim.store = Memory(dict(version=6, days={"2000-01-01": 32}, runs={}))
         sim.run()
         self.assertEqual(l.load_state(sim.store.raw)["days"], {DAY:6})
         with self.assertRaisesRegex(Stop, "run_date"):
@@ -244,18 +252,18 @@ class LedgerTests(unittest.TestCase):
         first = l.Ledger(store, DAY, end, lambda: DAY)
         second = l.Ledger(store, DAY, end, lambda: DAY)
         stale = store.raw
-        first.reserve("0:math")
+        first.reserve(slot_id(c.MODELS[0], "math"))
         with patch.object(store, 'read', side_effect=[stale, store.raw]):
-            second.reserve("1:math")
+            second.reserve(slot_id(c.MODELS[1], "math"))
         self.assertEqual(l.load_state(store.raw)["days"][DAY], 2)
         with self.assertRaisesRegex(Stop, 'already_claimed'):
-            second.reserve("0:math")
+            second.reserve(slot_id(c.MODELS[0], "math"))
 
     def test_cas_deadline(self):
         store = Memory()
         with patch.object(store, 'cas', side_effect=Stop("cas_conflict")):
             with self.assertRaisesRegex(Stop, "deadline"):
-                c.run(store=store, send=Simulation().send, seconds=.03, clock=lambda: DAY)
+                c.run(store=store, send=Simulation().send, seconds=.03, clock=lambda: DAY, credentials=fixture_credentials())
 
     def test_cas_receipt(self):
         for result in (None, {}, {"content":{"sha":"bad"}, "commit":{"sha":"0"*40}}):
@@ -263,12 +271,12 @@ class LedgerTests(unittest.TestCase):
                 l.GitStore(lambda *a: result).cas(b'old', b'new', time.monotonic()+1)
 
     def test_checksum_and_structure(self):
-        state = dict(version=5, days={DAY:12}, runs={})
+        state = dict(version=6, days={DAY:12}, runs={})
         with self.assertRaisesRegex(Stop, "ledger_invalid"):
             l.load_state(l.encode(state).replace(b':12', b':11'))
         for broken in ([{}], [{"day":DAY, "status":"PASS", "hits":4, "reason":"ok"}]):
             with self.assertRaisesRegex(Stop, "ledger_invalid"):
-                l.load_state(l.encode(dict(state, runs={DAY:{"0:math":broken}})))
+                l.load_state(l.encode(dict(state, runs={DAY:{slot_id(c.MODELS[0], "math"):broken}})))
 
     def test_stale_body_sha(self):
         with self.assertRaisesRegex(Stop, "ledger_invalid"):
@@ -283,11 +291,11 @@ class LedgerTests(unittest.TestCase):
         with patch.object(sim.store, 'cas', crash), self.assertRaisesRegex(Stop, "transport_failed"):
             sim.run()
         self.assertFalse(sim.posts)
-        self.assertEqual(sim.run()["results"]["0:math"][-1]["status"], "PENDING")
+        self.assertEqual(sim.run()["results"][slot_id(c.MODELS[0], "math")][-1]["status"], "PENDING")
         self.assertNotIn(c.MODELS[0], [p['model'] for p in sim.posts])
 
     def test_no_live(self):
-        with self.assertRaisesRegex(Stop, "live_locked"):
+        with self.assertRaisesRegex(Stop, "live_flag_required"):
             c.run()
 
 
@@ -302,7 +310,7 @@ class Secrets(unittest.TestCase):
 
     def test_safe_error(self):
         with self.assertRaisesRegex(Stop, '^model_mismatch$'):
-            c.evaluate(dict(model="private-test", usage={"cost":0}), c.MODELS[0], 0)
+            c.evaluate(dict(model="private-test", usage={"cost":0, "is_byok":False}), c.MODELS[0], 0)
         with self.assertRaisesRegex(Stop, '^invalid_json$'):
             transport.decode(b'private-test')
 
@@ -310,5 +318,5 @@ class Secrets(unittest.TestCase):
         def broken(*args):
             raise ValueError("private-test")
         with self.assertRaisesRegex(Stop, "^internal_error$") as caught:
-            c.run(send=broken)
+            c.run(send=broken, credentials=fixture_credentials())
         self.assertTrue(caught.exception.__suppress_context__)

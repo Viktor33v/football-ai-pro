@@ -1,55 +1,27 @@
-"""V0.5 qualification. Live routing is locked pending external review."""
+"""V0.6 qualification. Live routing is locked pending external review."""
 import json
-import re
+import os
+import gate
+import gateway
 import signal
 import threading
 import time
 from contextlib import contextmanager
-from decimal import Decimal
 
 from benchmark import STAGES, diagnose, parse, schema
 from ledger import GitStore, Ledger
+from gateway import evaluate_contract, check_prices, capabilities
 from transport import Stop, remaining, request, today
 
-MODELS = ("nvidia/nemotron-3-ultra-550b-a55b:free", "recursive/flint-v1.1:free",
-          "google/gemma-4-31b-it:free")
+from registry import MODELS as REGISTRY, slot_id
 
-
-def zero(value):
-    return (type(value) in (int, float, str, Decimal)
-            and re.fullmatch(r"0(?:[.]0+)?(?:[eE][+-]?[0-9]+)?", str(value)) is not None)
-
-
-def capabilities(catalog):
-    report = {}
-    for model in MODELS:
-        matches = [r for r in catalog if r.get("id") == model]
-        params = matches[0].get("supported_parameters") if len(matches) == 1 else None
-        known = type(params) is list and all(type(v) is str for v in params)
-        report[model] = {key: (key in params if known else None)
-                         for key in ("response_format", "structured_outputs")}
-    return report
-
-
-def check_prices(catalog, active=MODELS):
-    if type(catalog) is not list or any(type(row) is not dict for row in catalog):
-        raise Stop("catalog_invalid")
-    for model in active:
-        matches = [row for row in catalog if row.get("id") == model]
-        if len(matches) != 1:
-            raise Stop("catalog_model")
-        prices = matches[0].get("pricing")
-        if (model not in MODELS or not model.endswith(":free") or type(prices) is not dict
-                or not {"prompt", "completion"} <= prices.keys()
-                or not all(map(zero, prices.values()))):
-            raise Stop("price_unconfirmed")
+MODELS = tuple(REGISTRY)
 
 
 def body_for(model, stage, params):
     body = dict(model=model, messages=[dict(role="user", content=STAGES[stage][1])],
                 response_format=schema(stage), temperature=0, max_tokens=(4096, 8192)[stage],
-                provider=dict(allow_fallbacks=False, require_parameters=True,
-                              max_price=dict(prompt="0", completion="0", request="0")))
+                provider=gateway.policy())
     if "seed" in params:
         body["seed"] = 42
     if "reasoning" in params:
@@ -58,21 +30,7 @@ def body_for(model, stage, params):
 
 
 def evaluate(result, model, stage):
-    if type(result) is not dict:
-        raise Stop("response_invalid")
-    if "error" in result:
-        error = result["error"]
-        if isinstance(error, dict) and error.get("code") in (429, "429"):
-            raise Stop("router_429")
-        raise Stop("provider_error")
-    usage = result.get("usage")
-    if type(usage) is not dict or not zero(usage.get("cost")):
-        raise Stop("cost_unconfirmed")
-    if usage.get("is_byok", False) is not False:
-        raise Stop("byok_unconfirmed")
-    if result.get("model") != model:
-        raise Stop("model_mismatch")
-    choices = result.get("choices")
+    choices = evaluate_contract(result, model)
     if type(choices) is not list or len(choices) != 1:
         return dict(status="NOT_EVALUATED", category="FORMAT", reason="invalid_choices", hits=None)
     return diagnose(choices[0], stage)
@@ -98,26 +56,36 @@ def watchdog(end):
     remaining(end)
 
 
-def run(*, run_id=None, seconds=120, send=request, store=None, clock=today):
+def run(*, run_id=None, seconds=120, send=request, store=None, clock=today,
+        credentials=None, one_slot=True, live=False, mode="one-slot",
+        reviewed=None, signature=None, model=None):
     if not 0 < seconds <= 120:
         raise Stop("deadline")
     end = time.monotonic()+seconds
     try:
         with watchdog(end):
-            ledger = Ledger(store or GitStore(send), run_id or clock(), end, clock)
-            return qualify(ledger, send)
+            if send is request or live or mode == "canary":
+                gate.authorize(live, mode, reviewed, signature, end)
+                credentials = os.environ
+                one_slot = True
+            if mode not in ("one-slot", "canary"):
+                raise Stop("mode_invalid")
+            wire = gateway.client(credentials or {}, send)
+            ledger = Ledger(store or GitStore(wire), run_id or clock(), end, clock)
+            broker = gateway.Gateway(ledger, wire, credentials or {}, one_slot=one_slot)
+            return qualify(broker, mode, model)
     except Stop:
         raise
     except Exception:
         raise Stop("internal_error") from None
 
 
-def qualify(ledger, send):
-    end = ledger.end
+def qualify(broker, mode, selected):
+    ledger = broker.ledger
     summary = {"passed": [], "results": {}, "diagnostics": []}
 
     def slot(model, stage):
-        return f"{MODELS.index(model)}:{STAGES[stage][0]}"
+        return slot_id(model, STAGES[stage][0])
 
     def needed(model, stage):
         history = ledger.entries(slot(model, stage))
@@ -128,55 +96,74 @@ def qualify(ledger, send):
         return history and history[-1]["status"] == "PASS"
 
     active = [m for m in MODELS if needed(m, 0) or (passed(m, 0) and needed(m, 1))]
-    params = {}
-    if active:
-        remaining(end)
-        response = send("catalog", end)
-        if type(response) is not dict:
-            raise Stop("catalog_invalid")
-        catalog = response.get("data")
-        check_prices(catalog, active)
-        support = capabilities(catalog)
-        for model in active:
-            if all(support[model].values()):
-                params[model] = next(r["supported_parameters"] for r in catalog if r["id"] == model)
-            else:
-                summary["diagnostics"].append(dict(model=model, status="NOT_EVALUATED",
-                                                   reason="schema_unconfirmed"))
+    if mode == "canary":
+        if selected not in MODELS:
+            raise Stop("unknown_model")
+        active = [selected]
+    params = broker.prepare(active)
+    for model in active:
+        if model not in params:
+            summary["diagnostics"].append(dict(model=model, status="NOT_EVALUATED",
+                                               reason="schema_unconfirmed"))
+    if mode == "canary":
+        from canary import probe
+        if selected not in params:
+            raise Stop("schema_unconfirmed")
+        return probe(broker, selected)
     for stage in range(len(STAGES)):
         for model in active:
             if model not in params or (stage and not passed(model, 0)):
                 continue
-            key = slot(model, stage)
-            body = body_for(model, stage, params[model])
             while needed(model, stage):
-                remaining(end)
-                day = ledger.reserve(key)
-                remaining(end)
-                if ledger.clock() != day:
-                    raise Stop("utc_changed")
-                start = time.monotonic()
-                result = send("chat", end, body, day)
-                remaining(end)
-                metrics = evaluate(result, model, stage)
-                elapsed = round(time.monotonic()-start, 3)
-                ledger.finish(key, metrics)
-                summary["diagnostics"].append(dict(metrics, model=model, seconds=elapsed))
+                if broker.one_slot and broker.used:
+                    break
+                metrics = broker.post("research", model, STAGES[stage][0],
+                                      body_for(model, stage, params[model]),
+                                      lambda result: evaluate(result, model, stage))
+                summary["diagnostics"].append(metrics)
+    summary["attempts"] = broker.used
     summary["run_id"] = ledger.rid
     summary["passed"] = [m for m in MODELS if passed(m, 1)]
     summary["results"] = ledger.state["runs"].get(ledger.rid, {})
     return summary
 
 
-if __name__ == "__main__":
-    import sys
+def main():
+    import argparse
     from pathlib import Path
-    if len(sys.argv) == 3 and sys.argv[1] == "--catalog":
-        try:
-            print(json.dumps(capabilities(parse(Path(sys.argv[2]).read_bytes())["data"])))
-        except Exception:
-            raise SystemExit("catalog_invalid") from None
-    elif sys.argv[1:] == ["--live"]:
-        raise SystemExit("live_locked")
-    else:
-        raise SystemExit("Use python3 -m unittest -v for offline checks")
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("--live", action="store_true")
+    parser.add_argument("--reviewed-sha256")
+    parser.add_argument("--signature")
+    parser.add_argument("--run-id")
+    parser.add_argument("--canary", choices=MODELS)
+    parser.add_argument("--catalog", type=Path)
+    parser.add_argument("--shadow", type=Path)
+    parser.add_argument("--fingerprint", action="store_true")
+    flags = parser.parse_args()
+    if sum(map(bool, (flags.catalog, flags.shadow, flags.fingerprint, flags.live))) > 1:
+        raise Stop("mode_invalid")
+    if flags.canary and not flags.live:
+        raise Stop("live_flag_required")
+    if flags.catalog:
+        return capabilities(parse(flags.catalog.read_bytes())["data"])
+    if flags.shadow:
+        from tasks import shadow
+        if not flags.shadow.is_file() or flags.shadow.is_symlink():
+            raise Stop("snapshot_invalid")
+        with flags.shadow.open("rb") as handle:
+            return shadow(handle.read(4097))
+    if flags.fingerprint:
+        return gate.fingerprint()
+    return run(run_id=flags.run_id, live=flags.live, reviewed=flags.reviewed_sha256,
+               signature=flags.signature, mode="canary" if flags.canary else "one-slot",
+               model=flags.canary)
+
+
+if __name__ == "__main__":
+    try:
+        print(json.dumps(main(), allow_nan=False))
+    except Stop as exc:
+        raise SystemExit(json.dumps(dict(error=exc.code, retry_after=exc.retry_after))) from None
+    except Exception:
+        raise SystemExit("input_invalid") from None
