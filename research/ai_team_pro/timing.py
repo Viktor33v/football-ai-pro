@@ -1,20 +1,24 @@
 """Offline sensitivity analysis only. No estimates of provider throughput."""
 import json
-from math import isfinite
+from numeric import finite
 from coordinator import OUTPUT_LIMITS
 from benchmark import STAGES
 
 
 def scenario(tokens, rate, setup, receipt=5, deadline=120):
     # setup covers catalog, CAS, handshake, queue and time to first token.
-    if (type(tokens) is not int or tokens <= 0 or
-            any(type(x) not in (float, int) or not isfinite(x) for x in (rate, setup, receipt, deadline))
-            or rate <= 0 or min(setup, receipt) < 0 or not 0 < deadline <= 120):
+    rate, setup, receipt, deadline = (finite(v,"timing_input") for v in (rate,setup,receipt,deadline))
+    if (type(tokens) is not int or tokens <= 0 or rate <= 0 or min(setup, receipt) < 0
+            or not 0 < deadline <= 120):
         raise ValueError("timing_input")
-    usable = deadline - setup - receipt
+    size = finite(tokens,"timing_input")
+    usable = finite(deadline - setup - receipt,"timing_range")
+    generation = finite(size/rate,"timing_range")
+    total = finite(setup + generation + receipt,"timing_range")
+    required = finite(size/usable,"timing_range") if usable > 0 else None
     return dict(tokens=tokens, tokens_per_second=rate, overhead_seconds=setup,
-                required_rate=round(tokens/usable,3) if usable > 0 else None,
-                total_seconds=round(setup+tokens/rate+receipt,3), fits=tokens/rate < usable)
+                required_rate=round(required,3) if required is not None else None,
+                total_seconds=round(total,3), fits=generation < usable)
 
 
 def report():

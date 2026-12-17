@@ -1,9 +1,10 @@
-"""V0.8 qualification. Live routing is locked pending external review."""
+"""V0.9 v3 qualification. Live routing is locked pending external review."""
 import json
 import os
 import gate
 import gateway
 import transport
+from offline import isolated
 from functools import partial
 import signal
 import threading
@@ -89,6 +90,7 @@ def run(*, run_id=None, seconds=120, live=False, mode="one-slot", reviewed=None,
         return qualify(broker, mode, model)
 
 
+@isolated()
 def simulate(*, send, credentials, store=None, clock=today, run_id=None,
              seconds=120, one_slot=True):
     """Offline tests only. Never load environment credentials or a live approval."""
@@ -181,22 +183,40 @@ def main():
     parser.add_argument("--canary", choices=MODELS)
     parser.add_argument("--catalog", type=Path)
     parser.add_argument("--shadow", type=Path)
+    parser.add_argument("--panel", type=Path)
     parser.add_argument("--fingerprint", action="store_true")
     flags = parser.parse_args()
-    if sum(map(bool, (flags.catalog, flags.shadow, flags.fingerprint, flags.live))) > 1:
+    if sum(map(bool, (flags.catalog, flags.shadow, flags.panel, flags.fingerprint, flags.live))) > 1:
         raise Stop("mode_invalid")
     if flags.canary and not flags.live:
         raise Stop("live_flag_required")
-    if flags.catalog:
-        return capabilities(parse(flags.catalog.read_bytes())["data"])
-    if flags.shadow:
-        from tasks import shadow
-        if not flags.shadow.is_file() or flags.shadow.is_symlink():
-            raise Stop("snapshot_invalid")
-        with flags.shadow.open("rb") as handle:
-            return shadow(handle.read(4097))
-    if flags.fingerprint:
-        return gate.fingerprint()
+    with isolated():
+        # Reject UNC/device paths before even stat() on Windows.
+        for path in (flags.catalog, flags.shadow, flags.panel):
+            if path is not None and str(path).startswith(("//", "\\\\")):
+                raise Stop("local_file_required")
+        if flags.catalog:
+            if flags.catalog.is_symlink() or not flags.catalog.is_file():
+                raise Stop("catalog_file")
+            with flags.catalog.open("rb") as handle:
+                raw = handle.read(transport.MAX_BYTES+1)
+            if len(raw) > transport.MAX_BYTES:
+                raise Stop("catalog_size")
+            return capabilities(parse(raw)["data"])
+        if flags.panel:
+            from panel import decide, MAX_INPUT
+            if flags.panel.is_symlink() or not flags.panel.is_file():
+                raise Stop("panel_file")
+            with flags.panel.open("rb") as handle:
+                return decide(handle.read(MAX_INPUT+1))
+        if flags.shadow:
+            from tasks import shadow
+            if not flags.shadow.is_file() or flags.shadow.is_symlink():
+                raise Stop("snapshot_invalid")
+            with flags.shadow.open("rb") as handle:
+                return shadow(handle.read(4097))
+        if flags.fingerprint:
+            return gate.fingerprint()
     return run(run_id=flags.run_id, live=flags.live, reviewed=flags.reviewed_sha256,
                signature=flags.signature, mode="canary" if flags.canary else "one-slot",
                model=flags.canary)

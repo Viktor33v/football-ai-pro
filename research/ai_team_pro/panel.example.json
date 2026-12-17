@@ -1,0 +1,297 @@
+{
+  "schema": "panel.v3",
+  "synthetic": true,
+  "case": "sim-match",
+  "product": "football",
+  "market": "goals_over25",
+  "snapshot": {
+    "schema": "shadow.v1",
+    "synthetic": true,
+    "football": {
+      "home": 1.6,
+      "away": 1.1
+    },
+    "tactic": {
+      "corners": {
+        "expected": 9.5
+      },
+      "cards": {
+        "expected": 3.2
+      }
+    },
+    "gol": {
+      "first": 1.15,
+      "second": 1.55
+    }
+  },
+  "holdout": [
+    {
+      "id": "sim-h00",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h01",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h02",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h03",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h04",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h05",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h06",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h07",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h08",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h09",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h10",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h11",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h12",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h13",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h14",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h15",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h16",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h17",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h18",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h19",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h20",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h21",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h22",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h23",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h24",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h25",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h26",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h27",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h28",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h29",
+      "outcome": 1
+    },
+    {
+      "id": "sim-h30",
+      "outcome": 0
+    },
+    {
+      "id": "sim-h31",
+      "outcome": 1
+    }
+  ],
+  "responses": [
+    {
+      "requested": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "publisher": "nvidia",
+      "family": "nemotron-3",
+      "response_id": "sim-response-0",
+      "case": "sim-match",
+      "product": "football",
+      "market": "goals_over25",
+      "probability": 0.51,
+      "confidence": 0.9,
+      "history": {
+        "sim-h00": 0.375,
+        "sim-h01": 0.625,
+        "sim-h02": 0.25,
+        "sim-h03": 0.75,
+        "sim-h04": 0.375,
+        "sim-h05": 0.625,
+        "sim-h06": 0.25,
+        "sim-h07": 0.75,
+        "sim-h08": 0.375,
+        "sim-h09": 0.625,
+        "sim-h10": 0.25,
+        "sim-h11": 0.75,
+        "sim-h12": 0.375,
+        "sim-h13": 0.625,
+        "sim-h14": 0.25,
+        "sim-h15": 0.75,
+        "sim-h16": 0.375,
+        "sim-h17": 0.625,
+        "sim-h18": 0.25,
+        "sim-h19": 0.75,
+        "sim-h20": 0.375,
+        "sim-h21": 0.625,
+        "sim-h22": 0.25,
+        "sim-h23": 0.75,
+        "sim-h24": 0.375,
+        "sim-h25": 0.625,
+        "sim-h26": 0.25,
+        "sim-h27": 0.75,
+        "sim-h28": 0.375,
+        "sim-h29": 0.625,
+        "sim-h30": 0.25,
+        "sim-h31": 0.75
+      }
+    },
+    {
+      "requested": "recursive/flint-v1.1:free",
+      "model": "recursive/flint-v1.1:free",
+      "publisher": "recursive",
+      "family": "flint-v1.1",
+      "response_id": "sim-response-1",
+      "case": "sim-match",
+      "product": "football",
+      "market": "goals_over25",
+      "probability": 0.52,
+      "confidence": 0.9,
+      "history": {
+        "sim-h00": 0.375,
+        "sim-h01": 0.625,
+        "sim-h02": 0.375,
+        "sim-h03": 0.625,
+        "sim-h04": 0.25,
+        "sim-h05": 0.75,
+        "sim-h06": 0.25,
+        "sim-h07": 0.75,
+        "sim-h08": 0.375,
+        "sim-h09": 0.625,
+        "sim-h10": 0.375,
+        "sim-h11": 0.625,
+        "sim-h12": 0.25,
+        "sim-h13": 0.75,
+        "sim-h14": 0.25,
+        "sim-h15": 0.75,
+        "sim-h16": 0.375,
+        "sim-h17": 0.625,
+        "sim-h18": 0.375,
+        "sim-h19": 0.625,
+        "sim-h20": 0.25,
+        "sim-h21": 0.75,
+        "sim-h22": 0.25,
+        "sim-h23": 0.75,
+        "sim-h24": 0.375,
+        "sim-h25": 0.625,
+        "sim-h26": 0.375,
+        "sim-h27": 0.625,
+        "sim-h28": 0.25,
+        "sim-h29": 0.75,
+        "sim-h30": 0.25,
+        "sim-h31": 0.75
+      }
+    },
+    {
+      "requested": "google/gemma-4-31b-it:free",
+      "model": "google/gemma-4-31b-it:free",
+      "publisher": "google",
+      "family": "gemma-4",
+      "response_id": "sim-response-2",
+      "case": "sim-match",
+      "product": "football",
+      "market": "goals_over25",
+      "probability": 0.502,
+      "confidence": 0.9,
+      "history": {
+        "sim-h00": 0.375,
+        "sim-h01": 0.625,
+        "sim-h02": 0.375,
+        "sim-h03": 0.625,
+        "sim-h04": 0.375,
+        "sim-h05": 0.625,
+        "sim-h06": 0.375,
+        "sim-h07": 0.625,
+        "sim-h08": 0.25,
+        "sim-h09": 0.75,
+        "sim-h10": 0.25,
+        "sim-h11": 0.75,
+        "sim-h12": 0.25,
+        "sim-h13": 0.75,
+        "sim-h14": 0.25,
+        "sim-h15": 0.75,
+        "sim-h16": 0.375,
+        "sim-h17": 0.625,
+        "sim-h18": 0.375,
+        "sim-h19": 0.625,
+        "sim-h20": 0.375,
+        "sim-h21": 0.625,
+        "sim-h22": 0.375,
+        "sim-h23": 0.625,
+        "sim-h24": 0.25,
+        "sim-h25": 0.75,
+        "sim-h26": 0.25,
+        "sim-h27": 0.75,
+        "sim-h28": 0.25,
+        "sim-h29": 0.75,
+        "sim-h30": 0.25,
+        "sim-h31": 0.75
+      }
+    }
+  ]
+}

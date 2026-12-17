@@ -4,7 +4,7 @@ import time
 import re
 from decimal import Decimal
 
-from registry import MODELS, slot_id
+from registry import MODELS, slot_id, exact_model
 from transport import Stop, preflight, remaining
 
 
@@ -62,7 +62,7 @@ def evaluate_contract(result, model):
         raise Stop("cost_unconfirmed")
     if usage.get("is_byok") is not False:
         raise Stop("byok_unconfirmed")
-    if result.get("model") != model:
+    if not exact_model(model, result.get("model")):
         raise Stop("model_mismatch")
     if type(choices) is not list or len(choices) != 1 or type(choices[0]) is not dict:
         raise Stop("invalid_choices")

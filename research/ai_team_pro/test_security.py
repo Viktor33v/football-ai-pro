@@ -102,15 +102,12 @@ class Security(unittest.TestCase):
 
     def test_no_signal_deadline(self):
         def delayed():
-            sim = Simulation()
-            def worker(*args):
-                end = args[1]
-                t.bounded([sys.executable, "-c", "import time;time.sleep(5)"], b"", end)
-            with patch.object(sim, 'send', worker):
-                try:
-                    sim.run(seconds=.16, one_slot=True)
-                except t.Stop as exc:
-                    outcome.append(exc.code)
+            # Simulations now forbid Popen. Exercise the same deadline directly.
+            try:
+                with c.budget(.16) as end:
+                    t.bounded([sys.executable, "-c", "import time;time.sleep(5)"], b"", end)
+            except t.Stop as exc:
+                outcome.append(exc.code)
         outcome = []
         thread = threading.Thread(target=delayed, daemon=True)
         thread.start()
@@ -296,7 +293,7 @@ class FaultChecks(unittest.TestCase):
             openssl("genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048", "-out", str(key))
             public = openssl("pkey", "-in", str(key), "-pubout")
             digest = gate.fingerprint()
-            message = json.dumps(["AI_TEAM_PRO_V08",digest,"one-slot",DAY], separators=(",", ":")).encode()
+            message = json.dumps(["AI_TEAM_PRO_V09_V3",digest,"one-slot",DAY], separators=(",", ":")).encode()
             sig.write_bytes(openssl("dgst", "-sha256", "-sign", str(key), data=message))
             with patch.object(gate, "APPROVER_PEM", public), patch.object(gate,"today",return_value=DAY):
                 with self.assertRaisesRegex(t.Stop, "live_locked"):

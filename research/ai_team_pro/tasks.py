@@ -1,9 +1,11 @@
 """Read-only product adapters for sanitized synthetic event counts. No IO or clients."""
 from dataclasses import dataclass
-from math import exp, expm1, fsum, isfinite, factorial
+from math import exp, expm1, fsum, isfinite
 from types import MappingProxyType
 
 from benchmark import parse
+from numeric import distribution_inputs
+from offline import isolated
 
 
 @dataclass(frozen=True)
@@ -94,9 +96,16 @@ def export_projection(row):
 
 
 def poisson_tail(rate, minimum):
+    rate = distribution_inputs(rate, minimum)
+    if minimum == 0:
+        return 1.0
     if rate < minimum:
         # Avoid subtracting two nearly equal numbers when P(X >= k) is tiny.
-        term = exp(-rate)*rate**minimum/factorial(minimum)
+        term = exp(-rate)
+        for count in range(1,minimum+1):
+            term *= rate/count
+            if not term:
+                return 0.0
         terms = [term]
         k = minimum
         while term:
@@ -137,6 +146,7 @@ def gol(x):
 TASKS = MappingProxyType({"football": football, "tactic": tactic, "gol": gol})
 
 
+@isolated()
 def shadow(raw):
     row, base = read_row(raw), None
     if type(row) is dict and row.get("schema") == "exports.v1":

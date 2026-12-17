@@ -1,4 +1,4 @@
-"""V0.8 fixed HTTPS operations with independent parent and worker authorization."""
+"""V0.9 v3 fixed HTTPS operations with independent parent and worker authorization."""
 import http.client
 import json
 import os
@@ -157,7 +157,7 @@ def exchange(op, body, credentials, end, day, *, approval=None):
     require_access(approval, end)
     host, method, path, name = ROUTES[op]
     headers = {"Content-Type": "application/json", "Cache-Control": "no-cache",
-               "User-Agent": "AI-Team-Pro/0.8", "Accept": "application/json"}
+               "User-Agent": "AI-Team-Pro/0.9-v3", "Accept": "application/json"}
     if host == GITHUB:
         headers["Accept"] = "application/vnd.github+json"
         headers["X-GitHub-Api-Version"] = "2026-03-10"

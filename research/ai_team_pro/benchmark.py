@@ -2,14 +2,36 @@
 import json
 import math
 from decimal import Decimal, InvalidOperation
+from numeric import distribution_inputs, finite
 
 
 def poisson(rate, k):
+    rate = distribution_inputs(rate, k)
+    if not rate:
+        return float(k == 0)
+    if k > 150:
+        return math.exp(-rate + k*math.log(rate) - math.lgamma(k+1))
     return math.exp(-rate) * rate**k / math.factorial(k)
 
 
 def over(rate, line):
-    return 1 - math.fsum(poisson(rate, k) for k in range(int(line) + 1))
+    line = finite(line, "invalid_line")
+    if not 0 <= line < 10000:
+        raise ValueError("invalid_line")
+    first = math.floor(line)+1
+    rate = distribution_inputs(rate, first)
+    if first <= rate:
+        return 1 - math.fsum(poisson(rate, k) for k in range(first))
+    term = poisson(rate, first)
+    terms = [term]
+    k = first
+    while term:
+        k += 1
+        term *= rate/k
+        terms.append(term)
+        if term <= 1e-17*terms[0]:
+            break
+    return math.fsum(terms)
 
 
 def reference():

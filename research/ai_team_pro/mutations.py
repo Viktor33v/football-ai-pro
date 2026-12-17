@@ -22,6 +22,7 @@ def run():
     with tempfile.TemporaryDirectory(dir=here) as tmp:
         path = Path(tmp)
         (path/"test_team.py").write_bytes((here/"test_team.py").read_bytes())
+        (path/"numeric.py").write_bytes((here/"numeric.py").read_bytes())
         for label, target, fault in (("baseline", "", ""),) + CASES:
             if target and source.count(target) != 1:
                 raise RuntimeError("mutation target changed")
