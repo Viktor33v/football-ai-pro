@@ -8,8 +8,8 @@ from contextlib import contextmanager
 from decimal import Decimal
 
 from benchmark import STAGES, diagnose, parse, schema
-from ledger import GitStore, Ledger
-from transport import Stop, remaining, request, today
+from ledger import GitStore, Ledger, RUN_CAP
+from transport import Stop, preflight, remaining, request, today
 
 MODELS = ("nvidia/nemotron-3-ultra-550b-a55b:free", "recursive/flint-v1.1:free",
           "google/gemma-4-31b-it:free")
@@ -98,21 +98,34 @@ def watchdog(end):
     remaining(end)
 
 
-def run(*, run_id=None, seconds=120, send=request, store=None, clock=today):
+# Conservative fixed lower bound, not a guarantee of completion.
+MIN_RESERVE_SECONDS = 30
+
+
+def run(*, run_id=None, seconds=120, send=request, store=None, clock=today,
+        post_limit=None):
     if not 0 < seconds <= 120:
         raise Stop("deadline")
+    default_transport = send is request
+    if post_limit is None:
+        post_limit = 1 if default_transport else RUN_CAP
+    if (type(post_limit) is not int or not 1 <= post_limit <= RUN_CAP
+            or (default_transport and post_limit != 1)):
+        raise Stop("post_limit")
     end = time.monotonic()+seconds
     try:
         with watchdog(end):
+            if default_transport:
+                preflight()
             ledger = Ledger(store or GitStore(send), run_id or clock(), end, clock)
-            return qualify(ledger, send)
+            return qualify(ledger, send, post_limit=post_limit)
     except Stop:
         raise
     except Exception:
         raise Stop("internal_error") from None
 
 
-def qualify(ledger, send):
+def qualify(ledger, send, *, post_limit=RUN_CAP):
     end = ledger.end
     summary = {"passed": [], "results": {}, "diagnostics": []}
 
@@ -127,6 +140,13 @@ def qualify(ledger, send):
         history = ledger.entries(slot(model, stage))
         return history and history[-1]["status"] == "PASS"
 
+    def report():
+        summary["run_id"] = ledger.rid
+        summary["passed"] = [m for m in MODELS if passed(m, 1)]
+        summary["results"] = ledger.state["runs"].get(ledger.rid, {})
+        return summary
+
+    posted = 0
     active = [m for m in MODELS if needed(m, 0) or (passed(m, 0) and needed(m, 1))]
     params = {}
     if active:
@@ -150,8 +170,15 @@ def qualify(ledger, send):
             key = slot(model, stage)
             body = body_for(model, stage, params[model])
             while needed(model, stage):
+                if posted >= post_limit:
+                    return report()
                 remaining(end)
+                if send is request:
+                    preflight()
+                    if remaining(end) < MIN_RESERVE_SECONDS:
+                        raise Stop("insufficient_time")
                 day = ledger.reserve(key)
+                posted += 1
                 remaining(end)
                 if ledger.clock() != day:
                     raise Stop("utc_changed")
@@ -162,10 +189,7 @@ def qualify(ledger, send):
                 elapsed = round(time.monotonic()-start, 3)
                 ledger.finish(key, metrics)
                 summary["diagnostics"].append(dict(metrics, model=model, seconds=elapsed))
-    summary["run_id"] = ledger.rid
-    summary["passed"] = [m for m in MODELS if passed(m, 1)]
-    summary["results"] = ledger.state["runs"].get(ledger.rid, {})
-    return summary
+    return report()
 
 
 if __name__ == "__main__":

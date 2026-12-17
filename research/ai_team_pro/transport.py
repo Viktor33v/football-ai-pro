@@ -33,6 +33,21 @@ class Stop(RuntimeError):
         super().__init__(code)
 
 
+def valid_credential(value):
+    # Reject empty or header-unsafe values locally. No claim about provider validity.
+    return (type(value) is str and bool(value)
+            and all(33 <= ord(ch) <= 126 for ch in value))
+
+
+def preflight():
+    """Default transport must have both credentials before any ledger I/O."""
+    if not LIVE_ENABLED:
+        raise Stop("live_locked")
+    if not all(valid_credential(os.environ.get(name, ""))
+               for name in ("GITHUB_TOKEN", "OPENROUTER_API_KEY")):
+        raise Stop("credential_scope")
+
+
 def today():
     return datetime.now(timezone.utc).date().isoformat()
 
@@ -87,9 +102,13 @@ def exchange(op, body, credentials, end, day):
     if not LIVE_ENABLED:
         raise Stop("live_locked")
     host, method, path, name = ROUTES[op]
-    headers = {"Content-Type": "application/json", "Cache-Control": "no-cache"}
+    headers = {"Content-Type": "application/json", "Cache-Control": "no-cache",
+               "User-Agent": "AI-TEAM-PRO-research/0.5", "Accept": "application/json"}
+    if host == GITHUB:
+        headers.update({"Accept": "application/vnd.github+json",
+                        "X-GitHub-Api-Version": "2022-11-28"})
     if name:
-        if set(credentials) != {name} or not credentials[name].strip():
+        if set(credentials) != {name} or not valid_credential(credentials[name]):
             raise Stop("credential_scope")
         headers["Authorization"] = "Bearer " + credentials[name]
     elif credentials:
@@ -144,6 +163,8 @@ def request(op, end, body=None, day=None):
         raise Stop("live_locked")
     name = ROUTES[op][3]
     credentials = {name: os.environ.get(name, "")} if name else {}
+    if name and not valid_credential(credentials[name]):
+        raise Stop("credential_scope")
     payload = json.dumps([op, body, credentials, end, day], allow_nan=False).encode()
     cmd = [sys.executable, "-B", "-S", str(Path(__file__).resolve())]
     raw = bounded(cmd, payload, end)
