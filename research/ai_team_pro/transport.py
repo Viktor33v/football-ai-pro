@@ -1,62 +1,159 @@
-"""One network operation per disposable process. No request data in argv or logs."""
+"""V0.5 offline gate. Only fixed HTTPS operations, no ambient proxy or redirects."""
+import http.client
 import json
 import os
 import subprocess
 import sys
 import time
-import urllib.request
-from decimal import Decimal
-from urllib.error import HTTPError
+from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
+from email.utils import parsedate_to_datetime
+from pathlib import Path
 
 from benchmark import parse
 
+BRANCH = "research/ai-team-pro"
+PATH = "/repos/Viktor33v/football-ai-pro/contents/research/ai_team_pro/state/ledger.json"
+GITHUB = "api.github.com"
+ROUTER = "openrouter.ai"
+ROUTES = {
+    "read": (GITHUB, "GET", PATH + "?ref=research%2Fai-team-pro", "GITHUB_TOKEN"),
+    "write": (GITHUB, "PUT", PATH, "GITHUB_TOKEN"),
+    "catalog": (ROUTER, "GET", "/api/v1/models", None),
+    "chat": (ROUTER, "POST", "/api/v1/chat/completions", "OPENROUTER_API_KEY"),
+}
+MAX_BYTES = 16_000_000
+LIVE_ENABLED = False
 
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):
+
+class Stop(RuntimeError):
+    def __init__(self, code, retry_after=None):
+        self.code = code
+        self.retry_after = retry_after
+        super().__init__(code)
+
+
+def today():
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def remaining(end):
+    left = end - time.monotonic()
+    if not 0 < left <= 120:
+        raise Stop("deadline")
+    return left
+
+
+def retry_seconds(value):
+    if not value:
+        return None
+    try:
+        n = int(value) if value.isascii() and value.isdigit() else int(
+            parsedate_to_datetime(value).timestamp() - time.time())
+        return max(0, min(n, 86400))
+    except (ValueError, TypeError, OverflowError, OSError):
         return None
 
 
-def bounded(command, payload, seconds=120):
-    if not 0 < seconds <= 120:
-        raise ValueError("deadline")
-    end = time.monotonic() + seconds
+def decode(raw):
+    try:
+        return parse(raw.decode("utf-8"), parse_float=Decimal)
+    except (ValueError, InvalidOperation, RecursionError):
+        raise Stop("invalid_json") from None
+
+
+def bounded(command, payload, end):
+    # The worker gets only the selected credential on stdin. No environment keys.
+    env = {k: os.environ[k] for k in ("SystemRoot", "WINDIR") if k in os.environ}
+    remaining(end)
     with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                          stderr=subprocess.DEVNULL, env={}) as child:
+                          stderr=subprocess.DEVNULL, env=env) as child:
         try:
-            data, _ = child.communicate(payload, timeout=max(0, end-time.monotonic()))
-        except subprocess.TimeoutExpired:
+            data, _ = child.communicate(payload, timeout=remaining(end))
+        except (subprocess.TimeoutExpired, Stop):
             child.kill()
             child.wait()
-            raise TimeoutError("deadline") from None
-        if time.monotonic() >= end:
-            raise TimeoutError("deadline")
+            raise Stop("deadline") from None
+        remaining(end)
         if child.returncode:
-            raise RuntimeError("transport failure")
+            raise Stop("worker_failed")
         return data
 
 
-def request(url, token=None, body=None, method=None):
-    payload = json.dumps([url, token, body, method], allow_nan=False).encode()
-    raw = bounded([sys.executable, os.path.abspath(__file__)], payload)
-    code, data = raw.split(b"\n", 1)
-    if code != b"200" and code != b"201":
-        raise HTTPError(url, int(code), "HTTP failure", {}, None)
-    return parse(data, parse_float=Decimal)
+def exchange(op, body, credentials, end, day):
+    # HTTPSConnection never follows redirects. No URL, scheme or port from input.
+    if op not in ROUTES:
+        raise Stop("route_denied")
+    if not LIVE_ENABLED:
+        raise Stop("live_locked")
+    host, method, path, name = ROUTES[op]
+    headers = {"Content-Type": "application/json", "Cache-Control": "no-cache"}
+    if name:
+        if set(credentials) != {name} or not credentials[name].strip():
+            raise Stop("credential_scope")
+        headers["Authorization"] = "Bearer " + credentials[name]
+    elif credentials:
+        raise Stop("credential_scope")
+    if op == "write" and (not isinstance(body, dict) or body.get("branch") != BRANCH):
+        raise Stop("branch_denied")
+    data = None if body is None else json.dumps(body, allow_nan=False).encode()
+    conn = http.client.HTTPSConnection(host, timeout=remaining(end))
+    try:
+        conn.connect()
+        remaining(end)
+        if op == "chat" and day != today():
+            raise Stop("utc_changed")
+        conn.request(method, path, data, headers)
+        response = conn.getresponse()
+        status = response.status
+        service = "github" if host == GITHUB else "router"
+        if status == 429:
+            raise Stop(service + "_429", retry_seconds(response.getheader("Retry-After")))
+        if status == 409 and op == "write":
+            raise Stop("cas_conflict")
+        if 300 <= status < 400:
+            raise Stop(service + "_redirect")
+        if status != 200:
+            raise Stop(service + "_http_" + str(status))
+        raw = response.read(MAX_BYTES + 1)
+        if len(raw) > MAX_BYTES:
+            raise Stop("response_size")
+        remaining(end)
+        return raw
+    finally:
+        conn.close()
+
+
+def worker():
+    try:
+        op, body, credentials, end, day = json.load(sys.stdin)
+        if not LIVE_ENABLED:
+            raise Stop("live_locked")
+        raw = exchange(op, body, credentials, end, day)
+        sys.stdout.buffer.write(b"OK\n" + raw)
+    except Stop as exc:
+        print(json.dumps([exc.code, exc.retry_after]))
+    except Exception:
+        print('["transport_failed", null]')
+
+
+def request(op, end, body=None, day=None):
+    if op not in ROUTES:
+        raise Stop("route_denied")
+    if not LIVE_ENABLED:
+        raise Stop("live_locked")
+    name = ROUTES[op][3]
+    credentials = {name: os.environ.get(name, "")} if name else {}
+    payload = json.dumps([op, body, credentials, end, day], allow_nan=False).encode()
+    cmd = [sys.executable, "-B", "-S", str(Path(__file__).resolve())]
+    raw = bounded(cmd, payload, end)
+    if not raw.startswith(b"OK\n"):
+        code, seconds = decode(raw)
+        raise Stop(code, seconds)
+    result = decode(raw[3:])
+    remaining(end)
+    return result
 
 
 if __name__ == "__main__":
-    url, token, body, method = json.load(sys.stdin)
-    headers = {"Content-Type": "application/json"}
-    if token:
-        headers["Authorization"] = "Bearer " + token
-    data = None if body is None else json.dumps(body, allow_nan=False).encode()
-    req = urllib.request.Request(url, data, headers, method=method)
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
-    try:
-        with opener.open(req, timeout=120) as response:
-            raw = response.read(16_000_001)
-            if len(raw) > 16_000_000:
-                raise ValueError("response size")
-            sys.stdout.buffer.write(str(response.status).encode() + b"\n" + raw)
-    except HTTPError as exc:
-        print(exc.code)
+    worker()

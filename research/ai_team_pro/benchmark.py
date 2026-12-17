@@ -54,6 +54,22 @@ def parse(raw, **options):
     return json.loads(raw, parse_constant=reject, object_pairs_hook=unique, **options)
 
 
+TOLERANCE = 5e-7
+
+
+def identities(x):
+    return (
+        x['home'] + x['away'] + x['draw'] - 1,
+        x['over25'] + x['under25'] - 1,
+        x['home_minus1_win'] + x['home_minus1_push'] - x['home'],
+        x['away_plus05'] + x['home'] - 1,
+        x['dnb_fair'] * x['home'] + x['draw'] - 1,
+        .8*x['home'] - x['away'] - x['dnb_ev'],
+        x['draw'] - x['dnb_push'],
+        x['away_plus05'] - x['home_minus1_loss'],
+    )
+
+
 def validate(raw):
     expected = reference()
     x = parse(raw)
@@ -62,17 +78,9 @@ def validate(raw):
     for key, target in expected.items():
         v = x[key]
         if (type(v) not in (float, int) or not -10 <= v <= 10
-                or not math.isfinite(v) or abs(v-target) > 5e-7):
+                or not math.isfinite(v) or abs(v-target) > TOLERANCE):
             raise ValueError(key)
-    checks = [
-        x['home']+x['away']+x['draw']-1,
-        x['over25']+x['under25']-1,
-        x['home_minus1_win']+x['home_minus1_push']-x['home'],
-        x['away_plus05']+x['home']-1,
-        x['dnb_fair']*x['home']+x['draw']-1,
-        .8*x['home']-x['away']-x['dnb_ev']]
-    if (x['draw'] != x['dnb_push'] or x['away_plus05'] != x['home_minus1_loss']
-            or max(map(abs, checks)) > 5e-7):
+    if any(abs(v) > TOLERANCE for v in identities(x)):
         raise ValueError("inconsistent markets")
 
 
@@ -92,29 +100,7 @@ if __name__ == "__main__":
     print(json.dumps(reference(), indent=2))
 
 
-def numeric_score(x):
-    """Report only trusted names and metrics, never model-supplied text."""
-    expected = reference()
-    hits = [k for k, v in x.items() if abs(v-expected[k]) <= 5e-7]
-    consistent = 0
-    if len(x) == len(expected):
-        checks = [
-            x['home']+x['away']+x['draw']-1,
-            x['over25']+x['under25']-1,
-            x['home_minus1_win']+x['home_minus1_push']-x['home'],
-            x['away_plus05']+x['home']-1,
-            x['dnb_fair']*x['home']+x['draw']-1,
-            .8*x['home']-x['away']-x['dnb_ev'],
-            x['draw']-x['dnb_push'],
-            x['away_plus05']-x['home_minus1_loss']]
-        consistent = sum(abs(v) <= 5e-7 for v in checks)
-    return dict(hits=len(hits), correct=hits, identities=consistent,
-                format_ok=True)
-
-
 STAGES = (
-    ("shape", "Return only JSON with numeric fields a=1, b=2, c=3.",
-     dict(a=1, b=2, c=3)),
     ("math", """Return only numeric JSON with nine decimal places.
 sum: 17+25. product: 7*8. ratio: 3/8. fair: reciprocal of 0.625.
 ev: expected net profit on a unit stake with decimal odds 1.80,
@@ -131,7 +117,7 @@ def schema(stage):
         "required": list(fields), "additionalProperties": False}))
 
 
-def diagnose(choice, stage=2):
+def diagnose(choice, stage=1):
     """Only fixed labels, known field names and counts may leave this function."""
     name, _, fields = STAGES[stage]
     if type(choice) is not dict:
@@ -182,19 +168,13 @@ def diagnose(choice, stage=2):
             return fail("FORMAT", "wrong_type_" + key)
         if type(v) is float and not math.isfinite(v):
             return fail("FORMAT", "nonfinite")
-    wrong = [k for k, v in fields.items() if abs(x[k]) > 1e100 or abs(x[k]-v) > 5e-7]
+    wrong = [k for k, v in fields.items() if abs(x[k]) > 1e100 or abs(x[k]-v) > TOLERANCE]
     out.update(format_ok=True, wrong=wrong)
-    if stage == 0:
-        return dict(out, status="FAIL" if wrong else "PASS", reason="literal" if wrong else "ok",
-                    category="FORMAT" if wrong else "OK", format_ok=not wrong)
     out["hits"] = len(fields)-len(wrong)
-    if stage == 2 and all(abs(v) <= 1e100 for v in x.values()):
-        out.update(numeric_score(x))
-        if not wrong:
-            try:
-                validate(raw)
-            except ValueError:
-                return dict(out, status="FAIL", category="ARITHMETIC", reason="inconsistent")
+    if stage == 1 and all(abs(v) <= 1e100 for v in x.values()):
+        out["identities"] = sum(abs(v) <= TOLERANCE for v in identities(x))
+        if not wrong and out["identities"] != 8:
+            return dict(out, status="FAIL", category="ARITHMETIC", reason="inconsistent")
     return dict(out, status="FAIL" if wrong else "PASS",
                 category="ARITHMETIC" if wrong else "OK", reason="values" if wrong else "ok")
 

@@ -1,8 +1,11 @@
-name: AI TEAM PRO - synthetic benchmark
+name: AI TEAM PRO - offline audit
 on:
   push:
     branches: [research/ai-team-pro]
-    paths: ['research/ai_team_pro/**', '.github/workflows/ai-team-api-test.yml']
+    paths:
+      - research/ai_team_pro/*.py
+      - research/ai_team_pro/requirements.txt
+      - .github/workflows/ai-team-api-test.yml
 permissions:
   contents: read
 concurrency:
@@ -11,12 +14,19 @@ concurrency:
 jobs:
   offline:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: research/ai_team_pro
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v
-        working-directory: research/ai_team_pro
-      - name: Read persisted quota
-        working-directory: research/ai_team_pro
-        run: python3 -c 'import json; print(json.load(open("quota.json")))'
+          sparse-checkout: |
+            research/ai_team_pro
+            .github/workflows
+      - run: python3 -V
+      - run: python3 -B -S secret_scan.py
+      - run: python3 -B -S -m unittest -v
+      - run: python3 -B -S crosscheck.py
+      - run: python3 -B -S mutations.py
