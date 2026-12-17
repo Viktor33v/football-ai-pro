@@ -12,6 +12,8 @@ LOOP = "test_loopback.Loopback."
 REPLAY = "test_v07.Replay."
 WIRE = "test_v07.Wire."
 MIGRATE = "test_v07.Migration."
+GAP = "test_v08.Gaps."
+AUTH = "test_v08.Access."
 CASES = (
     ("github-host", "transport", '"api.github.com"', '"wrong.invalid"', SEC+"test_headers_and_routes"),
     ("router-host", "transport", '"openrouter.ai"', '"wrong.invalid"', SEC+"test_headers_and_routes"),
@@ -58,32 +60,50 @@ CASES = (
     ("429-envelope", "gateway", 'provider_error(response)', 'pass', WIRE+"test_catalog_error_priority"),
     ("unicode", "benchmark", 'value.encode("utf-8")', 'pass', WIRE+"test_strict_json"),
     ("underflow", "benchmark", 'value == 0 and precise != 0', 'False', WIRE+"test_price_never_rounds_to_zero"),
+    ("res-day-future", "ledger", 'e.get("resolution", {}).get("day", "") > day', 'False',
+     GAP+"test_res_day_future"),
+    ("canary-blocked", "coordinator", "if blocked(state, key):", "if False:", GAP+"test_canary_blocked"),
+    ("force-one-slot", "coordinator", "    one_slot = True", "    one_slot = False", GAP+"test_force_one_slot"),
+    ("gate-symlink", "gate", "if path.is_symlink():", "if False:", GAP+"test_gate_symlink"),
+    ("snapshot-size", "tasks", "len(raw) > 4096", "len(raw) > 4097", GAP+"test_snapshot_size"),
+    ("parse-token-len", "benchmark", "len(token) > 512", "len(token) > 513", GAP+"test_parse_token_len"),
+    ("request-gate", "transport", "require_access(approval, end)\n    name =", "name =", AUTH+"test_request_guard"),
+    ("exchange-gate", "transport", "require_access(approval, end)\n    host,", "host,", AUTH+"test_exchange_guard"),
+    ("override", "coordinator", "if overrides:", "if False:", AUTH+"test_reject_overrides"),
+    ("sent-replay", "ledger", '== "confirmed_sent"', '== "never"', "test_v08.Policy.test_4xx_manual_resolution"),
+    ("receipt-time", "gateway", "end - min(5.0, remaining(end)*.05)", "end", "test_v08.Policy.test_receipt_headroom"),
 )
 
 
 def run():
     here = Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory(dir=here) as tmp:
-        folder = Path(tmp)
+        folder = Path(tmp)/"research"/"ai_team_pro"
+        folder.mkdir(parents=True)
+        workflow = Path(".github/workflows/ai-team-api-test.yml")
+        (Path(tmp)/workflow.parent).mkdir(parents=True)
+        (Path(tmp)/workflow).write_bytes((here.parents[1]/workflow).read_bytes())
+        for src in [*here.glob("*.example.json"),here/"requirements.txt", here/".python-version"]:
+            (folder/src.name).write_bytes(src.read_bytes())
         for src in here.glob("*.py"):
             (folder/src.name).write_bytes(src.read_bytes())
 
         def execute(*tests):
             env = {k: os.environ[k] for k in ("PATH","SystemRoot","WINDIR") if k in os.environ}
             return subprocess.run([sys.executable,"-B","-S","-m","unittest",*tests],
-                                  cwd=tmp, env=env, capture_output=True, timeout=30)
+                                  cwd=folder, env=env, capture_output=True, timeout=30)
 
         if execute(*sorted({test for *_,test in CASES})).returncode:
             raise RuntimeError("baseline failed")
         missed = []
         for label, file, target, change, test in CASES:
             path = folder/(file+".py")
-            original = path.read_text()
+            original = path.read_text(encoding="utf-8")
             if original.count(target) != 1:
                 raise RuntimeError("ambiguous target " + label)
-            path.write_text(original.replace(target,change))
+            path.write_text(original.replace(target,change), encoding="utf-8", newline="\n")
             result = execute(test)
-            path.write_text(original)
+            path.write_text(original, encoding="utf-8", newline="\n")
             if (result.returncode != 1 or b"FAIL: test_" not in result.stderr
                     or b"AssertionError" not in result.stderr or b"ERROR:" in result.stderr):
                 missed.append(label)

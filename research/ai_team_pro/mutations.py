@@ -18,7 +18,7 @@ CASES = (
 
 def run():
     here = Path(__file__).resolve().parent
-    source = (here/"benchmark.py").read_text()
+    source = (here/"benchmark.py").read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory(dir=here) as tmp:
         path = Path(tmp)
         (path/"test_team.py").write_bytes((here/"test_team.py").read_bytes())
@@ -26,7 +26,7 @@ def run():
             if target and source.count(target) != 1:
                 raise RuntimeError("mutation target changed")
             changed = source.replace(target, fault, 1) if target else source
-            (path/"benchmark.py").write_text(changed)
+            (path/"benchmark.py").write_text(changed, encoding="utf-8")
             result = subprocess.run([sys.executable, "-B", "-S", "-m", "unittest", "test_team"],
                                     cwd=tmp, capture_output=True, timeout=10)
             if not target and result.returncode:

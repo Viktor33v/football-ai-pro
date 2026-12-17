@@ -1,4 +1,5 @@
-# CPython 3.11+ with the standard library. No pip packages.
-# Reproduction target: CPython 3.13.5 on Linux, python3 -B -S -m unittest -v
-# Local TLS tests and offline approval verification require OpenSSL CLI 3.x on PATH.
-# Verified with OpenSSL 3.5.7. No private key or certificate files are distributed.
+# Standard library only. No pip install.
+# Primary CPython 3.13.5 on Linux and Windows. Additional CI target 3.14.4 on Linux.
+# HTTPS loopback tests and offline signature verification use OpenSSL CLI 3.x.
+# Reproduce locally with python -B -S -m unittest -v and the commands in V08.md.
+# History audit additionally uses Git. No credentials or private keys required.

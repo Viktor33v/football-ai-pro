@@ -71,7 +71,7 @@ class Simulation:
     def run(self, **kw):
         kw.setdefault("one_slot", False)  # retain batch regression checks using the simulator only
         kw.setdefault("credentials", fixture_credentials())
-        return c.run(store=self.store, clock=lambda: self.day, send=self.send, **kw)
+        return c.simulate(store=self.store, clock=lambda: self.day, send=self.send, **kw)
 
 
 class Qualification(unittest.TestCase):
@@ -273,7 +273,7 @@ class LedgerTests(unittest.TestCase):
         store = Memory()
         with patch.object(store, 'cas', side_effect=Stop("cas_conflict")):
             with self.assertRaisesRegex(Stop, "deadline"):
-                c.run(store=store, send=Simulation().send, seconds=.03, clock=lambda: DAY, credentials=fixture_credentials())
+                c.simulate(store=store, send=Simulation().send, seconds=.03, clock=lambda: DAY, credentials=fixture_credentials())
 
     def test_cas_receipt(self):
         for result in (None, {}, {"content":{"sha":"bad"}, "commit":{"sha":"0"*40}}):
@@ -328,5 +328,5 @@ class Secrets(unittest.TestCase):
         def broken(*args):
             raise ValueError("private-test")
         with self.assertRaisesRegex(Stop, "^internal_error$") as caught:
-            c.run(send=broken, credentials=fixture_credentials())
+            c.simulate(send=broken, credentials=fixture_credentials())
         self.assertTrue(caught.exception.__suppress_context__)

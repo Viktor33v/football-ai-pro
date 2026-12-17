@@ -76,7 +76,7 @@ def local_connection(port):
 def local_store(port):
     context = ssl.create_default_context()
     def send(op, end, body=None):
-        with patch.object(t, "LIVE_ENABLED", True), patch.object(ssl, "create_default_context", return_value=context), \
+        with patch.object(t, "require_access", return_value=None), patch.object(ssl, "create_default_context", return_value=context), \
                 patch.object(http.client, "HTTPSConnection", local_connection(port)):
             data = t.exchange(op, body, {"GITHUB_TOKEN":fixture_credentials()["GITHUB_TOKEN"]}, end, None)
         return t.decode(data)
@@ -134,13 +134,13 @@ class Loopback(unittest.TestCase):
         # Real stdin, subprocess and response parser. The child has only test placeholders.
         program = ("import sys,transport as t; from test_loopback import local_connection; "
                    "t.http.client.HTTPSConnection=local_connection(int(sys.argv[1])); "
-                   "t.LIVE_ENABLED=True; t.worker()")
+                   "t.require_access=lambda *_:None; t.worker()")
         original = t.bounded
         def launch(cmd, payload, end):
             for secret in fixture_credentials().values():
                 self.assertNotIn(secret, str(cmd))
             return original([sys.executable, "-B", "-S", "-c", program, str(self.port)], payload, end)
-        with patch.object(t, "LIVE_ENABLED", True), patch.object(t, "bounded", launch):
+        with patch.object(t, "require_access", return_value=None), patch.object(t, "bounded", launch):
             return t.request(op, time.monotonic()+seconds, {} if op == "chat" else None, t.today(),
                              source=fixture_credentials())
 
@@ -150,7 +150,7 @@ class Loopback(unittest.TestCase):
             self.run_worker(op)
         self.assertEqual([q[2] for q in self.server.calls],
                          [None]+["Bearer "+v for v in fixture_credentials().values()])
-        with patch.object(t, "LIVE_ENABLED", True), patch.object(http.client, "HTTPSConnection") as conn:
+        with patch.object(t, "require_access", return_value=None), patch.object(http.client, "HTTPSConnection") as conn:
             for op in ("file:///etc/passwd", "https://openrouter.ai.evil", "http://api.github.com", "bad"):
                 with self.assertRaisesRegex(t.Stop, 'route_denied'):
                     t.request(op, time.monotonic()+5)
@@ -231,7 +231,7 @@ class Loopback(unittest.TestCase):
                          (32, 8, 32, 64))
 
     def test_utc_guard_in_worker(self):
-        with patch.object(t, "LIVE_ENABLED", True), patch.object(
+        with patch.object(t, "require_access", return_value=None), patch.object(
                 http.client, "HTTPSConnection", local_connection(self.port)):
             with self.assertRaisesRegex(t.Stop, "utc_changed"):
                 t.exchange("chat", {}, {"OPENROUTER_API_KEY":fixture_credentials()["OPENROUTER_API_KEY"]},
@@ -298,13 +298,13 @@ class Loopback(unittest.TestCase):
         self.server.fixed = (200, b'{}')
         for op in ("read", "catalog", "chat"):
             self.run_worker(op)
-        with patch.object(t, "LIVE_ENABLED", True), patch.object(
+        with patch.object(t, "require_access", return_value=None), patch.object(
                 http.client, "HTTPSConnection", local_connection(self.port)):
             t.exchange("write", {"branch":"research/ai-team-pro"},
                        {"GITHUB_TOKEN":fixture_credentials()["GITHUB_TOKEN"]}, time.monotonic()+3, None)
         self.assertEqual([c[0] for c in self.server.calls], ["GET", "GET", "POST", "PUT"])
         for i, (_, _, _, headers) in enumerate(self.server.calls):
-            self.assertEqual(headers["User-Agent"], "AI-Team-Pro/0.7")
+            self.assertEqual(headers["User-Agent"], "AI-Team-Pro/0.8")
             if i in (0, 3):
                 self.assertEqual(headers["Accept"], "application/vnd.github+json")
                 self.assertEqual(headers["X-GitHub-Api-Version"], "2026-03-10")

@@ -1,4 +1,4 @@
-"""V0.7 offline gate. Only fixed HTTPS operations, no ambient proxy or redirects."""
+"""V0.8 fixed HTTPS operations with independent parent and worker authorization."""
 import http.client
 import json
 import os
@@ -25,7 +25,6 @@ ROUTES = {
     "chat": (ROUTER, "POST", "/api/v1/chat/completions", "OPENROUTER_API_KEY"),
 }
 MAX_BYTES = 16_000_000
-LIVE_ENABLED = False
 
 
 class Stop(RuntimeError):
@@ -139,15 +138,26 @@ def read_response(response, op, end):
     return raw
 
 
-def exchange(op, body, credentials, end, day):
+def require_access(approval, end):
+    # Never trust a flag, cached approval result, callable identity or the parent
+    # process. Recheck all evidence in the process which opens the socket.
+    import gate
+    if approval is None:
+        approval = (False, "one-slot", None, None)
+    if type(approval) not in (tuple, list) or len(approval) != 4:
+        raise Stop("approval_invalid")
+    gate.authorize(*approval, end)
+    remaining(end)
+
+
+def exchange(op, body, credentials, end, day, *, approval=None):
     # HTTPSConnection never follows redirects. No URL, scheme or port from input.
     if op not in ROUTES:
         raise Stop("route_denied")
-    if not LIVE_ENABLED:
-        raise Stop("live_locked")
+    require_access(approval, end)
     host, method, path, name = ROUTES[op]
     headers = {"Content-Type": "application/json", "Cache-Control": "no-cache",
-               "User-Agent": "AI-Team-Pro/0.7", "Accept": "application/json"}
+               "User-Agent": "AI-Team-Pro/0.8", "Accept": "application/json"}
     if host == GITHUB:
         headers["Accept"] = "application/vnd.github+json"
         headers["X-GitHub-Api-Version"] = "2026-03-10"
@@ -185,10 +195,8 @@ def exchange(op, body, credentials, end, day):
 
 def worker():
     try:
-        op, body, credentials, end, day = parse(sys.stdin.buffer.read())
-        if not LIVE_ENABLED:
-            raise Stop("live_locked")
-        raw = exchange(op, body, credentials, end, day)
+        op, body, credentials, end, day, approval = parse(sys.stdin.buffer.read())
+        raw = exchange(op, body, credentials, end, day, approval=approval)
         remaining(end)
         sys.stdout.buffer.write(b"OK\n" + raw)
     except Stop as exc:
@@ -212,6 +220,8 @@ def worker_error(raw, op):
     code, seconds = data
     service = "github" if ROUTES[op][0] == GITHUB else "router"
     allowed = {"route_denied", "live_locked", "credential_scope", "credential_invalid",
+               "live_flag_required", "canary_locked", "mode_invalid", "review_mismatch",
+               "approval_invalid", "approval_missing", "code_symlink", "code_missing",
                "branch_denied", "tls_policy", "utc_changed", "deadline", "response_size",
                "tls_certificate", "transport_failed", "http_invalid", "http_framing",
                "http_incomplete", service+"_429", service+"_redirect"}
@@ -223,17 +233,16 @@ def worker_error(raw, op):
     raise Stop(code, seconds)
 
 
-def request(op, end, body=None, day=None, *, source=None):
+def request(op, end, body=None, day=None, *, source=None, approval=None):
     if op not in ROUTES:
         raise Stop("route_denied")
-    if not LIVE_ENABLED:
-        raise Stop("live_locked")
+    require_access(approval, end)
     name = ROUTES[op][3]
     if source is None:
         raise Stop("approval_missing")
     remaining(end)
     credentials = {name: credential(name, source.get(name))} if name else {}
-    payload = json.dumps([op, body, credentials, end, day], allow_nan=False).encode()
+    payload = json.dumps([op, body, credentials, end, day, approval], allow_nan=False).encode()
     cmd = [sys.executable, "-I", "-B", "-S", "-c",
            "import sys; sys.path.insert(0,sys.argv[1]); import transport; transport.worker()",
            str(Path(__file__).resolve().parent)]
@@ -247,4 +256,6 @@ def request(op, end, body=None, day=None, *, source=None):
 
 
 if __name__ == "__main__":
+    # A CLI worker must share the same Stop class as gate.
+    sys.modules["transport"] = sys.modules[__name__]
     worker()

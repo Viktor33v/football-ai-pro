@@ -53,9 +53,12 @@ def unique(pairs):
 
 def parse(raw, *, parse_float=float):
     """One JSON boundary for the wire, model, snapshots and ledger."""
-    def number(token):
+    def token_size(token):
         if len(token) > 512:
             reject()
+
+    def number(token):
+        token_size(token)
         try:
             precise = Decimal(token)
             if (not precise.is_finite() or abs(precise.adjusted()) > 1024
@@ -71,8 +74,7 @@ def parse(raw, *, parse_float=float):
             raise ValueError("nonfinite") from None
 
     def integer(token):
-        if len(token) > 512:
-            reject()
+        token_size(token)
         return int(token)
 
     def check(value, depth=0):

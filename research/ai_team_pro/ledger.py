@@ -35,9 +35,15 @@ def unresolved(item):
             or (item["status"] == "CLOSED" and item["resolution"]["reason"] == "abandoned_unknown"))
 
 
+def held(history):
+    # A sent request closed without a result is terminal, even across run IDs.
+    return (any(unresolved(e) for e in history)
+            or bool(history and history[-1].get("resolution", {}).get("reason") == "confirmed_sent"))
+
+
 def blocked(state, slot):
     # The UTC start date is not an idempotency key. Include other runs.
-    return any(unresolved(e) for slots in state["runs"].values() for e in slots.get(slot, ()))
+    return any(held(slots.get(slot, ())) for slots in state["runs"].values())
 
 
 def retryable(item):
@@ -272,7 +278,7 @@ class Ledger:
             state = load_state(self.raw)
             # Preserve every unresolved attempt and its counters, even across retention.
             def keep(rid, slots):
-                return rid >= floor or any(unresolved(e) or e["day"] >= floor
+                return rid >= floor or any(held(h) for h in slots.values()) or any(e["day"] >= floor
                                            or e.get("resolution", {}).get("day", "") >= floor
                                            for history in slots.values() for e in history)
             # When two expired runs share a debit date and only one has a

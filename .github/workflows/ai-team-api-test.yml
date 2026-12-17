@@ -4,6 +4,8 @@ on:
     branches: [research/ai-team-pro]
     paths:
       - research/ai_team_pro/*.py
+      - research/ai_team_pro/*.example.json
+      - research/ai_team_pro/.python-version
       - research/ai_team_pro/requirements.txt
       - .github/workflows/ai-team-api-test.yml
 permissions:
@@ -13,8 +15,20 @@ concurrency:
   cancel-in-progress: false
 jobs:
   offline:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python: '3.13.5'
+          - os: windows-2025
+            python: '3.13.5'
+          - os: ubuntu-24.04
+            python: '3.14.4'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
     defaults:
       run:
         working-directory: research/ai_team_pro
@@ -25,9 +39,14 @@ jobs:
           sparse-checkout: |
             research/ai_team_pro
             .github/workflows
-      - run: python3 -V
-      - run: python3 -B -S secret_scan.py
-      - run: python3 -B -S -m unittest -v
-      - run: python3 -B -S crosscheck.py
-      - run: python3 -B -S mutations.py
-      - run: python3 -B -S infra_mutations.py
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -V
+      - run: openssl version
+      - run: python -B -S secret_scan.py
+      - run: python -B -S -m unittest -v
+      - run: python -B -S crosscheck.py
+      - run: python -B -S mutations.py
+      - run: python -B -S infra_mutations.py
+      - run: python -B -S timing.py

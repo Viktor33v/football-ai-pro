@@ -1,26 +1,29 @@
-"""V0.7 qualification. Live routing is locked pending external review."""
+"""V0.8 qualification. Live routing is locked pending external review."""
 import json
 import os
 import gate
 import gateway
+import transport
+from functools import partial
 import signal
 import threading
 import time
 from contextlib import contextmanager
 
 from benchmark import STAGES, diagnose, parse, schema
-from ledger import GitStore, Ledger, blocked, retryable, check_quota
+from ledger import GitStore, Ledger, blocked, held, retryable, check_quota
 from gateway import evaluate_contract, check_prices, capabilities
-from transport import Stop, remaining, request, today
+from transport import Stop, remaining, today
 
 from registry import MODELS as REGISTRY, slot_id
 
 MODELS = tuple(REGISTRY)
+OUTPUT_LIMITS = (512, 2048)
 
 
 def body_for(model, stage, params):
     body = dict(model=model, messages=[dict(role="user", content=STAGES[stage][1])],
-                response_format=schema(stage), temperature=0, max_tokens=(4096, 8192)[stage],
+                response_format=schema(stage), temperature=0, max_tokens=OUTPUT_LIMITS[stage],
                 provider=gateway.policy())
     if "seed" in params:
         body["seed"] = 42
@@ -54,30 +57,56 @@ def watchdog(end):
     remaining(end)
 
 
-def run(*, run_id=None, seconds=120, send=request, store=None, clock=today,
-        credentials=None, one_slot=True, live=False, mode="one-slot",
-        reviewed=None, signature=None, model=None):
+@contextmanager
+def budget(seconds):
     if type(seconds) not in (int, float) or not 0 < seconds <= 120:
         raise Stop("deadline")
     end = time.monotonic()+seconds
     try:
         with watchdog(end):
-            if send is request or live or mode == "canary":
-                gate.authorize(live, mode, reviewed, signature, end)
-                credentials = os.environ
-                one_slot = True
-            if mode not in ("one-slot", "canary"):
-                raise Stop("mode_invalid")
-            wire = gateway.client(credentials or {}, send)
-            ledger = Ledger(store or GitStore(wire), clock() if run_id is None else run_id, end, clock)
-            broker = gateway.Gateway(ledger, wire, credentials or {}, one_slot=one_slot)
-            return qualify(broker, mode, model)
+            yield end
     except Stop:
         raise
     except TimeoutError:
         raise Stop("deadline") from None
     except Exception:
         raise Stop("internal_error") from None
+
+
+def run(*, run_id=None, seconds=120, live=False, mode="one-slot", reviewed=None,
+        signature=None, model=None, one_slot=True, **overrides):
+    """Real path. Test senders, stores, clocks and caller credentials are forbidden."""
+    if overrides:
+        raise Stop("transport_override")
+    with budget(seconds) as end:
+        approval = (live, mode, reviewed, str(signature) if signature else None)
+        gate.authorize(*approval, end)
+        credentials = transport.preflight(os.environ)
+        wire = partial(transport.request, source=credentials, approval=approval)
+        ledger = Ledger(GitStore(wire), today() if run_id is None else run_id, end)
+        one_slot = True
+        broker = gateway.Gateway(ledger, wire, credentials, one_slot=one_slot)
+        return qualify(broker, mode, model)
+
+
+def simulate(*, send, credentials, store=None, clock=today, run_id=None,
+             seconds=120, one_slot=True):
+    """Offline tests only. Never load environment credentials or a live approval."""
+    with budget(seconds) as end:
+        values = transport.preflight(credentials)
+        ledger = Ledger(store or GitStore(send), clock() if run_id is None else run_id, end, clock)
+        broker = gateway.Gateway(ledger, send, values, one_slot=one_slot)
+        return qualify(broker, "one-slot", None)
+
+
+def canary_candidate(state, selected):
+    """Pure planning check. Never imports or runs the probe."""
+    if selected not in MODELS:
+        raise Stop("unknown_model")
+    key = slot_id(selected, "canary")
+    if blocked(state, key):
+        raise Stop("already_claimed")
+    return selected
 
 
 def qualify(broker, mode, selected):
@@ -99,11 +128,7 @@ def qualify(broker, mode, selected):
 
     active = [m for m in MODELS if needed(m, 0) or (passed(m, 0) and needed(m, 1))]
     if mode == "canary":
-        if selected not in MODELS:
-            raise Stop("unknown_model")
-        if blocked(ledger.state, slot_id(selected, "canary")):
-            raise Stop("already_claimed")
-        active = [selected]
+        active = [canary_candidate(ledger.state, selected)]
     if active:
         check_quota(ledger.state, ledger.window()[0], "research")
     params = broker.prepare(active)
@@ -131,8 +156,17 @@ def qualify(broker, mode, selected):
     summary["run_id"] = ledger.rid
     summary["passed"] = [m for m in MODELS if passed(m, 1)]
     summary["results"] = ledger.state["runs"].get(ledger.rid, {})
-    summary["blocked"] = [slot(m, i) for m in MODELS for i in range(len(STAGES))
-                          if blocked(ledger.state, slot(m, i))]
+    # An older ambiguous attempt followed by a terminal score still needs
+    # review. Do not label the completed score itself as missing.
+    summary["blocked"], summary["historical_review"] = [], []
+    for m in MODELS:
+        for i in range(len(STAGES)):
+            key = slot(m,i)
+            histories = [slots[key] for slots in ledger.state["runs"].values()
+                         if key in slots and held(slots[key])]
+            if histories:
+                historical = all(h[-1]["status"] in ("PASS","FAIL") for h in histories)
+                summary["historical_review" if historical else "blocked"].append(key)
     return summary
 
 

@@ -42,7 +42,7 @@ class Security(unittest.TestCase):
 
     def test_branch(self):
         self.assertEqual(t.BRANCH, "research/ai-team-pro")
-        with patch.object(t, "LIVE_ENABLED", True), patch.object(http.client, "HTTPSConnection") as conn:
+        with patch.object(t, "require_access", return_value=None), patch.object(http.client, "HTTPSConnection") as conn:
             successful_connection(conn)
             for branch in ("main", "research/ai-team-pro ", "refs/heads/main", None):
                 with self.assertRaisesRegex(t.Stop, "branch_denied"):
@@ -62,7 +62,7 @@ class Security(unittest.TestCase):
 
     def test_separate_tokens(self):
         tokens = fixture_credentials()
-        with patch.object(t, "LIVE_ENABLED", True), patch.object(http.client, "HTTPSConnection") as conn:
+        with patch.object(t, "require_access", return_value=None), patch.object(http.client, "HTTPSConnection") as conn:
             successful_connection(conn)
             for op in ("read", "write", "chat", "catalog"):
                 with self.assertRaisesRegex(t.Stop, "credential_scope"):
@@ -85,20 +85,20 @@ class Security(unittest.TestCase):
         with patch.dict(os.environ, sentinels):
             received = json.loads(t.bounded(command, b"", time.monotonic()+3))
         self.assertFalse(set(received).intersection(sentinels))
-        self.assertFalse(set(received)-{"SystemRoot","WINDIR","LC_CTYPE"})
+        self.assertFalse({v.upper() for v in received}-{"SYSTEMROOT","WINDIR","LC_CTYPE"})
 
     def test_transport_lock(self):
         with patch.object(t, "bounded") as child, patch.object(http.client,"HTTPSConnection") as conn:
-            with self.assertRaisesRegex(t.Stop, "live_locked"):
+            with self.assertRaisesRegex(t.Stop, "live_flag_required"):
                 t.request("read", time.monotonic()+2)
-            with self.assertRaisesRegex(t.Stop, "live_locked"):
+            with self.assertRaisesRegex(t.Stop, "live_flag_required"):
                 t.exchange("read", None, {}, time.monotonic()+2, None)
             child.assert_not_called()
             conn.assert_not_called()
         result = subprocess.run([sys.executable,"-B","-S",str(Path(t.__file__))],
-                                input=json.dumps(["read",None,{},time.monotonic()+2,None]).encode(),
+                                input=json.dumps(["read",None,{},time.monotonic()+2,None,None]).encode(),
                                 capture_output=True, timeout=5)
-        self.assertEqual(json.loads(result.stdout)[0], "live_locked")
+        self.assertEqual(json.loads(result.stdout)[0], "live_flag_required")
 
     def test_no_signal_deadline(self):
         def delayed():
@@ -138,7 +138,7 @@ class Security(unittest.TestCase):
             with self.assertRaisesRegex(t.Stop, expected):
                 gate.authorize(live, "one-slot", reviewed, None, time.monotonic()+3)
         self.assertFalse(gate.BUDGET_VERIFIED)
-        self.assertFalse(t.LIVE_ENABLED)
+        self.assertFalse(gate.LIVE_ENABLED)
 
     def test_reviewed_digest(self):
         with tempfile.TemporaryDirectory() as d:
@@ -200,7 +200,7 @@ class Tls(unittest.TestCase):
             self.assertEqual(addr,(host,443))
             return original(("127.0.0.1", self.port), *args, **kw)
         context = ssl.create_default_context(cafile=str(self.cert) if trusted else None)
-        with patch.object(t, "LIVE_ENABLED", True), patch.object(socket, "create_connection", connect), \
+        with patch.object(t, "require_access", return_value=None), patch.object(socket, "create_connection", connect), \
                 patch.dict(t.ROUTES, {"catalog": (host,"GET","/",None)}), \
                 patch.object(ssl, "create_default_context", return_value=context):
             return t.exchange("catalog", None, {}, time.monotonic()+3, None)
@@ -224,7 +224,7 @@ class Tls(unittest.TestCase):
             if not required:
                 insecure.verify_mode = ssl.CERT_NONE
             with patch.object(ssl, "create_default_context", return_value=insecure), \
-                    patch.object(t, "LIVE_ENABLED", True), patch.object(http.client, "HTTPSConnection") as conn:
+                    patch.object(t, "require_access", return_value=None), patch.object(http.client, "HTTPSConnection") as conn:
                 successful_connection(conn)
                 with self.assertRaisesRegex(t.Stop, "tls_policy"):
                     t.exchange("catalog", None, {}, time.monotonic()+1, None)
@@ -263,7 +263,7 @@ class FaultChecks(unittest.TestCase):
             t.remaining(time.monotonic()-1)
 
     def test_expired_post(self):
-        with patch.object(t,"LIVE_ENABLED",True), patch.object(http.client,"HTTPSConnection") as conn:
+        with patch.object(t,"require_access",return_value=None), patch.object(http.client,"HTTPSConnection") as conn:
             successful_connection(conn)
             with self.assertRaisesRegex(t.Stop, "utc_changed"):
                 t.exchange("chat", {}, {"OPENROUTER_API_KEY":fixture_credentials()["OPENROUTER_API_KEY"]},
@@ -296,7 +296,7 @@ class FaultChecks(unittest.TestCase):
             openssl("genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048", "-out", str(key))
             public = openssl("pkey", "-in", str(key), "-pubout")
             digest = gate.fingerprint()
-            message = json.dumps(["AI_TEAM_PRO_V07",digest,"one-slot",DAY], separators=(",", ":")).encode()
+            message = json.dumps(["AI_TEAM_PRO_V08",digest,"one-slot",DAY], separators=(",", ":")).encode()
             sig.write_bytes(openssl("dgst", "-sha256", "-sign", str(key), data=message))
             with patch.object(gate, "APPROVER_PEM", public), patch.object(gate,"today",return_value=DAY):
                 with self.assertRaisesRegex(t.Stop, "live_locked"):

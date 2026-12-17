@@ -1,12 +1,11 @@
 """Single path for all metered requests. No bot clients and no caller-supplied URLs."""
-from functools import partial
 import json
 import time
 import re
 from decimal import Decimal
 
 from registry import MODELS, slot_id
-from transport import Stop, preflight, remaining, request
+from transport import Stop, preflight, remaining
 
 
 def zero(value):
@@ -78,17 +77,11 @@ def evaluate_contract(result, model):
     return choices
 
 
-def client(credentials, wire=request):
-    values = preflight(credentials)
-    if wire is request:
-        return partial(request, source=values)
-    return wire
-
-
 class Gateway:
     def __init__(self, ledger, send, credentials, *, one_slot=True):
         self.ledger = ledger
-        self.send = client(credentials, send)
+        preflight(credentials)
+        self.send = send
         self.one_slot = one_slot
         self.used = 0
         self.params = None
@@ -139,8 +132,10 @@ class Gateway:
             raise Stop("utc_changed")
         remaining(end)
         start = time.monotonic()
-        result = self.send("chat", end, body, day)
-        remaining(end)
+        # The worker must leave a slice of the same 120 s for the receipt.
+        post_end = end - min(5.0, remaining(end)*.05)
+        result = self.send("chat", post_end, body, day)
+        remaining(post_end)
         elapsed = round(time.monotonic()-start, 3)
         evaluate_contract(result, model)
         metrics = evaluate(result)
