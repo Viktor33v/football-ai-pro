@@ -9,6 +9,10 @@ MODELS = MappingProxyType({NEMOTRON: "Nemotron", FLINT: "Flint", GEMMA: "Gemma 3
 ORIGINS = MappingProxyType({NEMOTRON: ("nvidia", "nemotron-3"),
                             FLINT: ("recursive", "flint-v1.1"),
                             GEMMA: ("google", "gemma-4")})
+# Offline fixture identifiers only. Never accept a registry from a prediction.
+SYNTHETIC_SOURCES = MappingProxyType({
+    NEMOTRON: "sim-nvidia", FLINT: "sim-recursive", GEMMA: "sim-google",
+})
 
 
 def exact_model(requested, returned):

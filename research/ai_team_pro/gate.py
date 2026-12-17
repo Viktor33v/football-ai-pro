@@ -50,7 +50,7 @@ def authorize(live, mode, reviewed, signature, end):
         raise Stop("approval_invalid")
     # A separate reviewer must sign the code identity, mode and UTC date.
     day = today()
-    statement = json.dumps(["AI_TEAM_PRO_V09_V3", digest, mode, day], separators=(",", ":")).encode()
+    statement = json.dumps(["AI_TEAM_PRO_V09_V4", digest, mode, day], separators=(",", ":")).encode()
     import tempfile
     with tempfile.TemporaryDirectory() as folder:
         key = Path(folder, "reviewer.pem")

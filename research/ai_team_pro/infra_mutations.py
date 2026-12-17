@@ -14,6 +14,10 @@ WIRE = "test_v07.Wire."
 MIGRATE = "test_v07.Migration."
 GAP = "test_v08.Gaps."
 AUTH = "test_v08.Access."
+V4_ID = "test_v09_v4.Identity."
+V4_DATA = "test_v09_v4.DataQuality."
+V4_POOL = "test_v09_v4.Pool."
+V4_RUN = "test_v09_v4.Integration."
 CASES = (
     ("github-host", "transport", '"api.github.com"', '"wrong.invalid"', SEC+"test_headers_and_routes"),
     ("router-host", "transport", '"openrouter.ai"', '"wrong.invalid"', SEC+"test_headers_and_routes"),
@@ -90,6 +94,34 @@ CASES = (
     ("large-mass", "benchmark", "if k > 150:", "if False:", "test_v09.Arithmetic.test_large_counts"),
     ("time-underflow", "timing", 'finite(size/rate,"timing_range")', "min(size/rate,1e308)",
      "test_v09.Arithmetic.test_timing"),
+    ("legacy-order", "panel", "members = ordered_rows(members)", "members = list(members)",
+     V4_ID+"test_legacy_multi_fault"),
+    ("v4-order", "ensemble", "rows = ordered_rows(rows)", "rows = list(rows)", V4_ID+"test_multi_fault"),
+    ("trusted-source", "ensemble", "SYNTHETIC_SOURCES.get(mid) == source", "True",
+     V4_ID+"test_registered"),
+    ("verified-id", "ensemble", 'and mid == r["model"]', "and True",
+     V4_ID+"test_identity_mismatch"),
+    ("trace-collision", "ensemble", '("trace", trace)', '("trace", mid)', V4_ID+"test_r13_trace_request"),
+    ("request-collision", "ensemble", '("request", request)', '("request", mid)', V4_ID+"test_r14_verified_model"),
+    ("conflicting-replay", "ensemble", "original is None or payload == original", "True",
+     V4_ID+"test_r17_conflicting_payload"),
+    ("freshness", "quality", "cutoff - created <= MAX_AGE", "True", V4_DATA+"test_snapshot_ttl"),
+    ("cutoff", "quality", "available < cutoff", "available <= cutoff", V4_DATA+"test_future_snapshot"),
+    ("history-cutoff", "ensemble", 'cutoff = min(m["time"]', 'cutoff = max(m["time"]',
+     V4_DATA+"test_prevent_future_result"),
+    ("after-finish", "ensemble", "start < end <= available", "start < end", V4_DATA+"test_results_clock"),
+    ("double-chance", "quality", "same(m[pair] + result[excluded], 1)", "pass",
+     V4_DATA+"test_market_identities"),
+    ("halves-union", "quality", 'le(m["o05"], first + second)', "pass", V4_DATA+"test_halves"),
+    ("btts-bound", "quality", 'le(m["btts"], m["o15"])', "pass", V4_DATA+"test_btts_bounds"),
+    ("log-weights", "ensemble", "w*math.log(p[k])", "math.log(p[k])", V4_POOL+"test_r20_permutations"),
+    ("linear-weights", "ensemble", "w*p[k] for p,w in items", "p[k]/len(items) for p,w in items",
+     V4_POOL+"test_r20_permutations"),
+    ("skill-weighting", "ensemble", "math.exp(skill - best)", "1.0", V4_RUN+"test_end_to_end_decimal"),
+    ("effective-size", "ensemble", "ess >= MIN_SAMPLE", "True", V4_RUN+"test_low_effective_sample"),
+    ("v4-clones", "ensemble", "dependence < MAX_CORRELATION", "True", V4_RUN+"test_clone"),
+    ("v4-low-confidence", "ensemble", 'm["confidence"] >= MIN_CONFIDENCE', 'True',
+     V4_RUN+"test_low_confidence"),
 )
 
 

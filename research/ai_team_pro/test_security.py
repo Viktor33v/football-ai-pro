@@ -293,7 +293,7 @@ class FaultChecks(unittest.TestCase):
             openssl("genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048", "-out", str(key))
             public = openssl("pkey", "-in", str(key), "-pubout")
             digest = gate.fingerprint()
-            message = json.dumps(["AI_TEAM_PRO_V09_V3",digest,"one-slot",DAY], separators=(",", ":")).encode()
+            message = json.dumps(["AI_TEAM_PRO_V09_V4",digest,"one-slot",DAY], separators=(",", ":")).encode()
             sig.write_bytes(openssl("dgst", "-sha256", "-sign", str(key), data=message))
             with patch.object(gate, "APPROVER_PEM", public), patch.object(gate,"today",return_value=DAY):
                 with self.assertRaisesRegex(t.Stop, "live_locked"):

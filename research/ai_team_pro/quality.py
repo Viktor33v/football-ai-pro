@@ -1,0 +1,135 @@
+"""Pure validation of synthetic pre-match snapshots. Integer UTC seconds only."""
+import json
+import math
+import re
+
+from benchmark import TOLERANCE, poisson
+from numeric import finite
+
+LABELS = ("1", "X", "2")
+MAX_AGE = 3600
+MIN_SAMPLE = 32
+MIN_CONFIDENCE = .80
+MAX_SPREAD = .08
+MAX_DEVIATION = .08
+MAX_CORRELATION = .90
+
+
+class Reject(ValueError):
+    pass
+
+
+def require(condition, code):
+    if not condition:
+        raise Reject(code)
+
+
+def shape(row, *keys):
+    require(type(row) is dict and row.keys() == set(keys), "schema")
+
+
+def ordered_rows(rows):
+    """Canonical order even for malformed replies with the same model ID."""
+    return sorted(rows, key=lambda r: json.dumps(r, sort_keys=True, separators=(",", ":"),
+                                                  allow_nan=False))
+
+
+def identifier(value):
+    require(type(value) is str and re.fullmatch(r"sim-[a-z0-9-]{1,48}", value), "identifier")
+    return value
+
+
+def probability(value):
+    value = finite(value, "probability")
+    require(0 <= value <= 1, "probability")
+    return value
+
+
+def distribution(values):
+    shape(values, *LABELS)
+    clean = {key: probability(values[key]) for key in LABELS}
+    mass = math.fsum(clean.values())
+    require(abs(mass - 1) <= TOLERANCE, "probability_mass")
+    return {key: value / mass for key, value in clean.items()}
+
+
+def timestamp(value):
+    # Booleans, floats, milliseconds, and unrepresentable UTC dates are invalid.
+    require(type(value) is int and 0 < value <= 253402300799, "timestamp")
+    return value
+
+
+def current_times(created, available, cutoff):
+    created, available, cutoff = map(timestamp, (created, available, cutoff))
+    require(created <= available, "time_order")
+    require(available < cutoff, "future_data")
+    require(cutoff - created <= MAX_AGE, "stale")
+    return created, available
+
+
+def normalize(errors):
+    require(len(errors) >= MIN_SAMPLE, "small_holdout")
+    mean = math.fsum(errors) / len(errors)
+    centered = [x - mean for x in errors]
+    norm = math.sqrt(math.fsum(x*x for x in centered))
+    require(norm > 1e-12, "independence_unknown")
+    return [v / norm for v in centered]
+
+
+def score_reference(home, away):
+    """Independent Poisson marginals and the four low-score DC adjustments."""
+    for rate in (home, away):
+        require(type(rate) in (int, float) and 0 <= rate <= 20, "goal_rate")
+    h = [poisson(home, i) for i in range(96)]
+    a = [poisson(away, i) for i in range(96)]
+    # At rates <= 20 the omitted mass is below double precision.
+    wins = math.fsum(mass * math.fsum(a[:i]) for i, mass in enumerate(h))
+    losses = math.fsum(mass * math.fsum(h[:i]) for i, mass in enumerate(a))
+    draw = math.fsum(x*y for x, y in zip(h, a))
+    shift = -.05 * home * away * h[0] * a[0]
+    return distribution({"1":wins + shift, "X":draw - 2*shift, "2":losses + shift})
+
+
+def check_markets(row):
+    """Required probabilities all describe one pre-match snapshot and regulation time."""
+    shape(row, "1X2", "1X", "X2", "12", "dnb_push", "o05", "o15", "o25", "u25", "o35",
+          "btts", "no_btts", "first_o05", "second_o05", "corners_o85", "corners_o95",
+          "cards_o35", "cards_o45")
+    result = distribution(row["1X2"])
+    m = {k: probability(v) for k, v in row.items() if k != "1X2"}
+
+    def same(x, y):
+        require(abs(x - y) <= TOLERANCE, "market_identity")
+
+    def le(x, y):
+        require(x <= y + TOLERANCE, "market_bound")
+
+    for pair, excluded in (("1X","2"), ("X2","1"), ("12","X")):
+        same(m[pair] + result[excluded], 1)
+    same(m["dnb_push"], result["X"])
+    same(m["o25"] + m["u25"], 1)
+    same(m["btts"] + m["no_btts"], 1)
+    for low, high in (("o05","o15"), ("o15","o25"), ("o25","o35"),
+                      ("corners_o85","corners_o95"), ("cards_o35","cards_o45")):
+        le(m[high], m[low])
+    # A scoreless game is a draw. A non-zero draw implies BTTS.
+    le(1 - m["o05"], result["X"])
+    le(result["X"] - (1 - m["o05"]), m["btts"])
+    le(m["btts"], m["o15"])
+    le(m["btts"], result["X"] + m["o25"])
+    first, second = m["first_o05"], m["second_o05"]
+    le(max(first, second), m["o05"])
+    le(m["o05"], first + second)
+    le(first + second - m["o05"], m["o15"])
+    return result
+
+
+def snapshot(row, case, decision):
+    shape(row, "case", "observed_ts", "available_ts", "home", "away", "markets")
+    require(row["case"] == case, "scope")
+    _, known = current_times(row["observed_ts"], row["available_ts"], decision)
+    market = check_markets(row["markets"])
+    reference = score_reference(row["home"], row["away"])
+    require(all(abs(reference[k] - market[k]) <= MAX_DEVIATION for k in LABELS),
+            "market_reference")
+    return known, reference, market

@@ -304,7 +304,7 @@ class Loopback(unittest.TestCase):
                        {"GITHUB_TOKEN":fixture_credentials()["GITHUB_TOKEN"]}, time.monotonic()+3, None)
         self.assertEqual([c[0] for c in self.server.calls], ["GET", "GET", "POST", "PUT"])
         for i, (_, _, _, headers) in enumerate(self.server.calls):
-            self.assertEqual(headers["User-Agent"], "AI-Team-Pro/0.9-v3")
+            self.assertEqual(headers["User-Agent"], "AI-Team-Pro/0.9-v4")
             if i in (0, 3):
                 self.assertEqual(headers["Accept"], "application/vnd.github+json")
                 self.assertEqual(headers["X-GitHub-Api-Version"], "2026-03-10")

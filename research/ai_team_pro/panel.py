@@ -1,57 +1,20 @@
 """Read-only synthetic model diagnostics. No prediction publication or voting."""
 from itertools import combinations
 import json
-from math import fsum, sqrt
-import re
+from math import fsum
 
 from benchmark import parse
-from numeric import finite
+from quality import (Reject, require, shape, identifier, probability, ordered_rows, normalize,
+                     MIN_SAMPLE, MIN_CONFIDENCE, MAX_SPREAD, MAX_DEVIATION, MAX_CORRELATION)
 from offline import isolated
 from registry import MODELS, ORIGINS, exact_model
 from tasks import shadow
 
-MAX_INPUT = 32768
-MIN_SAMPLE = 32
-MIN_CONFIDENCE = .80
-MAX_SPREAD = .08
-MAX_DEVIATION = .08
-MAX_CORRELATION = .90
+LEGACY_MAX_INPUT = 32768
+MAX_INPUT = 262144
 TARGETS = {"football":("goals_over25","both_score"),
            "tactic":("corners_over85","corners_over95","cards_over35"),
            "gol":("first_over05","second_over05")}
-
-
-class Reject(ValueError):
-    pass
-
-
-def require(condition, code):
-    if not condition:
-        raise Reject(code)
-
-
-def shape(row, *keys):
-    require(type(row) is dict and row.keys() == set(keys), "schema")
-
-
-def identifier(value):
-    require(type(value) is str and re.fullmatch(r"sim-[a-z0-9-]{1,48}",value), "identifier")
-    return value
-
-
-def probability(value):
-    value = finite(value,"probability")
-    require(0 <= value <= 1, "probability")
-    return value
-
-
-def normalize(errors):
-    require(len(errors) >= MIN_SAMPLE, "small_holdout")
-    mean = fsum(errors)/len(errors)
-    centered = [x-mean for x in errors]
-    norm = sqrt(fsum(x*x for x in centered))
-    require(norm > 1e-12, "independence_unknown")
-    return [v/norm for v in centered]
 
 
 def evaluate(row):
@@ -83,13 +46,16 @@ def evaluate(row):
 
     members = row["responses"]
     require(type(members) is list and len(members) == len(MODELS),"incomplete_panel")
-    models, responses, publishers, families = set(), set(), set(), set()
-    vectors, predictions, errors = [], [], []
+    # Prioritize schema and identity for the entire panel before scoring anyone.
+    members = ordered_rows(members)
     for member in members:
         shape(member,"requested","model","publisher","family","response_id","case",
               "product","market","probability","confidence","history")
+    require(all(exact_model(m["requested"], m["model"]) for m in members), "identity")
+    models, responses, publishers, families = set(), set(), set(), set()
+    vectors, predictions, errors = [], [], []
+    for member in members:
         requested = member["requested"]
-        require(exact_model(requested,member["model"]),"identity")
         require(requested not in models,"duplicate_model")
         models.add(requested)
         publisher, family = ORIGINS[requested]
@@ -130,7 +96,12 @@ def decide(raw):
         if type(raw) is str:
             raw = raw.encode("utf-8")
         require(type(raw) is bytes and len(raw) <= MAX_INPUT,"size")
-        return evaluate(parse(raw))
+        row = parse(raw)
+        if type(row) is dict and row.get("schema") == "panel.v4":
+            from ensemble import evaluate_1x2
+            return evaluate_1x2(row)
+        require(len(raw) <= LEGACY_MAX_INPUT, "size")
+        return evaluate(row)
     except Reject as exc:
         return dict(status="ABSTAIN",reason=exc.args[0])
     except (ValueError, TypeError, RecursionError, OverflowError):
