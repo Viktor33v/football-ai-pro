@@ -22,6 +22,15 @@ import transport as t
 from test_qualification import fixture_credentials, Simulation, DAY
 
 
+def successful_connection(conn):
+    # Mutants bypassing a guard must reach a real assertion, not fail on an
+    # incomplete mock of the HTTPResponse context manager.
+    response = conn.return_value.getresponse.return_value.__enter__.return_value
+    response.status = 200
+    response.getheader.side_effect = {"Content-Length":"2"}.get
+    response.read.return_value = b"{}"
+
+
 class Security(unittest.TestCase):
     def test_headers_and_routes(self):
         path = "/repos/Viktor33v/football-ai-pro/contents/research/ai_team_pro/state/ledger.json"
@@ -34,8 +43,7 @@ class Security(unittest.TestCase):
     def test_branch(self):
         self.assertEqual(t.BRANCH, "research/ai-team-pro")
         with patch.object(t, "LIVE_ENABLED", True), patch.object(http.client, "HTTPSConnection") as conn:
-            conn.return_value.getresponse.return_value.status = 200
-            conn.return_value.getresponse.return_value.read.return_value = b"{}"
+            successful_connection(conn)
             for branch in ("main", "research/ai-team-pro ", "refs/heads/main", None):
                 with self.assertRaisesRegex(t.Stop, "branch_denied"):
                     t.exchange("write", {"branch":branch},
@@ -55,8 +63,7 @@ class Security(unittest.TestCase):
     def test_separate_tokens(self):
         tokens = fixture_credentials()
         with patch.object(t, "LIVE_ENABLED", True), patch.object(http.client, "HTTPSConnection") as conn:
-            conn.return_value.getresponse.return_value.status = 200
-            conn.return_value.getresponse.return_value.read.return_value = b"{}"
+            successful_connection(conn)
             for op in ("read", "write", "chat", "catalog"):
                 with self.assertRaisesRegex(t.Stop, "credential_scope"):
                     t.exchange(op, {}, tokens, time.monotonic()+1, DAY)
@@ -176,6 +183,7 @@ class Tls(unittest.TestCase):
                 pass
             def do_GET(self):
                 self.send_response(200)
+                self.send_header("Content-Length", "2")
                 self.end_headers()
                 self.wfile.write(b'{}')
 
@@ -217,8 +225,7 @@ class Tls(unittest.TestCase):
                 insecure.verify_mode = ssl.CERT_NONE
             with patch.object(ssl, "create_default_context", return_value=insecure), \
                     patch.object(t, "LIVE_ENABLED", True), patch.object(http.client, "HTTPSConnection") as conn:
-                conn.return_value.getresponse.return_value.status = 200
-                conn.return_value.getresponse.return_value.read.return_value = b"{}"
+                successful_connection(conn)
                 with self.assertRaisesRegex(t.Stop, "tls_policy"):
                     t.exchange("catalog", None, {}, time.monotonic()+1, None)
                 conn.assert_not_called()
@@ -257,8 +264,7 @@ class FaultChecks(unittest.TestCase):
 
     def test_expired_post(self):
         with patch.object(t,"LIVE_ENABLED",True), patch.object(http.client,"HTTPSConnection") as conn:
-            conn.return_value.getresponse.return_value.status = 200
-            conn.return_value.getresponse.return_value.read.return_value = b"{}"
+            successful_connection(conn)
             with self.assertRaisesRegex(t.Stop, "utc_changed"):
                 t.exchange("chat", {}, {"OPENROUTER_API_KEY":fixture_credentials()["OPENROUTER_API_KEY"]},
                            time.monotonic()+1, "2000-01-01")
@@ -290,7 +296,7 @@ class FaultChecks(unittest.TestCase):
             openssl("genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048", "-out", str(key))
             public = openssl("pkey", "-in", str(key), "-pubout")
             digest = gate.fingerprint()
-            message = json.dumps(["AI_TEAM_PRO_V06",digest,"one-slot",DAY], separators=(",", ":")).encode()
+            message = json.dumps(["AI_TEAM_PRO_V07",digest,"one-slot",DAY], separators=(",", ":")).encode()
             sig.write_bytes(openssl("dgst", "-sha256", "-sign", str(key), data=message))
             with patch.object(gate, "APPROVER_PEM", public), patch.object(gate,"today",return_value=DAY):
                 with self.assertRaisesRegex(t.Stop, "live_locked"):

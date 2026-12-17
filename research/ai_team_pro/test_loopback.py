@@ -11,6 +11,7 @@ import unittest
 from datetime import date, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest.mock import patch
+import ssl
 
 import ledger as l
 import transport as t
@@ -35,7 +36,11 @@ class Fake(BaseHTTPRequestHandler):
             self.send_header("Location", "/forbidden")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            if len(data) <= t.MAX_BYTES:  # over-limit responses are rejected at headers
+                raise
 
     def serve(self):
         server = self.server
@@ -69,15 +74,18 @@ def local_connection(port):
 
 
 def local_store(port):
+    context = ssl.create_default_context()
     def send(op, end, body=None):
-        with patch.object(t, "LIVE_ENABLED", True), patch.object(http.client, "HTTPSConnection", local_connection(port)):
+        with patch.object(t, "LIVE_ENABLED", True), patch.object(ssl, "create_default_context", return_value=context), \
+                patch.object(http.client, "HTTPSConnection", local_connection(port)):
             data = t.exchange(op, body, {"GITHUB_TOKEN":fixture_credentials()["GITHUB_TOKEN"]}, end, None)
         return t.decode(data)
     return l.GitStore(send)
 
 
-def contender(port, number, ready, queue):
-    # Distinct slots, same UTC day and same initial SHA.
+def contender(port, number, ready, queue, lanes):
+    # 40 independent start dates/slots race from one SHA. Queue only tasks
+    # sharing the very same product/model until a definitive receipt exists.
     product = "research"
     # 12 research, 8 football, 6 tactic, 6 gol plus eight extra contenders.
     if number < 32:
@@ -86,7 +94,15 @@ def contender(port, number, ready, queue):
     try:
         record = l.Ledger(local_store(port), rid, time.monotonic()+60, lambda: DAY)
         ready.wait(timeout=40)
-        record.reserve(slot_id(V5_ORDER[number%3], "math" if product == "research" else "shadow", product))
+        if not lanes:
+            # No interprocess lock. Same request, different run IDs, no receipt.
+            record.reserve(slot_id(V5_ORDER[0], "math"))
+            queue.put("reserved")
+            return
+        key = slot_id(V5_ORDER[number%3], "math" if product == "research" else "shadow", product)
+        with lanes[product, number%3]:
+            record.reserve(key)
+            record.finish(key, dict(status="PASS", hits=5 if product == "research" else 1, reason="ok"))
         result = "reserved"
     except t.Stop as exc:
         result = "quota" if exc.code in ("quota", "product_quota") else exc.code
@@ -114,7 +130,7 @@ class Loopback(unittest.TestCase):
         self.addCleanup(s.server_close)
         self.addCleanup(s.shutdown)
 
-    def run_worker(self, op):
+    def run_worker(self, op, seconds=10):
         # Real stdin, subprocess and response parser. The child has only test placeholders.
         program = ("import sys,transport as t; from test_loopback import local_connection; "
                    "t.http.client.HTTPSConnection=local_connection(int(sys.argv[1])); "
@@ -125,7 +141,7 @@ class Loopback(unittest.TestCase):
                 self.assertNotIn(secret, str(cmd))
             return original([sys.executable, "-B", "-S", "-c", program, str(self.port)], payload, end)
         with patch.object(t, "LIVE_ENABLED", True), patch.object(t, "bounded", launch):
-            return t.request(op, time.monotonic()+10, {} if op == "chat" else None, t.today(),
+            return t.request(op, time.monotonic()+seconds, {} if op == "chat" else None, t.today(),
                              source=fixture_credentials())
 
     def test_hosts(self):
@@ -174,10 +190,11 @@ class Loopback(unittest.TestCase):
                 ledger.reserve(slot)
         self.assertEqual(ledger.state["days"][DAY], 2)
 
-    def test_40_processes(self):
+    def race(self, duplicate=False):
         ctx = mp.get_context("spawn")
         ready, q = ctx.Barrier(40), ctx.Queue()
-        jobs = [ctx.Process(target=contender, args=(self.port, n, ready, q)) for n in range(40)]
+        lanes = {} if duplicate else {(p,i):ctx.Lock() for p in CAPS for i in range(3)}
+        jobs = [ctx.Process(target=contender, args=(self.port, n, ready, q, lanes)) for n in range(40)]
         try:
             for job in jobs:
                 job.start()
@@ -191,14 +208,27 @@ class Loopback(unittest.TestCase):
                     job.kill()
                     job.join()
             q.close()
+        return results
+
+    def test_40_same_request_no_receipt(self):
+        results = self.race(duplicate=True)
         count = l.load_state(self.server.raw)["days"][DAY]
-        print("CAS", len(jobs), "processes,", self.server.conflicts, "conflicts,",
+        print("Duplicate race 40 processes,", self.server.conflicts, "conflicts,",
+              results.count("reserved"), "reserved,", results.count("already_claimed"), "blocked")
+        self.assertEqual((results.count("reserved"), results.count("already_claimed"), count,
+                          self.server.writes), (1, 39, 1, 1))
+        self.assertGreaterEqual(self.server.conflicts, 39)
+
+    def test_40_processes(self):
+        results = self.race()
+        count = l.load_state(self.server.raw)["days"][DAY]
+        print("CAS", len(results), "processes,", self.server.conflicts, "conflicts,",
               results.count("reserved"), "reserved,", results.count("quota"), "quota, ledger", count)
         data = l.load_state(self.server.raw)
         self.assertEqual({p: l.product_used(data, DAY, p) for p in CAPS}, dict(CAPS))
         self.assertGreater(self.server.conflicts, 0)
         self.assertEqual((results.count("reserved"), results.count("quota"), count, self.server.writes),
-                         (32, 8, 32, 32))
+                         (32, 8, 32, 64))
 
     def test_utc_guard_in_worker(self):
         with patch.object(t, "LIVE_ENABLED", True), patch.object(
@@ -207,6 +237,57 @@ class Loopback(unittest.TestCase):
                 t.exchange("chat", {}, {"OPENROUTER_API_KEY":fixture_credentials()["OPENROUTER_API_KEY"]},
                            time.monotonic()+10, "2000-01-01")
         self.assertFalse(self.server.calls)
+
+    def test_http_errors_no_retry(self):
+        for i, (op, status, expected) in enumerate([
+                ("chat", 400, "router_http_400"), ("chat", 401, "router_http_401"),
+                ("chat", 402, "router_http_402"), ("chat", 408, "router_http_408"),
+                ("chat", 409, "router_http_409"), ("chat", 503, "router_http_503"),
+                ("chat", 504, "router_http_504"), ("read", 409, "github_http_409"),
+                ("read", 403, "github_http_403"), ("catalog", 307, "router_redirect")], 1):
+            self.server.fixed = (status, b'private-test')
+            with self.assertRaisesRegex(t.Stop, "^"+expected+"$"):
+                self.run_worker(op)
+            self.assertEqual(len(self.server.calls), i)
+
+    def test_invalid_http_framing(self):
+        for headers, data, expected in [
+            (b"Connection: close", b"{}", "http_framing"),
+            (b"Content-Length: 5", b"{}", "http_incomplete"),
+            (b"Content-Length: -1", b"{}", "http_framing"),
+            (b"Content-Length: 2\r\nContent-Length: 3", b"{}", "http_framing"),
+            (b"Transfer-Encoding: chunked\r\nContent-Length: 2", b"{}", "http_framing"),
+            (b"Transfer-Encoding: chunked", b"2\r\n{}\r\n", "http_incomplete")]:
+            def truncated(handler):
+                handler.wfile.write(b"HTTP/1.1 200 OK\r\n"+headers+b"\r\n\r\n"+data)
+            with patch.object(Fake, "do_GET", truncated), self.assertRaisesRegex(t.Stop, expected):
+                self.run_worker("read")
+
+    def test_chunked_complete(self):
+        def chunked(handler):
+            handler.wfile.write(b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n"
+                                b"1\r\n{\r\n1\r\n}\r\n0\r\n\r\n")
+        with patch.object(Fake, "do_GET", chunked):
+            self.assertEqual(self.run_worker("read"), {})
+
+    def test_slow_post_body_no_alarm(self):
+        calls = []
+        def slow(handler):
+            calls.append(handler.command)
+            handler.send_response(200)
+            handler.send_header("Content-Length", "200")
+            handler.end_headers()
+            for _ in range(200):
+                try:
+                    handler.wfile.write(b" ")
+                except (BrokenPipeError, ConnectionResetError):
+                    return
+                time.sleep(.03)
+        start = time.monotonic()
+        with patch.object(Fake, "do_POST", slow), self.assertRaisesRegex(t.Stop, "^deadline$"):
+            self.run_worker("chat", seconds=1.2)
+        self.assertLess(time.monotonic()-start, 3)
+        self.assertEqual(calls, ["POST"])
 
     def test_timeout_waiting_for_worker(self):
         with self.assertRaisesRegex(t.Stop, "deadline"):
@@ -223,7 +304,7 @@ class Loopback(unittest.TestCase):
                        {"GITHUB_TOKEN":fixture_credentials()["GITHUB_TOKEN"]}, time.monotonic()+3, None)
         self.assertEqual([c[0] for c in self.server.calls], ["GET", "GET", "POST", "PUT"])
         for i, (_, _, _, headers) in enumerate(self.server.calls):
-            self.assertEqual(headers["User-Agent"], "AI-Team-Pro/0.6")
+            self.assertEqual(headers["User-Agent"], "AI-Team-Pro/0.7")
             if i in (0, 3):
                 self.assertEqual(headers["Accept"], "application/vnd.github+json")
                 self.assertEqual(headers["X-GitHub-Api-Version"], "2026-03-10")

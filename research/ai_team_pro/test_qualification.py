@@ -9,7 +9,8 @@ import benchmark as b
 import coordinator as c
 import ledger as l
 from transport import Stop
-from registry import slot_id
+from registry import slot_id, CAPS
+from datetime import date, timedelta
 
 DAY = "2030-01-02"
 
@@ -232,8 +233,17 @@ class LedgerTests(unittest.TestCase):
 
     def test_quota_at_30(self):
         sim = Simulation()
-        sim.store = Memory(dict(version=6, days={DAY:30}, runs={}))
-        with self.assertRaisesRegex(Stop, 'quota'):
+        # 30 attributed receipts leave exactly two research attempts.
+        for product, cap in CAPS.items():
+            research = product == "research"
+            for n in range(cap-2 if research else cap):
+                rid = (date.fromisoformat(DAY)-timedelta(days=n+1)).isoformat()
+                key = slot_id(c.MODELS[0], "math" if research else "shadow", product)
+                rec = l.Ledger(sim.store, rid, time.monotonic()+5, lambda: DAY)
+                rec.reserve(key)
+                rec.finish(key, dict(status="PASS", hits=5 if research else 1, reason="ok"))
+        self.assertEqual(l.load_state(sim.store.raw)['days'][DAY], 30)
+        with self.assertRaisesRegex(Stop, '^quota$'):
             sim.run()
         self.assertEqual(len(sim.posts), 2)
         self.assertEqual(l.load_state(sim.store.raw)['days'][DAY], 32)

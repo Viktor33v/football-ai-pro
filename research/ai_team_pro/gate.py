@@ -1,4 +1,4 @@
-"""No signing key, funding assurance or permission is provisioned in V0.6."""
+"""No signing key, funding assurance or permission is provisioned in V0.7."""
 import hashlib
 import hmac
 import json
@@ -32,7 +32,7 @@ def authorize(live, mode, reviewed, signature, end):
     if mode not in ("one-slot", "canary") or not signature or not APPROVER_PEM:
         raise Stop("approval_missing")
     # A separate reviewer must sign the code identity, mode and UTC date.
-    statement = json.dumps(["AI_TEAM_PRO_V06", digest, mode, today()], separators=(",", ":")).encode()
+    statement = json.dumps(["AI_TEAM_PRO_V07", digest, mode, today()], separators=(",", ":")).encode()
     import tempfile
     with tempfile.TemporaryDirectory() as folder:
         key = Path(folder, "reviewer.pem")
@@ -42,7 +42,9 @@ def authorize(live, mode, reviewed, signature, end):
                                      "-signature", str(signature)], input=statement, capture_output=True,
                                     env={k:os.environ[k] for k in ("PATH","SystemRoot","WINDIR") if k in os.environ},
                                     timeout=remaining(end))
-        except (OSError, subprocess.TimeoutExpired):
+        except subprocess.TimeoutExpired:
+            raise Stop("deadline") from None
+        except OSError:
             raise Stop("approval_invalid") from None
         if result.returncode:
             raise Stop("approval_invalid")

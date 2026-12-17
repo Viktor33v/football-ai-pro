@@ -63,7 +63,7 @@ class Slots(unittest.TestCase):
         self.assertEqual(state.entries(slot_id(FLINT,"math"))[0]["status"], "PENDING")
         state.reserve(slot_id(GEMMA, "math"))
         new = load_state(store.raw)
-        self.assertEqual((new["days"][DAY], new["version"]), (2,6))
+        self.assertEqual((new["days"][DAY], new["version"]), (2,7))
         old["runs"][DAY]["3:math"] = [item]
         with self.assertRaisesRegex(Stop,"ledger_invalid"):
             load_state(encode(old))
@@ -94,7 +94,9 @@ class Slots(unittest.TestCase):
         key = slot_id(FLINT, "math")
         ledger(store).reserve(key)
         later = "2031-01-01"
-        ledger(store, later, later).reserve(key)
+        with self.assertRaisesRegex(Stop, "already_claimed"):
+            ledger(store, later, later).reserve(key)
+        ledger(store, later, later).reserve(slot_id(GEMMA, "math"))
         old = ledger(store, later)
         self.assertEqual(old.entries(key)[0]["status"], "PENDING")
         self.assertEqual(old.state["days"][DAY], 1)
@@ -128,6 +130,7 @@ class Slots(unittest.TestCase):
                         obj.reserve(key)
                 else:
                     obj.reserve(key)
+                    obj.finish(key, dict(status="PASS", hits=5 if product == "research" else 1, reason="ok"))
                     used += 1
         self.assertEqual(load_state(store.raw)["days"][DAY], 32)
 

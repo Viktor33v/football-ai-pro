@@ -1,6 +1,7 @@
 """Synthetic V0.2 fixture. Decimal odds, net return per unit stake."""
 import json
 import math
+from decimal import Decimal, InvalidOperation
 
 
 def poisson(rate, k):
@@ -50,8 +51,54 @@ def unique(pairs):
     return result
 
 
-def parse(raw, **options):
-    return json.loads(raw, parse_constant=reject, object_pairs_hook=unique, **options)
+def parse(raw, *, parse_float=float):
+    """One JSON boundary for the wire, model, snapshots and ledger."""
+    def number(token):
+        if len(token) > 512:
+            reject()
+        try:
+            precise = Decimal(token)
+            if (not precise.is_finite() or abs(precise.adjusted()) > 1024
+                    or not math.isfinite(float(precise))):
+                reject()
+            if parse_float is Decimal:
+                return precise  # e.g. a nonzero price of 1e-400 must never become free
+            value = float(precise)
+            if value == 0 and precise != 0:
+                reject()
+            return value
+        except InvalidOperation:
+            raise ValueError("nonfinite") from None
+
+    def integer(token):
+        if len(token) > 512:
+            reject()
+        return int(token)
+
+    def check(value, depth=0):
+        if depth > 64:
+            raise ValueError("json_depth")
+        if type(value) is str:
+            value.encode("utf-8")  # reject escaped lone surrogates too
+        elif type(value) is dict:
+            for key, item in value.items():
+                check(key, depth+1)
+                check(item, depth+1)
+        elif type(value) is list:
+            for item in value:
+                check(item, depth+1)
+
+    if type(raw) is bytes:
+        raw = raw.decode("utf-8")
+    if type(raw) is not str:
+        raise ValueError("invalid_json")
+    try:
+        result = json.loads(raw, parse_float=number, parse_int=integer,
+                            parse_constant=reject, object_pairs_hook=unique)
+        check(result)
+        return result
+    except RecursionError:
+        raise ValueError("json_depth") from None
 
 
 TOLERANCE = 5e-7

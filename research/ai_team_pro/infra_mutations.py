@@ -9,6 +9,9 @@ SEC = "test_security.Security."
 FAULT = "test_security.FaultChecks."
 SLOT = "test_v06.Slots."
 LOOP = "test_loopback.Loopback."
+REPLAY = "test_v07.Replay."
+WIRE = "test_v07.Wire."
+MIGRATE = "test_v07.Migration."
 CASES = (
     ("github-host", "transport", '"api.github.com"', '"wrong.invalid"', SEC+"test_headers_and_routes"),
     ("router-host", "transport", '"openrouter.ai"', '"wrong.invalid"', SEC+"test_headers_and_routes"),
@@ -38,6 +41,23 @@ CASES = (
     ("approval", "gate", 'if live is not True:', 'if False:', SEC+"test_live_permissions"),
     ("hash", "gate", 'not hmac.compare_digest(digest, reviewed)', 'False', SEC+"test_live_permissions"),
     ("retry", "coordinator", 'len(history) == 1', 'len(history) == 0', SLOT+"test_retry_is_next_invocation"),
+    ("stale-retry", "ledger", 'entries != expected or ', '', REPLAY+"test_stale_caller_cannot_consume_retry"),
+    ("cross-run", "ledger", 'or blocked(state, slot)', '', REPLAY+"test_manual_unknown_never_grants_retry"),
+    ("ambiguous", "ledger", 'or not retryable(entries[-1])', '', REPLAY+"test_only_definitive_retry"),
+    ("legacy-debt", "ledger", 'state["unattributed"].get(day, 0) + sum(', 'sum(',
+     MIGRATE+"test_attribution_and_quotas"),
+    ("debt-count", "ledger", 'canonical(state["unattributed"]) != canonical(debt)', 'False',
+     MIGRATE+"test_attribution_and_quotas"),
+    ("product-overrun", "ledger", 'or products[group] > CAPS[product]', '',
+     MIGRATE+"test_over_product_limit_rejected_even_if_resigned"),
+    ("date-order", "ledger", 'd < earliest', 'd < rid', MIGRATE+"test_backwards_attempt_dates"),
+    ("refresh-deadline", "ledger", 'remaining(self.end)\n        raw = self.store.read', 'raw = self.store.read',
+     WIRE+"test_no_cas_reread_after_timeout"),
+    ("wire-protocol", "transport", 'code not in allowed', 'False', WIRE+"test_bad_worker_protocol"),
+    ("short-body", "transport", 'len(raw) != length', 'False', LOOP+"test_invalid_http_framing"),
+    ("429-envelope", "gateway", 'provider_error(response)', 'pass', WIRE+"test_catalog_error_priority"),
+    ("unicode", "benchmark", 'value.encode("utf-8")', 'pass', WIRE+"test_strict_json"),
+    ("underflow", "benchmark", 'value == 0 and precise != 0', 'False', WIRE+"test_price_never_rounds_to_zero"),
 )
 
 

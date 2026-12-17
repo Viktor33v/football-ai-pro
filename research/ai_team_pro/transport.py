@@ -1,4 +1,4 @@
-"""V0.6 offline gate. Only fixed HTTPS operations, no ambient proxy or redirects."""
+"""V0.7 offline gate. Only fixed HTTPS operations, no ambient proxy or redirects."""
 import http.client
 import json
 import os
@@ -40,6 +40,8 @@ def today():
 
 
 def remaining(end):
+    if type(end) not in (int, float) or not 0 < end <= 1e100:
+        raise Stop("deadline")
     left = end - time.monotonic()
     if not 0 < left <= 120:
         raise Stop("deadline")
@@ -61,19 +63,21 @@ def preflight(source):
 
 
 def retry_seconds(value):
-    if not value:
+    if type(value) is not str or not value or len(value) > 128:
         return None
     try:
         n = int(value) if value.isascii() and value.isdigit() else int(
             parsedate_to_datetime(value).timestamp() - time.time())
         return max(0, min(n, 86400))
-    except (ValueError, TypeError, OverflowError, OSError):
+    except (ValueError, TypeError, OverflowError, OSError, IndexError):
         return None
 
 
 def decode(raw):
     try:
-        return parse(raw.decode("utf-8"), parse_float=Decimal)
+        if type(raw) is not bytes or len(raw) > MAX_BYTES:
+            raise ValueError
+        return parse(raw, parse_float=Decimal)
     except (ValueError, InvalidOperation, RecursionError):
         raise Stop("invalid_json") from None
 
@@ -86,14 +90,53 @@ def bounded(command, payload, end):
                           stderr=subprocess.DEVNULL, env=env) as child:
         try:
             data, _ = child.communicate(payload, timeout=remaining(end))
-        except (subprocess.TimeoutExpired, Stop):
+        except BaseException as exc:
+            # Do not leave an in-flight child behind on alarm or cancellation.
             child.kill()
             child.wait()
-            raise Stop("deadline") from None
+            if isinstance(exc, subprocess.TimeoutExpired):
+                raise Stop("deadline") from None
+            raise
         remaining(end)
         if child.returncode:
             raise Stop("worker_failed")
         return data
+
+
+def read_response(response, op, end):
+    service = "github" if ROUTES[op][0] == GITHUB else "router"
+    status = response.status
+    if type(status) is not int or not 100 <= status <= 599:
+        raise Stop("http_invalid")
+    if status == 429:
+        raise Stop(service + "_429", retry_seconds(response.getheader("Retry-After")))
+    if status == 409 and op == "write":
+        raise Stop("cas_conflict")
+    if 300 <= status < 400:
+        raise Stop(service + "_redirect")
+    if status != 200:
+        raise Stop(service + "_http_" + str(status), retry_seconds(response.getheader("Retry-After")))
+    remaining(end)
+    length = response.getheader("Content-Length")
+    transfer = response.getheader("Transfer-Encoding")
+    if length is None and transfer is None:
+        raise Stop("http_framing")  # EOF alone cannot distinguish truncation
+    if transfer is not None and (transfer.lower() != "chunked" or length is not None):
+        raise Stop("http_framing")
+    if length is not None:
+        if not re.fullmatch("[0-9]{1,20}", length):
+            raise Stop("http_framing")
+        length = int(length)
+        if length > MAX_BYTES:
+            raise Stop("response_size")
+    raw = response.read(MAX_BYTES + 1)
+    remaining(end)
+    if len(raw) > MAX_BYTES:
+        raise Stop("response_size")
+    # HTTPResponse.read(n) can silently return a valid-looking prefix on EOF.
+    if length is not None and len(raw) != length:
+        raise Stop("http_incomplete")
+    return raw
 
 
 def exchange(op, body, credentials, end, day):
@@ -104,7 +147,7 @@ def exchange(op, body, credentials, end, day):
         raise Stop("live_locked")
     host, method, path, name = ROUTES[op]
     headers = {"Content-Type": "application/json", "Cache-Control": "no-cache",
-               "User-Agent": "AI-Team-Pro/0.6", "Accept": "application/json"}
+               "User-Agent": "AI-Team-Pro/0.7", "Accept": "application/json"}
     if host == GITHUB:
         headers["Accept"] = "application/vnd.github+json"
         headers["X-GitHub-Api-Version"] = "2026-03-10"
@@ -123,43 +166,61 @@ def exchange(op, body, credentials, end, day):
     conn = http.client.HTTPSConnection(host, timeout=remaining(end), context=context)
     try:
         conn.connect()
-        remaining(end)
+        conn.sock.settimeout(remaining(end))
         if op == "chat" and day != today():
             raise Stop("utc_changed")
         conn.request(method, path, data, headers)
-        response = conn.getresponse()
-        status = response.status
-        service = "github" if host == GITHUB else "router"
-        if status == 429:
-            raise Stop(service + "_429", retry_seconds(response.getheader("Retry-After")))
-        if status == 409 and op == "write":
-            raise Stop("cas_conflict")
-        if 300 <= status < 400:
-            raise Stop(service + "_redirect")
-        if status != 200:
-            raise Stop(service + "_http_" + str(status))
-        raw = response.read(MAX_BYTES + 1)
-        if len(raw) > MAX_BYTES:
-            raise Stop("response_size")
-        remaining(end)
-        return raw
+        conn.sock.settimeout(remaining(end))
+        with conn.getresponse() as response:
+            return read_response(response, op, end)
+    except TimeoutError:
+        raise Stop("deadline") from None
+    except (http.client.IncompleteRead, http.client.RemoteDisconnected):
+        raise Stop("http_incomplete") from None
+    except http.client.HTTPException:
+        raise Stop("http_invalid") from None
     finally:
         conn.close()
 
 
 def worker():
     try:
-        op, body, credentials, end, day = json.load(sys.stdin)
+        op, body, credentials, end, day = parse(sys.stdin.buffer.read())
         if not LIVE_ENABLED:
             raise Stop("live_locked")
         raw = exchange(op, body, credentials, end, day)
+        remaining(end)
         sys.stdout.buffer.write(b"OK\n" + raw)
     except Stop as exc:
         print(json.dumps([exc.code, exc.retry_after]))
     except ssl.SSLCertVerificationError:
         print('["tls_certificate", null]')
+    except TimeoutError:
+        print('["deadline", null]')
     except Exception:
         print('["transport_failed", null]')
+
+
+def worker_error(raw, op):
+    """Only trusted fixed diagnostics may cross the child-process boundary."""
+    try:
+        data = decode(raw)
+    except Stop:
+        raise Stop("worker_protocol") from None
+    if type(data) is not list or len(data) != 2:
+        raise Stop("worker_protocol")
+    code, seconds = data
+    service = "github" if ROUTES[op][0] == GITHUB else "router"
+    allowed = {"route_denied", "live_locked", "credential_scope", "credential_invalid",
+               "branch_denied", "tls_policy", "utc_changed", "deadline", "response_size",
+               "tls_certificate", "transport_failed", "http_invalid", "http_framing",
+               "http_incomplete", service+"_429", service+"_redirect"}
+    if op == "write":
+        allowed.add("cas_conflict")
+    if (type(code) is not str or (code not in allowed and not re.fullmatch(service+r"_http_[1-5][0-9]{2}", code))
+            or (seconds is not None and (type(seconds) is not int or not 0 <= seconds <= 86400))):
+        raise Stop("worker_protocol")
+    raise Stop(code, seconds)
 
 
 def request(op, end, body=None, day=None, *, source=None):
@@ -170,15 +231,16 @@ def request(op, end, body=None, day=None, *, source=None):
     name = ROUTES[op][3]
     if source is None:
         raise Stop("approval_missing")
+    remaining(end)
     credentials = {name: credential(name, source.get(name))} if name else {}
     payload = json.dumps([op, body, credentials, end, day], allow_nan=False).encode()
     cmd = [sys.executable, "-I", "-B", "-S", "-c",
            "import sys; sys.path.insert(0,sys.argv[1]); import transport; transport.worker()",
            str(Path(__file__).resolve().parent)]
     raw = bounded(cmd, payload, end)
+    remaining(end)
     if not raw.startswith(b"OK\n"):
-        code, seconds = decode(raw)
-        raise Stop(code, seconds)
+        worker_error(raw, op)
     result = decode(raw[3:])
     remaining(end)
     return result

@@ -1,4 +1,4 @@
-"""V0.6 qualification. Live routing is locked pending external review."""
+"""V0.7 qualification. Live routing is locked pending external review."""
 import json
 import os
 import gate
@@ -9,7 +9,7 @@ import time
 from contextlib import contextmanager
 
 from benchmark import STAGES, diagnose, parse, schema
-from ledger import GitStore, Ledger
+from ledger import GitStore, Ledger, blocked, retryable, check_quota
 from gateway import evaluate_contract, check_prices, capabilities
 from transport import Stop, remaining, request, today
 
@@ -31,8 +31,6 @@ def body_for(model, stage, params):
 
 def evaluate(result, model, stage):
     choices = evaluate_contract(result, model)
-    if type(choices) is not list or len(choices) != 1:
-        return dict(status="NOT_EVALUATED", category="FORMAT", reason="invalid_choices", hits=None)
     return diagnose(choices[0], stage)
 
 
@@ -59,7 +57,7 @@ def watchdog(end):
 def run(*, run_id=None, seconds=120, send=request, store=None, clock=today,
         credentials=None, one_slot=True, live=False, mode="one-slot",
         reviewed=None, signature=None, model=None):
-    if not 0 < seconds <= 120:
+    if type(seconds) not in (int, float) or not 0 < seconds <= 120:
         raise Stop("deadline")
     end = time.monotonic()+seconds
     try:
@@ -71,11 +69,13 @@ def run(*, run_id=None, seconds=120, send=request, store=None, clock=today,
             if mode not in ("one-slot", "canary"):
                 raise Stop("mode_invalid")
             wire = gateway.client(credentials or {}, send)
-            ledger = Ledger(store or GitStore(wire), run_id or clock(), end, clock)
+            ledger = Ledger(store or GitStore(wire), clock() if run_id is None else run_id, end, clock)
             broker = gateway.Gateway(ledger, wire, credentials or {}, one_slot=one_slot)
             return qualify(broker, mode, model)
     except Stop:
         raise
+    except TimeoutError:
+        raise Stop("deadline") from None
     except Exception:
         raise Stop("internal_error") from None
 
@@ -88,8 +88,10 @@ def qualify(broker, mode, selected):
         return slot_id(model, STAGES[stage][0])
 
     def needed(model, stage):
-        history = ledger.entries(slot(model, stage))
-        return not history or (len(history) == 1 and history[-1]["status"] == "NOT_EVALUATED")
+        key = slot(model, stage)
+        history = ledger.entries(key)
+        return not blocked(ledger.state, key) and (
+            not history or (len(history) == 1 and retryable(history[-1])))
 
     def passed(model, stage):
         history = ledger.entries(slot(model, stage))
@@ -99,7 +101,11 @@ def qualify(broker, mode, selected):
     if mode == "canary":
         if selected not in MODELS:
             raise Stop("unknown_model")
+        if blocked(ledger.state, slot_id(selected, "canary")):
+            raise Stop("already_claimed")
         active = [selected]
+    if active:
+        check_quota(ledger.state, ledger.window()[0], "research")
     params = broker.prepare(active)
     for model in active:
         if model not in params:
@@ -125,6 +131,8 @@ def qualify(broker, mode, selected):
     summary["run_id"] = ledger.rid
     summary["passed"] = [m for m in MODELS if passed(m, 1)]
     summary["results"] = ledger.state["runs"].get(ledger.rid, {})
+    summary["blocked"] = [slot(m, i) for m in MODELS for i in range(len(STAGES))
+                          if blocked(ledger.state, slot(m, i))]
     return summary
 
 
