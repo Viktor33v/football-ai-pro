@@ -22984,7 +22984,8 @@
     "index": 1,
     "created": "2026-12-09T07:44:49.236603+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"GER_1_bundesliga\", \"2026-12-18\", \"FC Bayern München\", \"SV Werder Bremen\", 0, \"V33.1\"]": {
     "league": "GER_1_bundesliga",
@@ -23924,7 +23925,15 @@
     "index": 1,
     "created": "2026-12-12T01:25:47.849229+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 567388,
+    "kickoff": "2026-12-19T18:00:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB"
+    },
+    "competition": "PPL",
+    "kickoff_verified_at": "2026-12-17T00:53:50.043603+00:00"
   },
   "[\"cards\", \"POR_1_primeira-liga\", \"2026-12-19\", \"FC Arouca\", \"Casa Pia AC\", 1, \"V33.1\"]": {
     "league": "POR_1_primeira-liga",
@@ -23945,7 +23954,15 @@
     "index": 1,
     "created": "2026-12-12T01:25:47.849229+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 567391,
+    "kickoff": "2026-12-19T20:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB"
+    },
+    "competition": "PPL",
+    "kickoff_verified_at": "2026-12-17T00:53:50.043603+00:00"
   },
   "[\"cards\", \"GRE_1_super-league\", \"2026-12-19\", \"Volos NFC\", \"Levadiakos\", 1, \"V33.1\"]": {
     "league": "GRE_1_super-league",
