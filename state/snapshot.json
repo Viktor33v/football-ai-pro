@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-17T12:42:10.329648+00:00",
+  "created": "2026-12-17T21:59:21.136008+00:00",
   "model_version": "V33.1",
   "rows": [
     {
@@ -22,7 +22,28 @@
       ],
       "market": "ТБ 0.5 1Т",
       "p": 0.7685360046330452,
-      "selected": true
+      "selected": true,
+      "bookmaker_quote": {
+        "source": "The Odds API",
+        "bookmaker": "1xBet",
+        "market": "ТБ 0.5 1Т",
+        "price": 1.2,
+        "updated_at": "2026-12-17T21:58:20+00:00",
+        "provider_market_key": "alternate_totals_h1",
+        "updated_at_scope": "market",
+        "side": "Over",
+        "line": 0.5,
+        "provider_outcome": "Over",
+        "kickoff": "2026-12-18T17:30:00+00:00",
+        "received_at": "2026-12-17T21:59:23.750162+00:00",
+        "source_event_id": "a59c135ff20f24b122d68dc19653f8b5",
+        "bookmaker_key": "onexbet",
+        "fixture_id": 558482,
+        "provider_kickoff": "2026-12-18T17:30:00Z",
+        "provider_sport_key": "soccer_italy_serie_a",
+        "provider_home": "Frosinone",
+        "provider_away": "Lazio"
+      }
     },
     {
       "fixture_id": 558482,
@@ -89,28 +110,7 @@
       ],
       "market": "Ф1 +1.5",
       "p": 0.7856648478322591,
-      "selected": true,
-      "bookmaker_quote": {
-        "source": "The Odds API",
-        "bookmaker": "1xBet",
-        "market": "Ф1 +1.5",
-        "price": 1.28,
-        "updated_at": "2026-12-17T12:41:54+00:00",
-        "provider_market_key": "alternate_spreads",
-        "updated_at_scope": "market",
-        "side": "home_team",
-        "line": 1.5,
-        "provider_outcome": "Frosinone",
-        "kickoff": "2026-12-18T17:30:00+00:00",
-        "received_at": "2026-12-17T12:42:12.253102+00:00",
-        "source_event_id": "a59c135ff20f24b122d68dc19653f8b5",
-        "bookmaker_key": "onexbet",
-        "fixture_id": 558482,
-        "provider_kickoff": "2026-12-18T17:30:00Z",
-        "provider_sport_key": "soccer_italy_serie_a",
-        "provider_home": "Frosinone",
-        "provider_away": "Lazio"
-      }
+      "selected": true
     },
     {
       "fixture_id": 558482,
@@ -154,28 +154,7 @@
       ],
       "market": "Ф2 +1.5",
       "p": 0.8045153303215142,
-      "selected": true,
-      "bookmaker_quote": {
-        "source": "The Odds API",
-        "bookmaker": "1xBet",
-        "market": "Ф2 +1.5",
-        "price": 1.15,
-        "updated_at": "2026-12-17T12:41:54+00:00",
-        "provider_market_key": "alternate_spreads",
-        "updated_at_scope": "market",
-        "side": "away_team",
-        "line": 1.5,
-        "provider_outcome": "Lazio",
-        "kickoff": "2026-12-18T17:30:00+00:00",
-        "received_at": "2026-12-17T12:42:12.253102+00:00",
-        "source_event_id": "a59c135ff20f24b122d68dc19653f8b5",
-        "bookmaker_key": "onexbet",
-        "fixture_id": 558482,
-        "provider_kickoff": "2026-12-18T17:30:00Z",
-        "provider_sport_key": "soccer_italy_serie_a",
-        "provider_home": "Frosinone",
-        "provider_away": "Lazio"
-      }
+      "selected": true
     },
     {
       "fixture_id": 558482,
@@ -336,14 +315,14 @@
         "bookmaker": "1xBet",
         "market": "Ф2 +1.5",
         "price": 1.37,
-        "updated_at": "2026-12-17T12:41:28+00:00",
+        "updated_at": "2026-12-17T21:58:52+00:00",
         "provider_market_key": "spreads",
         "updated_at_scope": "market",
         "side": "away_team",
         "line": 1.5,
         "provider_outcome": "Willem II",
         "kickoff": "2026-12-18T19:00:00+00:00",
-        "received_at": "2026-12-17T12:42:14.926014+00:00",
+        "received_at": "2026-12-17T21:59:27.766075+00:00",
         "source_event_id": "986482be02b11ae3818dd624e2463771",
         "bookmaker_key": "onexbet",
         "fixture_id": 558794,
@@ -650,15 +629,15 @@
         "source": "The Odds API",
         "bookmaker": "Pinnacle",
         "market": "Ф1 +1.5",
-        "price": 2.12,
-        "updated_at": "2026-12-17T12:42:08+00:00",
+        "price": 2.07,
+        "updated_at": "2026-12-17T21:59:24+00:00",
         "provider_market_key": "spreads",
         "updated_at_scope": "market",
         "side": "home_team",
         "line": 1.5,
         "provider_outcome": "Lecce",
         "kickoff": "2026-12-18T19:45:00Z",
-        "received_at": "2026-12-17T12:42:13.579345+00:00",
+        "received_at": "2026-12-17T21:59:25.785613+00:00",
         "source_event_id": "2d1953b6e59e78fc4fa48b33501f0ed4",
         "bookmaker_key": "pinnacle",
         "fixture_id": 558486,
@@ -1270,182 +1249,6 @@
       "selected": false
     },
     {
-      "fixture_id": 562024,
-      "home": "Watford FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Watford",
-      "away_short": "Bolton",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T12:30:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.7085390948340624,
-      "selected": true
-    },
-    {
-      "fixture_id": 562024,
-      "home": "Watford FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Watford",
-      "away_short": "Bolton",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T12:30:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5311637091619272,
-      "selected": false
-    },
-    {
-      "fixture_id": 562024,
-      "home": "Watford FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Watford",
-      "away_short": "Bolton",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T12:30:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5620186632382919,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 562024,
-      "home": "Watford FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Watford",
-      "away_short": "Bolton",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T12:30:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.7782022603465605,
-      "selected": true
-    },
-    {
-      "fixture_id": 562024,
-      "home": "Watford FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Watford",
-      "away_short": "Bolton",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T12:30:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.13950003766684946,
-      "selected": false
-    },
-    {
-      "fixture_id": 562024,
-      "home": "Watford FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Watford",
-      "away_short": "Bolton",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T12:30:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.8604999623331505,
-      "selected": true
-    },
-    {
-      "fixture_id": 562024,
-      "home": "Watford FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Watford",
-      "away_short": "Bolton",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T12:30:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.22179773965343952,
-      "selected": false
-    },
-    {
       "fixture_id": 562016,
       "home": "Millwall FC",
       "away": "Charlton Athletic FC",
@@ -1971,6 +1774,182 @@
       ],
       "market": "Ф2 -1.5",
       "p": 0.2136911739611277,
+      "selected": false
+    },
+    {
+      "fixture_id": 562024,
+      "home": "Watford FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Watford",
+      "away_short": "Bolton",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T12:30:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.7085390948340624,
+      "selected": true
+    },
+    {
+      "fixture_id": 562024,
+      "home": "Watford FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Watford",
+      "away_short": "Bolton",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T12:30:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5311637091619272,
+      "selected": false
+    },
+    {
+      "fixture_id": 562024,
+      "home": "Watford FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Watford",
+      "away_short": "Bolton",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T12:30:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5620186632382919,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 562024,
+      "home": "Watford FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Watford",
+      "away_short": "Bolton",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T12:30:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.7782022603465605,
+      "selected": true
+    },
+    {
+      "fixture_id": 562024,
+      "home": "Watford FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Watford",
+      "away_short": "Bolton",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T12:30:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.13950003766684946,
+      "selected": false
+    },
+    {
+      "fixture_id": 562024,
+      "home": "Watford FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Watford",
+      "away_short": "Bolton",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T12:30:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.8604999623331505,
+      "selected": true
+    },
+    {
+      "fixture_id": 562024,
+      "home": "Watford FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Watford",
+      "away_short": "Bolton",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T12:30:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.22179773965343952,
       "selected": false
     },
     {
@@ -2981,182 +2960,6 @@
       "selected": false
     },
     {
-      "fixture_id": 562019,
-      "home": "Wrexham AFC",
-      "away": "Queens Park Rangers FC",
-      "home_short": "Wrexham",
-      "away_short": "QPR",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.6921732450016297,
-      "selected": false
-    },
-    {
-      "fixture_id": 562019,
-      "home": "Wrexham AFC",
-      "away": "Queens Park Rangers FC",
-      "home_short": "Wrexham",
-      "away_short": "QPR",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.49695882393675594,
-      "selected": false
-    },
-    {
-      "fixture_id": 562019,
-      "home": "Wrexham AFC",
-      "away": "Queens Park Rangers FC",
-      "home_short": "Wrexham",
-      "away_short": "QPR",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5620186632382919,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 562019,
-      "home": "Wrexham AFC",
-      "away": "Queens Park Rangers FC",
-      "home_short": "Wrexham",
-      "away_short": "QPR",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.87009640667938,
-      "selected": true
-    },
-    {
-      "fixture_id": 562019,
-      "home": "Wrexham AFC",
-      "away": "Queens Park Rangers FC",
-      "home_short": "Wrexham",
-      "away_short": "QPR",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.1746254651027555,
-      "selected": false
-    },
-    {
-      "fixture_id": 562019,
-      "home": "Wrexham AFC",
-      "away": "Queens Park Rangers FC",
-      "home_short": "Wrexham",
-      "away_short": "QPR",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.8253745348972445,
-      "selected": true
-    },
-    {
-      "fixture_id": 562019,
-      "home": "Wrexham AFC",
-      "away": "Queens Park Rangers FC",
-      "home_short": "Wrexham",
-      "away_short": "QPR",
-      "date": "2026-12-19",
-      "kickoff": "2026-12-19T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.12990359332061996,
-      "selected": false
-    },
-    {
       "fixture_id": 562015,
       "home": "Norwich City FC",
       "away": "Wolverhampton Wanderers FC",
@@ -3685,6 +3488,182 @@
       "selected": false
     },
     {
+      "fixture_id": 562019,
+      "home": "Wrexham AFC",
+      "away": "Queens Park Rangers FC",
+      "home_short": "Wrexham",
+      "away_short": "QPR",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.6921732450016297,
+      "selected": false
+    },
+    {
+      "fixture_id": 562019,
+      "home": "Wrexham AFC",
+      "away": "Queens Park Rangers FC",
+      "home_short": "Wrexham",
+      "away_short": "QPR",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.49695882393675594,
+      "selected": false
+    },
+    {
+      "fixture_id": 562019,
+      "home": "Wrexham AFC",
+      "away": "Queens Park Rangers FC",
+      "home_short": "Wrexham",
+      "away_short": "QPR",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5620186632382919,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 562019,
+      "home": "Wrexham AFC",
+      "away": "Queens Park Rangers FC",
+      "home_short": "Wrexham",
+      "away_short": "QPR",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.87009640667938,
+      "selected": true
+    },
+    {
+      "fixture_id": 562019,
+      "home": "Wrexham AFC",
+      "away": "Queens Park Rangers FC",
+      "home_short": "Wrexham",
+      "away_short": "QPR",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.1746254651027555,
+      "selected": false
+    },
+    {
+      "fixture_id": 562019,
+      "home": "Wrexham AFC",
+      "away": "Queens Park Rangers FC",
+      "home_short": "Wrexham",
+      "away_short": "QPR",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.8253745348972445,
+      "selected": true
+    },
+    {
+      "fixture_id": 562019,
+      "home": "Wrexham AFC",
+      "away": "Queens Park Rangers FC",
+      "home_short": "Wrexham",
+      "away_short": "QPR",
+      "date": "2026-12-19",
+      "kickoff": "2026-12-19T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.12990359332061996,
+      "selected": false
+    },
+    {
       "fixture_id": 560692,
       "home": "Leeds United FC",
       "away": "Fulham FC",
@@ -4180,14 +4159,14 @@
         "bookmaker": "1xBet",
         "market": "Ф2 +1.5",
         "price": 1.86,
-        "updated_at": "2026-12-17T12:41:19+00:00",
+        "updated_at": "2026-12-17T21:58:22+00:00",
         "provider_market_key": "spreads",
         "updated_at_scope": "market",
         "side": "away_team",
         "line": 1.5,
         "provider_outcome": "Coventry City",
         "kickoff": "2026-12-19T15:00:00+00:00",
-        "received_at": "2026-12-17T12:42:16.367038+00:00",
+        "received_at": "2026-12-17T21:59:29.934451+00:00",
         "source_event_id": "f5e520d67f4c776f3b24ba967e835d4c",
         "bookmaker_key": "onexbet",
         "fixture_id": 560698,
@@ -4532,14 +4511,14 @@
         "bookmaker": "1xBet",
         "market": "Ф2 +1.5",
         "price": 2.3,
-        "updated_at": "2026-12-17T12:41:19+00:00",
+        "updated_at": "2026-12-17T21:58:22+00:00",
         "provider_market_key": "spreads",
         "updated_at_scope": "market",
         "side": "away_team",
         "line": 1.5,
         "provider_outcome": "Hull City",
         "kickoff": "2026-12-19T15:00:00Z",
-        "received_at": "2026-12-17T12:42:16.367038+00:00",
+        "received_at": "2026-12-17T21:59:29.934451+00:00",
         "source_event_id": "071f9e0e91b0a046d4ea64ceb0634310",
         "bookmaker_key": "onexbet",
         "fixture_id": 560696,
@@ -5560,14 +5539,14 @@
         "bookmaker": "1xBet",
         "market": "Ф2 +1.5",
         "price": 1.35,
-        "updated_at": "2026-12-17T12:41:19+00:00",
+        "updated_at": "2026-12-17T21:58:22+00:00",
         "provider_market_key": "spreads",
         "updated_at_scope": "market",
         "side": "away_team",
         "line": 1.5,
         "provider_outcome": "Tottenham Hotspur",
         "kickoff": "2026-12-19T17:30:00Z",
-        "received_at": "2026-12-17T12:42:16.367038+00:00",
+        "received_at": "2026-12-17T21:59:29.934451+00:00",
         "source_event_id": "6a21bda9a4928a268d1cf1c325cc4c2e",
         "bookmaker_key": "onexbet",
         "fixture_id": 560700,
@@ -15604,7 +15583,7 @@
     "Угловые 1Т ТБ 3.5": "Временно недоступно: отсутствует достоверная статистика"
   },
   "calibration": {
-    "created": "2026-12-17T12:35:20.951033+00:00",
+    "created": "2026-12-17T21:52:33.720106+00:00",
     "markets": {
       "ТБ 0.5 1Т": [
         [
@@ -41993,17 +41972,8 @@
     }
   },
   "history_comparison": {
-    "previous_created": "2026-12-17T00:53:50.043603+00:00",
-    "markets": {
-      "Угловые ТБ 8.5": {
-        "previous": 360,
-        "current": 340
-      },
-      "ЖК ТБ 3.5": {
-        "previous": 360,
-        "current": 340
-      }
-    }
+    "previous_created": "2026-12-17T12:42:10.329648+00:00",
+    "markets": {}
   },
   "odds_audit": {
     "status": "quotes_received",
@@ -42011,8 +41981,9 @@
     "credits_requested": 4,
     "credits_charged": 4,
     "quotes_by_market": {
-      "Ф1 +1.5": 2,
-      "Ф2 +1.5": 5
+      "ТБ 0.5 1Т": 1,
+      "Ф1 +1.5": 1,
+      "Ф2 +1.5": 4
     },
     "requests_by_endpoint": {
       "event": 1,
@@ -42021,17 +41992,76 @@
     "eligible_fixtures": 18,
     "eligible_rows": 61,
     "rejections": {
-      "wrong_line": 23,
-      "wrong_side": 23
+      "wrong_line": 25,
+      "wrong_side": 25
     },
-    "provider_used": 246,
-    "provider_remaining": 254,
+    "provider_used": 250,
+    "provider_remaining": 250,
     "alternate_bookmakers": [
       {
         "fixture_id": 558482,
+        "market": "ТБ 0.5 1Т",
+        "bookmaker": "pinnacle",
+        "key": "alternate_totals_h1",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 558482,
+        "market": "ТБ 0.5 1Т",
+        "bookmaker": "marathonbet",
+        "key": "alternate_totals_h1",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 558482,
+        "market": "ТБ 0.5 1Т",
+        "bookmaker": "onexbet",
+        "key": "alternate_totals_h1",
+        "exact": true,
+        "reasons": []
+      },
+      {
+        "fixture_id": 558482,
+        "market": "ТБ 0.5 1Т",
+        "bookmaker": "betfair_sb_uk",
+        "key": "alternate_totals_h1",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 558482,
+        "market": "ТБ 0.5 1Т",
+        "bookmaker": "unibet_nl",
+        "key": "alternate_totals_h1",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 558482,
+        "market": "ТБ 0.5 1Т",
+        "bookmaker": "williamhill",
+        "key": "alternate_totals_h1",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 558482,
         "market": "Ф1 +1.5",
         "bookmaker": "pinnacle",
-        "key": "alternate_spreads",
+        "key": "spreads",
         "exact": false,
         "reasons": [
           "wrong_line",
@@ -42042,25 +42072,29 @@
         "fixture_id": 558482,
         "market": "Ф1 +1.5",
         "bookmaker": "marathonbet",
-        "key": "alternate_spreads",
+        "key": "spreads",
         "exact": false,
         "reasons": [
-          "bookmaker_missing"
+          "wrong_line",
+          "wrong_side"
         ]
       },
       {
         "fixture_id": 558482,
         "market": "Ф1 +1.5",
         "bookmaker": "onexbet",
-        "key": "alternate_spreads",
-        "exact": true,
-        "reasons": []
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
       },
       {
         "fixture_id": 558482,
         "market": "Ф1 +1.5",
         "bookmaker": "betfair_sb_uk",
-        "key": "alternate_spreads",
+        "key": "spreads",
         "exact": false,
         "reasons": [
           "bookmaker_missing"
@@ -42070,7 +42104,7 @@
         "fixture_id": 558482,
         "market": "Ф1 +1.5",
         "bookmaker": "unibet_nl",
-        "key": "alternate_spreads",
+        "key": "spreads",
         "exact": false,
         "reasons": [
           "bookmaker_missing"
@@ -42080,7 +42114,7 @@
         "fixture_id": 558482,
         "market": "Ф1 +1.5",
         "bookmaker": "williamhill",
-        "key": "alternate_spreads",
+        "key": "spreads",
         "exact": false,
         "reasons": [
           "bookmaker_missing"
@@ -42090,7 +42124,7 @@
         "fixture_id": 558482,
         "market": "Ф2 +1.5",
         "bookmaker": "pinnacle",
-        "key": "alternate_spreads",
+        "key": "spreads",
         "exact": false,
         "reasons": [
           "wrong_line",
@@ -42101,25 +42135,29 @@
         "fixture_id": 558482,
         "market": "Ф2 +1.5",
         "bookmaker": "marathonbet",
-        "key": "alternate_spreads",
+        "key": "spreads",
         "exact": false,
         "reasons": [
-          "bookmaker_missing"
+          "wrong_line",
+          "wrong_side"
         ]
       },
       {
         "fixture_id": 558482,
         "market": "Ф2 +1.5",
         "bookmaker": "onexbet",
-        "key": "alternate_spreads",
-        "exact": true,
-        "reasons": []
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
       },
       {
         "fixture_id": 558482,
         "market": "Ф2 +1.5",
         "bookmaker": "betfair_sb_uk",
-        "key": "alternate_spreads",
+        "key": "spreads",
         "exact": false,
         "reasons": [
           "bookmaker_missing"
@@ -42129,7 +42167,7 @@
         "fixture_id": 558482,
         "market": "Ф2 +1.5",
         "bookmaker": "unibet_nl",
-        "key": "alternate_spreads",
+        "key": "spreads",
         "exact": false,
         "reasons": [
           "bookmaker_missing"
@@ -42139,7 +42177,7 @@
         "fixture_id": 558482,
         "market": "Ф2 +1.5",
         "bookmaker": "williamhill",
-        "key": "alternate_spreads",
+        "key": "spreads",
         "exact": false,
         "reasons": [
           "bookmaker_missing"
