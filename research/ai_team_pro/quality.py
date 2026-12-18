@@ -116,7 +116,11 @@ def check_markets(row):
     le(1 - m["o05"], result["X"])
     le(result["X"] - (1 - m["o05"]), m["btts"])
     le(m["btts"], m["o15"])
-    le(m["btts"], result["X"] + m["o25"])
+    # BTTS with a winner needs at least three goals. A scoring draw
+    # needs exactly two or at least four (three goals cannot be tied).
+    scoring_draw = result["X"] - (1 - m["o05"])
+    le(m["btts"], scoring_draw + m["o25"])
+    le(scoring_draw, m["o15"] - m["o25"] + m["o35"])
     first, second = m["first_o05"], m["second_o05"]
     le(max(first, second), m["o05"])
     le(m["o05"], first + second)

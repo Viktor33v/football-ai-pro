@@ -1,0 +1,22 @@
+{
+  "schema": "feeds.v4",
+  "synthetic": true,
+  "football": {
+    "case": "sim-match", "league": "sim-league", "kickoff_ts": 1900000600,
+    "observed_ts": 1899998800, "available_ts": 1899998900,
+    "rates": {"home": 1.6, "away": 1.1},
+    "goals": {"p": {"2": 0.50, "3": 0.53}}
+  },
+  "tactic": {
+    "case": "sim-match", "league": "sim-league", "kickoff_ts": 1900000600,
+    "observed_ts": 1899998850, "available_ts": 1899998980,
+    "corners": {"picks": {"0": [{"expected": 9.5, "p": 0.60}]}},
+    "cards": {"picks": {"1": [{"expected": 3.2, "p": 0.40}]}}
+  },
+  "gol": {
+    "case": "sim-match", "league": "sim-league", "kickoff_ts": 1900000600,
+    "observed_ts": 1899998890, "available_ts": 1899998999,
+    "rates": {"first": 1.15, "second": 1.55},
+    "goals": {"p": {"0": 0.68}}
+  }
+}

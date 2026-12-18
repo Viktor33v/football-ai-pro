@@ -336,6 +336,9 @@ class DataQuality(Fixture):
                 self.reject("market_bound")
 
     def test_btts_bounds(self):
+        # Isolate the two-goal lower bound even under the tighter draw constraints.
+        with patch.dict(self.markets, o15=.65, btts=.66, no_btts=.34):
+            self.reject("market_bound")
         for btts in (.05,.76,.9):
             with patch.dict(self.markets,btts=btts,no_btts=1-btts):
                 self.reject("market_bound")
