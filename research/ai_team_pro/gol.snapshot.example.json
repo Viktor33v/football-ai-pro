@@ -1,0 +1,19 @@
+{
+  "schema": "gol.snapshot.v1",
+  "synthetic": true,
+  "fixture": {
+    "case": "sim-match",
+    "league": "sim-league",
+    "kickoff_ts": 1900000600,
+    "home_id": "sim-red",
+    "away_id": "sim-blue"
+  },
+  "feature_cutoff_ts": 1899998830,
+  "observed_ts": 1899998890,
+  "available_ts": 1899998999,
+  "values": {
+    "first_rate": 1.15,
+    "second_rate": 1.55,
+    "first_over05": 0.68
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "tactic.snapshot.v1",
+  "synthetic": true,
+  "fixture": {
+    "case": "sim-match",
+    "league": "sim-league",
+    "kickoff_ts": 1900000600,
+    "home_id": "sim-red",
+    "away_id": "sim-blue"
+  },
+  "feature_cutoff_ts": 1899998790,
+  "observed_ts": 1899998850,
+  "available_ts": 1899998980,
+  "values": {
+    "corners": {
+      "line": 8.5,
+      "expected": 9.5,
+      "p": 0.6
+    },
+    "cards": {
+      "line": 3.5,
+      "expected": 3.2,
+      "p": 0.4
+    }
+  }
+}

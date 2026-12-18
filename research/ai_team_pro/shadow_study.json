@@ -1,0 +1,39 @@
+{
+  "cohort": "929683b6da94222171852060cb0b973f7f944e7850ccc8b0e25aa26997d22215",
+  "decision_ts": 1900000000,
+  "fixture": {
+    "away_id": "sim-blue",
+    "case": "sim-match",
+    "home_id": "sim-red",
+    "kickoff_ts": 1900000600,
+    "league": "sim-league"
+  },
+  "schema": "synthetic.study.v1",
+  "snapshot": "858c51e764a63965003218b81fe9b7c23a631d809600e39b6582ad4fb8b3fa14",
+  "sources": {
+    "google/gemma-4-31b-it:free": {
+      "history": "040bf6e2ae7b4f17c15f16214c7110428997475c8dda9057df7659e14ba79c29",
+      "upstream": "sim-root-2"
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "history": "ec6bcd6733c4dc2dba18b73bbfb4f1de97d85de56fb635bd8e972b87d81a80e2",
+      "upstream": "sim-root-0"
+    },
+    "recursive/flint-v1.1:free": {
+      "history": "f36a99c45f6f4e4e582733226d5035931e85d625e227d09ce157f64f12d064cf",
+      "upstream": "sim-root-1"
+    }
+  },
+  "trials": [
+    {
+      "google/gemma-4-31b-it:free": "94aea580fa65ef52a7606a1e0732aafe55a691fbb9f785df6cacad418eeaf915",
+      "nvidia/nemotron-3-ultra-550b-a55b:free": "9b73c907b57eb773f8d6744f76f904596c5d835ff17f03a896ee4c0e5fa777ea",
+      "recursive/flint-v1.1:free": "3b2b9af1fee9abb5d5e74c68f6167f5f1c801692d744a21f86f385d6b86e8a00"
+    },
+    {
+      "google/gemma-4-31b-it:free": "7318523e29057d81137f9cddb7c2cb00e9e4e2647e9ffce87a201342af4b8ad4",
+      "nvidia/nemotron-3-ultra-550b-a55b:free": "6225c075d06f579ff3851e9853fb6f2f98dd372227dfeaa49afd3d78cd5c438f",
+      "recursive/flint-v1.1:free": "8ccadc3b4c5f36385418e856d000be1ee0f21dc5e8b1398271592bec81c999b8"
+    }
+  ]
+}

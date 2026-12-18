@@ -1,0 +1,20 @@
+{
+  "schema": "football.snapshot.v1",
+  "synthetic": true,
+  "fixture": {
+    "case": "sim-match",
+    "league": "sim-league",
+    "kickoff_ts": 1900000600,
+    "home_id": "sim-red",
+    "away_id": "sim-blue"
+  },
+  "feature_cutoff_ts": 1899998740,
+  "observed_ts": 1899998800,
+  "available_ts": 1899998900,
+  "values": {
+    "home_rate": 1.6,
+    "away_rate": 1.1,
+    "goals_over25": 0.5,
+    "both_score": 0.53
+  }
+}
