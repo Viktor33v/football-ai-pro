@@ -1,0 +1,1038 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI TEAM PRO v4 • canonical synthetic interchange",
+  "description": "Select a role with $defs. JSON shape only. Use the offline evaluator for time, exact numeric and cross-market rules.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/panel"
+    },
+    {
+      "$ref": "#/$defs/feeds"
+    },
+    {
+      "$ref": "#/$defs/panel_result"
+    },
+    {
+      "$ref": "#/$defs/prematch_result"
+    },
+    {
+      "$ref": "#/$defs/abstain"
+    }
+  ],
+  "$defs": {
+    "p": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "utc": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 253402300799
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^sim-[a-z0-9-]{1,48}$"
+    },
+    "distribution": {
+      "type": "object",
+      "properties": {
+        "1": {
+          "$ref": "#/$defs/p"
+        },
+        "X": {
+          "$ref": "#/$defs/p"
+        },
+        "2": {
+          "$ref": "#/$defs/p"
+        }
+      },
+      "required": [
+        "1",
+        "X",
+        "2"
+      ],
+      "additionalProperties": false
+    },
+    "markets": {
+      "type": "object",
+      "properties": {
+        "1X2": {
+          "$ref": "#/$defs/distribution"
+        },
+        "1X": {
+          "$ref": "#/$defs/p"
+        },
+        "X2": {
+          "$ref": "#/$defs/p"
+        },
+        "12": {
+          "$ref": "#/$defs/p"
+        },
+        "dnb_push": {
+          "$ref": "#/$defs/p"
+        },
+        "u25": {
+          "$ref": "#/$defs/p"
+        },
+        "no_btts": {
+          "$ref": "#/$defs/p"
+        },
+        "o05": {
+          "$ref": "#/$defs/p"
+        },
+        "o15": {
+          "$ref": "#/$defs/p"
+        },
+        "o25": {
+          "$ref": "#/$defs/p"
+        },
+        "o35": {
+          "$ref": "#/$defs/p"
+        },
+        "btts": {
+          "$ref": "#/$defs/p"
+        },
+        "first_o05": {
+          "$ref": "#/$defs/p"
+        },
+        "second_o05": {
+          "$ref": "#/$defs/p"
+        },
+        "corners_o85": {
+          "$ref": "#/$defs/p"
+        },
+        "corners_o95": {
+          "$ref": "#/$defs/p"
+        },
+        "cards_o35": {
+          "$ref": "#/$defs/p"
+        },
+        "cards_o45": {
+          "$ref": "#/$defs/p"
+        }
+      },
+      "required": [
+        "1X2",
+        "1X",
+        "X2",
+        "12",
+        "dnb_push",
+        "u25",
+        "no_btts",
+        "o05",
+        "o15",
+        "o25",
+        "o35",
+        "btts",
+        "first_o05",
+        "second_o05",
+        "corners_o85",
+        "corners_o95",
+        "cards_o35",
+        "cards_o45"
+      ],
+      "additionalProperties": false
+    },
+    "holdout": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "league": {
+          "$ref": "#/$defs/id"
+        },
+        "market": {
+          "const": "1X2"
+        },
+        "kickoff_ts": {
+          "$ref": "#/$defs/utc"
+        },
+        "finish_ts": {
+          "$ref": "#/$defs/utc"
+        },
+        "result_available_ts": {
+          "$ref": "#/$defs/utc"
+        },
+        "home_goals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "away_goals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        }
+      },
+      "required": [
+        "id",
+        "league",
+        "market",
+        "kickoff_ts",
+        "finish_ts",
+        "result_available_ts",
+        "home_goals",
+        "away_goals"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "case": {
+          "$ref": "#/$defs/id"
+        },
+        "market": {
+          "const": "1X2"
+        },
+        "model_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "\\S"
+        },
+        "requested": {
+          "enum": [
+            "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "recursive/flint-v1.1:free",
+            "google/gemma-4-31b-it:free"
+          ]
+        },
+        "model": {
+          "enum": [
+            "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "recursive/flint-v1.1:free",
+            "google/gemma-4-31b-it:free"
+          ]
+        },
+        "verified_model_id": {
+          "enum": [
+            "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "recursive/flint-v1.1:free",
+            "google/gemma-4-31b-it:free"
+          ]
+        },
+        "source_id": {
+          "enum": [
+            "sim-nvidia",
+            "sim-recursive",
+            "sim-google"
+          ]
+        },
+        "origin_trace": {
+          "$ref": "#/$defs/id"
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "confidence": {
+          "$ref": "#/$defs/p"
+        },
+        "predicted_ts": {
+          "$ref": "#/$defs/utc"
+        },
+        "available_ts": {
+          "$ref": "#/$defs/utc"
+        },
+        "probabilities": {
+          "$ref": "#/$defs/distribution"
+        },
+        "history": {
+          "type": "object",
+          "minProperties": 32,
+          "maxProperties": 256,
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "predicted_ts": {
+                "$ref": "#/$defs/utc"
+              },
+              "available_ts": {
+                "$ref": "#/$defs/utc"
+              },
+              "probabilities": {
+                "$ref": "#/$defs/distribution"
+              }
+            },
+            "required": [
+              "predicted_ts",
+              "available_ts",
+              "probabilities"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "case",
+        "market",
+        "model_name",
+        "requested",
+        "model",
+        "verified_model_id",
+        "source_id",
+        "origin_trace",
+        "request_id",
+        "confidence",
+        "predicted_ts",
+        "available_ts",
+        "probabilities",
+        "history"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "model": {
+              "const": "nvidia/nemotron-3-ultra-550b-a55b:free"
+            },
+            "requested": {
+              "const": "nvidia/nemotron-3-ultra-550b-a55b:free"
+            },
+            "verified_model_id": {
+              "const": "nvidia/nemotron-3-ultra-550b-a55b:free"
+            },
+            "source_id": {
+              "const": "sim-nvidia"
+            }
+          }
+        },
+        {
+          "properties": {
+            "model": {
+              "const": "recursive/flint-v1.1:free"
+            },
+            "requested": {
+              "const": "recursive/flint-v1.1:free"
+            },
+            "verified_model_id": {
+              "const": "recursive/flint-v1.1:free"
+            },
+            "source_id": {
+              "const": "sim-recursive"
+            }
+          }
+        },
+        {
+          "properties": {
+            "model": {
+              "const": "google/gemma-4-31b-it:free"
+            },
+            "requested": {
+              "const": "google/gemma-4-31b-it:free"
+            },
+            "verified_model_id": {
+              "const": "google/gemma-4-31b-it:free"
+            },
+            "source_id": {
+              "const": "sim-google"
+            }
+          }
+        }
+      ]
+    },
+    "panel": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "panel.v4"
+        },
+        "synthetic": {
+          "const": true
+        },
+        "case": {
+          "$ref": "#/$defs/id"
+        },
+        "league": {
+          "$ref": "#/$defs/id"
+        },
+        "kickoff_ts": {
+          "$ref": "#/$defs/utc"
+        },
+        "decision_ts": {
+          "$ref": "#/$defs/utc"
+        },
+        "product": {
+          "const": "football"
+        },
+        "market": {
+          "const": "1X2"
+        },
+        "snapshot": {
+          "type": "object",
+          "properties": {
+            "case": {
+              "$ref": "#/$defs/id"
+            },
+            "observed_ts": {
+              "$ref": "#/$defs/utc"
+            },
+            "available_ts": {
+              "$ref": "#/$defs/utc"
+            },
+            "home": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "away": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "markets": {
+              "$ref": "#/$defs/markets"
+            }
+          },
+          "required": [
+            "case",
+            "observed_ts",
+            "available_ts",
+            "home",
+            "away",
+            "markets"
+          ],
+          "additionalProperties": false
+        },
+        "responses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/response"
+          },
+          "minItems": 3,
+          "maxItems": 12
+        },
+        "holdout": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/holdout"
+          },
+          "minItems": 32,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "schema",
+        "synthetic",
+        "case",
+        "league",
+        "kickoff_ts",
+        "decision_ts",
+        "product",
+        "market",
+        "snapshot",
+        "responses",
+        "holdout"
+      ],
+      "additionalProperties": false
+    },
+    "feeds": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "feeds.v4"
+        },
+        "synthetic": {
+          "const": true
+        },
+        "football": {
+          "type": "object",
+          "properties": {
+            "case": {
+              "$ref": "#/$defs/id"
+            },
+            "league": {
+              "$ref": "#/$defs/id"
+            },
+            "kickoff_ts": {
+              "$ref": "#/$defs/utc"
+            },
+            "observed_ts": {
+              "$ref": "#/$defs/utc"
+            },
+            "available_ts": {
+              "$ref": "#/$defs/utc"
+            },
+            "rates": {
+              "type": "object",
+              "properties": {
+                "home": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "away": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 20
+                }
+              },
+              "required": [
+                "home",
+                "away"
+              ],
+              "additionalProperties": false
+            },
+            "goals": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "object",
+                  "properties": {
+                    "2": {
+                      "$ref": "#/$defs/p"
+                    },
+                    "3": {
+                      "$ref": "#/$defs/p"
+                    }
+                  },
+                  "required": [
+                    "2",
+                    "3"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "p"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "case",
+            "league",
+            "kickoff_ts",
+            "observed_ts",
+            "available_ts",
+            "rates",
+            "goals"
+          ],
+          "additionalProperties": false
+        },
+        "tactic": {
+          "type": "object",
+          "properties": {
+            "case": {
+              "$ref": "#/$defs/id"
+            },
+            "league": {
+              "$ref": "#/$defs/id"
+            },
+            "kickoff_ts": {
+              "$ref": "#/$defs/utc"
+            },
+            "observed_ts": {
+              "$ref": "#/$defs/utc"
+            },
+            "available_ts": {
+              "$ref": "#/$defs/utc"
+            },
+            "corners": {
+              "type": "object",
+              "properties": {
+                "picks": {
+                  "type": "object",
+                  "properties": {
+                    "0": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "expected": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 30
+                          },
+                          "p": {
+                            "$ref": "#/$defs/p"
+                          }
+                        },
+                        "required": [
+                          "expected",
+                          "p"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 1
+                    }
+                  },
+                  "required": [
+                    "0"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "picks"
+              ],
+              "additionalProperties": false
+            },
+            "cards": {
+              "type": "object",
+              "properties": {
+                "picks": {
+                  "type": "object",
+                  "properties": {
+                    "1": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "expected": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 30
+                          },
+                          "p": {
+                            "$ref": "#/$defs/p"
+                          }
+                        },
+                        "required": [
+                          "expected",
+                          "p"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 1
+                    }
+                  },
+                  "required": [
+                    "1"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "picks"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "case",
+            "league",
+            "kickoff_ts",
+            "observed_ts",
+            "available_ts",
+            "corners",
+            "cards"
+          ],
+          "additionalProperties": false
+        },
+        "gol": {
+          "type": "object",
+          "properties": {
+            "case": {
+              "$ref": "#/$defs/id"
+            },
+            "league": {
+              "$ref": "#/$defs/id"
+            },
+            "kickoff_ts": {
+              "$ref": "#/$defs/utc"
+            },
+            "observed_ts": {
+              "$ref": "#/$defs/utc"
+            },
+            "available_ts": {
+              "$ref": "#/$defs/utc"
+            },
+            "rates": {
+              "type": "object",
+              "properties": {
+                "first": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 30
+                },
+                "second": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 30
+                }
+              },
+              "required": [
+                "first",
+                "second"
+              ],
+              "additionalProperties": false
+            },
+            "goals": {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "object",
+                  "properties": {
+                    "0": {
+                      "$ref": "#/$defs/p"
+                    }
+                  },
+                  "required": [
+                    "0"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "p"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "case",
+            "league",
+            "kickoff_ts",
+            "observed_ts",
+            "available_ts",
+            "rates",
+            "goals"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "synthetic",
+        "football",
+        "tactic",
+        "gol"
+      ],
+      "additionalProperties": false
+    },
+    "products": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "object",
+          "properties": {
+            "o05": {
+              "$ref": "#/$defs/p"
+            },
+            "o15": {
+              "$ref": "#/$defs/p"
+            },
+            "o25": {
+              "$ref": "#/$defs/p"
+            },
+            "o35": {
+              "$ref": "#/$defs/p"
+            },
+            "btts": {
+              "$ref": "#/$defs/p"
+            },
+            "first_o05": {
+              "$ref": "#/$defs/p"
+            },
+            "second_o05": {
+              "$ref": "#/$defs/p"
+            },
+            "corners_o85": {
+              "$ref": "#/$defs/p"
+            },
+            "corners_o95": {
+              "$ref": "#/$defs/p"
+            },
+            "cards_o35": {
+              "$ref": "#/$defs/p"
+            },
+            "cards_o45": {
+              "$ref": "#/$defs/p"
+            }
+          },
+          "required": [
+            "o05",
+            "o15",
+            "o25",
+            "o35",
+            "btts",
+            "first_o05",
+            "second_o05",
+            "corners_o85",
+            "corners_o95",
+            "cards_o35",
+            "cards_o45"
+          ],
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "o25": {
+              "$ref": "#/$defs/p"
+            },
+            "btts": {
+              "$ref": "#/$defs/p"
+            },
+            "first_o05": {
+              "$ref": "#/$defs/p"
+            },
+            "corners_o85": {
+              "$ref": "#/$defs/p"
+            },
+            "cards_o35": {
+              "$ref": "#/$defs/p"
+            }
+          },
+          "required": [
+            "o25",
+            "btts",
+            "first_o05",
+            "corners_o85",
+            "cards_o35"
+          ],
+          "additionalProperties": false
+        },
+        "difference": {
+          "type": "object",
+          "properties": {
+            "o25": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "btts": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "first_o05": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "corners_o85": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "cards_o35": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "o25",
+            "btts",
+            "first_o05",
+            "corners_o85",
+            "cards_o35"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "reference",
+        "input",
+        "difference"
+      ],
+      "additionalProperties": false
+    },
+    "panel_result": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "SHADOW_ONLY"
+        },
+        "reason": {
+          "const": "synthetic_checks_passed"
+        },
+        "synthetic": {
+          "const": true
+        },
+        "product": {
+          "const": "football"
+        },
+        "market": {
+          "const": "1X2"
+        },
+        "linear": {
+          "$ref": "#/$defs/distribution"
+        },
+        "logarithmic": {
+          "$ref": "#/$defs/distribution"
+        },
+        "reference": {
+          "$ref": "#/$defs/distribution"
+        },
+        "weights": {
+          "type": "object",
+          "properties": {
+            "nvidia/nemotron-3-ultra-550b-a55b:free": {
+              "$ref": "#/$defs/p"
+            },
+            "recursive/flint-v1.1:free": {
+              "$ref": "#/$defs/p"
+            },
+            "google/gemma-4-31b-it:free": {
+              "$ref": "#/$defs/p"
+            }
+          },
+          "required": [
+            "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "recursive/flint-v1.1:free",
+            "google/gemma-4-31b-it:free"
+          ],
+          "additionalProperties": false
+        },
+        "unique_count": {
+          "const": 3
+        },
+        "duplicates_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "sample": {
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 256
+        },
+        "effective_sample": {
+          "type": "number",
+          "minimum": 32
+        },
+        "max_abs_brier_correlation": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 0.9
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "synthetic",
+        "product",
+        "market",
+        "linear",
+        "logarithmic",
+        "reference",
+        "weights",
+        "unique_count",
+        "duplicates_count",
+        "sample",
+        "effective_sample",
+        "max_abs_brier_correlation"
+      ],
+      "additionalProperties": false
+    },
+    "prematch_result": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "SHADOW_ONLY"
+        },
+        "reason": {
+          "const": "synthetic_checks_passed"
+        },
+        "synthetic": {
+          "const": true
+        },
+        "product": {
+          "const": "football"
+        },
+        "market": {
+          "const": "1X2"
+        },
+        "linear": {
+          "$ref": "#/$defs/distribution"
+        },
+        "logarithmic": {
+          "$ref": "#/$defs/distribution"
+        },
+        "reference": {
+          "$ref": "#/$defs/distribution"
+        },
+        "weights": {
+          "type": "object",
+          "properties": {
+            "nvidia/nemotron-3-ultra-550b-a55b:free": {
+              "$ref": "#/$defs/p"
+            },
+            "recursive/flint-v1.1:free": {
+              "$ref": "#/$defs/p"
+            },
+            "google/gemma-4-31b-it:free": {
+              "$ref": "#/$defs/p"
+            }
+          },
+          "required": [
+            "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "recursive/flint-v1.1:free",
+            "google/gemma-4-31b-it:free"
+          ],
+          "additionalProperties": false
+        },
+        "unique_count": {
+          "const": 3
+        },
+        "duplicates_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "sample": {
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 256
+        },
+        "effective_sample": {
+          "type": "number",
+          "minimum": 32
+        },
+        "max_abs_brier_correlation": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 0.9
+        },
+        "products": {
+          "$ref": "#/$defs/products"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "synthetic",
+        "product",
+        "market",
+        "linear",
+        "logarithmic",
+        "reference",
+        "weights",
+        "unique_count",
+        "duplicates_count",
+        "sample",
+        "effective_sample",
+        "max_abs_brier_correlation",
+        "products"
+      ],
+      "additionalProperties": false
+    },
+    "abstain": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "ABSTAIN"
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

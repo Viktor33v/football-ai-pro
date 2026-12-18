@@ -1,5 +1,6 @@
 """Read-only product adapters for sanitized synthetic event counts. No IO or clients."""
 from dataclasses import dataclass
+from decimal import Decimal
 from math import exp, expm1, fsum, isfinite
 from types import MappingProxyType
 
@@ -90,7 +91,7 @@ def export_projection(row):
     rates = dict(row["rates"], corners=corners["expected"],cards=cards["expected"])
     base = dict(first_over05=probs["0"], goals_over25=probs["2"], both_score=probs["3"],
                 corners_over85=corners["p"], cards_over35=cards["p"])
-    if any(type(p) not in (float,int) or not 0 <= p <= 1 for p in base.values()):
+    if any(type(p) not in (float, int, Decimal) or not 0 <= p <= 1 for p in base.values()):
         raise ValueError("adapter_probability")
     return rates, base
 

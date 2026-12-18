@@ -28,14 +28,23 @@ def run():
                 raise RuntimeError("mutation target changed")
             changed = source.replace(target, fault, 1) if target else source
             (path/"benchmark.py").write_text(changed, encoding="utf-8")
-            result = subprocess.run([sys.executable, "-B", "-S", "-m", "unittest", "test_team"],
+            # Score only an assertion in a designated test. Other tests can
+            # raise secondary exceptions when the mutant breaks an identity.
+            method = {"tolerance":"test_tolerance",
+                      "equality regression":"test_inconsistent_inside_tolerance"}.get(
+                          label, "test_markets")
+            selected = "test_team.Math." + method if target else "test_team"
+            result = subprocess.run([sys.executable, "-B", "-S", "-m", "unittest", selected],
                                     cwd=tmp, capture_output=True, timeout=10)
-            if not target and result.returncode:
-                raise RuntimeError("baseline failed")
+            if not target:
+                if result.returncode or b"Ran 0 tests" in result.stderr or b"OK" not in result.stderr:
+                    raise RuntimeError("baseline failed")
+                print("baseline test_team OK", flush=True)
             if target:
-                if not result.returncode or b"FAILED (" not in result.stderr or b"ImportError" in result.stderr:
+                if (result.returncode != 1 or ("FAIL: " + method).encode() not in result.stderr
+                        or b"AssertionError" not in result.stderr or b"ERROR:" in result.stderr):
                     raise RuntimeError(label)
-                print(label, "detected")
+                print(label, "detected", selected)
 
 
 if __name__ == "__main__":

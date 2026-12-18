@@ -6,7 +6,8 @@ import json
 from numeric import finite
 from quality import (LABELS, MIN_SAMPLE, MIN_CONFIDENCE, MAX_SPREAD, MAX_DEVIATION,
                      MAX_CORRELATION, current_times, distribution, identifier, normalize,
-                     ordered_rows, probability, require, shape, snapshot, timestamp)
+                     ordered_rows, probability, require, shape, snapshot, timestamp,
+                     check_pools, within)
 from registry import MODELS, ORIGINS, SYNTHETIC_SOURCES, exact_model
 
 HALF_LIFE = 30 * 86400
@@ -193,15 +194,16 @@ def evaluate_1x2(row):
     predictions = [v["p"] for v in members.values()]
     for k in LABELS:
         vals = [p[k] for p in predictions]
-        require(max(vals)-min(vals) <= MAX_SPREAD, "disagreement")
-        require(all(abs(p - ref[k]) <= MAX_DEVIATION for p in vals for ref in (reference, market)),
+        require(within(MAX_SPREAD, *vals), "disagreement")
+        require(all(within(MAX_DEVIATION, p, ref[k]) for p in vals for ref in (reference, market)),
                 "reference_conflict")
     w = [weights[m] for m in members]
     linear = linear_pool_multiclass(predictions, w)
     log = log_opinion_pool_multiclass(predictions, w)
-    require(all(abs(pool[k] - ref[k]) <= MAX_DEVIATION
+    require(all(within(MAX_DEVIATION, pool[k], ref[k])
                 for pool in (linear, log) for ref in (reference, market) for k in LABELS),
             "pool_conflict")
+    check_pools(row["snapshot"]["markets"], linear, log)
     return dict(status="SHADOW_ONLY", reason="synthetic_checks_passed", synthetic=True,
                 product="football", market="1X2", linear=linear, logarithmic=log,
                 reference=reference, weights=weights, unique_count=len(members),

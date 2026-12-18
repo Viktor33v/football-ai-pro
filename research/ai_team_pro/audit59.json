@@ -1,0 +1,1171 @@
+{
+  "target": "bcfcaac086b92c482d7ebb556bd909caa5f0df93",
+  "fixtures": {
+    "outcomes.example.json": "f60889150d32963e572569ab77ff989a0ff3b48b6055191fdad5d975380bcb70",
+    "feeds.example.json": "1b703c5f18a22e5ed3bb7e5789b05e2e361703e75b4b3286b15eef4c9230b440"
+  },
+  "observations": [
+    {
+      "id": "base",
+      "changes": {
+        "outcomes.example.json": {},
+        "feeds.example.json": {}
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "min_draw": 0.10509608510242274,
+        "linear_X": 0.2628742504291166,
+        "log_X": 0.2627658572021735,
+        "fixture_X": 0.26073915088363075,
+        "btts": 0.5383519961681129,
+        "o05": 0.9268804021391522,
+        "o25": 0.5063755089265379
+      }
+    },
+    {
+      "id": "late-feed",
+      "changes": {
+        "outcomes.example.json": {},
+        "feeds.example.json": {
+          "/gol/available_ts": 1899999100
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "late_feed"
+    },
+    {
+      "id": "stale-feed",
+      "changes": {
+        "outcomes.example.json": {},
+        "feeds.example.json": {
+          "/tactic/observed_ts": 1899996399
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "stale"
+    },
+    {
+      "id": "before-kickoff",
+      "changes": {
+        "outcomes.example.json": {
+          "/decision_ts": 1900000600
+        },
+        "feeds.example.json": {}
+      },
+      "status": "ABSTAIN",
+      "reason": "not_prematch"
+    },
+    {
+      "id": "changed-fixture",
+      "changes": {
+        "outcomes.example.json": {},
+        "feeds.example.json": {
+          "/football/case": "sim-other"
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_scope"
+    },
+    {
+      "id": "revision-after-cutoff",
+      "changes": {
+        "outcomes.example.json": {
+          "/responses/1/available_ts": 1900000000
+        },
+        "feeds.example.json": {}
+      },
+      "status": "ABSTAIN",
+      "reason": "future_data"
+    },
+    {
+      "id": "clock-coincidence",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/available_ts": 1899999400
+        },
+        "feeds.example.json": {}
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed"
+    },
+    {
+      "id": "wrong-halftime-sum",
+      "changes": {
+        "outcomes.example.json": {},
+        "feeds.example.json": {
+          "/gol/rates/first": 1.16
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "half_rates"
+    },
+    {
+      "id": "expired-input",
+      "changes": {
+        "outcomes.example.json": {},
+        "feeds.example.json": {
+          "/gol/available_ts": 1900000000
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "future_data"
+    },
+    {
+      "id": "unknown-origin",
+      "changes": {
+        "outcomes.example.json": {
+          "/responses/0/source_id": "sim-invalid"
+        },
+        "feeds.example.json": {}
+      },
+      "status": "ABSTAIN",
+      "reason": "untrusted_source"
+    },
+    {
+      "id": "overlap-snapshot",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/btts": 0.73,
+          "/snapshot/markets/no_btts": 0.27
+        },
+        "feeds.example.json": {}
+      },
+      "status": "ABSTAIN",
+      "reason": "market_bound"
+    },
+    {
+      "id": "draw-parity",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/o15": 0.75,
+          "/snapshot/markets/o25": 0.72,
+          "/snapshot/markets/u25": 0.28,
+          "/snapshot/markets/o35": 0.02
+        },
+        "feeds.example.json": {}
+      },
+      "status": "ABSTAIN",
+      "reason": "market_bound"
+    },
+    {
+      "id": "output-join",
+      "changes": {
+        "outcomes.example.json": {
+          "/responses/0/probabilities/1": 0.28,
+          "/responses/0/probabilities/X": 0.42,
+          "/responses/0/probabilities/2": 0.3,
+          "/responses/1/probabilities/1": 0.29,
+          "/responses/1/probabilities/X": 0.42,
+          "/responses/1/probabilities/2": 0.29,
+          "/responses/2/probabilities/1": 0.28,
+          "/responses/2/probabilities/X": 0.43,
+          "/responses/2/probabilities/2": 0.29,
+          "/snapshot/home": 0.5,
+          "/snapshot/away": 0.5,
+          "/snapshot/markets/1X2/1": 0.2625,
+          "/snapshot/markets/1X2/X": 0.475,
+          "/snapshot/markets/1X2/2": 0.2625,
+          "/snapshot/markets/1X": 0.7375,
+          "/snapshot/markets/X2": 0.7375,
+          "/snapshot/markets/12": 0.525,
+          "/snapshot/markets/dnb_push": 0.475,
+          "/snapshot/markets/o05": 0.6275,
+          "/snapshot/markets/o15": 0.2688,
+          "/snapshot/markets/o25": 0.0803,
+          "/snapshot/markets/u25": 0.9197,
+          "/snapshot/markets/o35": 0.019,
+          "/snapshot/markets/btts": 0.1594,
+          "/snapshot/markets/no_btts": 0.8406,
+          "/snapshot/markets/first_o05": 0.3935,
+          "/snapshot/markets/second_o05": 0.3935
+        },
+        "feeds.example.json": {
+          "/football/rates/home": 0.5,
+          "/football/rates/away": 0.5,
+          "/football/goals/p/2": 0.0803,
+          "/football/goals/p/3": 0.1594,
+          "/gol/rates/first": 0.5,
+          "/gol/rates/second": 0.5,
+          "/gol/goals/p/0": 0.3935
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "min_draw": 0.45159315187550964,
+        "linear_X": 0.42281003847794185,
+        "log_X": 0.42282977231854973,
+        "fixture_X": 0.47495659362292647,
+        "btts": 0.1594166147608185,
+        "o05": 0.6275220658139147,
+        "o25": 0.08030139707139419,
+        "decimal_min_X": "0.451593151875509658012145989998249518308459096944375539782178",
+        "permutations": 6
+      }
+    },
+    {
+      "id": "halves-second-00",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.927,
+          "/snapshot/markets/second_o05": 0.0
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 2.7,
+          "/gol/rates/second": 0.0,
+          "/gol/goals/p/0": 0.927
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.9327944872602503,
+        "second_o05": 0.0,
+        "o05": 0.9268804021391522,
+        "gap": 0.005914085121098034,
+        "decimal_gap": "0.0059140851210979793311365496753249802659822297180325163188256",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-first-00",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.0,
+          "/snapshot/markets/second_o05": 0.927
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 0.0,
+          "/gol/rates/second": 2.7,
+          "/gol/goals/p/0": 0.0
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.0,
+        "second_o05": 0.9327944872602503,
+        "o05": 0.9268804021391522,
+        "gap": 0.005914085121098034,
+        "decimal_gap": "0.0059140851210979793311365496753249802659822297180325163188256",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-second-01",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.927,
+          "/snapshot/markets/second_o05": 0.00995
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 2.69,
+          "/gol/rates/second": 0.01,
+          "/gol/goals/p/0": 0.927
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.9321190606282386,
+        "second_o05": 0.009950166250831947,
+        "o05": 0.9268804021391522,
+        "gap": 0.005238658489086334,
+        "decimal_gap": "0.0052386584890863091899739370297428541759905011753749378384627",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-first-01",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.00995,
+          "/snapshot/markets/second_o05": 0.927
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 0.01,
+          "/gol/rates/second": 2.69,
+          "/gol/goals/p/0": 0.00995
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.009950166250831947,
+        "second_o05": 0.9321190606282386,
+        "o05": 0.9268804021391522,
+        "gap": 0.005238658489086334,
+        "decimal_gap": "0.0052386584890863091899739370297428541759905011753749378384627",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-second-02",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.927,
+          "/snapshot/markets/second_o05": 0.019801
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 2.68,
+          "/gol/rates/second": 0.02,
+          "/gol/goals/p/0": 0.927
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.9314368458457221,
+        "second_o05": 0.0198013266932447,
+        "o05": 0.9268804021391522,
+        "gap": 0.004556443706569824,
+        "decimal_gap": "0.0045564437065698248703150572872607760279395599975537020539018",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-first-02",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.019801,
+          "/snapshot/markets/second_o05": 0.927
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 0.02,
+          "/gol/rates/second": 2.68,
+          "/gol/goals/p/0": 0.019801
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.0198013266932447,
+        "second_o05": 0.9314368458457221,
+        "o05": 0.9268804021391522,
+        "gap": 0.004556443706569824,
+        "decimal_gap": "0.0045564437065698248703150572872607760279395599975537020539018",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-second-03",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.927,
+          "/snapshot/markets/second_o05": 0.029554
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 2.67,
+          "/gol/rates/second": 0.03,
+          "/gol/goals/p/0": 0.927
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.9307477746906541,
+        "second_o05": 0.02955446645149182,
+        "o05": 0.9268804021391522,
+        "gap": 0.0038673725515018242,
+        "decimal_gap": "0.0038673725515017605099197610754082461789808576766964977102854",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-first-03",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.029554,
+          "/snapshot/markets/second_o05": 0.927
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 0.03,
+          "/gol/rates/second": 2.67,
+          "/gol/goals/p/0": 0.029554
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.02955446645149182,
+        "second_o05": 0.9307477746906541,
+        "o05": 0.9268804021391522,
+        "gap": 0.0038673725515018242,
+        "decimal_gap": "0.0038673725515017605099197610754082461789808576766964977102854",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-second-04",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.927,
+          "/snapshot/markets/second_o05": 0.039211
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 2.66,
+          "/gol/rates/second": 0.04,
+          "/gol/goals/p/0": 0.927
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.9300517782553447,
+        "second_o05": 0.03921056084767679,
+        "o05": 0.9268804021391522,
+        "gap": 0.003171376116192448,
+        "decimal_gap": "0.0031713761161923814257053286930206525602250529921006733552461",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-first-04",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.039211,
+          "/snapshot/markets/second_o05": 0.927
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 0.04,
+          "/gol/rates/second": 2.66,
+          "/gol/goals/p/0": 0.039211
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.03921056084767679,
+        "second_o05": 0.9300517782553447,
+        "o05": 0.9268804021391522,
+        "gap": 0.003171376116192448,
+        "decimal_gap": "0.0031713761161923814257053286930206525602250529921006733552461",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-second-05",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.927,
+          "/snapshot/markets/second_o05": 0.048771
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 2.65,
+          "/gol/rates/second": 0.05,
+          "/gol/goals/p/0": 0.927
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.9293487869395705,
+        "second_o05": 0.04877057549928599,
+        "o05": 0.9268804021391522,
+        "gap": 0.002468384800418222,
+        "decimal_gap": "0.0024683848004181577170119723446328162445059636485828754022793",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-first-05",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.048771,
+          "/snapshot/markets/second_o05": 0.927
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 0.05,
+          "/gol/rates/second": 2.65,
+          "/gol/goals/p/0": 0.048771
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.04877057549928599,
+        "second_o05": 0.9293487869395705,
+        "o05": 0.9268804021391522,
+        "gap": 0.002468384800418222,
+        "decimal_gap": "0.0024683848004181577170119723446328162445059636485828754022793",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-second-06",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.927,
+          "/snapshot/markets/second_o05": 0.058235
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 2.64,
+          "/gol/rates/second": 0.06,
+          "/gol/goals/p/0": 0.927
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.9286387304436139,
+        "second_o05": 0.05823546641575129,
+        "o05": 0.9268804021391522,
+        "gap": 0.0017583283044616538,
+        "decimal_gap": "0.0017583283044616839122331609449936434271968711036163003064052",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-first-06",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.058235,
+          "/snapshot/markets/second_o05": 0.927
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 0.06,
+          "/gol/rates/second": 2.64,
+          "/gol/goals/p/0": 0.058235
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.05823546641575129,
+        "second_o05": 0.9286387304436139,
+        "o05": 0.9268804021391522,
+        "gap": 0.0017583283044616538,
+        "decimal_gap": "0.0017583283044616839122331609449936434271968711036163003064052",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-second-07",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.927,
+          "/snapshot/markets/second_o05": 0.067606
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 2.63,
+          "/gol/rates/second": 0.07,
+          "/gol/goals/p/0": 0.927
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.9279215377612339,
+        "second_o05": 0.06760618009405178,
+        "o05": 0.9268804021391522,
+        "gap": 0.0010411356220816348,
+        "decimal_gap": "0.0010411356220816486449753442314498779045905236674825866521194",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-first-07",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.067606,
+          "/snapshot/markets/second_o05": 0.927
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 0.07,
+          "/gol/rates/second": 2.63,
+          "/gol/goals/p/0": 0.067606
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.06760618009405178,
+        "second_o05": 0.9279215377612339,
+        "o05": 0.9268804021391522,
+        "gap": 0.0010411356220816348,
+        "decimal_gap": "0.0010411356220816486449753442314498779045905236674825866521194",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-second-08",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.927,
+          "/snapshot/markets/second_o05": 0.076884
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 2.62,
+          "/gol/rates/second": 0.08,
+          "/gol/goals/p/0": 0.927
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.9271971371725645,
+        "second_o05": 0.07688365361336422,
+        "o05": 0.9268804021391522,
+        "gap": 0.00031673503341222986,
+        "decimal_gap": "0.0003167350334121513508563140255130806304030883448904503265591",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-first-08",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.076884,
+          "/snapshot/markets/second_o05": 0.927
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 0.08,
+          "/gol/rates/second": 2.62,
+          "/gol/goals/p/0": 0.076884
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.07688365361336422,
+        "second_o05": 0.9271971371725645,
+        "o05": 0.9268804021391522,
+        "gap": 0.00031673503341222986,
+        "decimal_gap": "0.0003167350334121513508563140255130806304030883448904503265591",
+        "contradiction": true
+      }
+    },
+    {
+      "id": "halves-second-09",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.926465,
+          "/snapshot/markets/second_o05": 0.086069
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 2.61,
+          "/gol/rates/second": 0.09,
+          "/gol/goals/p/0": 0.926465
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.9264654562369429,
+        "second_o05": 0.08606881472877181,
+        "o05": 0.9268804021391522,
+        "gap": -0.00041494590220936267,
+        "decimal_gap": "-0.0004149459022093440893053733304208809207261111203616032494387",
+        "contradiction": false
+      }
+    },
+    {
+      "id": "halves-first-09",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.086069,
+          "/snapshot/markets/second_o05": 0.926465
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 0.09,
+          "/gol/rates/second": 2.61,
+          "/gol/goals/p/0": 0.086069
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.08606881472877181,
+        "second_o05": 0.9264654562369429,
+        "o05": 0.9268804021391522,
+        "gap": -0.00041494590220936267,
+        "decimal_gap": "-0.0004149459022093440893053733304208809207261111203616032494387",
+        "contradiction": false
+      }
+    },
+    {
+      "id": "halves-second-10",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.925726,
+          "/snapshot/markets/second_o05": 0.095163
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 2.6,
+          "/gol/rates/second": 0.1,
+          "/gol/goals/p/0": 0.925726
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.9257264217856661,
+        "second_o05": 0.09516258196404043,
+        "o05": 0.9268804021391522,
+        "gap": -0.0011539803534861282,
+        "decimal_gap": "-0.0011539803534861359705223196386848764099947747615568273772078",
+        "contradiction": false
+      }
+    },
+    {
+      "id": "halves-first-10",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/first_o05": 0.095163,
+          "/snapshot/markets/second_o05": 0.925726
+        },
+        "feeds.example.json": {
+          "/gol/rates/first": 0.1,
+          "/gol/rates/second": 2.6,
+          "/gol/goals/p/0": 0.095163
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "first_o05": 0.09516258196404043,
+        "second_o05": 0.9257264217856661,
+        "o05": 0.9268804021391522,
+        "gap": -0.0011539803534861282,
+        "decimal_gap": "-0.0011539803534861359705223196386848764099947747615568273772078",
+        "contradiction": false
+      }
+    },
+    {
+      "id": "corners-53--1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.60999999
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.53
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.07999999",
+        "float_span": 0.07999999000000002,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-53-+0",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.61
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.53
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.08",
+        "float_span": 0.07999999999999996,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-53-+1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.61000001
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.53
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08000001",
+        "float_span": 0.08000001000000001,
+        "expected_with_decimal": "ABSTAIN"
+      }
+    },
+    {
+      "id": "corners-54--1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.61999999
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.54
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.07999999",
+        "float_span": 0.07999998999999991,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-54-+0",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.62
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.54
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.08",
+        "float_span": 0.07999999999999996,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-54-+1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.62000001
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.54
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08000001",
+        "float_span": 0.08000001000000001,
+        "expected_with_decimal": "ABSTAIN"
+      }
+    },
+    {
+      "id": "corners-55--1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.62999999
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.55
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.07999999",
+        "float_span": 0.07999998999999991,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-55-+0",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.63
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.55
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.08",
+        "float_span": 0.07999999999999996,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-55-+1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.63000001
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.55
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08000001",
+        "float_span": 0.08000001000000001,
+        "expected_with_decimal": "ABSTAIN"
+      }
+    },
+    {
+      "id": "corners-56--1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.63999999
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.56
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.07999999",
+        "float_span": 0.07999998999999991,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-56-+0",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.64
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.56
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.08",
+        "float_span": 0.07999999999999996,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-56-+1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.64000001
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.56
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08000001",
+        "float_span": 0.0800000099999999,
+        "expected_with_decimal": "ABSTAIN"
+      }
+    },
+    {
+      "id": "corners-57--1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.64999999
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.57
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.07999999",
+        "float_span": 0.07999999000000002,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-57-+0",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.65
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.57
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08",
+        "float_span": 0.08000000000000007,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-57-+1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.65000001
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.57
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08000001",
+        "float_span": 0.08000001000000001,
+        "expected_with_decimal": "ABSTAIN"
+      }
+    },
+    {
+      "id": "corners-58--1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.65999999
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.58
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.07999999",
+        "float_span": 0.07999999000000002,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-58-+0",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.66
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.58
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08",
+        "float_span": 0.08000000000000007,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-58-+1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.66000001
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.58
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08000001",
+        "float_span": 0.08000001000000001,
+        "expected_with_decimal": "ABSTAIN"
+      }
+    },
+    {
+      "id": "corners-59--1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.66999999
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.59
+        }
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.07999999",
+        "float_span": 0.07999999000000002,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-59-+0",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.67
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.59
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08",
+        "float_span": 0.08000000000000007,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-59-+1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.67000001
+        },
+        "feeds.example.json": {
+          "/tactic/corners/picks/0/0/p": 0.59
+        }
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08000001",
+        "float_span": 0.08000001000000001,
+        "expected_with_decimal": "ABSTAIN"
+      }
+    },
+    {
+      "id": "corners-60--1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.67999999
+        },
+        "feeds.example.json": {}
+      },
+      "status": "SHADOW_ONLY",
+      "reason": "synthetic_checks_passed",
+      "checks": {
+        "decimal_span": "0.07999999",
+        "float_span": 0.07999999000000002,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-60-+0",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.68
+        },
+        "feeds.example.json": {}
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08",
+        "float_span": 0.08000000000000007,
+        "expected_with_decimal": "SHADOW_ONLY"
+      }
+    },
+    {
+      "id": "corners-60-+1",
+      "changes": {
+        "outcomes.example.json": {
+          "/snapshot/markets/corners_o85": 0.68000001
+        },
+        "feeds.example.json": {}
+      },
+      "status": "ABSTAIN",
+      "reason": "feed_deviation",
+      "checks": {
+        "decimal_span": "0.08000001",
+        "float_span": 0.08000001000000001,
+        "expected_with_decimal": "ABSTAIN"
+      }
+    }
+  ],
+  "summary": {
+    "total": 59,
+    "halves_cases": 22,
+    "incompatible_halves": 18,
+    "corners_cases": 24,
+    "at_exact_limit": 8,
+    "false_refusals_at_limit": 4,
+    "off_limit_errors": 0
+  }
+}

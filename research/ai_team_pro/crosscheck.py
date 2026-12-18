@@ -1,12 +1,12 @@
 """Two independent checks of the V0.2 score matrix, stdlib only."""
 import math
-from decimal import Decimal as D, localcontext
+from decimal import Decimal as D
+from numeric import decimal_scope
 
 
 def conditional():
     # Total goals ~ Poisson. Conditional on total, home goals ~ Binomial.
-    with localcontext() as ctx:
-        ctx.prec = 55
+    with decimal_scope(55):
         h, a = D("1.6"), D("1.1")
         base = (-(h+a)).exp()
         shift = base*h*a*D(".05")

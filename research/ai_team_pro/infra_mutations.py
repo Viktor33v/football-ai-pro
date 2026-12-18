@@ -84,9 +84,10 @@ CASES = (
      "test_v09.Forecast.test_abstain"),
     ("panel-skill", "panel", "brier < baseline", "brier <= .25", "test_v09.Forecast.test_skill"),
     ("panel-dependence", "panel", "correlation < MAX_CORRELATION", "True", "test_v09.Forecast.test_clones"),
-    ("panel-spread", "panel", "max(predictions)-min(predictions) <= MAX_SPREAD", "True",
-     "test_v09.Forecast.test_disagree"),
-    ("panel-reference", "panel", "abs(p-reference) <= MAX_DEVIATION", "True", "test_v09.Forecast.test_reference"),
+    ("panel-spread", "panel", "within(MAX_SPREAD, *predictions)", "True",
+     "test_readiness.Boundaries.test_inner_spread"),
+    ("panel-reference", "panel", "within(MAX_DEVIATION, p, reference)", "True",
+     "test_readiness.Boundaries.test_inner_reference"),
     ("offline-audit", "offline", "if _depth and event.startswith(_FORBIDDEN):", "if False:",
      "test_v09.Isolation.test_guard"),
     ("offline-simulation", "coordinator", "@isolated()", "", "test_v09.Isolation.test_simulation"),
@@ -125,7 +126,54 @@ CASES = (
 )
 
 
-def run():
+# Only the three bcfcaac findings. No changes to the previous mutation set.
+OUTPUT = "test_consistency.Output."
+MATH = "test_consistency.Mathematics."
+BOUNDARY = "test_consistency.NumericBoundary."
+CONSISTENCY = (
+    ("half-output", "prematch", 'check_halves(reference, "half_reference_conflict", 0)',
+     "pass", OUTPUT+"test_no_partial_output_for_half_failure"),
+    ("half-ceiling", "quality", 'le(max(first, second), m["o05"])',
+     "pass", MATH+"test_half_intersection"),
+    ("half-intersection", "quality", 'le(first + second - m["o05"], m["o15"])',
+     "pass", MATH+"test_half_intersection"),
+    ("dc-full", "prematch", "-math.expm1(-total) - delta",
+     "-math.expm1(-total)", MATH+"test_half_probabilities"),
+    ("linear-join", "quality", 'check_draw(markets, linear["X"], "linear_market_conflict")',
+     "pass", OUTPUT+"test_linear_alone"),
+    ("log-join", "quality", 'check_draw(markets, logarithmic["X"], "log_market_conflict")',
+     "pass", OUTPUT+"test_log_alone"),
+    ("snapshot-join", "ensemble", 'check_pools(row["snapshot"]["markets"], linear, log)',
+     "pass", OUTPUT+"test_log_alone"),
+    ("reference-join", "prematch", 'check_pools(reference, result["linear"], result["logarithmic"])',
+     "pass", OUTPUT+"test_reference_only"),
+    ("supplied-join", "prematch", 'check_pools(merged, result["linear"], result["logarithmic"])',
+     "pass", OUTPUT+"test_feed_only"),
+    ("draw-parity", "quality", 'le(scoring_draw, m["o15"] - m["o25"] + m["o35"])',
+     "pass", MATH+"test_draw_upper_bound"),
+    ("wire-market", "prematch", "parse(raw_panel, parse_float=Decimal)",
+     "parse(raw_panel)", BOUNDARY+"test_wire_gap"),
+    ("wire-feed", "prematch", "parse(raw_feeds, parse_float=Decimal)",
+     "parse(raw_feeds)", BOUNDARY+"test_wire_gap"),
+    ("strict-span", "quality", "min(numbers) <= exact(limit)",
+     "min(numbers) < exact(limit)", BOUNDARY+"test_ulp"),
+    ("wide-span", "quality", "min(numbers) <= exact(limit)",
+     'min(numbers) <= exact(limit) + exact(1e-12)', BOUNDARY+"test_ulp"),
+    ("binary-span", "quality", "max(numbers) - min(numbers) <= exact(limit)",
+     "float(max(numbers)) - float(min(numbers)) <= limit", BOUNDARY+"test_ulp"),
+    ("half-rate-span", "prematch", "within(TOLERANCE, *totals)",
+     "True", BOUNDARY+"test_rates_on_both_sides"),
+    ("panel-wire", "panel", "        _check_wire_limits(raw, result)",
+     "        pass", "test_readiness.Boundaries.test_panel_wire"),
+    ("context-leak", "crosscheck", "with decimal_scope(55):",
+     "with __import__('decimal').localcontext(prec=55):", "test_readiness.Context.test_independent_reference"),
+    ("partial-abstain", "prematch", 'dict(status="ABSTAIN", reason=exc.args[0])',
+     'dict(status="ABSTAIN", reason=exc.args[0], linear={})',
+     "test_readiness.Channels.test_rejection_never_returns_a_partial_prediction"),
+)
+
+
+def run(cases=CASES + CONSISTENCY):
     here = Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory(dir=here) as tmp:
         folder = Path(tmp)/"research"/"ai_team_pro"
@@ -133,7 +181,8 @@ def run():
         workflow = Path(".github/workflows/ai-team-api-test.yml")
         (Path(tmp)/workflow.parent).mkdir(parents=True)
         (Path(tmp)/workflow).write_bytes((here.parents[1]/workflow).read_bytes())
-        for src in [*here.glob("*.example.json"),here/"requirements.txt", here/".python-version"]:
+        for src in [*here.glob("*.example.json"),here/"audit59.json",
+                    here/"requirements.txt", here/".python-version"]:
             (folder/src.name).write_bytes(src.read_bytes())
         for src in here.glob("*.py"):
             (folder/src.name).write_bytes(src.read_bytes())
@@ -143,10 +192,14 @@ def run():
             return subprocess.run([sys.executable,"-B","-S","-m","unittest",*tests],
                                   cwd=folder, env=env, capture_output=True, timeout=30)
 
-        if execute(*sorted({test for *_,test in CASES})).returncode:
+        controls = sorted({test for *_,test in cases})
+        original = execute(*controls)
+        if (original.returncode or f"Ran {len(controls)} tests".encode() not in original.stderr
+                or b"OK" not in original.stderr or b"skipped" in original.stderr):
             raise RuntimeError("baseline failed")
+        print("baseline", len(controls), "targets OK", flush=True)
         missed = []
-        for label, file, target, change, test in CASES:
+        for label, file, target, change, test in cases:
             path = folder/(file+".py")
             original = path.read_text(encoding="utf-8")
             if original.count(target) != 1:
@@ -154,7 +207,7 @@ def run():
             path.write_text(original.replace(target,change), encoding="utf-8", newline="\n")
             result = execute(test)
             path.write_text(original, encoding="utf-8", newline="\n")
-            if (result.returncode != 1 or b"FAIL: test_" not in result.stderr
+            if (result.returncode != 1 or ("FAIL: " + test.split(".")[-1]).encode() not in result.stderr
                     or b"AssertionError" not in result.stderr or b"ERROR:" in result.stderr):
                 missed.append(label)
                 continue

@@ -1,5 +1,6 @@
 """Fail-closed, read-only check of three synthetic feeds against one panel.v4."""
 import argparse
+from decimal import Decimal
 import json
 import math
 from pathlib import Path
@@ -7,8 +8,8 @@ from pathlib import Path
 from benchmark import TOLERANCE, parse
 from offline import isolated
 import panel
-from quality import (MAX_DEVIATION, Reject, check_markets, current_times, require,
-                     shape, timestamp)
+from quality import (MAX_DEVIATION, Reject, check_draw, check_halves, check_markets,
+                     check_pools, current_times, exact, require, shape, timestamp, within)
 from tasks import Snapshot, export_projection, poisson_tail, shadow
 
 MAX_FEEDS = 4096
@@ -51,33 +52,45 @@ def _references(x, outputs):
     # P00 and P11 gain delta each, P01 and P10 lose delta each.
     total = x.home + x.away
     delta = .05 * x.home * x.away * math.exp(-total)
-    ref.update(o05=poisson_tail(total, 1) - delta, o15=poisson_tail(total, 2) + delta,
+    ref.update(o05=-math.expm1(-total) - delta, o15=poisson_tail(total, 2) + delta,
                o35=poisson_tail(total, 4), cards_o45=poisson_tail(x.cards, 5),
                btts=outputs["football"]["both_score_dc_rho_minus_005"])
     return ref
 
 
-def _compare(export, snapshot):
+def _compare(export, snapshot, result, wire_export, wire_snapshot):
+    # The ordinary parser enforces finite double precision and rejects underflow.
+    # Preserve wire tokens separately so 0.66000000000000001 cannot become 0.66.
+    raw_rates, raw_base = export_projection(wire_export)
     rates, baselines = export_projection(export)
-    x = Snapshot.from_row(rates)
-    require(all(abs(rates[k] - snapshot[k]) <= TOLERANCE for k in ("home", "away")),
+    Snapshot.from_row(rates)
+    require(all(within(TOLERANCE, raw_rates[k], wire_snapshot[k]) for k in ("home", "away")),
             "feed_rate")
-    totals = (x.home + x.away, x.first + x.second, snapshot["home"] + snapshot["away"])
-    require(max(totals) - min(totals) <= TOLERANCE, "half_rates")
+    totals = (exact(raw_rates["home"]) + exact(raw_rates["away"]),
+              exact(raw_rates["first"]) + exact(raw_rates["second"]),
+              exact(wire_snapshot["home"]) + exact(wire_snapshot["away"]))
+    require(within(TOLERANCE, *totals), "half_rates")
     # Use the panel's exact rates after the tolerance check, including at the DC boundary.
     goals = dict(export["rates"], home=snapshot["home"], away=snapshot["away"])
     x = Snapshot.from_row(dict(rates, **goals))
     estimates = shadow(json.dumps(dict(export, rates=goals), allow_nan=False))
     reference = _references(x, estimates)
+    # Poisson half marginals and DC match probabilities are separate estimates.
+    # Suppress the entire result if they cannot describe the same match.
+    check_halves(reference, "half_reference_conflict", 0)
     markets = snapshot["markets"]
     supplied = {KEYS[name]: p for name, p in baselines.items()}
+    wire = {KEYS[name]: p for name, p in raw_base.items()}
     for key, value in reference.items():
-        values = (value, markets[key], supplied.get(key, value))
-        require(max(values) - min(values) <= MAX_DEVIATION, "feed_deviation")
+        require(within(MAX_DEVIATION, value, wire_snapshot["markets"][key], wire.get(key, value)),
+                "feed_deviation")
     # Cross-check the five supplied probabilities as a single replacement set.
     merged = dict(markets, **supplied)
     merged.update(u25=1 - merged["o25"], no_btts=1 - merged["btts"])
     check_markets(merged)
+    check_draw(reference, result["reference"]["X"], "reference_market_conflict")
+    check_pools(reference, result["linear"], result["logarithmic"])
+    check_pools(merged, result["linear"], result["logarithmic"])
     return dict(reference=reference, input=supplied,
                 difference={k: reference[k] - p for k, p in supplied.items()})
 
@@ -94,7 +107,9 @@ def audit(raw_panel, raw_feeds):
         if result["status"] != "SHADOW_ONLY":
             return result
         export = _project(parse(raw_feeds), row)
-        checks = _compare(export, row["snapshot"])
+        wire_export = _project(parse(raw_feeds, parse_float=Decimal), row)
+        wire_snapshot = parse(raw_panel, parse_float=Decimal)["snapshot"]
+        checks = _compare(export, row["snapshot"], result, wire_export, wire_snapshot)
         return dict(result, products=checks)
     except Reject as exc:
         return dict(status="ABSTAIN", reason=exc.args[0])
@@ -103,7 +118,7 @@ def audit(raw_panel, raw_feeds):
 
 
 def _read(path, limit):
-    if path.is_symlink() or not path.is_file():
+    if str(path).startswith(("//", "\\\\")) or path.is_symlink() or not path.is_file():
         raise OSError
     with path.open("rb") as stream:
         return stream.read(limit + 1)

@@ -1,10 +1,12 @@
 """Read-only synthetic model diagnostics. No prediction publication or voting."""
 from itertools import combinations
+from decimal import Decimal
 import json
 from math import fsum
 
 from benchmark import parse
-from quality import (Reject, require, shape, identifier, probability, ordered_rows, normalize,
+from quality import (Reject, require, shape, identifier, probability, ordered_rows, normalize, within,
+                     LABELS, exact,
                      MIN_SAMPLE, MIN_CONFIDENCE, MAX_SPREAD, MAX_DEVIATION, MAX_CORRELATION)
 from offline import isolated
 from registry import MODELS, ORIGINS, exact_model
@@ -82,11 +84,43 @@ def evaluate(row):
     # A negative diagnostic is not proof of statistical independence.
     correlation = max(abs(fsum(a*b for a,b in zip(x,y))) for x,y in combinations(vectors,2))
     require(correlation < MAX_CORRELATION, "dependent_errors")
-    require(max(predictions)-min(predictions) <= MAX_SPREAD, "disagreement")
-    require(all(abs(p-reference) <= MAX_DEVIATION for p in predictions), "reference_conflict")
+    require(within(MAX_SPREAD, *predictions), "disagreement")
+    require(all(within(MAX_DEVIATION, p, reference) for p in predictions), "reference_conflict")
     return dict(status="SHADOW_ONLY", reason="synthetic_checks_passed", synthetic=True,
                 product=product, market=market, reference=reference, sample=len(ids),
                 max_abs_error_correlation=correlation, worst_brier=max(errors))
+
+
+def _check_wire_limits(raw, result):
+    """Do not let conversion to float hide a just-over-limit JSON number.
+
+    Only called on a validated panel. Repeated deliveries are checked for
+    safety, never used to compute another weight or vote.
+    """
+    wire = parse(raw, parse_float=Decimal)
+    reference = result["reference"]
+    if wire["schema"] == "panel.v3":
+        values = [r["probability"] for r in wire["responses"]]
+        require(within(MAX_SPREAD, *values), "disagreement")
+        require(all(within(MAX_DEVIATION, v, reference) for v in values), "reference_conflict")
+        return
+
+    def normalized(distribution):
+        p = {k: exact(distribution[k]) for k in LABELS}
+        require(all(0 <= v <= 1 for v in p.values()), "probability")
+        total = sum(p.values())
+        require(total > 0, "probability_mass")
+        return {k:v/total for k,v in p.items()}
+
+    market = normalized(wire["snapshot"]["markets"]["1X2"])
+    members = [normalized(r["probabilities"]) for r in wire["responses"]]
+    for k in LABELS:
+        require(within(MAX_DEVIATION, reference[k], market[k]), "market_reference")
+        require(within(MAX_SPREAD, *(p[k] for p in members)), "disagreement")
+        require(all(within(MAX_DEVIATION, p[k], ref[k])
+                    for p in members for ref in (market, reference)), "reference_conflict")
+        require(all(within(MAX_DEVIATION, result[name][k], market[k])
+                    for name in ("linear", "logarithmic")), "pool_conflict")
 
 
 @isolated()
@@ -99,9 +133,12 @@ def decide(raw):
         row = parse(raw)
         if type(row) is dict and row.get("schema") == "panel.v4":
             from ensemble import evaluate_1x2
-            return evaluate_1x2(row)
-        require(len(raw) <= LEGACY_MAX_INPUT, "size")
-        return evaluate(row)
+            result = evaluate_1x2(row)
+        else:
+            require(len(raw) <= LEGACY_MAX_INPUT, "size")
+            result = evaluate(row)
+        _check_wire_limits(raw, result)
+        return result
     except Reject as exc:
         return dict(status="ABSTAIN",reason=exc.args[0])
     except (ValueError, TypeError, RecursionError, OverflowError):
