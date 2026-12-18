@@ -24435,7 +24435,15 @@
     "index": 1,
     "created": "2026-12-13T01:36:51.929328+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 564790,
+    "kickoff": "2026-12-20T17:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB"
+    },
+    "competition": "PD",
+    "kickoff_verified_at": "2026-12-18T21:47:54.931681+00:00"
   },
   "[\"cards\", \"ESP_1_la-liga\", \"2026-12-20\", \"Getafe CF\", \"Levante UD\", 1, \"V33.1\"]": {
     "league": "ESP_1_la-liga",
