@@ -52,3 +52,14 @@ def read(raw, schema, *fields):
     envelope = dict(case=match.case, league=match.league, kickoff_ts=match.kickoff_ts,
                     observed_ts=observed, available_ts=available)
     return match, envelope, data["values"]
+
+
+def verify_snapshot(raw, schema):
+    """Pins from 0ae29b4. No runtime enrollment from files or requests."""
+    from shadow_study import digest
+    pins = {
+        "football.snapshot.v1": "94198aeb06a2d5e75abc5e2867b4562875c50e921d2662c8d18fc44166cd7a17",
+        "tactic.snapshot.v1": "6a538476e333ce009b442f652387ecb7dcdc7acdd92bb34ac13646eacf5b13e5",
+        "gol.snapshot.v1": "64bba32ed75c3ce638bc0cf26a27d347cccb72373f81328ab231061070a93e09",
+    }
+    require(digest(parse(raw, parse_float=Decimal)) == pins[schema], "unregistered_adapter")

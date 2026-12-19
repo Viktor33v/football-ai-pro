@@ -161,11 +161,11 @@ class Adapters(unittest.TestCase):
 
     def test_product_checks_do_not_bypass_v4(self):
         with patch.dict(self.rows[0]["values"],home_rate=1.5):
-            self.reject("feed_rate")
+            self.reject("unregistered_adapter")
         with patch.dict(self.rows[2]["values"],second_rate=1.45):
-            self.reject("half_rates")
+            self.reject("unregistered_adapter")
         with patch.dict(self.rows[1]["values"]["corners"],p=.42):
-            self.reject("feed_deviation")
+            self.reject("unregistered_adapter")
 
     def test_wrong_scope(self):
         for row in self.rows:
@@ -173,14 +173,14 @@ class Adapters(unittest.TestCase):
             for field,value in (("case","sim-wrong"),("league","sim-other"),
                                 ("kickoff_ts",fixture["kickoff_ts"]+1),("home_id","sim-other")):
                 with patch.dict(fixture,{field:value}):
-                    self.reject("fixture_mismatch")
+                    self.reject("unregistered_adapter")
             with patch.dict(fixture,home_id=fixture["away_id"]):
                 self.reject("same_team")
 
     def test_all_swapped(self):
         for row in self.rows:
             row["fixture"].update(home_id="sim-blue",away_id="sim-red")
-        self.reject("unregistered_fixture")
+        self.reject("unregistered_adapter")
 
     def test_future_feature(self):
         for row in self.rows:
@@ -192,9 +192,9 @@ class Adapters(unittest.TestCase):
         cutoff = json.loads(PANEL)["snapshot"]["observed_ts"]
         for row in self.rows:
             with patch.dict(row,available_ts=cutoff-1):
-                self.assertEqual(self.result()["status"],"SHADOW_ONLY")
+                self.reject("unregistered_adapter")
             with patch.dict(row,available_ts=cutoff):
-                self.reject("late_feed")
+                self.reject("unregistered_adapter")
             with patch.dict(row,available_ts=row["observed_ts"]-1):
                 self.reject("adapter_clock")
 
@@ -206,7 +206,7 @@ class Adapters(unittest.TestCase):
                     with patch.dict(row,{key:value}):
                         self.reject("timestamp")
             with patch.dict(row,feature_cutoff_ts=decision-4000,observed_ts=decision-3601):
-                self.reject("stale")
+                self.reject("unregistered_adapter")
             with patch.dict(row,feature_cutoff_ts=decision-5001,observed_ts=decision-5000):
                 self.reject("adapter_stale")
 

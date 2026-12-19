@@ -143,12 +143,13 @@ def verify_forecasts(phase, rows):
     """Reject drops, relabelled repeats and changes under new delivery IDs."""
     ids = indices(phase)
     require(type(rows) is tuple and len(rows) == len(ids), "cohort_size")
-    fixtures, claims = set(), set()
+    fixtures, claims, games = set(), set(), set()
     for i, row in zip(ids, rows):
         require(type(row) is Forecast, "forecast")
         identifier(row.case)
         key = (row.league, timestamp(row.kickoff), row.home, row.away)
-        require(key not in fixtures, "duplicate_fixture")
+        require(key not in fixtures and row.case not in games, "duplicate_fixture")
+        games.add(row.case)
         fixtures.add(key)
         current_times(row.created, row.available, row.decision)
         require(timestamp(row.cutoff) < row.created and row.decision < row.kickoff, "late")
@@ -164,6 +165,7 @@ def verify_forecasts(phase, rows):
 def verified_results(phase, rows, labels):
     """Only join outcomes after freezing this phase's predictions."""
     require(type(labels) is tuple and len(rows) == len(labels) == len(indices(phase)), "cohort_size")
+    verify_forecasts(phase, rows)
     boundary = START + WINDOWS[phase][1]*WEEK - 1800
     settled = []
     for i, row, label in zip(indices(phase), rows, labels):

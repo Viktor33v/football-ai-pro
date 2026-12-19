@@ -46,6 +46,10 @@ def verify(raw, fixture):
     require(row["snapshot"]["available_ts"] < min(r["predicted_ts"] for r in row["responses"]),
             "ambiguous_snapshot_time")
     holdout = sorted(row["holdout"], key=lambda o: o["id"])
+    # V4 has no team IDs in history. Only the pinned one-game-per-slot
+    # cohort is supported. Ambiguous slots must never increase sample size.
+    slots = {(o["league"], o["kickoff_ts"]) for o in holdout}
+    require(len(slots) == len(holdout), "duplicate_history")
     require(digest(holdout) == study["cohort"], "unregistered_cohort")
     require(digest(row["snapshot"]) == study["snapshot"], "unregistered_snapshot")
     sources = study["sources"]
@@ -65,4 +69,4 @@ def verify(raw, fixture):
         proof = receipt(member)
         require(deliveries.setdefault(mid, proof) == proof, "unregistered_delivery")
     require(deliveries in study["trials"], "unregistered_delivery")
-    return digest([fixture.league, fixture.kickoff_ts, fixture.home_id, fixture.away_id, "1X2"])
+    return digest([fixture.league, fixture.case, fixture.home_id, fixture.away_id, "1X2"])

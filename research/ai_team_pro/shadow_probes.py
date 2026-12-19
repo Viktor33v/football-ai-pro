@@ -113,7 +113,7 @@ CASES = {
     "different_sources_same_current":(OK, OK),
     "reordered":(OK, OK),
     "alias":(OK, OK),
-    "padded_holdout":(OK, "unregistered_cohort"),
+    "padded_holdout":(OK, "duplicate_history"),
     "relabeled_holdout":(OK, "unregistered_cohort"),
     "duplicated_id":("holdout_overlap", "holdout_overlap"),
     "old_history":(OK, "unregistered_cohort"),

@@ -49,8 +49,10 @@ class ShadowRun:
             if result["status"] != "SHADOW_ONLY":
                 return dict(status="ABSTAIN", reason=result["reason"])
             key = shadow_study.verify(raw_panel, fixture)
+            legacy = shadow_study.digest([fixture.league, fixture.kickoff_ts,
+                                          fixture.home_id, fixture.away_id, "1X2"])
             with self._lock:
-                require(key not in self._accepted, "fixture_already_counted")
+                require(legacy not in self._accepted and key not in self._accepted, "fixture_already_counted")
                 self._accepted.add(key)
             return result
         except Reject as exc:
