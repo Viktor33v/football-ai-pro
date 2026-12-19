@@ -9,7 +9,7 @@ CASES = (
      "row.cutoff) <= row.created", DATA+"test_late"),
     ("outer-date", "selective_data", "timestamp(label.available) < boundary",
      "timestamp(label.available) <= boundary", DATA+"test_future_labels"),
-    ("duplicate", "selective_data", "key not in fixtures", "True", DATA+"test_window"),
+    ("duplicate", "selective_data", "key not in fixtures and row.case not in games", "True", DATA+"test_window"),
     ("alias", "selective_data", "row.sources == SOURCES", "True", DATA+"test_clone"),
     ("replay", "selective_data", "identifier(rid) not in claims", "True", DATA+"test_replay_id"),
     ("handicap", "selective_data", "diff >= -1", "diff >= 0", BETS+"test_handicap_boundaries"),
