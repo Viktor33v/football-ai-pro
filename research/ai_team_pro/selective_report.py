@@ -18,7 +18,8 @@ def select(policy, batch):
     for row in batch:
         triple = policy.probabilities(row)
         predictions.append(triple)
-        decisions.append(tuple(tuple(s.decide(policy, j, t, p)
+        conflict = s.agreement(policy, row, triple[0][0])
+        decisions.append(tuple(tuple(s.decide(policy, j, t, p, conflict)
                                      for t in THRESHOLDS)
                                for j, p in enumerate(triple[0])))
     return predictions, decisions
@@ -90,7 +91,8 @@ def evaluate():
             counts = Counter(a[j][k].get("reason", "selected") for a in decisions)
             refusals.append(dict(market=market, threshold=t, total=len(batch),
                                  **{key: counts[key] for key in
-                                    ("selected", "below_threshold", "lower_bound", "insufficient_blocks")}))
+                                    ("selected", "below_threshold", "lower_bound", "insufficient_blocks",
+                                     "disagreement", "pool_conflict")}))
 
     tables = dict(thresholds=thresholds, refusals=refusals, metrics=metrics, paired=comparisons,
                   calibration=[dict(g) for g in gates], risk_coverage=curves, singles=singles)

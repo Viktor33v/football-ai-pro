@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 from offline import isolated
-from quality import Reject, require
+from quality import Reject, require, within, MAX_SPREAD, MAX_DEVIATION
 import selective_data as data
 from selective_data import MARKETS, SOURCES, WINDOWS, digest, project
 from selective_stats import Point, THRESHOLDS, evidence, gate_reason
@@ -97,10 +97,27 @@ class Policy:
         return self.gates[j][THRESHOLDS.index(threshold)][side]
 
 
-def decide(policy, j, threshold, p):
+def agreement(policy, row, pooled):
+    """Check all outcomes before allowing 1X2 or any of its binary views."""
+    raw = tuple(project(law)[0] for law in row.laws)
+    calibrated = tuple(shrink((p,), (policy.base[0],), w)[0]
+                       for p, w in zip(raw, policy.weights[1:], strict=True))
+    for models in (raw, calibrated):
+        for values in zip(*models, strict=True):
+            if not within(MAX_SPREAD, *values):
+                return "disagreement"
+    if any(not within(MAX_DEVIATION, x, y)
+           for model in raw + calibrated for x, y in zip(model, pooled, strict=True)):
+        return "pool_conflict"
+    return None
+
+
+def decide(policy, j, threshold, p, conflict=None):
     """Internal action on a verified row. ABSTAIN never contains a partial tip."""
     if max(p) < threshold/100:
         return dict(status="ABSTAIN", reason="below_threshold")
+    if j <= 3 and conflict:
+        return dict(status="ABSTAIN", reason=conflict)
     side = p.index(max(p))
     reason = policy.gate(j, threshold, side)
     if reason != "eligible":
@@ -187,7 +204,9 @@ def predict(row, market, threshold):
         require(i in data.indices("holdout") and repr(row) == repr(data.forecast(i)), "unsealed_forecast")
         policy, _ = _locked()
         j = MARKETS.index(market)
-        return decide(policy, j, threshold, policy.probabilities(row)[0][j])
+        predictions = policy.probabilities(row)[0]
+        conflict = agreement(policy, row, predictions[0]) if j <= 3 else None
+        return decide(policy, j, threshold, predictions[j], conflict)
     except Reject as exc:
         return dict(status="ABSTAIN", reason=exc.args[0])
     except (ValueError, TypeError, ArithmeticError, OSError, RecursionError):

@@ -52,10 +52,24 @@ class Replay(unittest.TestCase):
     def setUpClass(cls):
         cls.plan = json.loads((s.HERE/"selective_plan.json").read_text())
         cls.tables, cls.seals = evaluate()
+        cls.agree = []
         cls.raw = defaultdict(list)
         for i in range(6520,8080):
             y = targets(d.result(i).score)
-            for j, columns in enumerate(alternate(d.forecast(i), cls.plan)):
+            row = d.forecast(i)
+            columns_by_market = alternate(row, cls.plan)
+            ok = True
+            for k in range(3):
+                raw = [sum(v for v, path in zip(law, d.SCORES) if targets(path)[0] == k)
+                       for law in row.laws]
+                base = cls.plan["base"][0][k]
+                calibrated = [base + (v-base)*cls.plan["shrinkage"][name]
+                              for name, v in zip(d.SOURCES, raw)]
+                for values in (raw, calibrated):
+                    ok &= max(values)-min(values) <= .08
+                    ok &= all(abs(v-columns_by_market[0][0][k]) <= .08 for v in values)
+            cls.agree.append(ok)
+            for j, columns in enumerate(columns_by_market):
                 for m, name in enumerate(("ensemble", "best_train", "league")):
                     p = columns[m]
                     cls.raw[d.MARKETS[j],name].append((p, p.index(max(p)), y[j]))
@@ -64,7 +78,7 @@ class Replay(unittest.TestCase):
         self.assertEqual(self.seals["holdout_labels"],
                          "237cb1c2cd75f063fb56a9c4cddbce8d22ea73a36acc2674cd7608a32c3c8e77")
         self.assertEqual(self.seals["actions"],
-                         "13185fe1addf8e09aacc8b3082e4b7e1789e83f8f7e8d5f6e758767219934020")
+                         "f51f4bfdb1f747d479e31c07e2677a8a529ae08f2611b0659483031394b46f6e")
 
     def test_every_threshold(self):
         self.assertEqual(len(self.tables["thresholds"]),1032)
@@ -77,9 +91,10 @@ class Replay(unittest.TestCase):
             level = self.plan["thresholds"].index(r["threshold"])
             accepted = self.plan["gates"][j][level]
             sides = ("1","X","2") if j == 0 else ("NO","YES")
-            hits = [choice == y for p, choice, y in self.raw[key[:2]]
+            hits = [choice == y for i, (p, choice, y) in enumerate(self.raw[key[:2]])
                     if p[choice] >= r["threshold"]/100
                     and (r["side"] == "ALL" or r["side"] == sides[choice])
+                    and (r["layer"] != "policy" or j > 3 or self.agree[i])
                     and (r["layer"] != "policy" or accepted[choice] == "eligible")]
             n = len(hits)
             self.assertEqual((r["n"], r["correct"], r["incorrect"], r["coverage"]),
@@ -125,7 +140,7 @@ class Replay(unittest.TestCase):
         self.assertEqual(len(self.tables["refusals"]),84)
         for r in self.tables["refusals"]:
             self.assertEqual(r["selected"]+r["below_threshold"]+r["insufficient_blocks"]
-                             +r["lower_bound"],1560)
+                             +r["lower_bound"]+r["disagreement"]+r["pool_conflict"],1560)
             if r["threshold"] >= 90:
                 self.assertEqual(r["selected"],0)
 
