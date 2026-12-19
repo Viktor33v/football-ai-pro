@@ -24092,7 +24092,15 @@
     "index": 0,
     "created": "2026-12-13T01:36:51.929328+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 565897,
+    "kickoff": "2026-12-20T14:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB и OpenLigaDB"
+    },
+    "competition": "BL1",
+    "kickoff_verified_at": "2026-12-19T16:47:20.089894+00:00"
   },
   "[\"corners\", \"GER_1_bundesliga\", \"2026-12-20\", \"1. FC Union Berlin\", \"TSG Hoffenheim\", 0, \"V33.1\"]": {
     "league": "GER_1_bundesliga",
@@ -24668,7 +24676,8 @@
     "result": null,
     "model_version": "V33.1",
     "kickoff_verified_at": "2026-12-15T19:21:19.323856+00:00",
-    "settlement_issue": "unconfirmed_result_fixture"
+    "settlement_issue": "missing_corner_stats",
+    "actual_kickoff": "2026-12-18T19:45:00+00:00"
   },
   "[\"corners\", \"ENG_1_premier-league\", \"2026-12-20\", \"Arsenal\", \"Man Utd\", 0, \"V33.1\"]": {
     "league": "ENG_1_premier-league",
@@ -24688,7 +24697,15 @@
     "index": 0,
     "created": "2026-12-16T01:06:31.527580+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 560699,
+    "kickoff": "2026-12-20T16:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB и OpenLigaDB"
+    },
+    "competition": "PL",
+    "kickoff_verified_at": "2026-12-19T16:47:20.089894+00:00"
   },
   "[\"cards\", \"POR_1_primeira-liga\", \"2026-12-20\", \"CD Nacional\", \"Moreirense FC\", 1, \"V33.1\"]": {
     "league": "POR_1_primeira-liga",
