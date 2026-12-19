@@ -56065,7 +56065,30 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "upcoming",
+    "priced_forecast": {
+      "source": "The Odds API",
+      "bookmaker": "1xBet",
+      "market": "Ф2 +1.5",
+      "price": 1.87,
+      "updated_at": "2026-12-19T11:44:25+00:00",
+      "provider_market_key": "spreads",
+      "updated_at_scope": "market",
+      "side": "away_team",
+      "line": 1.5,
+      "provider_outcome": "Eintracht Frankfurt",
+      "kickoff": "2026-12-19T14:30:00+00:00",
+      "received_at": "2026-12-19T11:45:02.115597+00:00",
+      "source_event_id": "93366399c3dcfe51628430ae56bb543d",
+      "bookmaker_key": "onexbet",
+      "fixture_id": 565896,
+      "provider_kickoff": "2026-12-19T14:30:00Z",
+      "provider_sport_key": "soccer_germany_bundesliga",
+      "provider_home": "Bayer Leverkusen",
+      "provider_away": "Eintracht Frankfurt",
+      "p": 0.6596663035522263,
+      "qualified": false
+    }
   },
   "099ba2c1d0a20fdc7e40": {
     "fixture_id": 565896,
@@ -56156,7 +56179,30 @@
     "result": null,
     "result_source": null,
     "model_version": "V33.1",
-    "settlement_issue": "upcoming"
+    "settlement_issue": "upcoming",
+    "priced_forecast": {
+      "source": "The Odds API",
+      "bookmaker": "1xBet",
+      "market": "Ф2 +1.5",
+      "price": 1.67,
+      "updated_at": "2026-12-19T11:44:25+00:00",
+      "provider_market_key": "spreads",
+      "updated_at_scope": "market",
+      "side": "away_team",
+      "line": 1.5,
+      "provider_outcome": "SC Paderborn",
+      "kickoff": "2026-12-19T14:30:00+00:00",
+      "received_at": "2026-12-19T11:45:02.115597+00:00",
+      "source_event_id": "89ba6600a4435ce9f3105249d817181f",
+      "bookmaker_key": "onexbet",
+      "fixture_id": 565901,
+      "provider_kickoff": "2026-12-19T14:30:00Z",
+      "provider_sport_key": "soccer_germany_bundesliga",
+      "provider_home": "Augsburg",
+      "provider_away": "SC Paderborn",
+      "p": 0.7124255094591366,
+      "qualified": false
+    }
   },
   "cc9017f1080dd7ecc2f6": {
     "fixture_id": 565901,
