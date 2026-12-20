@@ -1,0 +1,138 @@
+{
+  "cases": 39,
+  "matched": [
+    "fd:560695",
+    "fd:565894",
+    "fd:565895",
+    "fd:565896",
+    "fd:565901"
+  ],
+  "retrospective": {
+    "baseline": {
+      "accuracy": 0.5416666666666666,
+      "brier": 0.6147548466504836,
+      "clipped": 0,
+      "coverage": 1.0,
+      "ece": 0.08983444129438778,
+      "gap": 0.05721631261973792,
+      "log_loss": 1.025711773990702,
+      "mean_probability": 0.4844503540469287,
+      "n": 24,
+      "thresholds": {
+        "70": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        },
+        "75": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        },
+        "80": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        },
+        "85": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        },
+        "90": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        },
+        "95": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        }
+      }
+    },
+    "challenger": {
+      "accuracy": 0.5416666666666666,
+      "brier": 0.6148240427120998,
+      "clipped": 0,
+      "coverage": 1.0,
+      "ece": 0.1000349341754863,
+      "gap": 0.06812426858760329,
+      "log_loss": 1.0250031397624138,
+      "mean_probability": 0.47354239807906334,
+      "n": 24,
+      "thresholds": {
+        "70": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        },
+        "75": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        },
+        "80": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        },
+        "85": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        },
+        "90": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        },
+        "95": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "gap": null,
+          "mean_probability": null,
+          "n": 0,
+          "status": "INSUFFICIENT_DATA"
+        }
+      }
+    },
+    "population": 24,
+    "status": "INSUFFICIENT_DATA",
+    "weeks": 1
+  },
+  "rho": -0.1
+}
