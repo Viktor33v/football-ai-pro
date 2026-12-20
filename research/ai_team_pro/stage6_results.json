@@ -1,0 +1,122 @@
+{
+  "calibrated": {
+    "brier": 0.6342801327372941,
+    "clipped": 0,
+    "coverage": 0.9583333333333334,
+    "ece": 0.19475175287847063,
+    "eligible": 24,
+    "log_loss": 1.0524297076733362,
+    "n": 23,
+    "union_coverage": 0.5897435897435898
+  },
+  "calibrated_70": {
+    "brier": null,
+    "clipped": 0,
+    "coverage": 0.0,
+    "ece": null,
+    "eligible": 24,
+    "log_loss": null,
+    "n": 0,
+    "union_coverage": 0.0
+  },
+  "linear": {
+    "brier": 0.6926710058741885,
+    "clipped": 0,
+    "coverage": 0.6,
+    "ece": 0.128926478170037,
+    "eligible": 5,
+    "log_loss": 1.1340804227968155,
+    "n": 3,
+    "union_coverage": 0.07692307692307693
+  },
+  "linear_70": {
+    "brier": null,
+    "clipped": 0,
+    "coverage": 0.0,
+    "ece": null,
+    "eligible": 5,
+    "log_loss": null,
+    "n": 0,
+    "union_coverage": 0.0
+  },
+  "log": {
+    "brier": 0.692135181055929,
+    "clipped": 0,
+    "coverage": 0.6,
+    "ece": 0.12900404290884968,
+    "eligible": 5,
+    "log_loss": 1.1330466248863713,
+    "n": 3,
+    "union_coverage": 0.07692307692307693
+  },
+  "log_70": {
+    "brier": null,
+    "clipped": 0,
+    "coverage": 0.0,
+    "ece": null,
+    "eligible": 5,
+    "log_loss": null,
+    "n": 0,
+    "union_coverage": 0.0
+  },
+  "prior": {
+    "brier": 0.6471483076923078,
+    "clipped": 0,
+    "coverage": 1.0,
+    "ece": 0.07117948717948722,
+    "eligible": 39,
+    "log_loss": 1.0722492125091205,
+    "n": 39,
+    "union_coverage": 1.0
+  },
+  "prior_70": {
+    "brier": null,
+    "clipped": 0,
+    "coverage": 0.0,
+    "ece": null,
+    "eligible": 39,
+    "log_loss": null,
+    "n": 0,
+    "union_coverage": 0.0
+  },
+  "raw": {
+    "brier": 0.6147548466504836,
+    "clipped": 0,
+    "coverage": 1.0,
+    "ece": 0.08983444129438777,
+    "eligible": 24,
+    "log_loss": 1.025711773990702,
+    "n": 24,
+    "union_coverage": 0.6153846153846154
+  },
+  "raw_70": {
+    "brier": null,
+    "clipped": 0,
+    "coverage": 0.0,
+    "ece": null,
+    "eligible": 24,
+    "log_loss": null,
+    "n": 0,
+    "union_coverage": 0.0
+  },
+  "tactic": {
+    "brier": 0.5476473442488121,
+    "clipped": 0,
+    "coverage": 1.0,
+    "ece": 0.13948586440668834,
+    "eligible": 20,
+    "log_loss": 0.9320138804591627,
+    "n": 20,
+    "union_coverage": 0.5128205128205128
+  },
+  "tactic_70": {
+    "brier": null,
+    "clipped": 0,
+    "coverage": 0.0,
+    "ece": null,
+    "eligible": 20,
+    "log_loss": null,
+    "n": 0,
+    "union_coverage": 0.0
+  }
+}
