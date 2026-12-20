@@ -1,0 +1,56 @@
+{
+  "forecast_sha256": "72715728b7c8fe65c47bdf17f7cfdd777338470685e09197bec7521a96c91b3f",
+  "plan": {
+    "code": {
+      "benchmark.py": "23f6d2b50e551ebb76c863750ad2b1cf20634bff6d62e002bb2c2c0c028ca224",
+      "ensemble.py": "26bb39af799f2bb19896994429adcfee43a7b37be12f01da94fda06370eea975",
+      "quality.py": "b96865a9093c87dee44548df72c4f48018aef5f7ce3cdb06f2311c688e1c4c83",
+      "selective_stats.py": "126c04e14f1a3e612e31d1333003336778e1a25d5ad0c5e4c9287ae05e82244b",
+      "stage6.py": "9d14a8d88d0c356b53aea1ce211a517932580e0b295ccc3e71e88788c76c0ef1"
+    },
+    "cutoff": "2026-12-12T00:00:00+00:00",
+    "grid": [
+      1.0,
+      0.9,
+      1.1,
+      0.8,
+      1.2,
+      0.7,
+      1.3,
+      1.5,
+      2.0
+    ],
+    "labels": [
+      "1",
+      "X",
+      "2"
+    ],
+    "n": 122,
+    "pins": {
+      "gap.csv": "4f311798b3f3156f1cdefca6d0a00da0d41fd2f0873d7c26066344a06e912737",
+      "gap_labels.csv": "427be599ec1045b1c3d682db623cdd213800049e7e9eb269453050f6971a0e89",
+      "test.csv": "c701a1843e9c56c199f10a8ae472e8425d137ab0e7e676f07445f5d656e4aa51",
+      "test_labels.csv": "b264a0bb6b91d96262a8911a30ce5fdcc7750822a5a9e5a8f07fc731366cfcdb",
+      "train.csv": "1fdbe56770c88196e16ba0fbd433a41438da89aca89714b189ca02ce99ed457d",
+      "train_labels.csv": "b19b10cf89e653b429e07eaf18d62ab407bffc0fa2d9cca89fcff45f2bdb8568"
+    },
+    "prior": [
+      0.416,
+      0.336,
+      0.248
+    ],
+    "temperature": 1.5,
+    "train_loss": [
+      1.0827251182062456,
+      1.090317763651478,
+      1.077855790534136,
+      1.102272477529748,
+      1.0747401807783974,
+      1.1214895797284308,
+      1.0727822649305991,
+      1.0709578698913886,
+      1.0714619094494888
+    ],
+    "version": "stage6.1"
+  }
+}
