@@ -1,0 +1,12 @@
+{
+  "minimum_matches": {"1X2":270,"binary":100},
+  "minimum_per_outcome":10,
+  "confidence_percent":[70,75,80,85,90,95],
+  "minimum_threshold_matches":100,
+  "minimum_coverage":0.9,
+  "family_alpha":0.05,
+  "family":"All preregistered primary markets at T-30, including insufficient markets with p=1. One-sided centered paired cluster bootstrap p with add-one correction. No inference at secondary stages or confidence thresholds.",
+  "calibration":"top-label accuracy, gap=abs(accuracy-mean_probability); threshold slices are diagnostics only",
+  "archive":"Latest complete verified snapshot available at or before kickoff minus 30 minutes; archive has no freshness guarantee. Do not write historical data to forward journals.",
+  "forward":"Close registration before T-62 for each fixture. Evaluate once after last kickoff + 7 days. No switching the baseline."
+}
