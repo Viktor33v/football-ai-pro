@@ -5,11 +5,12 @@ from functools import lru_cache
 import json
 
 from quality import probability, require
-from stage71 import PLAN, fixture_id, utc, Pair
+from stage71 import pinned, PLAN, fixture_id, utc, Pair
 from stage72 import team, FIELDS, F, rates, dc
 from stage72_forward import DC, digest, encode
 from stage721_store import SPEC
 
+OFFLINE = pinned('stage721_offline.json','e8c2b3d5f623c70850a3d5106b7e446b982b40a6c4b0edf8d154a4de20b7708f')
 ROOTS = ('score-a','score-b')
 STAGES = PLAN['checkpoints_minutes']
 STATES = {'FINISHED':'settle','POSTPONED':'postponed','ABANDONED':'abandoned','VOID':'void'}
@@ -120,7 +121,8 @@ def verified_result(game, reports, now, previous):
 
 class OfflineTrial:
     """A complete schedule is enrolled in one event. No per-game admission endpoint."""
-    def __init__(self, ledger, manifest, approved, pins, calendar_pin):
+    def __init__(self, ledger, manifest, approved):
+        pins,calendar_pin = dict(OFFLINE['sources']),OFFLINE['calendar']
         require(digest(manifest)==calendar_pin, "calendar_changed")
         self.log = ledger
         require(set(approved)==set(pins)==set(ROOTS) and
@@ -222,6 +224,7 @@ class OfflineTrial:
         end = max(utc(g['kick']) for g in self.games.values())+td(days=SPEC['revision_days'])
         require(utc(self.log.now()[0])>=end,'open_trial')
         require(len(self.slots)==len(self.games)*len(STAGES),'unlogged_slots')
+        require(all(digest(self._files[s])==OFFLINE['sources'][s] for s in ROOTS),'evidence_changed')
         # Missing, conflicting or selectively withheld exports never improve eligibility.
         for key in self.games:
             applied = self.results[key]['data']['revision']+1 if key in self.results else 0

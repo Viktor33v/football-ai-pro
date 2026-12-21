@@ -11,6 +11,7 @@ from stage721 import OfflineTrial, ROOTS, STAGES, ATTEMPTS
 from stage721_store import Ledger, digest, utc
 from stage721_stats import assess
 from stage72 import old
+from functools import lru_cache
 
 START=utc('2027-01-04T18:00:00Z')
 
@@ -65,9 +66,19 @@ def exports(rows):
     return files
 
 
+@lru_cache(maxsize=16)
+def synthetic_markets(i):
+    # Include both favourites and close games to exercise calibration bins.
+    x,y=[(.6,1.8),(1.15,1.05),(2.6,.55),(3.4,.45),(4.4,.25),
+         (1.75,1.3),(.5,2.3),(1.3,1.5)][i]
+    _,h,a=old.law(x,y)
+    return dict(zip(('ТБ 0.5 1Т','ТБ 2.5','Обе забьют','Ф1 -1.5','Ф2 -1.5','Ф1 +1.5','Ф2 +1.5'),
+                    (old.over(.45*(x+y),.5),old.over(x+y,2.5),old.over(x,.5)*old.over(y,.5),
+                     h,a,1-a,1-h)))
+
+
 def shot(g,now):
-    markets = dict(zip(('ТБ 0.5 1Т','ТБ 2.5','Обе забьют','Ф1 -1.5','Ф2 -1.5','Ф1 +1.5','Ф2 +1.5'),
-                       (.6,.52,.48,.25,.14,.86,.75)))
+    markets = synthetic_markets(int(g['id'][3:])%8)
     data = dict(game=g,source='Football',model='V33.1',observed=now.isoformat(),
                 available=now.isoformat(),markets=markets)
     return dict(data,sha256=digest(data))
@@ -78,7 +89,7 @@ def run(folder):
     path,book = folder/'events.db',folder/'custodian'/'receipts.db'
     rows = manifest()
     sources = exports(rows)
-    args = rows,sources,{s:digest(v) for s,v in sources.items()},digest(rows)
+    args = rows,sources
     log = Ledger(path,book,clock,create=True)
     trial = OfflineTrial(log,*args)
     by_week = defaultdict(list)
