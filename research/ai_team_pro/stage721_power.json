@@ -1,0 +1,766 @@
+{
+  "real": {
+    "historical": {
+      "1X2": {
+        "baseline": {
+          "accuracy": 0.5416666666666666,
+          "brier": 0.6147548466504836,
+          "clipped": 0,
+          "coverage": 1.0,
+          "ece": 0.08983444129438778,
+          "gap": 0.05721631261973792,
+          "log_loss": 1.025711773990702,
+          "mean_probability": 0.4844503540469287,
+          "n": 24,
+          "thresholds": {
+            "70": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            },
+            "75": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            },
+            "80": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            },
+            "85": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            },
+            "90": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            },
+            "95": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            }
+          }
+        },
+        "challenger": {
+          "accuracy": 0.5416666666666666,
+          "brier": 0.6148240427120998,
+          "clipped": 0,
+          "coverage": 1.0,
+          "ece": 0.1000349341754863,
+          "gap": 0.06812426858760329,
+          "log_loss": 1.0250031397624138,
+          "mean_probability": 0.47354239807906334,
+          "n": 24,
+          "thresholds": {
+            "70": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            },
+            "75": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            },
+            "80": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            },
+            "85": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            },
+            "90": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            },
+            "95": {
+              "accuracy": null,
+              "coverage": 0.0,
+              "gap": null,
+              "mean_probability": null,
+              "n": 0,
+              "status": "INSUFFICIENT_DATA"
+            }
+          }
+        },
+        "holm_p": 1.0,
+        "population": 24,
+        "status": "INSUFFICIENT_DATA",
+        "weeks": 1
+      }
+    },
+    "power": {
+      "cluster_power": "INSUFFICIENT_DATA",
+      "marginal_normal_scenarios": [
+        {
+          "effective_n": 264.0,
+          "full_cohort": false,
+          "icc": 0,
+          "marginal_power_at_minus_001": 0.9293429788782368,
+          "max_pairs": 264,
+          "mde80": 0.007980293055855223,
+          "weeks": 12
+        },
+        {
+          "effective_n": 128.78048780487805,
+          "full_cohort": false,
+          "icc": 0.05,
+          "marginal_power_at_minus_001": 0.7023923787187941,
+          "max_pairs": 264,
+          "mde80": 0.011426040800624196,
+          "weeks": 12
+        },
+        {
+          "effective_n": 63.614457831325296,
+          "full_cohort": false,
+          "icc": 0.15,
+          "marginal_power_at_minus_001": 0.454070837081203,
+          "max_pairs": 264,
+          "mde80": 0.016257092932560977,
+          "weeks": 12
+        },
+        {
+          "effective_n": 286.0,
+          "full_cohort": false,
+          "icc": 0,
+          "marginal_power_at_minus_001": 0.9449942466947403,
+          "max_pairs": 286,
+          "mde80": 0.0076672175631459245,
+          "weeks": 13
+        },
+        {
+          "effective_n": 139.51219512195124,
+          "full_cohort": false,
+          "icc": 0.05,
+          "marginal_power_at_minus_001": 0.7324212602964666,
+          "max_pairs": 286,
+          "mde80": 0.010977784912233309,
+          "weeks": 13
+        },
+        {
+          "effective_n": 68.9156626506024,
+          "full_cohort": false,
+          "icc": 0.15,
+          "marginal_power_at_minus_001": 0.4788938537482983,
+          "max_pairs": 286,
+          "mde80": 0.015619309665172316,
+          "weeks": 13
+        },
+        {
+          "effective_n": 300.0,
+          "full_cohort": true,
+          "icc": 0,
+          "marginal_power_at_minus_001": 0.9531864214236775,
+          "max_pairs": 300,
+          "mde80": 0.007486178463438563,
+          "weeks": 14
+        },
+        {
+          "effective_n": 148.40989399293287,
+          "full_cohort": true,
+          "icc": 0.05,
+          "marginal_power_at_minus_001": 0.7553001581927345,
+          "max_pairs": 300,
+          "mde80": 0.010643620369621062,
+          "weeks": 14
+        },
+        {
+          "effective_n": 73.81370826010546,
+          "full_cohort": true,
+          "icc": 0.15,
+          "marginal_power_at_minus_001": 0.5010653709885973,
+          "max_pairs": 300,
+          "mde80": 0.015092190952440753,
+          "weeks": 14
+        },
+        {
+          "effective_n": 300.0,
+          "full_cohort": true,
+          "icc": 0,
+          "marginal_power_at_minus_001": 0.9531864214236775,
+          "max_pairs": 300,
+          "mde80": 0.007486178463438563,
+          "weeks": 15
+        },
+        {
+          "effective_n": 153.84615384615384,
+          "full_cohort": true,
+          "icc": 0.05,
+          "marginal_power_at_minus_001": 0.7684235893904448,
+          "max_pairs": 300,
+          "mde80": 0.010453879307394942,
+          "weeks": 15
+        },
+        {
+          "effective_n": 77.92207792207792,
+          "full_cohort": true,
+          "icc": 0.15,
+          "marginal_power_at_minus_001": 0.519101686786417,
+          "max_pairs": 300,
+          "mde80": 0.014688942839695369,
+          "weeks": 15
+        },
+        {
+          "effective_n": 300.0,
+          "full_cohort": true,
+          "icc": 0,
+          "marginal_power_at_minus_001": 0.9531864214236775,
+          "max_pairs": 300,
+          "mde80": 0.007486178463438563,
+          "weeks": 16
+        },
+        {
+          "effective_n": 158.94039735099335,
+          "full_cohort": true,
+          "icc": 0.05,
+          "marginal_power_at_minus_001": 0.7801571111580259,
+          "max_pairs": 300,
+          "mde80": 0.010284984848040711,
+          "weeks": 16
+        },
+        {
+          "effective_n": 81.91126279863481,
+          "full_cohort": true,
+          "icc": 0.15,
+          "marginal_power_at_minus_001": 0.536129818829657,
+          "max_pairs": 300,
+          "mde80": 0.014326793221107722,
+          "weeks": 16
+        },
+        {
+          "effective_n": 300.0,
+          "full_cohort": true,
+          "icc": 0,
+          "marginal_power_at_minus_001": 0.9531864214236775,
+          "max_pairs": 300,
+          "mde80": 0.007486178463438563,
+          "weeks": 17
+        },
+        {
+          "effective_n": 163.7239165329053,
+          "full_cohort": true,
+          "icc": 0.05,
+          "marginal_power_at_minus_001": 0.7906947774304758,
+          "max_pairs": 300,
+          "mde80": 0.010133622944778379,
+          "weeks": 17
+        },
+        {
+          "effective_n": 85.78637510513036,
+          "full_cohort": true,
+          "icc": 0.15,
+          "marginal_power_at_minus_001": 0.5522179031655848,
+          "max_pairs": 300,
+          "mde80": 0.013999471632455053,
+          "weeks": 17
+        },
+        {
+          "effective_n": 300.0,
+          "full_cohort": true,
+          "icc": 0,
+          "marginal_power_at_minus_001": 0.9531864214236775,
+          "max_pairs": 300,
+          "mde80": 0.007486178463438563,
+          "weeks": 18
+        },
+        {
+          "effective_n": 168.22429906542055,
+          "full_cohort": true,
+          "icc": 0.05,
+          "marginal_power_at_minus_001": 0.800198020450404,
+          "max_pairs": 300,
+          "mde80": 0.00999715532418289,
+          "weeks": 18
+        },
+        {
+          "effective_n": 89.55223880597015,
+          "full_cohort": true,
+          "icc": 0.15,
+          "marginal_power_at_minus_001": 0.5674290237614108,
+          "max_pairs": 300,
+          "mde80": 0.013701956347712253,
+          "weeks": 18
+        },
+        {
+          "effective_n": 300.0,
+          "full_cohort": true,
+          "icc": 0,
+          "marginal_power_at_minus_001": 0.9531864214236775,
+          "max_pairs": 300,
+          "mde80": 0.007486178463438563,
+          "weeks": 19
+        },
+        {
+          "effective_n": 172.4659606656581,
+          "full_cohort": true,
+          "icc": 0.05,
+          "marginal_power_at_minus_001": 0.8088019348939453,
+          "max_pairs": 300,
+          "mde80": 0.009873454008102571,
+          "weeks": 19
+        },
+        {
+          "effective_n": 93.21340964840556,
+          "full_cohort": true,
+          "icc": 0.15,
+          "marginal_power_at_minus_001": 0.5818216016391208,
+          "max_pairs": 300,
+          "mde80": 0.013430172976452964,
+          "weeks": 19
+        },
+        {
+          "effective_n": 300.0,
+          "full_cohort": true,
+          "icc": 0,
+          "marginal_power_at_minus_001": 0.9531864214236775,
+          "max_pairs": 300,
+          "mde80": 0.007486178463438563,
+          "weeks": 20
+        },
+        {
+          "effective_n": 176.4705882352941,
+          "full_cohort": true,
+          "icc": 0.05,
+          "marginal_power_at_minus_001": 0.8166202185719122,
+          "max_pairs": 300,
+          "mde80": 0.009760782528924993,
+          "weeks": 20
+        },
+        {
+          "effective_n": 96.77419354838709,
+          "full_cohort": true,
+          "icc": 0.15,
+          "marginal_power_at_minus_001": 0.5954497482508545,
+          "max_pairs": 300,
+          "mde80": 0.013180777319945863,
+          "weeks": 20
+        }
+      ],
+      "mean_delta": -0.000708634228288226,
+      "n": 24,
+      "paired_sd": 0.05214788880056861,
+      "weeks": 1
+    }
+  },
+  "stress": [
+    {
+      "feasible": false,
+      "intervals": {
+        "brier": [
+          -0.00606863719240894,
+          -0.003948097306679028
+        ],
+        "ece": [
+          -0.009390070541694724,
+          -0.006585423270996369
+        ],
+        "log_loss": [
+          0.0030998496039333565,
+          0.018088421285596613
+        ]
+      },
+      "n": 264,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.19548500081176945,
+          "ece": 0.19288575592965534,
+          "log_loss": 3.46315022119006
+        },
+        "adverse_actual_upper": {
+          "brier": -0.005016665764700619,
+          "ece": -0.007904715633716291,
+          "log_loss": 0.01030286855443512
+        },
+        "missing": 0,
+        "observed": {
+          "brier": -0.005016665764700619,
+          "ece": -0.007904715633716291,
+          "log_loss": 0.01030286855443512
+        },
+        "remove_best_decile": {
+          "brier": -0.0022534726440647437,
+          "ece": -0.008143734313602454,
+          "log_loss": 0.021772447059920614
+        }
+      },
+      "weeks": 12
+    },
+    {
+      "feasible": false,
+      "intervals": {
+        "brier": [
+          -0.005777140404030755,
+          -0.004351387593249837
+        ],
+        "ece": [
+          -0.007986947054295779,
+          -0.006613505874107204
+        ],
+        "log_loss": [
+          0.009625581051275527,
+          0.013511525477849725
+        ]
+      },
+      "n": 286,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.19543383817409354,
+          "ece": 0.19289532767557058,
+          "log_loss": 3.4643596852561354
+        },
+        "adverse_actual_upper": {
+          "brier": -0.00507351313989607,
+          "ece": -0.007894080360477163,
+          "log_loss": 0.011646717516740814
+        },
+        "missing": 0,
+        "observed": {
+          "brier": -0.00507351313989607,
+          "ece": -0.007894080360477163,
+          "log_loss": 0.011646717516740814
+        },
+        "remove_best_decile": {
+          "brier": -0.002296295696392812,
+          "ece": -0.008116005160436405,
+          "log_loss": 0.02315907580890913
+        }
+      },
+      "weeks": 13
+    },
+    {
+      "feasible": true,
+      "intervals": {
+        "brier": [
+          -0.005707385570331221,
+          -0.004534214934106595
+        ],
+        "ece": [
+          -0.008943209466095918,
+          -0.006619585790640217
+        ],
+        "log_loss": [
+          0.0055759112079683554,
+          0.01978047628341194
+        ]
+      },
+      "n": 300,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.1953892435553707,
+          "ece": 0.19288293049482627,
+          "log_loss": 3.465327067151822
+        },
+        "adverse_actual_upper": {
+          "brier": -0.00512306271625477,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.012721586289726514
+        },
+        "missing": 0,
+        "observed": {
+          "brier": -0.00512306271625477,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.012721586289726514
+        },
+        "remove_best_decile": {
+          "brier": -0.0024367088997403756,
+          "ece": -0.008137803871056382,
+          "log_loss": 0.024177962118644678
+        }
+      },
+      "weeks": 14
+    },
+    {
+      "feasible": true,
+      "intervals": {
+        "brier": [
+          -0.0058225779678532305,
+          -0.004561843946780571
+        ],
+        "ece": [
+          -0.00809921315603314,
+          -0.004548017601274571
+        ],
+        "log_loss": [
+          0.007327754703127271,
+          0.014435040831948047
+        ]
+      },
+      "n": 300,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.19531760258738162,
+          "ece": 0.19288293049482627,
+          "log_loss": 3.4637508040092704
+        },
+        "adverse_actual_upper": {
+          "brier": -0.005202663791798206,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.010970182798001953
+        },
+        "missing": 0,
+        "observed": {
+          "brier": -0.005202663791798206,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.010970182798001953
+        },
+        "remove_best_decile": {
+          "brier": -0.0025251545392330826,
+          "ece": -0.008137803871056382,
+          "log_loss": 0.02223195823895072
+        }
+      },
+      "weeks": 15
+    },
+    {
+      "feasible": true,
+      "intervals": {
+        "brier": [
+          -0.006050235011123492,
+          -0.0041128107290210325
+        ],
+        "ece": [
+          -0.009830698441722411,
+          -0.005799878034444793
+        ],
+        "log_loss": [
+          0.0020508962796311073,
+          0.02246445707663724
+        ]
+      },
+      "n": 300,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.19540382081191646,
+          "ece": 0.19288293049482627,
+          "log_loss": 3.46431328623493
+        },
+        "adverse_actual_upper": {
+          "brier": -0.005106865764537275,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.011595163048735427
+        },
+        "missing": 0,
+        "observed": {
+          "brier": -0.005106865764537275,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.011595163048735427
+        },
+        "remove_best_decile": {
+          "brier": -0.0023682047682752933,
+          "ece": -0.008127166632290012,
+          "log_loss": 0.022924676589602764
+        }
+      },
+      "weeks": 16
+    },
+    {
+      "feasible": true,
+      "intervals": {
+        "brier": [
+          -0.00562800563590371,
+          -0.004593812632340023
+        ],
+        "ece": [
+          -0.008048135445437497,
+          -0.007714723147876081
+        ],
+        "log_loss": [
+          0.00855688310782165,
+          0.013129163462709736
+        ]
+      },
+      "n": 300,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.1953577494861497,
+          "ece": 0.19288293049482627,
+          "log_loss": 3.463665420598406
+        },
+        "adverse_actual_upper": {
+          "brier": -0.005158056126500338,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.010875312341486294
+        },
+        "missing": 0,
+        "observed": {
+          "brier": -0.005158056126500338,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.010875312341486294
+        },
+        "remove_best_decile": {
+          "brier": -0.002653093255426623,
+          "ece": -0.008180300971070278,
+          "log_loss": 0.022130090051345173
+        }
+      },
+      "weeks": 17
+    },
+    {
+      "feasible": true,
+      "intervals": {
+        "brier": [
+          -0.006236119646600005,
+          -0.004557535429680993
+        ],
+        "ece": [
+          -0.008774994355111738,
+          -0.004622220447602407
+        ],
+        "log_loss": [
+          0.005620730998546602,
+          0.018323683182297698
+        ]
+      },
+      "n": 300,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.19515896074916544,
+          "ece": 0.19288293049482627,
+          "log_loss": 3.464685699573566
+        },
+        "adverse_actual_upper": {
+          "brier": -0.0053789325009273095,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.012008955647219438
+        },
+        "missing": 0,
+        "observed": {
+          "brier": -0.0053789325009273095,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.012008955647219438
+        },
+        "remove_best_decile": {
+          "brier": -0.002670501142041998,
+          "ece": -0.008127166632290012,
+          "log_loss": 0.023384446143473885
+        }
+      },
+      "weeks": 18
+    },
+    {
+      "feasible": true,
+      "intervals": {
+        "brier": [
+          -0.006527406188944341,
+          -0.0037666582418005414
+        ],
+        "ece": [
+          -0.007953868957382107,
+          -0.004490428591981722
+        ],
+        "log_loss": [
+          0.00506122430584698,
+          0.017780029754433574
+        ]
+      },
+      "n": 300,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.19540382081191646,
+          "ece": 0.19288293049482627,
+          "log_loss": 3.46431328623493
+        },
+        "adverse_actual_upper": {
+          "brier": -0.005106865764537275,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.011595163048735427
+        },
+        "missing": 0,
+        "observed": {
+          "brier": -0.005106865764537275,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.011595163048735427
+        },
+        "remove_best_decile": {
+          "brier": -0.0023682047682752933,
+          "ece": -0.008127166632290012,
+          "log_loss": 0.022924676589602764
+        }
+      },
+      "weeks": 19
+    },
+    {
+      "feasible": true,
+      "intervals": {
+        "brier": [
+          -0.0058397166494936125,
+          -0.004282746982580384
+        ],
+        "ece": [
+          -0.009023282882907182,
+          -0.004378821712817095
+        ],
+        "log_loss": [
+          0.004638983914071439,
+          0.01723696455689291
+        ]
+      },
+      "n": 300,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.19544813187752638,
+          "ece": 0.19288293049482627,
+          "log_loss": 3.463527775966718
+        },
+        "adverse_actual_upper": {
+          "brier": -0.005057631247192914,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.01072237386183277
+        },
+        "missing": 0,
+        "observed": {
+          "brier": -0.005057631247192914,
+          "ece": -0.007907855005748607,
+          "log_loss": 0.01072237386183277
+        },
+        "remove_best_decile": {
+          "brier": -0.0024404950193048637,
+          "ece": -0.00815902649353759,
+          "log_loss": 0.021956750106959848
+        }
+      },
+      "weeks": 20
+    }
+  ]
+}

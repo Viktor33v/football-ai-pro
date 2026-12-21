@@ -1,0 +1,610 @@
+{
+  "attempts": 1002,
+  "clock_jump": "detected",
+  "duplicates": 1,
+  "events": {
+    "abandoned": 1,
+    "amend": 1,
+    "attempt": 1002,
+    "fault": 149,
+    "miss": 47,
+    "postponed": 1,
+    "prediction": 853,
+    "review": 1,
+    "roster": 1,
+    "settle": 296,
+    "void": 1
+  },
+  "head": [
+    2353,
+    "ad0a2f20a48fad07fbfb1f39da943ce6e9a97e8e51f2cc3c57d45782e6e96d4a"
+  ],
+  "health": {
+    "invalid_snapshot": 9,
+    "miss": 47,
+    "prediction": 853,
+    "temporary": 140
+  },
+  "reviews": [
+    {
+      "game": {
+        "away": "away 22",
+        "home": "home 22",
+        "id": "fd:100022",
+        "kick": "2027-01-04T18:00:00+00:00"
+      },
+      "reason": "WEEK_CAP"
+    },
+    {
+      "game": {
+        "away": "away 23",
+        "home": "home 23",
+        "id": "fd:100023",
+        "kick": "2027-01-04T18:00:00+00:00"
+      },
+      "reason": "WEEK_CAP"
+    },
+    {
+      "game": {
+        "away": "away 900",
+        "home": "home 900",
+        "id": "fd:100900",
+        "kick": "2027-01-04T18:00:00+00:00"
+      },
+      "reason": "REVIEW_REQUIRED"
+    },
+    {
+      "game": {
+        "away": "home 900",
+        "home": "away 900",
+        "id": "fd:100901",
+        "kick": "2027-01-07T18:00:00+00:00"
+      },
+      "reason": "REVIEW_REQUIRED"
+    }
+  ],
+  "rollbacks_detected": [
+    "length_mismatch",
+    "length_mismatch",
+    "checkpoint_mismatch"
+  ],
+  "stages": {
+    "10": {
+      "baseline": {
+        "accuracy": 0.31226765799256506,
+        "brier": 0.922264262421929,
+        "clipped": 0,
+        "coverage": 0.8966666666666666,
+        "ece": 0.36380783368999153,
+        "gap": 0.3638078336899916,
+        "log_loss": 1.6278408323688878,
+        "mean_probability": 0.6760754916825567,
+        "n": 269,
+        "thresholds": {
+          "70": {
+            "accuracy": 0.3383458646616541,
+            "coverage": 0.44333333333333336,
+            "gap": 0.5325189010792104,
+            "mean_probability": 0.8708647657408645,
+            "n": 133,
+            "status": "DESCRIPTIVE"
+          },
+          "75": {
+            "accuracy": 0.3383458646616541,
+            "coverage": 0.44333333333333336,
+            "gap": 0.5325189010792104,
+            "mean_probability": 0.8708647657408645,
+            "n": 133,
+            "status": "DESCRIPTIVE"
+          },
+          "80": {
+            "accuracy": 0.39215686274509803,
+            "coverage": 0.34,
+            "gap": 0.5057313872506901,
+            "mean_probability": 0.8978882499957881,
+            "n": 102,
+            "status": "DESCRIPTIVE"
+          },
+          "85": {
+            "accuracy": 0.36764705882352944,
+            "coverage": 0.22666666666666666,
+            "gap": 0.5726343679817348,
+            "mean_probability": 0.9402814268052643,
+            "n": 68,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "90": {
+            "accuracy": 0.36764705882352944,
+            "coverage": 0.22666666666666666,
+            "gap": 0.5726343679817348,
+            "mean_probability": 0.9402814268052643,
+            "n": 68,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "95": {
+            "accuracy": 0.35294117647058826,
+            "coverage": 0.11333333333333333,
+            "gap": 0.6192794869147529,
+            "mean_probability": 0.9722206633853411,
+            "n": 34,
+            "status": "INSUFFICIENT_DATA"
+          }
+        }
+      },
+      "challenger": {
+        "accuracy": 0.31226765799256506,
+        "brier": 0.9140999670734854,
+        "clipped": 0,
+        "coverage": 0.8966666666666666,
+        "ece": 0.3558872957720531,
+        "gap": 0.355887295772053,
+        "log_loss": 1.625692451791097,
+        "mean_probability": 0.6681549537646181,
+        "n": 269,
+        "thresholds": {
+          "70": {
+            "accuracy": 0.3383458646616541,
+            "coverage": 0.44333333333333336,
+            "gap": 0.5282212131524497,
+            "mean_probability": 0.8665670778141038,
+            "n": 133,
+            "status": "DESCRIPTIVE"
+          },
+          "75": {
+            "accuracy": 0.3383458646616541,
+            "coverage": 0.44333333333333336,
+            "gap": 0.5282212131524497,
+            "mean_probability": 0.8665670778141038,
+            "n": 133,
+            "status": "DESCRIPTIVE"
+          },
+          "80": {
+            "accuracy": 0.39215686274509803,
+            "coverage": 0.34,
+            "gap": 0.5022529105742168,
+            "mean_probability": 0.8944097733193148,
+            "n": 102,
+            "status": "DESCRIPTIVE"
+          },
+          "85": {
+            "accuracy": 0.36764705882352944,
+            "coverage": 0.22666666666666666,
+            "gap": 0.5704805800380187,
+            "mean_probability": 0.9381276388615482,
+            "n": 68,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "90": {
+            "accuracy": 0.36764705882352944,
+            "coverage": 0.22666666666666666,
+            "gap": 0.5704805800380187,
+            "mean_probability": 0.9381276388615482,
+            "n": 68,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "95": {
+            "accuracy": 0.35294117647058826,
+            "coverage": 0.11333333333333333,
+            "gap": 0.6182277107023926,
+            "mean_probability": 0.9711688871729808,
+            "n": 34,
+            "status": "INSUFFICIENT_DATA"
+          }
+        }
+      },
+      "holm_p": 1.0,
+      "integrity_blocks": [
+        "fd:100008"
+      ],
+      "paired_ci95": {
+        "brier": [
+          -0.009119231731633098,
+          -0.007170404878480812
+        ],
+        "ece": [
+          -0.007986077695325977,
+          -0.004207021188529377
+        ],
+        "log_loss": [
+          -0.006837520272651685,
+          0.0029788852806567423
+        ]
+      },
+      "population": 300,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.1926521341864007,
+          "ece": 0.1928715158738554,
+          "log_loss": 3.4519440969710566
+        },
+        "adverse_actual_upper": {
+          "brier": 0.1993460151708955,
+          "ece": 0.19956458433358185,
+          "log_loss": 3.5670805128893517
+        },
+        "missing": 31,
+        "observed": {
+          "brier": -0.00816429534844367,
+          "ece": -0.00792053791793847,
+          "log_loss": -0.0021483805777907693
+        },
+        "remove_best_decile": {
+          "brier": -0.00637613055958222,
+          "ece": -0.00829856799626251,
+          "log_loss": 0.007703242572038988
+        }
+      },
+      "status": "INTEGRITY_HOLD",
+      "usable_weeks": 17,
+      "weeks": 17
+    },
+    "30": {
+      "baseline": {
+        "accuracy": 0.3181818181818182,
+        "brier": 0.9153128030477363,
+        "clipped": 0,
+        "coverage": 0.9533333333333334,
+        "ece": 0.3584463105508454,
+        "gap": 0.35844631055084536,
+        "log_loss": 1.6116605386158331,
+        "mean_probability": 0.6766281287326635,
+        "n": 286,
+        "thresholds": {
+          "70": {
+            "accuracy": 0.34507042253521125,
+            "coverage": 0.47333333333333333,
+            "gap": 0.5252770620455275,
+            "mean_probability": 0.8703474845807387,
+            "n": 142,
+            "status": "DESCRIPTIVE"
+          },
+          "75": {
+            "accuracy": 0.34507042253521125,
+            "coverage": 0.47333333333333333,
+            "gap": 0.5252770620455275,
+            "mean_probability": 0.8703474845807387,
+            "n": 142,
+            "status": "DESCRIPTIVE"
+          },
+          "80": {
+            "accuracy": 0.3944954128440367,
+            "coverage": 0.36333333333333334,
+            "gap": 0.5026149806965317,
+            "mean_probability": 0.8971103935405683,
+            "n": 109,
+            "status": "DESCRIPTIVE"
+          },
+          "85": {
+            "accuracy": 0.375,
+            "coverage": 0.24,
+            "gap": 0.5652814268052643,
+            "mean_probability": 0.9402814268052643,
+            "n": 72,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "90": {
+            "accuracy": 0.375,
+            "coverage": 0.24,
+            "gap": 0.5652814268052643,
+            "mean_probability": 0.9402814268052643,
+            "n": 72,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "95": {
+            "accuracy": 0.3888888888888889,
+            "coverage": 0.12,
+            "gap": 0.5833317744964523,
+            "mean_probability": 0.9722206633853412,
+            "n": 36,
+            "status": "INSUFFICIENT_DATA"
+          }
+        }
+      },
+      "bootstrap": {
+        "delta": -0.002768063747945138,
+        "p": 0.12688731126887312,
+        "upper95": 0.0013649817971056802
+      },
+      "challenger": {
+        "accuracy": 0.3181818181818182,
+        "brier": 0.9070188669672192,
+        "clipped": 0,
+        "coverage": 0.9533333333333334,
+        "ece": 0.35364225923210657,
+        "gap": 0.3505329259207513,
+        "log_loss": 1.608892474867888,
+        "mean_probability": 0.6687147441025695,
+        "n": 286,
+        "thresholds": {
+          "70": {
+            "accuracy": 0.34507042253521125,
+            "coverage": 0.47333333333333333,
+            "gap": 0.5209631358281768,
+            "mean_probability": 0.866033558363388,
+            "n": 142,
+            "status": "DESCRIPTIVE"
+          },
+          "75": {
+            "accuracy": 0.34507042253521125,
+            "coverage": 0.47333333333333333,
+            "gap": 0.5209631358281768,
+            "mean_probability": 0.866033558363388,
+            "n": 142,
+            "status": "DESCRIPTIVE"
+          },
+          "80": {
+            "accuracy": 0.3944954128440367,
+            "coverage": 0.36333333333333334,
+            "gap": 0.4991121978047784,
+            "mean_probability": 0.8936076106488151,
+            "n": 109,
+            "status": "DESCRIPTIVE"
+          },
+          "85": {
+            "accuracy": 0.375,
+            "coverage": 0.24,
+            "gap": 0.563127638861548,
+            "mean_probability": 0.938127638861548,
+            "n": 72,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "90": {
+            "accuracy": 0.375,
+            "coverage": 0.24,
+            "gap": 0.563127638861548,
+            "mean_probability": 0.938127638861548,
+            "n": 72,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "95": {
+            "accuracy": 0.3888888888888889,
+            "coverage": 0.12,
+            "gap": 0.582279998284092,
+            "mean_probability": 0.9711688871729809,
+            "n": 36,
+            "status": "INSUFFICIENT_DATA"
+          }
+        }
+      },
+      "holm_p": 0.12688731126887312,
+      "integrity_blocks": [
+        "fd:100008"
+      ],
+      "paired_ci95": {
+        "brier": [
+          -0.009215591650336334,
+          -0.007337743866521922
+        ],
+        "ece": [
+          -0.00797314600274652,
+          -0.004279355321420728
+        ],
+        "log_loss": [
+          -0.007338033090394985,
+          0.002158873779573784
+        ]
+      },
+      "population": 300,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.19253545752753462,
+          "ece": 0.19567635381313506,
+          "log_loss": 3.4513863821179176
+        },
+        "adverse_actual_upper": {
+          "brier": 0.08542644760324036,
+          "ece": 0.08875347107613564,
+          "log_loss": 1.6091706776561243
+        },
+        "missing": 14,
+        "observed": {
+          "brier": -0.00829393608051711,
+          "ece": -0.00480405131873884,
+          "log_loss": -0.002768063747945138
+        },
+        "remove_best_decile": {
+          "brier": -0.0064941460697148165,
+          "ece": -0.0048334777374020215,
+          "log_loss": 0.0071255951339747915
+        }
+      },
+      "status": "INTEGRITY_HOLD",
+      "usable_weeks": 18,
+      "weeks": 18
+    },
+    "60": {
+      "baseline": {
+        "accuracy": 0.3181818181818182,
+        "brier": 0.9153128030477363,
+        "clipped": 0,
+        "coverage": 0.9533333333333334,
+        "ece": 0.3584463105508454,
+        "gap": 0.35844631055084536,
+        "log_loss": 1.6116605386158331,
+        "mean_probability": 0.6766281287326635,
+        "n": 286,
+        "thresholds": {
+          "70": {
+            "accuracy": 0.34507042253521125,
+            "coverage": 0.47333333333333333,
+            "gap": 0.5252770620455275,
+            "mean_probability": 0.8703474845807387,
+            "n": 142,
+            "status": "DESCRIPTIVE"
+          },
+          "75": {
+            "accuracy": 0.34507042253521125,
+            "coverage": 0.47333333333333333,
+            "gap": 0.5252770620455275,
+            "mean_probability": 0.8703474845807387,
+            "n": 142,
+            "status": "DESCRIPTIVE"
+          },
+          "80": {
+            "accuracy": 0.3944954128440367,
+            "coverage": 0.36333333333333334,
+            "gap": 0.5026149806965317,
+            "mean_probability": 0.8971103935405683,
+            "n": 109,
+            "status": "DESCRIPTIVE"
+          },
+          "85": {
+            "accuracy": 0.375,
+            "coverage": 0.24,
+            "gap": 0.5652814268052643,
+            "mean_probability": 0.9402814268052643,
+            "n": 72,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "90": {
+            "accuracy": 0.375,
+            "coverage": 0.24,
+            "gap": 0.5652814268052643,
+            "mean_probability": 0.9402814268052643,
+            "n": 72,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "95": {
+            "accuracy": 0.3888888888888889,
+            "coverage": 0.12,
+            "gap": 0.5833317744964523,
+            "mean_probability": 0.9722206633853412,
+            "n": 36,
+            "status": "INSUFFICIENT_DATA"
+          }
+        }
+      },
+      "bootstrap": {
+        "delta": -0.002768063747945138,
+        "p": 0.12688731126887312,
+        "upper95": 0.0013649817971056802
+      },
+      "challenger": {
+        "accuracy": 0.3181818181818182,
+        "brier": 0.9070188669672192,
+        "clipped": 0,
+        "coverage": 0.9533333333333334,
+        "ece": 0.35364225923210657,
+        "gap": 0.3505329259207513,
+        "log_loss": 1.608892474867888,
+        "mean_probability": 0.6687147441025695,
+        "n": 286,
+        "thresholds": {
+          "70": {
+            "accuracy": 0.34507042253521125,
+            "coverage": 0.47333333333333333,
+            "gap": 0.5209631358281768,
+            "mean_probability": 0.866033558363388,
+            "n": 142,
+            "status": "DESCRIPTIVE"
+          },
+          "75": {
+            "accuracy": 0.34507042253521125,
+            "coverage": 0.47333333333333333,
+            "gap": 0.5209631358281768,
+            "mean_probability": 0.866033558363388,
+            "n": 142,
+            "status": "DESCRIPTIVE"
+          },
+          "80": {
+            "accuracy": 0.3944954128440367,
+            "coverage": 0.36333333333333334,
+            "gap": 0.4991121978047784,
+            "mean_probability": 0.8936076106488151,
+            "n": 109,
+            "status": "DESCRIPTIVE"
+          },
+          "85": {
+            "accuracy": 0.375,
+            "coverage": 0.24,
+            "gap": 0.563127638861548,
+            "mean_probability": 0.938127638861548,
+            "n": 72,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "90": {
+            "accuracy": 0.375,
+            "coverage": 0.24,
+            "gap": 0.563127638861548,
+            "mean_probability": 0.938127638861548,
+            "n": 72,
+            "status": "INSUFFICIENT_DATA"
+          },
+          "95": {
+            "accuracy": 0.3888888888888889,
+            "coverage": 0.12,
+            "gap": 0.582279998284092,
+            "mean_probability": 0.9711688871729809,
+            "n": 36,
+            "status": "INSUFFICIENT_DATA"
+          }
+        }
+      },
+      "holm_p": 0.12688731126887312,
+      "integrity_blocks": [
+        "fd:100008"
+      ],
+      "paired_ci95": {
+        "brier": [
+          -0.009215591650336334,
+          -0.007337743866521922
+        ],
+        "ece": [
+          -0.00797314600274652,
+          -0.004279355321420728
+        ],
+        "log_loss": [
+          -0.007338033090394985,
+          0.002158873779573784
+        ]
+      },
+      "population": 300,
+      "sensitivity": {
+        "adverse_10pct_upper": {
+          "brier": 0.19253545752753462,
+          "ece": 0.19567635381313506,
+          "log_loss": 3.4513863821179176
+        },
+        "adverse_actual_upper": {
+          "brier": 0.08542644760324036,
+          "ece": 0.08875347107613564,
+          "log_loss": 1.6091706776561243
+        },
+        "missing": 14,
+        "observed": {
+          "brier": -0.00829393608051711,
+          "ece": -0.00480405131873884,
+          "log_loss": -0.002768063747945138
+        },
+        "remove_best_decile": {
+          "brier": -0.0064941460697148165,
+          "ece": -0.0048334777374020215,
+          "log_loss": 0.0071255951339747915
+        }
+      },
+      "status": "INTEGRITY_HOLD",
+      "usable_weeks": 18,
+      "weeks": 18
+    }
+  },
+  "weeks": [
+    22,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16
+  ]
+}
