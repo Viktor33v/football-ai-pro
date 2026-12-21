@@ -83,11 +83,13 @@ class Ledger:
     def receipt(self):
         return (self.seq,self.head)
 
-    def _scan(self):
+    def _scan(self, expected=None):
         head,last,first = self.start,None,None
         events = self.db.execute('SELECT seq,head,body FROM main.events ORDER BY seq')
         proofs = self.db.execute('SELECT seq,head FROM proof.receipts ORDER BY seq')
         rows = []
+        require(self.db.execute('SELECT count(*) FROM main.events').fetchone() ==
+                self.db.execute('SELECT count(*) FROM proof.receipts').fetchone(),'length_mismatch')
         for i,(event,proof) in enumerate(zip(events,proofs,strict=True),1):
             seq,stored,body = event
             require(seq==i and proof==(i,stored) and digest([head,i,body])==stored,'ledger_divergence')
@@ -97,6 +99,7 @@ class Ledger:
             first = first or last
             check_time(first,last)
             rows.append(obj)
+        require(expected is None or expected==(len(rows),head),'version_changed')
         self.rows,self.seq,self.head,self.last,self.first = rows,len(rows),head,last,first
         self.versions = self._versions()
 
@@ -106,8 +109,7 @@ class Ledger:
     def verify(self):
         with self._locked():
             saved = self.receipt
-            self._scan()
-            require(saved==self.receipt,'version_changed')
+            self._scan(saved)
             self.now()
         return saved
 

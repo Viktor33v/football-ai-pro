@@ -6,6 +6,7 @@ import json
 import random
 import shutil
 import tempfile
+import sys
 
 from stage721 import OfflineTrial, ROOTS, STAGES, ATTEMPTS
 from stage721_store import Ledger, digest, utc
@@ -165,4 +166,12 @@ def run(folder):
 
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as directory:
-        print(json.dumps(run(Path(directory)),sort_keys=True,indent=2,allow_nan=False))
+        root=Path(directory)
+        result=run(root)
+        if len(sys.argv)>1:
+            export=Path(sys.argv[1])
+            export.mkdir(exist_ok=False)
+            for name in ('events.db','custodian/receipts.db'):
+                shutil.copyfile(root/name,export/Path(name).name)
+            (export/'checkpoint.json').write_text(json.dumps(result['head'])+'\n')
+        print(json.dumps(result,sort_keys=True,indent=2,allow_nan=False))

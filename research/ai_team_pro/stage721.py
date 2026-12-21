@@ -146,6 +146,7 @@ class OfflineTrial:
         self.health = Counter()
         for row in ledger.rows[1:]:
             self._apply(row)
+        self._version = self.log.receipt
 
     def _apply(self,row):
         key,kind = row['key'],row['kind']
@@ -166,7 +167,8 @@ class OfflineTrial:
             raise ValueError('unexpected_event')
 
     def _write(self,kind,key,data,deadline=None):
-        self.log.append(kind,key,data,deadline=deadline)
+        require(self.log.receipt==self._version,'stale_scheduler')
+        self._version=self.log.append(kind,key,data,deadline=deadline)
         self._apply(self.log.rows[-1])
 
     def ingest(self, fid, revision):
@@ -219,7 +221,7 @@ class OfflineTrial:
                 self._write('prediction',slot,data,end)
 
     def closed_pairs(self, stage):
-        self.log.verify()
+        require(self.log.verify()==self._version,'stale_scheduler')
         require(stage in STAGES,'stage')
         end = max(utc(g['kick']) for g in self.games.values())+td(days=SPEC['revision_days'])
         require(utc(self.log.now()[0])>=end,'open_trial')
