@@ -1,0 +1,19 @@
+{
+  "version": "7.2.1-offline",
+  "parent": "9fb57c0c16a9b4d17a3f5c243daa5b6337e4ce22",
+  "inherits": ["stage72_protocol.json", "stage72_rules.json", "stage72_dc.json"],
+  "mode": "OFFLINE_SIMULATION_ONLY",
+  "calendar": "One externally committed complete manifest. Only positive fd IDs. Deduplicate exact repeats. Quarantine every conflicting identity or same unordered team pair within 72 hours. No operator overrides. First 300 by UTC kickoff then canonical string ID with no more than 22 per ISO week. Freeze entire roster before first T-62. Never replace voids or missing data.",
+  "weekly_cap": 22,
+  "review_hours": 72,
+  "minimum_usable_weeks": 12,
+  "minimum_usable_pairs_per_week": 5,
+  "finality": "Two distinct approved upstream roots with matching identity, regular full-time score and FINISHED. Event time and availability must precede ingestion. Initial settlement and corrections within 7 days of each kickoff. Amendments require new evidence from both roots. No operator deletions. Score removals after FINISHED forbidden. Close after last kickoff +7d.",
+  "revision_days": 7,
+  "attempt_offsets_seconds_before_checkpoint": [120, 75, 30],
+  "clock_skew_seconds": 2,
+  "sensitivity": "Report complete pairs, all missing at adverse loss bounds, 30/300 missing, and removal of largest 10 percent gains. No positive conclusion under unresolved integrity failures or non-robust missingness.",
+  "intervals": "Paired ISO-week percentile intervals 2.5%/97.5% on signed Brier and top-label ECE differences, 10000 draws. Recompute ECE from bin sums per bootstrap sample. Preserve all 7.2 primary gates.",
+  "power": "Exploratory one-sided normal approximation for loss delta -0.01 using retrospective paired SD and ICC scenarios 0, 0.05, 0.15. Not a joint gate power estimate.",
+  "simulation": "300 selected over 18 weeks, deterministic. Prefix checks at 12 through 20 weeks, no early release. No live or network mode."
+}
