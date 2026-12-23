@@ -24890,7 +24890,8 @@
     "index": 1,
     "created": "2026-12-15T01:30:14.006905+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ITA_1_serie-a\", \"2026-12-18\", \"Lecce\", \"Internazionale\", 0, \"V33.1\"]": {
     "league": "ITA_1_serie-a",
@@ -25800,6 +25801,27 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-22T00:17:11.361808+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"ENG_1_premier-league\", \"2026-12-30\", \"Newcastle\", \"Nott'm Forest\", 1, \"V33.1\"]": {
+    "league": "ENG_1_premier-league",
+    "date": "2026-12-30",
+    "home": "Newcastle",
+    "away": "Nott'm Forest",
+    "p": 0.6669884527040558,
+    "baseline": 0.5987654320987654,
+    "expected": 4.696272975382966,
+    "sample": [
+      16,
+      16
+    ],
+    "fouls": 26.5,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-23T05:18:35.457482+00:00",
     "result": null,
     "model_version": "V33.1"
   }
