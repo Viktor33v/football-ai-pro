@@ -24889,9 +24889,10 @@
     "selected": true,
     "index": 1,
     "created": "2026-12-15T01:30:14.006905+00:00",
-    "result": null,
+    "result": 0,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-23T13:24:01.433413+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ITA_1_serie-a\", \"2026-12-18\", \"Lecce\", \"Internazionale\", 0, \"V33.1\"]": {
     "league": "ITA_1_serie-a",

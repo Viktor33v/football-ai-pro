@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-23T05:18:41.698171+00:00",
+  "created": "2026-12-23T13:24:03.031084+00:00",
   "source": "https://github.com/oladeeayo/open-matchday",
   "errors": [],
   "teams": [
@@ -20523,6 +20523,17 @@
           "target": 4,
           "corners": 7,
           "yellow": 1
+        },
+        {
+          "date": "2026-12-22",
+          "opponent": "Sporting CP",
+          "venue": "away",
+          "g": 1,
+          "c": 3,
+          "shots": 9,
+          "target": 4,
+          "corners": 5,
+          "yellow": 5
         }
       ]
     },
@@ -21698,6 +21709,17 @@
           "target": 11,
           "corners": 6,
           "yellow": 3
+        },
+        {
+          "date": "2026-12-22",
+          "opponent": "Estoril Praia",
+          "venue": "home",
+          "g": 3,
+          "c": 1,
+          "shots": 19,
+          "target": 7,
+          "corners": 6,
+          "yellow": 2
         }
       ]
     },
@@ -22713,6 +22735,17 @@
           "target": 5,
           "corners": 4,
           "yellow": 4
+        },
+        {
+          "date": "2026-12-22",
+          "opponent": "Académico",
+          "venue": "home",
+          "g": 3,
+          "c": 2,
+          "shots": 23,
+          "target": 8,
+          "corners": 10,
+          "yellow": 1
         }
       ]
     },
@@ -23044,6 +23077,17 @@
           "target": 4,
           "corners": 11,
           "yellow": 3
+        },
+        {
+          "date": "2026-12-22",
+          "opponent": "SC Braga",
+          "venue": "away",
+          "g": 2,
+          "c": 3,
+          "shots": 7,
+          "target": 3,
+          "corners": 5,
+          "yellow": 1
         }
       ]
     },
@@ -44314,6 +44358,17 @@
       "name": "Molde",
       "matches": [
         {
+          "date": "2026-05-30",
+          "opponent": "Sandefjord",
+          "venue": "home",
+          "g": 2,
+          "c": 1,
+          "shots": 14,
+          "target": 5,
+          "corners": 6,
+          "yellow": 1
+        },
+        {
           "date": "2026-07-11",
           "opponent": "Aalesund",
           "venue": "away",
@@ -44400,17 +44455,6 @@
           "target": 6,
           "corners": 9,
           "yellow": 0
-        },
-        {
-          "date": "2026-09-13",
-          "opponent": "HamKam",
-          "venue": "away",
-          "g": 5,
-          "c": 1,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
         },
         {
           "date": "2026-09-13",
@@ -44540,6 +44584,28 @@
       "name": "Rosenborg",
       "matches": [
         {
+          "date": "2026-05-29",
+          "opponent": "Bodo/Glimt",
+          "venue": "home",
+          "g": 2,
+          "c": 2,
+          "shots": 9,
+          "target": 3,
+          "corners": 0,
+          "yellow": 2
+        },
+        {
+          "date": "2026-07-12",
+          "opponent": "Kristiansund BK",
+          "venue": "home",
+          "g": 3,
+          "c": 0,
+          "shots": 17,
+          "target": 9,
+          "corners": 8,
+          "yellow": 0
+        },
+        {
           "date": "2026-07-18",
           "opponent": "IK Start",
           "venue": "away",
@@ -44617,17 +44683,6 @@
           "yellow": 0
         },
         {
-          "date": "2026-09-05",
-          "opponent": "HamKam",
-          "venue": "home",
-          "g": 4,
-          "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
           "date": "2026-09-12",
           "opponent": "Tromso",
           "venue": "home",
@@ -44670,17 +44725,6 @@
           "target": 6,
           "corners": 8,
           "yellow": 3
-        },
-        {
-          "date": "2026-10-24",
-          "opponent": "HamKam",
-          "venue": "away",
-          "g": 3,
-          "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
         },
         {
           "date": "2026-10-24",
@@ -45444,6 +45488,17 @@
       "name": "Lillestrom",
       "matches": [
         {
+          "date": "2026-05-25",
+          "opponent": "Hamarkameratene",
+          "venue": "away",
+          "g": 0,
+          "c": 2,
+          "shots": 18,
+          "target": 4,
+          "corners": 9,
+          "yellow": 0
+        },
+        {
           "date": "2026-07-11",
           "opponent": "Fredrikstad",
           "venue": "away",
@@ -45631,17 +45686,6 @@
           "yellow": 1
         },
         {
-          "date": "2026-11-30",
-          "opponent": "HamKam",
-          "venue": "home",
-          "g": 2,
-          "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
           "date": "2026-12-06",
           "opponent": "Kristiansund BK",
           "venue": "away",
@@ -45669,6 +45713,17 @@
       "league": "NOR_1_eliteserien",
       "name": "KFUM Oslo",
       "matches": [
+        {
+          "date": "2026-05-29",
+          "opponent": "Tromso",
+          "venue": "home",
+          "g": 0,
+          "c": 0,
+          "shots": 5,
+          "target": 1,
+          "corners": 3,
+          "yellow": 1
+        },
         {
           "date": "2026-07-12",
           "opponent": "Bodo/Glimt",
@@ -45822,17 +45877,6 @@
           "target": 5,
           "corners": 3,
           "yellow": 1
-        },
-        {
-          "date": "2026-11-01",
-          "opponent": "HamKam",
-          "venue": "home",
-          "g": 2,
-          "c": 2,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
         },
         {
           "date": "2026-11-08",
@@ -46348,6 +46392,17 @@
       "name": "Sandefjord",
       "matches": [
         {
+          "date": "2026-05-30",
+          "opponent": "Molde",
+          "venue": "away",
+          "g": 1,
+          "c": 2,
+          "shots": 16,
+          "target": 4,
+          "corners": 10,
+          "yellow": 3
+        },
+        {
           "date": "2026-07-12",
           "opponent": "Hamarkameratene",
           "venue": "home",
@@ -46536,17 +46591,6 @@
         },
         {
           "date": "2026-12-06",
-          "opponent": "HamKam",
-          "venue": "away",
-          "g": 3,
-          "c": 3,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-12-06",
           "opponent": "Hamarkameratene",
           "venue": "away",
           "g": 3,
@@ -46573,6 +46617,17 @@
       "league": "NOR_1_eliteserien",
       "name": "Tromso",
       "matches": [
+        {
+          "date": "2026-05-16",
+          "opponent": "Bodo/Glimt",
+          "venue": "away",
+          "g": 0,
+          "c": 5,
+          "shots": 2,
+          "target": 2,
+          "corners": 1,
+          "yellow": 1
+        },
         {
           "date": "2026-05-25",
           "opponent": "Aalesund",
@@ -46684,17 +46739,6 @@
           "yellow": 0
         },
         {
-          "date": "2026-09-20",
-          "opponent": "HamKam",
-          "venue": "home",
-          "g": 3,
-          "c": 2,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
           "date": "2026-10-11",
           "opponent": "Fredrikstad",
           "venue": "away",
@@ -46799,6 +46843,17 @@
       "league": "NOR_1_eliteserien",
       "name": "Fredrikstad",
       "matches": [
+        {
+          "date": "2026-05-29",
+          "opponent": "IK Start",
+          "venue": "home",
+          "g": 2,
+          "c": 1,
+          "shots": 15,
+          "target": 5,
+          "corners": 2,
+          "yellow": 1
+        },
         {
           "date": "2026-07-11",
           "opponent": "Lillestrom",
@@ -46963,17 +47018,6 @@
           "target": 7,
           "corners": 3,
           "yellow": 2
-        },
-        {
-          "date": "2026-11-21",
-          "opponent": "HamKam",
-          "venue": "away",
-          "g": 0,
-          "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
         },
         {
           "date": "2026-11-21",
@@ -47252,6 +47296,17 @@
       "name": "Bodo/Glimt",
       "matches": [
         {
+          "date": "2026-05-29",
+          "opponent": "Rosenborg",
+          "venue": "away",
+          "g": 2,
+          "c": 2,
+          "shots": 14,
+          "target": 3,
+          "corners": 6,
+          "yellow": 1
+        },
+        {
           "date": "2026-07-12",
           "opponent": "KFUM Oslo",
           "venue": "away",
@@ -47374,17 +47429,6 @@
         },
         {
           "date": "2026-10-17",
-          "opponent": "HamKam",
-          "venue": "away",
-          "g": 2,
-          "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-10-17",
           "opponent": "Hamarkameratene",
           "venue": "away",
           "g": 2,
@@ -47470,301 +47514,6 @@
           "target": 4,
           "corners": 3,
           "yellow": 1
-        }
-      ]
-    },
-    {
-      "league": "NOR_1_eliteserien",
-      "name": "Brann",
-      "matches": [
-        {
-          "date": "2026-08-16",
-          "opponent": "HamKam",
-          "venue": "home",
-          "g": 3,
-          "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        }
-      ]
-    },
-    {
-      "league": "NOR_1_eliteserien",
-      "name": "HamKam",
-      "matches": [
-        {
-          "date": "2026-08-16",
-          "opponent": "Brann",
-          "venue": "away",
-          "g": 0,
-          "c": 3,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-08-30",
-          "opponent": "Kristiansund",
-          "venue": "home",
-          "g": 2,
-          "c": 2,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-09-05",
-          "opponent": "Rosenborg",
-          "venue": "away",
-          "g": 0,
-          "c": 4,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-09-13",
-          "opponent": "Molde",
-          "venue": "home",
-          "g": 1,
-          "c": 5,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-09-20",
-          "opponent": "Tromso",
-          "venue": "away",
-          "g": 2,
-          "c": 3,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-10-11",
-          "opponent": "Start",
-          "venue": "away",
-          "g": 4,
-          "c": 2,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-10-17",
-          "opponent": "Bodo/Glimt",
-          "venue": "home",
-          "g": 0,
-          "c": 2,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-10-24",
-          "opponent": "Rosenborg",
-          "venue": "home",
-          "g": 0,
-          "c": 3,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-11-01",
-          "opponent": "KFUM Oslo",
-          "venue": "away",
-          "g": 2,
-          "c": 2,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-11-08",
-          "opponent": "Sarpsborg 08",
-          "venue": "home",
-          "g": 3,
-          "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-11-21",
-          "opponent": "Fredrikstad",
-          "venue": "home",
-          "g": 0,
-          "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-11-30",
-          "opponent": "Lillestrom",
-          "venue": "away",
-          "g": 0,
-          "c": 2,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-12-06",
-          "opponent": "Sandefjord",
-          "venue": "home",
-          "g": 3,
-          "c": 3,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-12-13",
-          "opponent": "Viking",
-          "venue": "away",
-          "g": 0,
-          "c": 3,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-12-17",
-          "opponent": "Kongsvinger",
-          "venue": "away",
-          "g": 1,
-          "c": 1,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-12-21",
-          "opponent": "Kongsvinger",
-          "venue": "home",
-          "g": 1,
-          "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        }
-      ]
-    },
-    {
-      "league": "NOR_1_eliteserien",
-      "name": "Kristiansund",
-      "matches": [
-        {
-          "date": "2026-08-30",
-          "opponent": "HamKam",
-          "venue": "away",
-          "g": 2,
-          "c": 2,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        }
-      ]
-    },
-    {
-      "league": "NOR_1_eliteserien",
-      "name": "Start",
-      "matches": [
-        {
-          "date": "2026-10-11",
-          "opponent": "HamKam",
-          "venue": "home",
-          "g": 2,
-          "c": 4,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        }
-      ]
-    },
-    {
-      "league": "NOR_1_eliteserien",
-      "name": "Sarpsborg 08",
-      "matches": [
-        {
-          "date": "2026-11-08",
-          "opponent": "HamKam",
-          "venue": "away",
-          "g": 0,
-          "c": 3,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        }
-      ]
-    },
-    {
-      "league": "NOR_1_eliteserien",
-      "name": "Viking",
-      "matches": [
-        {
-          "date": "2026-12-13",
-          "opponent": "HamKam",
-          "venue": "home",
-          "g": 3,
-          "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        }
-      ]
-    },
-    {
-      "league": "NOR_1_eliteserien",
-      "name": "Kongsvinger",
-      "matches": [
-        {
-          "date": "2026-12-17",
-          "opponent": "HamKam",
-          "venue": "home",
-          "g": 1,
-          "c": 1,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-12-21",
-          "opponent": "HamKam",
-          "venue": "away",
-          "g": 0,
-          "c": 1,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
         }
       ]
     },
@@ -51381,112 +51130,6 @@
           "target": 4,
           "corners": 2,
           "yellow": 2
-        }
-      ]
-    },
-    {
-      "league": "SWE_1_allsvenskan",
-      "name": "Ostersund",
-      "matches": [
-        {
-          "date": "2026-11-21",
-          "opponent": "Varberg",
-          "venue": "home",
-          "g": 0,
-          "c": 2,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-11-28",
-          "opponent": "Varberg",
-          "venue": "away",
-          "g": 1,
-          "c": 4,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        }
-      ]
-    },
-    {
-      "league": "SWE_1_allsvenskan",
-      "name": "Varberg",
-      "matches": [
-        {
-          "date": "2026-11-21",
-          "opponent": "Ostersund",
-          "venue": "away",
-          "g": 2,
-          "c": 0,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-11-28",
-          "opponent": "Ostersund",
-          "venue": "home",
-          "g": 4,
-          "c": 1,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-12-03",
-          "opponent": "Orgryte",
-          "venue": "home",
-          "g": 1,
-          "c": 1,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-12-06",
-          "opponent": "Orgryte",
-          "venue": "away",
-          "g": 1,
-          "c": 3,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        }
-      ]
-    },
-    {
-      "league": "SWE_1_allsvenskan",
-      "name": "Orgryte",
-      "matches": [
-        {
-          "date": "2026-12-03",
-          "opponent": "Varberg",
-          "venue": "away",
-          "g": 1,
-          "c": 1,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
-        },
-        {
-          "date": "2026-12-06",
-          "opponent": "Varberg",
-          "venue": "home",
-          "g": 3,
-          "c": 1,
-          "shots": null,
-          "target": null,
-          "corners": null,
-          "yellow": null
         }
       ]
     },
