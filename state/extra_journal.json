@@ -24999,7 +24999,8 @@
     "index": 1,
     "created": "2026-12-16T01:06:31.527580+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_1_premier-league\", \"2026-12-26\", \"Hull\", \"Liverpool\", 0, \"V33.1\"]": {
     "league": "ENG_1_premier-league",
@@ -25563,7 +25564,15 @@
     "index": 0,
     "created": "2026-12-22T00:17:11.361808+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 560720,
+    "kickoff": "2026-12-29T20:15:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB и OpenLigaDB"
+    },
+    "competition": "PL",
+    "kickoff_verified_at": "2026-12-24T05:24:38.545671+00:00"
   },
   "[\"corners\", \"ENG_2_championship\", \"2026-12-29\", \"Wrexham\", \"Blackburn Rovers\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -25823,6 +25832,27 @@
     "selected": true,
     "index": 1,
     "created": "2026-12-23T05:18:35.457482+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"POR_1_primeira-liga\", \"2026-12-30\", \"Estoril Praia\", \"FC Alverca\", 1, \"V33.1\"]": {
+    "league": "POR_1_primeira-liga",
+    "date": "2026-12-30",
+    "home": "Estoril Praia",
+    "away": "FC Alverca",
+    "p": 0.6542125321566401,
+    "baseline": 0.6544117647058824,
+    "expected": 4.4789855419135565,
+    "sample": [
+      14,
+      15
+    ],
+    "fouls": 25.595238095238095,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-24T05:24:38.545671+00:00",
     "result": null,
     "model_version": "V33.1"
   }
