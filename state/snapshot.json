@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-24T13:33:37.449573+00:00",
+  "created": "2026-12-24T22:41:11.360035+00:00",
   "model_version": "V33.1",
   "rows": [
     {
@@ -535,6 +535,182 @@
       ],
       "market": "Ф2 -1.5",
       "p": 0.19272792756403112,
+      "selected": false
+    },
+    {
+      "fixture_id": 562031,
+      "home": "Queens Park Rangers FC",
+      "away": "Bristol City FC",
+      "home_short": "QPR",
+      "away_short": "Bristol City",
+      "date": "2026-12-26",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.701854760066412,
+      "selected": true
+    },
+    {
+      "fixture_id": 562031,
+      "home": "Queens Park Rangers FC",
+      "away": "Bristol City FC",
+      "home_short": "QPR",
+      "away_short": "Bristol City",
+      "date": "2026-12-26",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5250217774736982,
+      "selected": false
+    },
+    {
+      "fixture_id": 562031,
+      "home": "Queens Park Rangers FC",
+      "away": "Bristol City FC",
+      "home_short": "QPR",
+      "away_short": "Bristol City",
+      "date": "2026-12-26",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5673055965539534,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 562031,
+      "home": "Queens Park Rangers FC",
+      "away": "Bristol City FC",
+      "home_short": "QPR",
+      "away_short": "Bristol City",
+      "date": "2026-12-26",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.9149711858985653,
+      "selected": true
+    },
+    {
+      "fixture_id": 562031,
+      "home": "Queens Park Rangers FC",
+      "away": "Bristol City FC",
+      "home_short": "QPR",
+      "away_short": "Bristol City",
+      "date": "2026-12-26",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.29084269610920627,
+      "selected": false
+    },
+    {
+      "fixture_id": 562031,
+      "home": "Queens Park Rangers FC",
+      "away": "Bristol City FC",
+      "home_short": "QPR",
+      "away_short": "Bristol City",
+      "date": "2026-12-26",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.7091573038907937,
+      "selected": true
+    },
+    {
+      "fixture_id": 562031,
+      "home": "Queens Park Rangers FC",
+      "away": "Bristol City FC",
+      "home_short": "QPR",
+      "away_short": "Bristol City",
+      "date": "2026-12-26",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.0850288141014347,
       "selected": false
     },
     {
@@ -1425,11 +1601,11 @@
       "selected": false
     },
     {
-      "fixture_id": 562031,
-      "home": "Queens Park Rangers FC",
-      "away": "Bristol City FC",
-      "home_short": "QPR",
-      "away_short": "Bristol City",
+      "fixture_id": 562036,
+      "home": "Charlton Athletic FC",
+      "away": "Southampton FC",
+      "home_short": "Charlton",
+      "away_short": "Southampton",
       "date": "2026-12-26",
       "kickoff": "2026-12-26T15:00:00+00:00",
       "competition": "ELC",
@@ -1446,15 +1622,15 @@
         20
       ],
       "market": "ТБ 0.5 1Т",
-      "p": 0.701854760066412,
+      "p": 0.702500671666536,
       "selected": true
     },
     {
-      "fixture_id": 562031,
-      "home": "Queens Park Rangers FC",
-      "away": "Bristol City FC",
-      "home_short": "QPR",
-      "away_short": "Bristol City",
+      "fixture_id": 562036,
+      "home": "Charlton Athletic FC",
+      "away": "Southampton FC",
+      "home_short": "Charlton",
+      "away_short": "Southampton",
       "date": "2026-12-26",
       "kickoff": "2026-12-26T15:00:00+00:00",
       "competition": "ELC",
@@ -1471,15 +1647,15 @@
         20
       ],
       "market": "ТБ 2.5",
-      "p": 0.5250217774736982,
+      "p": 0.5145564241950432,
       "selected": false
     },
     {
-      "fixture_id": 562031,
-      "home": "Queens Park Rangers FC",
-      "away": "Bristol City FC",
-      "home_short": "QPR",
-      "away_short": "Bristol City",
+      "fixture_id": 562036,
+      "home": "Charlton Athletic FC",
+      "away": "Southampton FC",
+      "home_short": "Charlton",
+      "away_short": "Southampton",
       "date": "2026-12-26",
       "kickoff": "2026-12-26T15:00:00+00:00",
       "competition": "ELC",
@@ -1501,11 +1677,11 @@
       "btts_source": "league"
     },
     {
-      "fixture_id": 562031,
-      "home": "Queens Park Rangers FC",
-      "away": "Bristol City FC",
-      "home_short": "QPR",
-      "away_short": "Bristol City",
+      "fixture_id": 562036,
+      "home": "Charlton Athletic FC",
+      "away": "Southampton FC",
+      "home_short": "Charlton",
+      "away_short": "Southampton",
       "date": "2026-12-26",
       "kickoff": "2026-12-26T15:00:00+00:00",
       "competition": "ELC",
@@ -1522,15 +1698,15 @@
         20
       ],
       "market": "Ф1 +1.5",
-      "p": 0.9149711858985653,
+      "p": 0.8078866026813493,
       "selected": true
     },
     {
-      "fixture_id": 562031,
-      "home": "Queens Park Rangers FC",
-      "away": "Bristol City FC",
-      "home_short": "QPR",
-      "away_short": "Bristol City",
+      "fixture_id": 562036,
+      "home": "Charlton Athletic FC",
+      "away": "Southampton FC",
+      "home_short": "Charlton",
+      "away_short": "Southampton",
       "date": "2026-12-26",
       "kickoff": "2026-12-26T15:00:00+00:00",
       "competition": "ELC",
@@ -1547,15 +1723,15 @@
         20
       ],
       "market": "Ф1 -1.5",
-      "p": 0.29084269610920627,
+      "p": 0.13695321199093416,
       "selected": false
     },
     {
-      "fixture_id": 562031,
-      "home": "Queens Park Rangers FC",
-      "away": "Bristol City FC",
-      "home_short": "QPR",
-      "away_short": "Bristol City",
+      "fixture_id": 562036,
+      "home": "Charlton Athletic FC",
+      "away": "Southampton FC",
+      "home_short": "Charlton",
+      "away_short": "Southampton",
       "date": "2026-12-26",
       "kickoff": "2026-12-26T15:00:00+00:00",
       "competition": "ELC",
@@ -1572,15 +1748,15 @@
         20
       ],
       "market": "Ф2 +1.5",
-      "p": 0.7091573038907937,
+      "p": 0.8630467880090659,
       "selected": true
     },
     {
-      "fixture_id": 562031,
-      "home": "Queens Park Rangers FC",
-      "away": "Bristol City FC",
-      "home_short": "QPR",
-      "away_short": "Bristol City",
+      "fixture_id": 562036,
+      "home": "Charlton Athletic FC",
+      "away": "Southampton FC",
+      "home_short": "Charlton",
+      "away_short": "Southampton",
       "date": "2026-12-26",
       "kickoff": "2026-12-26T15:00:00+00:00",
       "competition": "ELC",
@@ -1597,7 +1773,7 @@
         20
       ],
       "market": "Ф2 -1.5",
-      "p": 0.0850288141014347,
+      "p": 0.19211339731865074,
       "selected": false
     },
     {
@@ -2272,14 +2448,14 @@
         "bookmaker": "Pinnacle",
         "market": "Ф2 +1.5",
         "price": 1.31,
-        "updated_at": "2026-12-24T13:33:28+00:00",
+        "updated_at": "2026-12-24T22:40:49+00:00",
         "provider_market_key": "alternate_spreads",
         "updated_at_scope": "market",
         "side": "away_team",
         "line": 1.5,
         "provider_outcome": "Sunderland",
         "kickoff": "2026-12-26T15:00:00+00:00",
-        "received_at": "2026-12-24T13:33:39.203198+00:00",
+        "received_at": "2026-12-24T22:41:13.334470+00:00",
         "source_event_id": "7064340b123ba9c9621fc6e531258efa",
         "bookmaker_key": "pinnacle",
         "fixture_id": 560705,
@@ -2847,182 +3023,6 @@
       "selected": false
     },
     {
-      "fixture_id": 562036,
-      "home": "Charlton Athletic FC",
-      "away": "Southampton FC",
-      "home_short": "Charlton",
-      "away_short": "Southampton",
-      "date": "2026-12-26",
-      "kickoff": "2026-12-26T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.702500671666536,
-      "selected": true
-    },
-    {
-      "fixture_id": 562036,
-      "home": "Charlton Athletic FC",
-      "away": "Southampton FC",
-      "home_short": "Charlton",
-      "away_short": "Southampton",
-      "date": "2026-12-26",
-      "kickoff": "2026-12-26T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5145564241950432,
-      "selected": false
-    },
-    {
-      "fixture_id": 562036,
-      "home": "Charlton Athletic FC",
-      "away": "Southampton FC",
-      "home_short": "Charlton",
-      "away_short": "Southampton",
-      "date": "2026-12-26",
-      "kickoff": "2026-12-26T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5673055965539534,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 562036,
-      "home": "Charlton Athletic FC",
-      "away": "Southampton FC",
-      "home_short": "Charlton",
-      "away_short": "Southampton",
-      "date": "2026-12-26",
-      "kickoff": "2026-12-26T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.8078866026813493,
-      "selected": true
-    },
-    {
-      "fixture_id": 562036,
-      "home": "Charlton Athletic FC",
-      "away": "Southampton FC",
-      "home_short": "Charlton",
-      "away_short": "Southampton",
-      "date": "2026-12-26",
-      "kickoff": "2026-12-26T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.13695321199093416,
-      "selected": false
-    },
-    {
-      "fixture_id": 562036,
-      "home": "Charlton Athletic FC",
-      "away": "Southampton FC",
-      "home_short": "Charlton",
-      "away_short": "Southampton",
-      "date": "2026-12-26",
-      "kickoff": "2026-12-26T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.8630467880090659,
-      "selected": true
-    },
-    {
-      "fixture_id": 562036,
-      "home": "Charlton Athletic FC",
-      "away": "Southampton FC",
-      "home_short": "Charlton",
-      "away_short": "Southampton",
-      "date": "2026-12-26",
-      "kickoff": "2026-12-26T15:00:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.19211339731865074,
-      "selected": false
-    },
-    {
       "fixture_id": 560710,
       "home": "Hull City AFC",
       "away": "Liverpool FC",
@@ -3453,14 +3453,14 @@
         "bookmaker": "1xBet",
         "market": "Ф1 +1.5",
         "price": 1.54,
-        "updated_at": "2026-12-24T13:33:11+00:00",
+        "updated_at": "2026-12-24T22:41:05+00:00",
         "provider_market_key": "spreads",
         "updated_at_scope": "market",
         "side": "home_team",
         "line": 1.5,
         "provider_outcome": "Coventry City",
         "kickoff": "2026-12-27T14:00:00Z",
-        "received_at": "2026-12-24T13:33:40.472767+00:00",
+        "received_at": "2026-12-24T22:41:16.591035+00:00",
         "source_event_id": "35e5fdddd98872b3c4efe4a58ce46563",
         "bookmaker_key": "onexbet",
         "fixture_id": 560706,
@@ -3981,14 +3981,14 @@
         "bookmaker": "1xBet",
         "market": "Ф1 +1.5",
         "price": 1.74,
-        "updated_at": "2026-12-24T13:33:11+00:00",
+        "updated_at": "2026-12-24T22:41:05+00:00",
         "provider_market_key": "spreads",
         "updated_at_scope": "market",
         "side": "home_team",
         "line": 1.5,
         "provider_outcome": "Crystal Palace",
         "kickoff": "2026-12-27T19:00:00+00:00",
-        "received_at": "2026-12-24T13:33:40.472767+00:00",
+        "received_at": "2026-12-24T22:41:16.591035+00:00",
         "source_event_id": "66cb0f1b125af7ca4659af3183762b24",
         "bookmaker_key": "onexbet",
         "fixture_id": 560704,
@@ -4974,14 +4974,14 @@
         "bookmaker": "1xBet",
         "market": "Ф1 +1.5",
         "price": 1.39,
-        "updated_at": "2026-12-24T13:33:11+00:00",
+        "updated_at": "2026-12-24T22:41:05+00:00",
         "provider_market_key": "spreads",
         "updated_at_scope": "market",
         "side": "home_team",
         "line": 1.5,
         "provider_outcome": "Hull City",
         "kickoff": "2026-12-29T19:30:00Z",
-        "received_at": "2026-12-24T13:33:40.472767+00:00",
+        "received_at": "2026-12-24T22:41:16.591035+00:00",
         "source_event_id": "11f8dde7b5944d106be79aee8c88f4db",
         "bookmaker_key": "onexbet",
         "fixture_id": 560716,
@@ -5924,6 +5924,182 @@
       "selected": false
     },
     {
+      "fixture_id": 562046,
+      "home": "Middlesbrough FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Middlesbrough",
+      "away_short": "Bolton",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T19:45:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.7481363197166848,
+      "selected": true
+    },
+    {
+      "fixture_id": 562046,
+      "home": "Middlesbrough FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Middlesbrough",
+      "away_short": "Bolton",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T19:45:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5553408564727329,
+      "selected": false
+    },
+    {
+      "fixture_id": 562046,
+      "home": "Middlesbrough FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Middlesbrough",
+      "away_short": "Bolton",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T19:45:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5673055965539534,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 562046,
+      "home": "Middlesbrough FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Middlesbrough",
+      "away_short": "Bolton",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T19:45:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.8822278518019195,
+      "selected": true
+    },
+    {
+      "fixture_id": 562046,
+      "home": "Middlesbrough FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Middlesbrough",
+      "away_short": "Bolton",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T19:45:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.29161051139333427,
+      "selected": false
+    },
+    {
+      "fixture_id": 562046,
+      "home": "Middlesbrough FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Middlesbrough",
+      "away_short": "Bolton",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T19:45:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.7083894886066657,
+      "selected": true
+    },
+    {
+      "fixture_id": 562046,
+      "home": "Middlesbrough FC",
+      "away": "Bolton Wanderers FC",
+      "home_short": "Middlesbrough",
+      "away_short": "Bolton",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T19:45:00+00:00",
+      "competition": "ELC",
+      "schedule": {
+        "status": "not_found",
+        "fallback": {
+          "status": "not_found",
+          "source": "TheSportsDB"
+        }
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.11777214819808046,
+      "selected": false
+    },
+    {
       "fixture_id": 562042,
       "home": "Norwich City FC",
       "away": "Charlton Athletic FC",
@@ -6607,182 +6783,6 @@
       "selected": false
     },
     {
-      "fixture_id": 562046,
-      "home": "Middlesbrough FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Middlesbrough",
-      "away_short": "Bolton",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T19:45:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.7481363197166848,
-      "selected": true
-    },
-    {
-      "fixture_id": 562046,
-      "home": "Middlesbrough FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Middlesbrough",
-      "away_short": "Bolton",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T19:45:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5553408564727329,
-      "selected": false
-    },
-    {
-      "fixture_id": 562046,
-      "home": "Middlesbrough FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Middlesbrough",
-      "away_short": "Bolton",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T19:45:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5673055965539534,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 562046,
-      "home": "Middlesbrough FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Middlesbrough",
-      "away_short": "Bolton",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T19:45:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.8822278518019195,
-      "selected": true
-    },
-    {
-      "fixture_id": 562046,
-      "home": "Middlesbrough FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Middlesbrough",
-      "away_short": "Bolton",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T19:45:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.29161051139333427,
-      "selected": false
-    },
-    {
-      "fixture_id": 562046,
-      "home": "Middlesbrough FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Middlesbrough",
-      "away_short": "Bolton",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T19:45:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.7083894886066657,
-      "selected": true
-    },
-    {
-      "fixture_id": 562046,
-      "home": "Middlesbrough FC",
-      "away": "Bolton Wanderers FC",
-      "home_short": "Middlesbrough",
-      "away_short": "Bolton",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T19:45:00+00:00",
-      "competition": "ELC",
-      "schedule": {
-        "status": "not_found",
-        "fallback": {
-          "status": "not_found",
-          "source": "TheSportsDB"
-        }
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.11777214819808046,
-      "selected": false
-    },
-    {
       "fixture_id": 562045,
       "home": "Birmingham City FC",
       "away": "Cardiff City FC",
@@ -6959,182 +6959,6 @@
       "selected": false
     },
     {
-      "fixture_id": 560720,
-      "home": "Everton FC",
-      "away": "Manchester City FC",
-      "home_short": "Everton",
-      "away_short": "Man City",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T20:15:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 0.5 1Т",
-      "p": 0.6690711344227797,
-      "selected": false
-    },
-    {
-      "fixture_id": 560720,
-      "home": "Everton FC",
-      "away": "Manchester City FC",
-      "home_short": "Everton",
-      "away_short": "Man City",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T20:15:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "ТБ 2.5",
-      "p": 0.5529205218631301,
-      "selected": false
-    },
-    {
-      "fixture_id": 560720,
-      "home": "Everton FC",
-      "away": "Manchester City FC",
-      "home_short": "Everton",
-      "away_short": "Man City",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T20:15:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Обе забьют",
-      "p": 0.5600209629429267,
-      "selected": false,
-      "btts_source": "league"
-    },
-    {
-      "fixture_id": 560720,
-      "home": "Everton FC",
-      "away": "Manchester City FC",
-      "home_short": "Everton",
-      "away_short": "Man City",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T20:15:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 +1.5",
-      "p": 0.7384776186257982,
-      "selected": true,
-      "bookmaker_quote": {
-        "source": "The Odds API",
-        "bookmaker": "1xBet",
-        "market": "Ф1 +1.5",
-        "price": 1.52,
-        "updated_at": "2026-12-24T13:33:11+00:00",
-        "provider_market_key": "spreads",
-        "updated_at_scope": "market",
-        "side": "home_team",
-        "line": 1.5,
-        "provider_outcome": "Everton",
-        "kickoff": "2026-12-29T20:15:00Z",
-        "received_at": "2026-12-24T13:33:40.472767+00:00",
-        "source_event_id": "bcbe960e6a5b39536305f784e72be6c9",
-        "bookmaker_key": "onexbet",
-        "fixture_id": 560720,
-        "provider_kickoff": "2026-12-29T20:15:00Z",
-        "provider_sport_key": "soccer_epl",
-        "provider_home": "Everton",
-        "provider_away": "Manchester City"
-      }
-    },
-    {
-      "fixture_id": 560720,
-      "home": "Everton FC",
-      "away": "Manchester City FC",
-      "home_short": "Everton",
-      "away_short": "Man City",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T20:15:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф1 -1.5",
-      "p": 0.12932217748041558,
-      "selected": false
-    },
-    {
-      "fixture_id": 560720,
-      "home": "Everton FC",
-      "away": "Manchester City FC",
-      "home_short": "Everton",
-      "away_short": "Man City",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T20:15:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 +1.5",
-      "p": 0.8706778225195844,
-      "selected": true
-    },
-    {
-      "fixture_id": 560720,
-      "home": "Everton FC",
-      "away": "Manchester City FC",
-      "home_short": "Everton",
-      "away_short": "Man City",
-      "date": "2026-12-29",
-      "kickoff": "2026-12-29T20:15:00+00:00",
-      "competition": "PL",
-      "schedule": {
-        "status": "verified",
-        "source": "TheSportsDB и OpenLigaDB"
-      },
-      "group": "goals",
-      "sample": [
-        20,
-        20
-      ],
-      "market": "Ф2 -1.5",
-      "p": 0.2615223813742018,
-      "selected": false
-    },
-    {
       "fixture_id": 562041,
       "home": "Southampton FC",
       "away": "West Ham United FC",
@@ -7308,6 +7132,182 @@
       ],
       "market": "Ф2 -1.5",
       "p": 0.17157999058325446,
+      "selected": false
+    },
+    {
+      "fixture_id": 560720,
+      "home": "Everton FC",
+      "away": "Manchester City FC",
+      "home_short": "Everton",
+      "away_short": "Man City",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T20:15:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 0.5 1Т",
+      "p": 0.6690711344227797,
+      "selected": false
+    },
+    {
+      "fixture_id": 560720,
+      "home": "Everton FC",
+      "away": "Manchester City FC",
+      "home_short": "Everton",
+      "away_short": "Man City",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T20:15:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "ТБ 2.5",
+      "p": 0.5529205218631301,
+      "selected": false
+    },
+    {
+      "fixture_id": 560720,
+      "home": "Everton FC",
+      "away": "Manchester City FC",
+      "home_short": "Everton",
+      "away_short": "Man City",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T20:15:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Обе забьют",
+      "p": 0.5600209629429267,
+      "selected": false,
+      "btts_source": "league"
+    },
+    {
+      "fixture_id": 560720,
+      "home": "Everton FC",
+      "away": "Manchester City FC",
+      "home_short": "Everton",
+      "away_short": "Man City",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T20:15:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 +1.5",
+      "p": 0.7384776186257982,
+      "selected": true,
+      "bookmaker_quote": {
+        "source": "The Odds API",
+        "bookmaker": "1xBet",
+        "market": "Ф1 +1.5",
+        "price": 1.52,
+        "updated_at": "2026-12-24T22:41:05+00:00",
+        "provider_market_key": "spreads",
+        "updated_at_scope": "market",
+        "side": "home_team",
+        "line": 1.5,
+        "provider_outcome": "Everton",
+        "kickoff": "2026-12-29T20:15:00Z",
+        "received_at": "2026-12-24T22:41:16.591035+00:00",
+        "source_event_id": "bcbe960e6a5b39536305f784e72be6c9",
+        "bookmaker_key": "onexbet",
+        "fixture_id": 560720,
+        "provider_kickoff": "2026-12-29T20:15:00Z",
+        "provider_sport_key": "soccer_epl",
+        "provider_home": "Everton",
+        "provider_away": "Manchester City"
+      }
+    },
+    {
+      "fixture_id": 560720,
+      "home": "Everton FC",
+      "away": "Manchester City FC",
+      "home_short": "Everton",
+      "away_short": "Man City",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T20:15:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф1 -1.5",
+      "p": 0.12932217748041558,
+      "selected": false
+    },
+    {
+      "fixture_id": 560720,
+      "home": "Everton FC",
+      "away": "Manchester City FC",
+      "home_short": "Everton",
+      "away_short": "Man City",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T20:15:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 +1.5",
+      "p": 0.8706778225195844,
+      "selected": true
+    },
+    {
+      "fixture_id": 560720,
+      "home": "Everton FC",
+      "away": "Manchester City FC",
+      "home_short": "Everton",
+      "away_short": "Man City",
+      "date": "2026-12-29",
+      "kickoff": "2026-12-29T20:15:00+00:00",
+      "competition": "PL",
+      "schedule": {
+        "status": "verified",
+        "source": "TheSportsDB и OpenLigaDB"
+      },
+      "group": "goals",
+      "sample": [
+        20,
+        20
+      ],
+      "market": "Ф2 -1.5",
+      "p": 0.2615223813742018,
       "selected": false
     },
     {
@@ -9699,21 +9699,21 @@
       "baseline": 0.24547217819023792
     },
     "Угловые ТБ 8.5": {
-      "n": 976,
-      "model": 0.2177561602449673,
-      "baseline": 0.22380857461927067
+      "n": 221,
+      "model": 0.20861533048137534,
+      "baseline": 0.21422405447606357
     },
     "ЖК ТБ 3.5": {
-      "n": 976,
-      "model": 0.2408257631736451,
-      "baseline": 0.24540771328186217
+      "n": 758,
+      "model": 0.23826966262421423,
+      "baseline": 0.24298590177656898
     }
   },
   "unavailable_markets": {
     "Угловые 1Т ТБ 3.5": "Временно недоступно: отсутствует достоверная статистика"
   },
   "calibration": {
-    "created": "2026-12-24T13:27:13.965260+00:00",
+    "created": "2026-12-24T22:34:44.002345+00:00",
     "markets": {
       "ТБ 0.5 1Т": [
         [
@@ -33699,2380 +33699,8 @@
       ],
       "Угловые ТБ 8.5": [
         [
-          0.506264,
-          1
-        ],
-        [
-          0.571304,
-          1
-        ],
-        [
-          0.531066,
-          0
-        ],
-        [
-          0.627247,
-          0
-        ],
-        [
-          0.645315,
-          0
-        ],
-        [
-          0.658156,
-          1
-        ],
-        [
-          0.692524,
-          0
-        ],
-        [
-          0.637066,
-          0
-        ],
-        [
-          0.572644,
-          1
-        ],
-        [
-          0.601136,
-          1
-        ],
-        [
-          0.692248,
-          1
-        ],
-        [
-          0.500742,
-          0
-        ],
-        [
-          0.552578,
-          1
-        ],
-        [
-          0.581244,
-          1
-        ],
-        [
-          0.650595,
-          1
-        ],
-        [
-          0.625534,
-          0
-        ],
-        [
-          0.672466,
-          1
-        ],
-        [
-          0.725727,
-          1
-        ],
-        [
-          0.707526,
-          1
-        ],
-        [
-          0.743392,
-          1
-        ],
-        [
-          0.622713,
-          1
-        ],
-        [
-          0.610174,
-          1
-        ],
-        [
-          0.714524,
-          1
-        ],
-        [
-          0.661518,
-          1
-        ],
-        [
-          0.661159,
-          0
-        ],
-        [
-          0.63342,
-          1
-        ],
-        [
-          0.724632,
-          1
-        ],
-        [
-          0.57246,
-          0
-        ],
-        [
-          0.623564,
-          1
-        ],
-        [
-          0.556271,
-          1
-        ],
-        [
-          0.506105,
-          0
-        ],
-        [
-          0.684177,
-          1
-        ],
-        [
-          0.616353,
-          1
-        ],
-        [
-          0.699828,
-          0
-        ],
-        [
-          0.755704,
-          0
-        ],
-        [
-          0.742139,
-          1
-        ],
-        [
-          0.693419,
-          0
-        ],
-        [
-          0.759942,
-          0
-        ],
-        [
-          0.217248,
-          0
-        ],
-        [
-          0.616449,
-          1
-        ],
-        [
-          0.537503,
-          0
-        ],
-        [
-          0.580975,
-          0
-        ],
-        [
-          0.540935,
-          0
-        ],
-        [
-          0.563565,
-          1
-        ],
-        [
-          0.59062,
-          1
-        ],
-        [
-          0.605715,
-          1
-        ],
-        [
-          0.546398,
-          1
-        ],
-        [
-          0.613,
-          0
-        ],
-        [
-          0.604577,
-          0
-        ],
-        [
-          0.645416,
-          1
-        ],
-        [
-          0.65561,
-          0
-        ],
-        [
-          0.772719,
-          1
-        ],
-        [
-          0.752741,
-          1
-        ],
-        [
-          0.731407,
-          0
-        ],
-        [
-          0.741624,
-          1
-        ],
-        [
-          0.712432,
-          1
-        ],
-        [
-          0.761013,
-          0
-        ],
-        [
-          0.605574,
-          0
-        ],
-        [
-          0.59307,
-          1
-        ],
-        [
-          0.499017,
-          1
-        ],
-        [
-          0.567483,
-          0
-        ],
-        [
-          0.716993,
-          0
-        ],
-        [
-          0.729572,
-          1
-        ],
-        [
-          0.671162,
-          1
-        ],
-        [
-          0.712472,
-          1
-        ],
-        [
-          0.720185,
-          1
-        ],
-        [
-          0.467749,
-          0
-        ],
-        [
-          0.572167,
-          0
-        ],
-        [
-          0.655706,
-          1
-        ],
-        [
-          0.690728,
-          1
-        ],
-        [
-          0.650787,
-          1
-        ],
-        [
-          0.673092,
-          1
-        ],
-        [
-          0.564741,
-          0
-        ],
-        [
-          0.571503,
-          1
-        ],
-        [
-          0.6282,
-          1
-        ],
-        [
-          0.457379,
-          1
-        ],
-        [
-          0.716203,
-          0
-        ],
-        [
-          0.658109,
-          1
-        ],
-        [
-          0.677468,
-          1
-        ],
-        [
-          0.728653,
-          1
-        ],
-        [
-          0.686665,
-          0
-        ],
-        [
-          0.725659,
-          1
-        ],
-        [
-          0.738625,
-          1
-        ],
-        [
-          0.666766,
-          1
-        ],
-        [
-          0.715212,
-          0
-        ],
-        [
-          0.767614,
-          1
-        ],
-        [
-          0.760705,
-          0
-        ],
-        [
-          0.766539,
-          0
-        ],
-        [
-          0.739187,
-          1
-        ],
-        [
-          0.7732,
-          1
-        ],
-        [
-          0.775066,
-          1
-        ],
-        [
-          0.762431,
-          0
-        ],
-        [
-          0.798115,
-          1
-        ],
-        [
-          0.161408,
-          0
-        ],
-        [
-          0.163126,
-          0
-        ],
-        [
-          0.580651,
-          1
-        ],
-        [
-          0.585952,
-          0
-        ],
-        [
-          0.685726,
-          1
-        ],
-        [
-          0.577057,
-          0
-        ],
-        [
-          0.639559,
-          1
-        ],
-        [
-          0.744234,
-          0
-        ],
-        [
-          0.717391,
-          1
-        ],
-        [
-          0.641195,
-          1
-        ],
-        [
-          0.623732,
-          1
-        ],
-        [
-          0.616644,
-          0
-        ],
-        [
-          0.565027,
-          1
-        ],
-        [
-          0.644563,
-          1
-        ],
-        [
-          0.637152,
-          0
-        ],
-        [
-          0.681312,
-          0
-        ],
-        [
-          0.499832,
-          0
-        ],
-        [
-          0.52476,
-          0
-        ],
-        [
-          0.736879,
-          1
-        ],
-        [
-          0.694129,
-          0
-        ],
-        [
-          0.69035,
-          1
-        ],
-        [
-          0.739671,
-          1
-        ],
-        [
-          0.519043,
-          1
-        ],
-        [
-          0.498479,
-          1
-        ],
-        [
-          0.498479,
-          0
-        ],
-        [
-          0.475031,
-          0
-        ],
-        [
-          0.725114,
-          0
-        ],
-        [
-          0.691537,
-          1
-        ],
-        [
-          0.683145,
-          0
-        ],
-        [
-          0.647686,
-          1
-        ],
-        [
-          0.58971,
-          1
-        ],
-        [
-          0.624531,
-          1
-        ],
-        [
-          0.551758,
-          0
-        ],
-        [
-          0.69126,
-          0
-        ],
-        [
-          0.478635,
-          1
-        ],
-        [
-          0.448684,
-          1
-        ],
-        [
-          0.438565,
-          1
-        ],
-        [
-          0.382627,
-          1
-        ],
-        [
-          0.754649,
-          0
-        ],
-        [
-          0.690561,
-          1
-        ],
-        [
-          0.740881,
-          1
-        ],
-        [
-          0.706729,
-          1
-        ],
-        [
-          0.640496,
-          1
-        ],
-        [
-          0.642742,
-          0
-        ],
-        [
-          0.662976,
-          1
-        ],
-        [
-          0.749992,
-          1
-        ],
-        [
-          0.74417,
-          1
-        ],
-        [
-          0.705933,
-          1
-        ],
-        [
-          0.769905,
-          1
-        ],
-        [
-          0.734897,
-          0
-        ],
-        [
-          0.691542,
-          0
-        ],
-        [
-          0.705005,
-          0
-        ],
-        [
-          0.749776,
-          1
-        ],
-        [
-          0.681021,
-          1
-        ],
-        [
-          0.692544,
-          1
-        ],
-        [
-          0.222621,
-          0
-        ],
-        [
-          0.20284,
-          0
-        ],
-        [
-          0.154041,
-          0
-        ],
-        [
-          0.653459,
-          1
-        ],
-        [
-          0.607623,
-          1
-        ],
-        [
-          0.545827,
-          0
-        ],
-        [
-          0.607778,
-          1
-        ],
-        [
-          0.563294,
-          1
-        ],
-        [
-          0.514504,
-          0
-        ],
-        [
-          0.553664,
-          1
-        ],
-        [
-          0.656137,
-          0
-        ],
-        [
-          0.453623,
-          0
-        ],
-        [
-          0.41634,
-          1
-        ],
-        [
-          0.594321,
-          0
-        ],
-        [
-          0.696197,
-          1
-        ],
-        [
-          0.697845,
-          1
-        ],
-        [
-          0.731886,
-          1
-        ],
-        [
-          0.724425,
-          0
-        ],
-        [
-          0.702068,
-          1
-        ],
-        [
-          0.716117,
-          1
-        ],
-        [
-          0.737109,
-          0
-        ],
-        [
-          0.668457,
-          1
-        ],
-        [
-          0.735299,
-          1
-        ],
-        [
-          0.710229,
-          0
-        ],
-        [
-          0.726559,
-          0
-        ],
-        [
-          0.772818,
-          1
-        ],
-        [
-          0.643263,
-          0
-        ],
-        [
-          0.741167,
-          1
-        ],
-        [
-          0.693843,
-          0
-        ],
-        [
-          0.734693,
-          0
-        ],
-        [
-          0.575122,
-          0
-        ],
-        [
-          0.514782,
-          1
-        ],
-        [
-          0.739526,
-          0
-        ],
-        [
-          0.58586,
-          1
-        ],
-        [
-          0.493932,
-          0
-        ],
-        [
-          0.744946,
-          1
-        ],
-        [
-          0.501957,
-          1
-        ],
-        [
-          0.717451,
-          0
-        ],
-        [
-          0.615557,
-          1
-        ],
-        [
-          0.714621,
-          1
-        ],
-        [
-          0.766471,
-          1
-        ],
-        [
-          0.790131,
-          1
-        ],
-        [
-          0.67507,
-          0
-        ],
-        [
-          0.699159,
-          0
-        ],
-        [
-          0.137762,
-          0
-        ],
-        [
-          0.604576,
-          1
-        ],
-        [
-          0.637452,
-          1
-        ],
-        [
-          0.654001,
-          0
-        ],
-        [
-          0.609017,
-          1
-        ],
-        [
-          0.689764,
-          1
-        ],
-        [
-          0.589676,
-          1
-        ],
-        [
-          0.621629,
-          1
-        ],
-        [
-          0.59662,
-          0
-        ],
-        [
-          0.751435,
-          1
-        ],
-        [
-          0.741625,
-          1
-        ],
-        [
-          0.761301,
-          0
-        ],
-        [
-          0.719614,
-          0
-        ],
-        [
-          0.778497,
-          0
-        ],
-        [
-          0.706524,
-          1
-        ],
-        [
-          0.5568,
-          1
-        ],
-        [
-          0.558033,
-          1
-        ],
-        [
-          0.629343,
-          1
-        ],
-        [
-          0.592974,
-          0
-        ],
-        [
-          0.517132,
-          0
-        ],
-        [
-          0.746859,
-          0
-        ],
-        [
-          0.698543,
-          1
-        ],
-        [
-          0.689412,
-          0
-        ],
-        [
-          0.540765,
-          1
-        ],
-        [
-          0.44941,
-          1
-        ],
-        [
-          0.682806,
-          0
-        ],
-        [
-          0.688831,
-          1
-        ],
-        [
-          0.696709,
-          1
-        ],
-        [
-          0.686834,
-          0
-        ],
-        [
-          0.611024,
-          0
-        ],
-        [
-          0.620177,
-          0
-        ],
-        [
-          0.648179,
-          1
-        ],
-        [
-          0.553351,
-          1
-        ],
-        [
-          0.411901,
-          1
-        ],
-        [
-          0.461279,
-          0
-        ],
-        [
-          0.681612,
-          1
-        ],
-        [
-          0.721562,
-          0
-        ],
-        [
-          0.66442,
-          1
-        ],
-        [
-          0.653292,
-          1
-        ],
-        [
-          0.737889,
-          1
-        ],
-        [
-          0.676495,
-          1
-        ],
-        [
-          0.700707,
-          0
-        ],
-        [
-          0.707404,
-          1
-        ],
-        [
-          0.730525,
-          0
-        ],
-        [
-          0.691877,
-          1
-        ],
-        [
-          0.730213,
-          1
-        ],
-        [
-          0.756374,
-          1
-        ],
-        [
-          0.749652,
-          1
-        ],
-        [
-          0.756374,
-          0
-        ],
-        [
-          0.784231,
-          1
-        ],
-        [
-          0.723368,
-          1
-        ],
-        [
-          0.733782,
-          1
-        ],
-        [
-          0.696855,
-          1
-        ],
-        [
-          0.663396,
-          1
-        ],
-        [
-          0.166463,
-          0
-        ],
-        [
-          0.122577,
-          0
-        ],
-        [
-          0.58756,
-          1
-        ],
-        [
-          0.59298,
-          1
-        ],
-        [
-          0.520321,
-          1
-        ],
-        [
-          0.621448,
-          0
-        ],
-        [
-          0.593547,
-          1
-        ],
-        [
-          0.617525,
-          1
-        ],
-        [
-          0.677545,
-          1
-        ],
-        [
-          0.511546,
-          0
-        ],
-        [
-          0.611887,
-          1
-        ],
-        [
-          0.517785,
-          0
-        ],
-        [
-          0.749143,
-          0
-        ],
-        [
-          0.672548,
-          0
-        ],
-        [
-          0.728408,
-          1
-        ],
-        [
-          0.632088,
-          1
-        ],
-        [
-          0.593154,
-          0
-        ],
-        [
-          0.581738,
-          1
-        ],
-        [
-          0.646502,
-          0
-        ],
-        [
-          0.676304,
-          1
-        ],
-        [
-          0.598953,
-          1
-        ],
-        [
-          0.625522,
-          1
-        ],
-        [
-          0.575177,
-          0
-        ],
-        [
-          0.500314,
-          1
-        ],
-        [
-          0.571795,
-          1
-        ],
-        [
-          0.559906,
-          1
-        ],
-        [
-          0.703601,
-          0
-        ],
-        [
-          0.717415,
-          1
-        ],
-        [
-          0.722643,
-          0
-        ],
-        [
-          0.669709,
-          0
-        ],
-        [
-          0.698096,
-          1
-        ],
-        [
-          0.511181,
-          1
-        ],
-        [
-          0.498104,
-          1
-        ],
-        [
-          0.555395,
-          1
-        ],
-        [
-          0.513694,
-          1
-        ],
-        [
-          0.512438,
-          0
-        ],
-        [
-          0.696868,
-          1
-        ],
-        [
-          0.617924,
-          0
-        ],
-        [
-          0.680009,
-          1
-        ],
-        [
-          0.710146,
-          1
-        ],
-        [
-          0.588614,
-          1
-        ],
-        [
-          0.630245,
-          0
-        ],
-        [
-          0.626938,
-          1
-        ],
-        [
-          0.665425,
-          0
-        ],
-        [
-          0.492669,
-          1
-        ],
-        [
-          0.467974,
-          1
-        ],
-        [
-          0.385621,
-          0
-        ],
-        [
-          0.477227,
-          1
-        ],
-        [
-          0.543166,
-          1
-        ],
-        [
-          0.77596,
-          1
-        ],
-        [
-          0.69157,
-          1
-        ],
-        [
-          0.697921,
-          0
-        ],
-        [
-          0.623866,
-          0
-        ],
-        [
-          0.683462,
-          0
-        ],
-        [
-          0.639279,
-          0
-        ],
-        [
-          0.644851,
-          1
-        ],
-        [
-          0.694251,
-          0
-        ],
-        [
-          0.704397,
-          1
-        ],
-        [
-          0.800001,
-          1
-        ],
-        [
-          0.728862,
-          1
-        ],
-        [
-          0.745731,
-          1
-        ],
-        [
-          0.742199,
-          1
-        ],
-        [
-          0.712379,
-          1
-        ],
-        [
-          0.739991,
-          1
-        ],
-        [
-          0.72441,
-          1
-        ],
-        [
-          0.683151,
-          1
-        ],
-        [
-          0.734508,
-          0
-        ],
-        [
-          0.157525,
-          0
-        ],
-        [
-          0.125601,
-          0
-        ],
-        [
-          0.158773,
-          0
-        ],
-        [
-          0.764091,
-          0
-        ],
-        [
-          0.614088,
-          1
-        ],
-        [
-          0.74235,
-          0
-        ],
-        [
-          0.555587,
-          0
-        ],
-        [
-          0.686608,
-          0
-        ],
-        [
-          0.705939,
-          0
-        ],
-        [
-          0.779259,
-          1
-        ],
-        [
-          0.654286,
-          0
-        ],
-        [
-          0.716637,
-          1
-        ],
-        [
-          0.61446,
-          1
-        ],
-        [
-          0.542267,
-          1
-        ],
-        [
-          0.547225,
-          1
-        ],
-        [
-          0.61446,
-          0
-        ],
-        [
-          0.584651,
-          1
-        ],
-        [
-          0.633067,
-          1
-        ],
-        [
-          0.597453,
-          1
-        ],
-        [
-          0.629326,
-          1
-        ],
-        [
-          0.62433,
-          1
-        ],
-        [
-          0.609634,
-          1
-        ],
-        [
-          0.591584,
-          1
-        ],
-        [
-          0.698101,
-          1
-        ],
-        [
-          0.724117,
-          1
-        ],
-        [
-          0.715139,
-          1
-        ],
-        [
-          0.720236,
-          1
-        ],
-        [
-          0.688922,
-          0
-        ],
-        [
-          0.727164,
-          1
-        ],
-        [
-          0.650368,
-          0
-        ],
-        [
-          0.581291,
-          1
-        ],
-        [
-          0.611571,
-          1
-        ],
-        [
-          0.631746,
-          1
-        ],
-        [
-          0.525959,
-          0
-        ],
-        [
-          0.609783,
-          0
-        ],
-        [
-          0.556673,
-          1
-        ],
-        [
-          0.53316,
-          1
-        ],
-        [
-          0.528416,
-          1
-        ],
-        [
-          0.641914,
-          0
-        ],
-        [
-          0.704105,
-          0
-        ],
-        [
-          0.681273,
-          1
-        ],
-        [
-          0.678904,
-          0
-        ],
-        [
-          0.712074,
-          1
-        ],
-        [
-          0.64384,
-          1
-        ],
-        [
-          0.695366,
-          0
-        ],
-        [
-          0.724183,
-          1
-        ],
-        [
-          0.700966,
-          1
-        ],
-        [
-          0.595165,
-          0
-        ],
-        [
-          0.574669,
-          1
-        ],
-        [
-          0.651661,
-          1
-        ],
-        [
-          0.596958,
-          1
-        ],
-        [
-          0.515399,
-          1
-        ],
-        [
-          0.691757,
-          1
-        ],
-        [
-          0.692859,
-          1
-        ],
-        [
-          0.695597,
-          1
-        ],
-        [
-          0.70101,
-          1
-        ],
-        [
-          0.674254,
-          1
-        ],
-        [
-          0.724791,
-          1
-        ],
-        [
-          0.677704,
-          0
-        ],
-        [
-          0.685639,
-          1
-        ],
-        [
-          0.690099,
-          1
-        ],
-        [
-          0.729716,
-          1
-        ],
-        [
-          0.70101,
-          1
-        ],
-        [
-          0.750269,
-          1
-        ],
-        [
-          0.720309,
-          1
-        ],
-        [
-          0.782796,
-          1
-        ],
-        [
-          0.693119,
-          1
-        ],
-        [
-          0.738131,
-          1
-        ],
-        [
-          0.73144,
-          0
-        ],
-        [
-          0.739631,
-          1
-        ],
-        [
-          0.688328,
-          1
-        ],
-        [
-          0.682872,
-          1
-        ],
-        [
-          0.699336,
-          0
-        ],
-        [
-          0.111914,
-          0
-        ],
-        [
-          0.110874,
-          0
-        ],
-        [
-          0.105297,
-          0
-        ],
-        [
-          0.611101,
-          0
-        ],
-        [
-          0.609977,
-          1
-        ],
-        [
-          0.7078,
-          1
-        ],
-        [
-          0.703872,
-          1
-        ],
-        [
-          0.61994,
-          0
-        ],
-        [
-          0.631331,
-          1
-        ],
-        [
-          0.703229,
-          0
-        ],
-        [
-          0.671371,
-          1
-        ],
-        [
-          0.671653,
-          0
-        ],
-        [
-          0.629533,
-          1
-        ],
-        [
-          0.581306,
-          0
-        ],
-        [
-          0.654849,
-          1
-        ],
-        [
-          0.637714,
-          1
-        ],
-        [
-          0.535934,
-          1
-        ],
-        [
-          0.596643,
-          1
-        ],
-        [
-          0.525483,
-          0
-        ],
-        [
-          0.719428,
-          0
-        ],
-        [
-          0.686363,
-          1
-        ],
-        [
-          0.73808,
-          1
-        ],
-        [
-          0.660817,
-          1
-        ],
-        [
-          0.657906,
-          1
-        ],
-        [
-          0.642728,
-          1
-        ],
-        [
-          0.732266,
-          1
-        ],
-        [
-          0.708505,
-          0
-        ],
-        [
-          0.555973,
-          1
-        ],
-        [
-          0.590922,
-          0
-        ],
-        [
-          0.602668,
-          0
-        ],
-        [
-          0.56012,
-          1
-        ],
-        [
-          0.544569,
-          0
-        ],
-        [
-          0.481138,
-          0
-        ],
-        [
-          0.470733,
-          0
-        ],
-        [
-          0.492202,
-          1
-        ],
-        [
-          0.448527,
-          1
-        ],
-        [
-          0.712095,
-          0
-        ],
-        [
-          0.755303,
-          1
-        ],
-        [
-          0.745526,
-          1
-        ],
-        [
-          0.722106,
-          1
-        ],
-        [
-          0.639538,
-          0
-        ],
-        [
-          0.675933,
-          0
-        ],
-        [
-          0.647822,
-          1
-        ],
-        [
-          0.5703,
-          1
-        ],
-        [
-          0.801166,
-          1
-        ],
-        [
-          0.74298,
-          1
-        ],
-        [
-          0.753426,
-          0
-        ],
-        [
-          0.780302,
-          1
-        ],
-        [
-          0.710008,
-          1
-        ],
-        [
-          0.715061,
-          1
-        ],
-        [
-          0.761412,
-          0
-        ],
-        [
-          0.113335,
-          0
-        ],
-        [
-          0.119502,
-          0
-        ],
-        [
-          0.109117,
-          0
-        ],
-        [
-          0.652263,
-          1
-        ],
-        [
-          0.610756,
-          0
-        ],
-        [
-          0.558282,
-          1
-        ],
-        [
-          0.606052,
-          0
-        ],
-        [
-          0.512834,
-          0
-        ],
-        [
-          0.664718,
-          0
-        ],
-        [
-          0.729935,
-          1
-        ],
-        [
-          0.708951,
-          0
-        ],
-        [
-          0.710952,
-          1
-        ],
-        [
-          0.728341,
-          1
-        ],
-        [
-          0.733854,
-          1
-        ],
-        [
-          0.720347,
-          0
-        ],
-        [
-          0.658708,
-          0
-        ],
-        [
-          0.738845,
-          1
-        ],
-        [
-          0.675081,
-          1
-        ],
-        [
-          0.721841,
-          1
-        ],
-        [
-          0.758548,
-          0
-        ],
-        [
-          0.681949,
-          1
-        ],
-        [
-          0.716802,
-          1
-        ],
-        [
-          0.717603,
-          0
-        ],
-        [
-          0.620208,
-          0
-        ],
-        [
-          0.664013,
-          1
-        ],
-        [
-          0.689945,
-          1
-        ],
-        [
-          0.611568,
-          1
-        ],
-        [
-          0.5197,
-          0
-        ],
-        [
-          0.674935,
-          0
-        ],
-        [
-          0.527027,
-          1
-        ],
-        [
-          0.723446,
-          1
-        ],
-        [
-          0.578033,
-          0
-        ],
-        [
-          0.626665,
-          0
-        ],
-        [
-          0.703654,
-          1
-        ],
-        [
-          0.786286,
-          1
-        ],
-        [
-          0.723141,
-          1
-        ],
-        [
-          0.619991,
-          0
-        ],
-        [
-          0.100804,
-          0
-        ],
-        [
-          0.545455,
-          1
-        ],
-        [
-          0.608108,
-          1
-        ],
-        [
-          0.548395,
-          1
-        ],
-        [
-          0.686296,
-          1
-        ],
-        [
-          0.662912,
-          1
-        ],
-        [
-          0.612631,
-          0
-        ],
-        [
-          0.627494,
-          1
-        ],
-        [
-          0.737215,
-          1
-        ],
-        [
-          0.685749,
-          1
-        ],
-        [
-          0.722446,
-          0
-        ],
-        [
-          0.69197,
-          0
-        ],
-        [
-          0.719358,
-          1
-        ],
-        [
-          0.70649,
-          1
-        ],
-        [
-          0.604902,
-          1
-        ],
-        [
-          0.579195,
-          1
-        ],
-        [
-          0.649785,
-          0
-        ],
-        [
-          0.509935,
-          0
-        ],
-        [
-          0.55195,
-          1
-        ],
-        [
-          0.523488,
-          1
-        ],
-        [
-          0.51423,
-          1
-        ],
-        [
-          0.665335,
-          1
-        ],
-        [
-          0.704103,
-          1
-        ],
-        [
-          0.70144,
-          0
-        ],
-        [
-          0.529856,
-          1
-        ],
-        [
-          0.491207,
-          1
-        ],
-        [
-          0.520545,
-          1
-        ],
-        [
-          0.517262,
-          1
-        ],
-        [
-          0.623528,
-          1
-        ],
-        [
-          0.675621,
-          1
-        ],
-        [
-          0.697643,
-          1
-        ],
-        [
-          0.648484,
-          0
-        ],
-        [
-          0.611073,
-          0
-        ],
-        [
-          0.572878,
-          1
-        ],
-        [
-          0.382908,
-          0
-        ],
-        [
-          0.468778,
-          1
-        ],
-        [
-          0.472513,
-          1
-        ],
-        [
-          0.727056,
-          1
-        ],
-        [
-          0.693634,
-          1
-        ],
-        [
-          0.697659,
-          1
-        ],
-        [
-          0.677548,
-          0
-        ],
-        [
-          0.708856,
-          1
-        ],
-        [
-          0.698192,
-          1
-        ],
-        [
-          0.685814,
-          1
-        ],
-        [
-          0.722814,
-          1
-        ],
-        [
-          0.733062,
-          1
-        ],
-        [
-          0.653409,
-          0
-        ],
-        [
-          0.716657,
-          1
-        ],
-        [
-          0.72831,
-          0
-        ],
-        [
-          0.765493,
-          1
-        ],
-        [
-          0.753872,
-          1
-        ],
-        [
-          0.711719,
-          1
-        ],
-        [
-          0.744347,
-          1
-        ],
-        [
-          0.094054,
-          0
-        ],
-        [
-          0.103969,
-          0
-        ],
-        [
-          0.579418,
-          1
-        ],
-        [
-          0.629527,
-          0
-        ],
-        [
-          0.649694,
-          1
-        ],
-        [
-          0.609486,
-          0
-        ],
-        [
-          0.600748,
-          0
-        ],
-        [
-          0.636222,
-          1
-        ],
-        [
-          0.588499,
-          1
-        ],
-        [
-          0.590074,
-          1
-        ],
-        [
-          0.62527,
-          0
-        ],
-        [
-          0.611043,
-          0
-        ],
-        [
-          0.692054,
-          0
-        ],
-        [
-          0.697963,
-          1
-        ],
-        [
-          0.697077,
-          0
-        ],
-        [
-          0.612224,
-          0
-        ],
-        [
-          0.642079,
-          1
-        ],
-        [
-          0.615876,
-          0
-        ],
-        [
-          0.696538,
-          1
-        ],
-        [
-          0.582413,
-          1
-        ],
-        [
-          0.608752,
-          1
-        ],
-        [
-          0.577204,
-          0
-        ],
-        [
-          0.640749,
-          0
-        ],
-        [
-          0.704533,
-          1
-        ],
-        [
-          0.711127,
-          1
-        ],
-        [
-          0.719519,
-          1
-        ],
-        [
-          0.685215,
-          0
-        ],
-        [
-          0.500459,
-          1
-        ],
-        [
-          0.536349,
-          0
-        ],
-        [
-          0.699972,
-          0
-        ],
-        [
-          0.682664,
-          1
-        ],
-        [
-          0.752497,
-          1
-        ],
-        [
-          0.696314,
-          1
-        ],
-        [
-          0.586368,
-          1
-        ],
-        [
-          0.532349,
-          1
-        ],
-        [
-          0.594124,
-          1
-        ],
-        [
-          0.435723,
-          0
-        ],
-        [
-          0.541314,
-          1
-        ],
-        [
-          0.514175,
-          0
-        ],
-        [
-          0.553379,
-          0
-        ],
-        [
-          0.681795,
-          1
-        ],
-        [
-          0.773734,
-          1
-        ],
-        [
-          0.791055,
-          0
-        ],
-        [
-          0.75002,
-          1
-        ],
-        [
-          0.609223,
-          1
-        ],
-        [
-          0.609912,
-          1
-        ],
-        [
-          0.575508,
-          0
-        ],
-        [
-          0.60005,
-          1
-        ],
-        [
-          0.793876,
-          1
-        ],
-        [
-          0.753032,
-          1
-        ],
-        [
-          0.757267,
-          1
-        ],
-        [
-          0.69498,
-          0
-        ],
-        [
-          0.794348,
-          1
-        ],
-        [
-          0.706999,
-          0
-        ],
-        [
-          0.692256,
-          0
-        ],
-        [
-          0.711141,
-          0
-        ],
-        [
-          0.678978,
-          1
-        ],
-        [
-          0.772932,
-          0
-        ],
-        [
-          0.664174,
-          0
-        ],
-        [
-          0.716167,
-          1
-        ],
-        [
-          0.693591,
-          1
-        ],
-        [
-          0.117358,
-          0
-        ],
-        [
-          0.095327,
-          0
-        ],
-        [
-          0.104768,
-          0
-        ],
-        [
           0.588358,
           0
-        ],
-        [
-          0.615418,
-          1
-        ],
-        [
-          0.602173,
-          1
         ],
         [
           0.527792,
@@ -36080,22 +33708,6 @@
         ],
         [
           0.612582,
-          1
-        ],
-        [
-          0.602666,
-          1
-        ],
-        [
-          0.625255,
-          0
-        ],
-        [
-          0.614442,
-          1
-        ],
-        [
-          0.744155,
           1
         ],
         [
@@ -36151,44 +33763,16 @@
           1
         ],
         [
-          0.697037,
-          1
-        ],
-        [
-          0.648059,
-          1
-        ],
-        [
           0.535257,
           1
-        ],
-        [
-          0.699584,
-          0
         ],
         [
           0.501501,
           1
         ],
         [
-          0.628092,
-          1
-        ],
-        [
           0.713707,
           0
-        ],
-        [
-          0.738687,
-          1
-        ],
-        [
-          0.759354,
-          1
-        ],
-        [
-          0.778357,
-          1
         ],
         [
           0.078679,
@@ -36239,42 +33823,6 @@
           0
         ],
         [
-          0.665989,
-          0
-        ],
-        [
-          0.724834,
-          1
-        ],
-        [
-          0.69371,
-          1
-        ],
-        [
-          0.691612,
-          1
-        ],
-        [
-          0.689236,
-          0
-        ],
-        [
-          0.720755,
-          1
-        ],
-        [
-          0.634536,
-          0
-        ],
-        [
-          0.708454,
-          1
-        ],
-        [
-          0.657919,
-          1
-        ],
-        [
           0.588869,
           1
         ],
@@ -36295,22 +33843,6 @@
           1
         ],
         [
-          0.688347,
-          1
-        ],
-        [
-          0.696497,
-          0
-        ],
-        [
-          0.654856,
-          1
-        ],
-        [
-          0.746362,
-          1
-        ],
-        [
           0.532146,
           0
         ],
@@ -36320,18 +33852,6 @@
         ],
         [
           0.492459,
-          1
-        ],
-        [
-          0.509781,
-          1
-        ],
-        [
-          0.523315,
-          1
-        ],
-        [
-          0.596334,
           1
         ],
         [
@@ -36375,34 +33895,6 @@
           1
         ],
         [
-          0.775058,
-          1
-        ],
-        [
-          0.724946,
-          1
-        ],
-        [
-          0.756793,
-          1
-        ],
-        [
-          0.68625,
-          0
-        ],
-        [
-          0.668303,
-          1
-        ],
-        [
-          0.772368,
-          1
-        ],
-        [
-          0.781416,
-          1
-        ],
-        [
           0.083993,
           0
         ],
@@ -36439,30 +33931,6 @@
           1
         ],
         [
-          0.66976,
-          0
-        ],
-        [
-          0.761129,
-          1
-        ],
-        [
-          0.637137,
-          0
-        ],
-        [
-          0.633398,
-          1
-        ],
-        [
-          0.669216,
-          1
-        ],
-        [
-          0.616938,
-          1
-        ],
-        [
           0.57869,
           0
         ],
@@ -36472,18 +33940,6 @@
         ],
         [
           0.550723,
-          1
-        ],
-        [
-          0.659566,
-          1
-        ],
-        [
-          0.652168,
-          1
-        ],
-        [
-          0.68742,
           1
         ],
         [
@@ -36500,22 +33956,6 @@
         ],
         [
           0.564321,
-          0
-        ],
-        [
-          0.55904,
-          1
-        ],
-        [
-          0.609101,
-          1
-        ],
-        [
-          0.624544,
-          1
-        ],
-        [
-          0.580379,
           0
         ],
         [
@@ -36543,54 +33983,6 @@
           1
         ],
         [
-          0.757847,
-          1
-        ],
-        [
-          0.766483,
-          1
-        ],
-        [
-          0.764619,
-          1
-        ],
-        [
-          0.630674,
-          1
-        ],
-        [
-          0.59538,
-          1
-        ],
-        [
-          0.690126,
-          1
-        ],
-        [
-          0.544648,
-          0
-        ],
-        [
-          0.778646,
-          0
-        ],
-        [
-          0.746451,
-          1
-        ],
-        [
-          0.747331,
-          1
-        ],
-        [
-          0.714539,
-          0
-        ],
-        [
-          0.736286,
-          0
-        ],
-        [
           0.080498,
           0
         ],
@@ -36607,28 +33999,12 @@
           1
         ],
         [
-          0.648895,
-          1
-        ],
-        [
-          0.657649,
-          1
-        ],
-        [
           0.517269,
-          0
-        ],
-        [
-          0.630338,
           0
         ],
         [
           0.454942,
           0
-        ],
-        [
-          0.656447,
-          1
         ],
         [
           0.719305,
@@ -36687,14 +34063,6 @@
           0
         ],
         [
-          0.661609,
-          0
-        ],
-        [
-          0.724118,
-          1
-        ],
-        [
           0.600716,
           1
         ],
@@ -36707,19 +34075,7 @@
           1
         ],
         [
-          0.586821,
-          1
-        ],
-        [
           0.712014,
-          0
-        ],
-        [
-          0.718674,
-          0
-        ],
-        [
-          0.732672,
           0
         ],
         [
@@ -36759,38 +34115,6 @@
           1
         ],
         [
-          0.737738,
-          1
-        ],
-        [
-          0.68797,
-          1
-        ],
-        [
-          0.714883,
-          1
-        ],
-        [
-          0.707407,
-          1
-        ],
-        [
-          0.735404,
-          1
-        ],
-        [
-          0.655161,
-          1
-        ],
-        [
-          0.659604,
-          1
-        ],
-        [
-          0.65312,
-          1
-        ],
-        [
           0.532562,
           1
         ],
@@ -36809,18 +34133,6 @@
         [
           0.547941,
           0
-        ],
-        [
-          0.688081,
-          0
-        ],
-        [
-          0.708118,
-          0
-        ],
-        [
-          0.710835,
-          1
         ],
         [
           0.584381,
@@ -36849,18 +34161,6 @@
         [
           0.69232,
           1
-        ],
-        [
-          0.572864,
-          0
-        ],
-        [
-          0.632079,
-          1
-        ],
-        [
-          0.595289,
-          0
         ],
         [
           0.482911,
@@ -36915,22 +34215,6 @@
           1
         ],
         [
-          0.707959,
-          1
-        ],
-        [
-          0.77314,
-          1
-        ],
-        [
-          0.768351,
-          1
-        ],
-        [
-          0.79141,
-          0
-        ],
-        [
           0.072891,
           0
         ],
@@ -36975,34 +34259,6 @@
           1
         ],
         [
-          0.651041,
-          1
-        ],
-        [
-          0.736483,
-          0
-        ],
-        [
-          0.670286,
-          1
-        ],
-        [
-          0.638561,
-          1
-        ],
-        [
-          0.614654,
-          1
-        ],
-        [
-          0.611749,
-          0
-        ],
-        [
-          0.633918,
-          0
-        ],
-        [
           0.57467,
           1
         ],
@@ -37013,26 +34269,6 @@
         [
           0.590554,
           1
-        ],
-        [
-          0.72604,
-          1
-        ],
-        [
-          0.654118,
-          1
-        ],
-        [
-          0.710911,
-          0
-        ],
-        [
-          0.685814,
-          1
-        ],
-        [
-          0.692703,
-          0
         ],
         [
           0.583111,
@@ -37067,22 +34303,6 @@
           1
         ],
         [
-          0.577873,
-          0
-        ],
-        [
-          0.589507,
-          0
-        ],
-        [
-          0.598368,
-          1
-        ],
-        [
-          0.649906,
-          0
-        ],
-        [
           0.486904,
           1
         ],
@@ -37097,50 +34317,6 @@
         [
           0.684752,
           0
-        ],
-        [
-          0.795605,
-          0
-        ],
-        [
-          0.752045,
-          1
-        ],
-        [
-          0.743608,
-          1
-        ],
-        [
-          0.759283,
-          1
-        ],
-        [
-          0.751948,
-          1
-        ],
-        [
-          0.746452,
-          0
-        ],
-        [
-          0.726163,
-          0
-        ],
-        [
-          0.733899,
-          1
-        ],
-        [
-          0.830253,
-          1
-        ],
-        [
-          0.788945,
-          0
-        ],
-        [
-          0.759283,
-          1
         ],
         [
           0.074324,
@@ -37163,20 +34339,8 @@
           1
         ],
         [
-          0.635727,
-          0
-        ],
-        [
-          0.650951,
-          0
-        ],
-        [
           0.605922,
           1
-        ],
-        [
-          0.580381,
-          0
         ],
         [
           0.52814,
@@ -37187,44 +34351,12 @@
           0
         ],
         [
-          0.722377,
-          1
-        ],
-        [
-          0.712122,
-          1
-        ],
-        [
-          0.650869,
-          1
-        ],
-        [
-          0.697891,
-          0
-        ],
-        [
           0.746296,
-          1
-        ],
-        [
-          0.589539,
-          1
-        ],
-        [
-          0.620592,
           1
         ],
         [
           0.728837,
           0
-        ],
-        [
-          0.752356,
-          1
-        ],
-        [
-          0.774293,
-          1
         ],
         [
           0.625018,
@@ -37263,50 +34395,6 @@
           1
         ],
         [
-          0.714245,
-          1
-        ],
-        [
-          0.743308,
-          1
-        ],
-        [
-          0.700999,
-          0
-        ],
-        [
-          0.718647,
-          1
-        ],
-        [
-          0.713267,
-          1
-        ],
-        [
-          0.655041,
-          1
-        ],
-        [
-          0.614158,
-          1
-        ],
-        [
-          0.705047,
-          1
-        ],
-        [
-          0.686161,
-          1
-        ],
-        [
-          0.741287,
-          1
-        ],
-        [
-          0.689411,
-          0
-        ],
-        [
           0.518434,
           1
         ],
@@ -37328,18 +34416,6 @@
         ],
         [
           0.659577,
-          1
-        ],
-        [
-          0.590743,
-          0
-        ],
-        [
-          0.577733,
-          0
-        ],
-        [
-          0.584093,
           1
         ],
         [
@@ -37399,22 +34475,6 @@
           0
         ],
         [
-          0.758595,
-          1
-        ],
-        [
-          0.751473,
-          0
-        ],
-        [
-          0.778602,
-          0
-        ],
-        [
-          0.720749,
-          0
-        ],
-        [
           0.611622,
           1
         ],
@@ -37451,58 +34511,6 @@
           1
         ],
         [
-          0.708513,
-          1
-        ],
-        [
-          0.696576,
-          1
-        ],
-        [
-          0.693433,
-          1
-        ],
-        [
-          0.66652,
-          1
-        ],
-        [
-          0.619748,
-          1
-        ],
-        [
-          0.59658,
-          0
-        ],
-        [
-          0.639372,
-          0
-        ],
-        [
-          0.681588,
-          0
-        ],
-        [
-          0.674021,
-          1
-        ],
-        [
-          0.694214,
-          0
-        ],
-        [
-          0.62969,
-          1
-        ],
-        [
-          0.689407,
-          1
-        ],
-        [
-          0.728295,
-          1
-        ],
-        [
           0.510514,
           0
         ],
@@ -37531,18 +34539,6 @@
           1
         ],
         [
-          0.607223,
-          1
-        ],
-        [
-          0.550406,
-          1
-        ],
-        [
-          0.603102,
-          1
-        ],
-        [
           0.514707,
           1
         ],
@@ -37559,18 +34555,6 @@
           1
         ],
         [
-          0.788955,
-          1
-        ],
-        [
-          0.689455,
-          0
-        ],
-        [
-          0.792371,
-          1
-        ],
-        [
           0.649158,
           0
         ],
@@ -37584,10 +34568,6 @@
         ],
         [
           0.591063,
-          1
-        ],
-        [
-          0.590264,
           1
         ],
         [
@@ -37627,10 +34607,6 @@
         [
           0.485383,
           1
-        ],
-        [
-          0.553335,
-          0
         ],
         [
           0.422396,
@@ -37709,10 +34685,6 @@
           1
         ],
         [
-          0.584587,
-          0
-        ],
-        [
           0.399812,
           0
         ],
@@ -37739,18 +34711,6 @@
         [
           0.439822,
           0
-        ],
-        [
-          0.595157,
-          0
-        ],
-        [
-          0.613699,
-          1
-        ],
-        [
-          0.541761,
-          1
         ],
         [
           0.350015,
@@ -37809,30 +34769,6 @@
           1
         ],
         [
-          0.37587,
-          1
-        ],
-        [
-          0.557595,
-          1
-        ],
-        [
-          0.430052,
-          0
-        ],
-        [
-          0.336251,
-          0
-        ],
-        [
-          0.421238,
-          0
-        ],
-        [
-          0.454726,
-          0
-        ],
-        [
           0.430055,
           1
         ],
@@ -37847,26 +34783,6 @@
         [
           0.545757,
           1
-        ],
-        [
-          0.323906,
-          0
-        ],
-        [
-          0.318711,
-          0
-        ],
-        [
-          0.302114,
-          1
-        ],
-        [
-          0.375929,
-          0
-        ],
-        [
-          0.2297,
-          0
         ],
         [
           0.664433,
@@ -37953,22 +34869,6 @@
           1
         ],
         [
-          0.617824,
-          0
-        ],
-        [
-          0.528471,
-          1
-        ],
-        [
-          0.592201,
-          0
-        ],
-        [
-          0.498937,
-          1
-        ],
-        [
           0.466487,
           1
         ],
@@ -38002,14 +34902,6 @@
         ],
         [
           0.590443,
-          1
-        ],
-        [
-          0.546403,
-          1
-        ],
-        [
-          0.453395,
           1
         ],
         [
@@ -38047,22 +34939,6 @@
         [
           0.42505,
           0
-        ],
-        [
-          0.347714,
-          1
-        ],
-        [
-          0.260729,
-          0
-        ],
-        [
-          0.340178,
-          0
-        ],
-        [
-          0.293428,
-          1
         ],
         [
           0.596222,
@@ -38126,34 +35002,6 @@
         ],
         [
           0.608514,
-          1
-        ],
-        [
-          0.571236,
-          1
-        ],
-        [
-          0.47313,
-          0
-        ],
-        [
-          0.551478,
-          0
-        ],
-        [
-          0.500655,
-          0
-        ],
-        [
-          0.505871,
-          0
-        ],
-        [
-          0.551077,
-          0
-        ],
-        [
-          0.493528,
           1
         ],
         [
@@ -38249,10 +35097,6 @@
           0
         ],
         [
-          0.506116,
-          1
-        ],
-        [
           0.53715,
           1
         ],
@@ -38325,20 +35169,12 @@
           1
         ],
         [
-          0.544,
-          0
-        ],
-        [
           0.425088,
           0
         ],
         [
           0.510583,
           1
-        ],
-        [
-          0.33717,
-          0
         ],
         [
           0.616551,
@@ -38355,18 +35191,6 @@
         [
           0.488501,
           0
-        ],
-        [
-          0.391631,
-          0
-        ],
-        [
-          0.611112,
-          0
-        ],
-        [
-          0.490914,
-          1
         ],
         [
           0.326697,
@@ -38409,26 +35233,6 @@
           1
         ],
         [
-          0.421044,
-          0
-        ],
-        [
-          0.4421,
-          1
-        ],
-        [
-          0.384008,
-          0
-        ],
-        [
-          0.492437,
-          0
-        ],
-        [
-          0.405018,
-          0
-        ],
-        [
           0.445856,
           1
         ],
@@ -38450,18 +35254,6 @@
         ],
         [
           0.365584,
-          0
-        ],
-        [
-          0.274266,
-          1
-        ],
-        [
-          0.369785,
-          0
-        ],
-        [
-          0.24169,
           0
         ],
         [
@@ -38557,26 +35349,6 @@
           0
         ],
         [
-          0.532991,
-          0
-        ],
-        [
-          0.623748,
-          1
-        ],
-        [
-          0.576804,
-          1
-        ],
-        [
-          0.544066,
-          1
-        ],
-        [
-          0.460949,
-          0
-        ],
-        [
           0.421004,
           1
         ],
@@ -38637,18 +35409,6 @@
           1
         ],
         [
-          0.475983,
-          1
-        ],
-        [
-          0.531514,
-          1
-        ],
-        [
-          0.429594,
-          0
-        ],
-        [
           0.329764,
           1
         ],
@@ -38691,26 +35451,6 @@
         [
           0.438192,
           0
-        ],
-        [
-          0.308434,
-          0
-        ],
-        [
-          0.305869,
-          1
-        ],
-        [
-          0.278988,
-          0
-        ],
-        [
-          0.320775,
-          1
-        ],
-        [
-          0.462506,
-          1
         ],
         [
           0.637601,
@@ -38785,34 +35525,6 @@
           1
         ],
         [
-          0.473024,
-          0
-        ],
-        [
-          0.596265,
-          1
-        ],
-        [
-          0.509551,
-          0
-        ],
-        [
-          0.446304,
-          1
-        ],
-        [
-          0.524931,
-          0
-        ],
-        [
-          0.517571,
-          0
-        ],
-        [
-          0.457991,
-          1
-        ],
-        [
           0.327855,
           0
         ],
@@ -38877,28 +35589,12 @@
           1
         ],
         [
-          0.476443,
-          0
-        ],
-        [
           0.491167,
           1
         ],
         [
           0.357728,
           1
-        ],
-        [
-          0.557362,
-          0
-        ],
-        [
-          0.543799,
-          1
-        ],
-        [
-          0.449026,
-          0
         ],
         [
           0.362301,
@@ -38949,30 +35645,6 @@
           0
         ],
         [
-          0.468366,
-          1
-        ],
-        [
-          0.484909,
-          0
-        ],
-        [
-          0.612049,
-          0
-        ],
-        [
-          0.451796,
-          1
-        ],
-        [
-          0.50003,
-          0
-        ],
-        [
-          0.390671,
-          0
-        ],
-        [
           0.354273,
           0
         ],
@@ -39007,26 +35679,6 @@
         [
           0.406415,
           1
-        ],
-        [
-          0.318999,
-          1
-        ],
-        [
-          0.46751,
-          1
-        ],
-        [
-          0.264976,
-          0
-        ],
-        [
-          0.245275,
-          0
-        ],
-        [
-          0.307243,
-          0
         ],
         [
           0.424518,
@@ -39109,22 +35761,6 @@
           1
         ],
         [
-          0.509737,
-          1
-        ],
-        [
-          0.355431,
-          1
-        ],
-        [
-          0.594676,
-          1
-        ],
-        [
-          0.622215,
-          1
-        ],
-        [
           0.464547,
           1
         ],
@@ -39185,14 +35821,6 @@
           1
         ],
         [
-          0.490484,
-          1
-        ],
-        [
-          0.455804,
-          1
-        ],
-        [
           0.43427,
           0
         ],
@@ -39222,22 +35850,6 @@
         ],
         [
           0.502116,
-          1
-        ],
-        [
-          0.282845,
-          0
-        ],
-        [
-          0.414996,
-          0
-        ],
-        [
-          0.370439,
-          1
-        ],
-        [
-          0.311019,
           1
         ],
         [
@@ -39297,34 +35909,6 @@
           1
         ],
         [
-          0.5282,
-          0
-        ],
-        [
-          0.583013,
-          0
-        ],
-        [
-          0.517601,
-          0
-        ],
-        [
-          0.557772,
-          0
-        ],
-        [
-          0.446317,
-          0
-        ],
-        [
-          0.579536,
-          0
-        ],
-        [
-          0.503447,
-          0
-        ],
-        [
           0.493619,
           1
         ],
@@ -39382,10 +35966,6 @@
         ],
         [
           0.640172,
-          1
-        ],
-        [
-          0.495334,
           1
         ],
         [
@@ -39453,20 +36033,12 @@
           1
         ],
         [
-          0.522396,
-          1
-        ],
-        [
           0.42414,
           1
         ],
         [
           0.489001,
           1
-        ],
-        [
-          0.278272,
-          0
         ],
         [
           0.54467,
@@ -39487,18 +36059,6 @@
         [
           0.410404,
           1
-        ],
-        [
-          0.523262,
-          0
-        ],
-        [
-          0.525911,
-          0
-        ],
-        [
-          0.50943,
-          0
         ],
         [
           0.508958,
@@ -39533,26 +36093,6 @@
           1
         ],
         [
-          0.47415,
-          0
-        ],
-        [
-          0.529341,
-          0
-        ],
-        [
-          0.386187,
-          0
-        ],
-        [
-          0.381302,
-          0
-        ],
-        [
-          0.460773,
-          1
-        ],
-        [
           0.356538,
           1
         ],
@@ -39582,18 +36122,6 @@
         ],
         [
           0.364792,
-          0
-        ],
-        [
-          0.316863,
-          0
-        ],
-        [
-          0.275223,
-          0
-        ],
-        [
-          0.348034,
           0
         ],
         [
@@ -39689,22 +36217,6 @@
           0
         ],
         [
-          0.543146,
-          1
-        ],
-        [
-          0.49858,
-          1
-        ],
-        [
-          0.650177,
-          0
-        ],
-        [
-          0.506741,
-          0
-        ],
-        [
           0.368282,
           0
         ],
@@ -39761,18 +36273,6 @@
           1
         ],
         [
-          0.403388,
-          0
-        ],
-        [
-          0.441917,
-          0
-        ],
-        [
-          0.520744,
-          0
-        ],
-        [
           0.465713,
           0
         ],
@@ -39798,26 +36298,6 @@
         ],
         [
           0.418431,
-          1
-        ],
-        [
-          0.35968,
-          1
-        ],
-        [
-          0.341486,
-          0
-        ],
-        [
-          0.262218,
-          0
-        ],
-        [
-          0.35089,
-          0
-        ],
-        [
-          0.268717,
           1
         ],
         [
@@ -39875,34 +36355,6 @@
         [
           0.478961,
           0
-        ],
-        [
-          0.57511,
-          0
-        ],
-        [
-          0.569479,
-          1
-        ],
-        [
-          0.491642,
-          1
-        ],
-        [
-          0.473756,
-          1
-        ],
-        [
-          0.504037,
-          0
-        ],
-        [
-          0.456032,
-          0
-        ],
-        [
-          0.465132,
-          1
         ],
         [
           0.51918,
@@ -39997,10 +36449,6 @@
           1
         ],
         [
-          0.483411,
-          1
-        ],
-        [
           0.397173,
           0
         ],
@@ -40057,20 +36505,12 @@
           1
         ],
         [
-          0.354894,
-          0
-        ],
-        [
           0.466188,
           1
         ],
         [
           0.428358,
           0
-        ],
-        [
-          0.28603,
-          1
         ],
         [
           0.611534,
@@ -40083,14 +36523,6 @@
         [
           0.552343,
           1
-        ],
-        [
-          0.521017,
-          0
-        ],
-        [
-          0.526965,
-          0
         ],
         [
           0.516148,
@@ -40145,30 +36577,6 @@
           1
         ],
         [
-          0.541714,
-          0
-        ],
-        [
-          0.537972,
-          0
-        ],
-        [
-          0.458159,
-          1
-        ],
-        [
-          0.481387,
-          0
-        ],
-        [
-          0.408561,
-          1
-        ],
-        [
-          0.449823,
-          1
-        ],
-        [
           0.356453,
           0
         ],
@@ -40199,22 +36607,6 @@
         [
           0.415682,
           0
-        ],
-        [
-          0.311259,
-          0
-        ],
-        [
-          0.407929,
-          0
-        ],
-        [
-          0.325941,
-          1
-        ],
-        [
-          0.290616,
-          1
         ],
         [
           0.567033,
@@ -40281,26 +36673,6 @@
           0
         ],
         [
-          0.434653,
-          0
-        ],
-        [
-          0.568308,
-          1
-        ],
-        [
-          0.548754,
-          0
-        ],
-        [
-          0.501702,
-          1
-        ],
-        [
-          0.451411,
-          1
-        ],
-        [
           0.347094,
           0
         ],
@@ -40345,14 +36717,6 @@
           0
         ],
         [
-          0.435313,
-          1
-        ],
-        [
-          0.416596,
-          1
-        ],
-        [
           0.382813,
           1
         ],
@@ -40378,18 +36742,6 @@
         ],
         [
           0.470893,
-          1
-        ],
-        [
-          0.357641,
-          1
-        ],
-        [
-          0.423783,
-          0
-        ],
-        [
-          0.260228,
           1
         ],
         [
@@ -40449,34 +36801,6 @@
           1
         ],
         [
-          0.555594,
-          1
-        ],
-        [
-          0.537069,
-          1
-        ],
-        [
-          0.506337,
-          1
-        ],
-        [
-          0.442658,
-          1
-        ],
-        [
-          0.495308,
-          1
-        ],
-        [
-          0.550382,
-          1
-        ],
-        [
-          0.519004,
-          0
-        ],
-        [
           0.426051,
           0
         ],
@@ -40531,10 +36855,6 @@
         [
           0.714569,
           1
-        ],
-        [
-          0.455499,
-          0
         ],
         [
           0.543841,
@@ -40593,10 +36913,6 @@
           0
         ],
         [
-          0.440549,
-          1
-        ],
-        [
           0.481763,
           1
         ],
@@ -40619,14 +36935,6 @@
         [
           0.424127,
           0
-        ],
-        [
-          0.571358,
-          0
-        ],
-        [
-          0.570876,
-          1
         ],
         [
           0.498427,
@@ -40665,26 +36973,6 @@
           0
         ],
         [
-          0.438572,
-          0
-        ],
-        [
-          0.453066,
-          1
-        ],
-        [
-          0.368026,
-          1
-        ],
-        [
-          0.495685,
-          1
-        ],
-        [
-          0.571149,
-          1
-        ],
-        [
           0.448628,
           0
         ],
@@ -40715,18 +37003,6 @@
         [
           0.41062,
           1
-        ],
-        [
-          0.478286,
-          1
-        ],
-        [
-          0.258982,
-          1
-        ],
-        [
-          0.335658,
-          0
         ],
         [
           0.687195,
@@ -40821,22 +37097,6 @@
           1
         ],
         [
-          0.536842,
-          1
-        ],
-        [
-          0.51789,
-          0
-        ],
-        [
-          0.587134,
-          0
-        ],
-        [
-          0.498878,
-          0
-        ],
-        [
           0.436363,
           1
         ],
@@ -40881,18 +37141,6 @@
           0
         ],
         [
-          0.491634,
-          1
-        ],
-        [
-          0.346797,
-          0
-        ],
-        [
-          0.507862,
-          0
-        ],
-        [
           0.416027,
           1
         ],
@@ -40919,26 +37167,6 @@
         [
           0.401208,
           0
-        ],
-        [
-          0.332627,
-          1
-        ],
-        [
-          0.284077,
-          1
-        ],
-        [
-          0.366314,
-          1
-        ],
-        [
-          0.399871,
-          1
-        ],
-        [
-          0.412488,
-          1
         ],
         [
           0.593918,
@@ -41002,18 +37230,6 @@
         ],
         [
           0.508017,
-          0
-        ],
-        [
-          0.504844,
-          0
-        ],
-        [
-          0.521906,
-          0
-        ],
-        [
-          0.562766,
           0
         ],
         [
@@ -41093,19 +37309,11 @@
           0
         ],
         [
-          0.410945,
-          0
-        ],
-        [
           0.397165,
           1
         ],
         [
           0.438187,
-          0
-        ],
-        [
-          0.325487,
           0
         ],
         [
@@ -41122,14 +37330,6 @@
         ],
         [
           0.475031,
-          1
-        ],
-        [
-          0.505461,
-          0
-        ],
-        [
-          0.550648,
           1
         ],
         [
@@ -41169,26 +37369,6 @@
           0
         ],
         [
-          0.535696,
-          0
-        ],
-        [
-          0.530157,
-          0
-        ],
-        [
-          0.388754,
-          0
-        ],
-        [
-          0.490727,
-          1
-        ],
-        [
-          0.425058,
-          0
-        ],
-        [
           0.388479,
           1
         ],
@@ -41199,18 +37379,6 @@
         [
           0.370632,
           1
-        ],
-        [
-          0.34765,
-          0
-        ],
-        [
-          0.349692,
-          0
-        ],
-        [
-          0.394705,
-          0
         ],
         [
           0.663025,
@@ -41305,22 +37473,6 @@
           0
         ],
         [
-          0.586374,
-          1
-        ],
-        [
-          0.433947,
-          1
-        ],
-        [
-          0.571575,
-          0
-        ],
-        [
-          0.459565,
-          0
-        ],
-        [
           0.63157,
           0
         ],
@@ -41357,18 +37509,6 @@
           1
         ],
         [
-          0.430396,
-          0
-        ],
-        [
-          0.503004,
-          1
-        ],
-        [
-          0.485791,
-          1
-        ],
-        [
           0.456795,
           1
         ],
@@ -41386,26 +37526,6 @@
         ],
         [
           0.270884,
-          0
-        ],
-        [
-          0.377407,
-          0
-        ],
-        [
-          0.266126,
-          0
-        ],
-        [
-          0.338741,
-          0
-        ],
-        [
-          0.390051,
-          0
-        ],
-        [
-          0.341219,
           0
         ],
         [
@@ -41463,18 +37583,6 @@
         [
           0.627938,
           0
-        ],
-        [
-          0.482886,
-          1
-        ],
-        [
-          0.513157,
-          0
-        ],
-        [
-          0.462832,
-          1
         ],
         [
           0.556706,
@@ -42000,15 +38108,15 @@
     }
   },
   "history_comparison": {
-    "previous_created": "2026-12-24T05:24:38.545671+00:00",
+    "previous_created": "2026-12-24T13:33:37.449573+00:00",
     "markets": {
       "Угловые ТБ 8.5": {
-        "previous": 1033,
-        "current": 976
+        "previous": 976,
+        "current": 221
       },
       "ЖК ТБ 3.5": {
-        "previous": 1033,
-        "current": 976
+        "previous": 976,
+        "current": 758
       }
     }
   },
@@ -42033,8 +38141,8 @@
       "wrong_side": 20,
       "bookmaker_missing": 12
     },
-    "provider_used": 318,
-    "provider_remaining": 182,
+    "provider_used": 322,
+    "provider_remaining": 178,
     "alternate_bookmakers": [
       {
         "fixture_id": 560705,
@@ -42156,6 +38264,250 @@
         ]
       },
       {
+        "fixture_id": 562043,
+        "market": "Ф1 +1.5",
+        "bookmaker": "pinnacle",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562043,
+        "market": "Ф1 +1.5",
+        "bookmaker": "marathonbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562043,
+        "market": "Ф1 +1.5",
+        "bookmaker": "onexbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 562043,
+        "market": "Ф1 +1.5",
+        "bookmaker": "betfair_sb_uk",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562043,
+        "market": "Ф1 +1.5",
+        "bookmaker": "unibet_nl",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562043,
+        "market": "Ф1 +1.5",
+        "bookmaker": "williamhill",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562043,
+        "market": "Ф2 +1.5",
+        "bookmaker": "pinnacle",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562043,
+        "market": "Ф2 +1.5",
+        "bookmaker": "marathonbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562043,
+        "market": "Ф2 +1.5",
+        "bookmaker": "onexbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 562043,
+        "market": "Ф2 +1.5",
+        "bookmaker": "betfair_sb_uk",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562043,
+        "market": "Ф2 +1.5",
+        "bookmaker": "unibet_nl",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562043,
+        "market": "Ф2 +1.5",
+        "bookmaker": "williamhill",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф1 +1.5",
+        "bookmaker": "pinnacle",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф1 +1.5",
+        "bookmaker": "marathonbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф1 +1.5",
+        "bookmaker": "onexbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф1 +1.5",
+        "bookmaker": "betfair_sb_uk",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф1 +1.5",
+        "bookmaker": "unibet_nl",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф1 +1.5",
+        "bookmaker": "williamhill",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф2 +1.5",
+        "bookmaker": "pinnacle",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф2 +1.5",
+        "bookmaker": "marathonbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф2 +1.5",
+        "bookmaker": "onexbet",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "wrong_line",
+          "wrong_side"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф2 +1.5",
+        "bookmaker": "betfair_sb_uk",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф2 +1.5",
+        "bookmaker": "unibet_nl",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
+        "fixture_id": 562040,
+        "market": "Ф2 +1.5",
+        "bookmaker": "williamhill",
+        "key": "spreads",
+        "exact": false,
+        "reasons": [
+          "bookmaker_missing"
+        ]
+      },
+      {
         "fixture_id": 560705,
         "market": "Ф1 +1.5",
         "bookmaker": "pinnacle",
@@ -43321,250 +39673,6 @@
       },
       {
         "fixture_id": 567397,
-        "market": "Ф2 +1.5",
-        "bookmaker": "williamhill",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф1 +1.5",
-        "bookmaker": "pinnacle",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф1 +1.5",
-        "bookmaker": "marathonbet",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф1 +1.5",
-        "bookmaker": "onexbet",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "wrong_line",
-          "wrong_side"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф1 +1.5",
-        "bookmaker": "betfair_sb_uk",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф1 +1.5",
-        "bookmaker": "unibet_nl",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф1 +1.5",
-        "bookmaker": "williamhill",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф2 +1.5",
-        "bookmaker": "pinnacle",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф2 +1.5",
-        "bookmaker": "marathonbet",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф2 +1.5",
-        "bookmaker": "onexbet",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "wrong_line",
-          "wrong_side"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф2 +1.5",
-        "bookmaker": "betfair_sb_uk",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф2 +1.5",
-        "bookmaker": "unibet_nl",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562043,
-        "market": "Ф2 +1.5",
-        "bookmaker": "williamhill",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562040,
-        "market": "Ф1 +1.5",
-        "bookmaker": "pinnacle",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562040,
-        "market": "Ф1 +1.5",
-        "bookmaker": "marathonbet",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562040,
-        "market": "Ф1 +1.5",
-        "bookmaker": "onexbet",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "wrong_line",
-          "wrong_side"
-        ]
-      },
-      {
-        "fixture_id": 562040,
-        "market": "Ф1 +1.5",
-        "bookmaker": "betfair_sb_uk",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562040,
-        "market": "Ф1 +1.5",
-        "bookmaker": "unibet_nl",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562040,
-        "market": "Ф1 +1.5",
-        "bookmaker": "williamhill",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562040,
-        "market": "Ф2 +1.5",
-        "bookmaker": "pinnacle",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562040,
-        "market": "Ф2 +1.5",
-        "bookmaker": "marathonbet",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562040,
-        "market": "Ф2 +1.5",
-        "bookmaker": "onexbet",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "wrong_line",
-          "wrong_side"
-        ]
-      },
-      {
-        "fixture_id": 562040,
-        "market": "Ф2 +1.5",
-        "bookmaker": "betfair_sb_uk",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562040,
-        "market": "Ф2 +1.5",
-        "bookmaker": "unibet_nl",
-        "key": "spreads",
-        "exact": false,
-        "reasons": [
-          "bookmaker_missing"
-        ]
-      },
-      {
-        "fixture_id": 562040,
         "market": "Ф2 +1.5",
         "bookmaker": "williamhill",
         "key": "spreads",
