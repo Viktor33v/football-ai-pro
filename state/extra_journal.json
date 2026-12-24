@@ -24998,9 +24998,10 @@
     "selected": true,
     "index": 1,
     "created": "2026-12-16T01:06:31.527580+00:00",
-    "result": null,
+    "result": 1,
     "model_version": "V33.1",
-    "settlement_issue": "fixture_not_found"
+    "settled_at": "2026-12-24T13:33:43.266561+00:00",
+    "result_source": "open-matchday"
   },
   "[\"corners\", \"ENG_1_premier-league\", \"2026-12-26\", \"Hull\", \"Liverpool\", 0, \"V33.1\"]": {
     "league": "ENG_1_premier-league",
