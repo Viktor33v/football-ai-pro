@@ -25856,5 +25856,245 @@
     "created": "2026-12-24T05:24:38.545671+00:00",
     "result": null,
     "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Millwall\", \"Wolverhampton Wanderers\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "Millwall",
+    "away": "Wolverhampton Wanderers",
+    "p": 0.7551851007651114,
+    "baseline": 0.6879699248120301,
+    "expected": 11.658333333333335,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Birmingham City\", \"Portsmouth\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "Birmingham City",
+    "away": "Portsmouth",
+    "p": 0.6581701176339199,
+    "baseline": 0.6879699248120301,
+    "expected": 9.108333333333334,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Bristol City\", \"West Ham United\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "Bristol City",
+    "away": "West Ham United",
+    "p": 0.7378885467573071,
+    "baseline": 0.6879699248120301,
+    "expected": 11.141666666666666,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Derby County\", \"Blackburn Rovers\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "Derby County",
+    "away": "Blackburn Rovers",
+    "p": 0.7381771524066567,
+    "baseline": 0.6879699248120301,
+    "expected": 11.150000000000002,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Middlesbrough\", \"Preston North End\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "Middlesbrough",
+    "away": "Preston North End",
+    "p": 0.7384654419259395,
+    "baseline": 0.6879699248120301,
+    "expected": 11.158333333333333,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Norwich City\", \"Lincoln City\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "Norwich City",
+    "away": "Lincoln City",
+    "p": 0.7103043761827241,
+    "baseline": 0.6879699248120301,
+    "expected": 10.383333333333333,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Southampton\", \"Cardiff City\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "Southampton",
+    "away": "Cardiff City",
+    "p": 0.7597163954768169,
+    "baseline": 0.6879699248120301,
+    "expected": 11.799999999999999,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Swansea City\", \"Charlton Athletic\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "Swansea City",
+    "away": "Charlton Athletic",
+    "p": 0.7103043761827241,
+    "baseline": 0.6879699248120301,
+    "expected": 10.383333333333333,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Watford\", \"Queens Park Rangers\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "Watford",
+    "away": "Queens Park Rangers",
+    "p": 0.6876653727338364,
+    "baseline": 0.6879699248120301,
+    "expected": 9.808333333333334,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"West Bromwich Albion\", \"Stoke City\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "West Bromwich Albion",
+    "away": "Stoke City",
+    "p": 0.7317548004080661,
+    "baseline": 0.6879699248120301,
+    "expected": 10.966666666666665,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Wrexham\", \"Bolton Wanderers\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "Wrexham",
+    "away": "Bolton Wanderers",
+    "p": 0.6721217377168605,
+    "baseline": 0.6879699248120301,
+    "expected": 9.433333333333334,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Burnley\", \"Sheffield United\", 0, \"V33.1\"]": {
+    "league": "ENG_2_championship",
+    "date": "2027-01-01",
+    "home": "Burnley",
+    "away": "Sheffield United",
+    "p": 0.6996600626950726,
+    "baseline": 0.6879699248120301,
+    "expected": 10.108333333333334,
+    "sample": [
+      20,
+      20
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-25T05:06:43.029518+00:00",
+    "result": null,
+    "model_version": "V33.1"
   }
 }
