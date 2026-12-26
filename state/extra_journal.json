@@ -26096,5 +26096,209 @@
     "created": "2026-12-25T05:06:43.029518+00:00",
     "result": null,
     "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_1_premier-league\", \"2027-01-02\", \"Brighton\", \"Man Utd\", 0, \"V33.1\"]": {
+    "league": "ENG_1_premier-league",
+    "date": "2027-01-02",
+    "home": "Brighton",
+    "away": "Man Utd",
+    "p": 0.6597607135910082,
+    "baseline": 0.6172839506172839,
+    "expected": 10.332932692307693,
+    "sample": [
+      16,
+      16
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-26T05:05:28.604232+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ENG_1_premier-league\", \"2027-01-02\", \"Liverpool\", \"Coventry\", 0, \"V33.1\"]": {
+    "league": "ENG_1_premier-league",
+    "date": "2027-01-02",
+    "home": "Liverpool",
+    "away": "Coventry",
+    "p": 0.664417827783532,
+    "baseline": 0.6172839506172839,
+    "expected": 10.445226648351648,
+    "sample": [
+      16,
+      16
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-26T05:05:28.604232+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ESP_1_la-liga\", \"2027-01-02\", \"Rayo Vallecano\", \"Atlético de Madrid\", 0, \"V33.1\"]": {
+    "league": "ESP_1_la-liga",
+    "date": "2027-01-02",
+    "home": "Rayo Vallecano",
+    "away": "Atlético de Madrid",
+    "p": 0.6910955788982229,
+    "baseline": 0.5919540229885057,
+    "expected": 11.030080921257392,
+    "sample": [
+      17,
+      18
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-26T05:05:28.604232+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ESP_1_la-liga\", \"2027-01-02\", \"Real Sociedad\", \"CA Osasuna\", 0, \"V33.1\"]": {
+    "league": "ESP_1_la-liga",
+    "date": "2027-01-02",
+    "home": "Real Sociedad",
+    "away": "CA Osasuna",
+    "p": 0.6732768074074451,
+    "baseline": 0.5919540229885057,
+    "expected": 10.567936148818504,
+    "sample": [
+      18,
+      17
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-26T05:05:28.604232+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ITA_1_serie-a\", \"2027-01-02\", \"Fiorentina\", \"Lazio\", 0, \"V33.1\"]": {
+    "league": "ITA_1_serie-a",
+    "date": "2027-01-02",
+    "home": "Fiorentina",
+    "away": "Lazio",
+    "p": 0.6743571654216665,
+    "baseline": 0.6419753086419753,
+    "expected": 10.41826923076923,
+    "sample": [
+      16,
+      16
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-26T05:05:28.604232+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ITA_1_serie-a\", \"2027-01-02\", \"Roma\", \"Frosinone\", 0, \"V33.1\"]": {
+    "league": "ITA_1_serie-a",
+    "date": "2027-01-02",
+    "home": "Roma",
+    "away": "Frosinone",
+    "p": 0.723228466176469,
+    "baseline": 0.6419753086419753,
+    "expected": 11.705328525641026,
+    "sample": [
+      16,
+      16
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-26T05:05:28.604232+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"ENG_1_premier-league\", \"2027-01-02\", \"Sunderland\", \"Hull\", 1, \"V33.1\"]": {
+    "league": "ENG_1_premier-league",
+    "date": "2027-01-02",
+    "home": "Sunderland",
+    "away": "Hull",
+    "p": 0.6700920803028311,
+    "baseline": 0.5987654320987654,
+    "expected": 4.722656910397294,
+    "sample": [
+      16,
+      16
+    ],
+    "fouls": 23.0625,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-26T05:05:28.604232+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"ESP_1_la-liga\", \"2027-01-02\", \"Rayo Vallecano\", \"Atlético de Madrid\", 1, \"V33.1\"]": {
+    "league": "ESP_1_la-liga",
+    "date": "2027-01-02",
+    "home": "Rayo Vallecano",
+    "away": "Atlético de Madrid",
+    "p": 0.6578413183221914,
+    "baseline": 0.6724137931034483,
+    "expected": 4.472152129653163,
+    "sample": [
+      17,
+      18
+    ],
+    "fouls": 23.781045751633986,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-26T05:05:28.604232+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"ESP_1_la-liga\", \"2027-01-02\", \"Real Sociedad\", \"CA Osasuna\", 1, \"V33.1\"]": {
+    "league": "ESP_1_la-liga",
+    "date": "2027-01-02",
+    "home": "Real Sociedad",
+    "away": "CA Osasuna",
+    "p": 0.6676024226694006,
+    "baseline": 0.6724137931034483,
+    "expected": 4.549572756602189,
+    "sample": [
+      18,
+      17
+    ],
+    "fouls": 25.970588235294116,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-26T05:05:28.604232+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"POR_1_primeira-liga\", \"2027-01-02\", \"Sporting CP\", \"Santa Clara\", 1, \"V33.1\"]": {
+    "league": "POR_1_primeira-liga",
+    "date": "2027-01-02",
+    "home": "Sporting CP",
+    "away": "Santa Clara",
+    "p": 0.6728768463237871,
+    "baseline": 0.6544117647058824,
+    "expected": 4.6292048135488555,
+    "sample": [
+      15,
+      15
+    ],
+    "fouls": 26.933333333333334,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2026-12-26T05:05:28.604232+00:00",
+    "result": null,
+    "model_version": "V33.1"
   }
 }
