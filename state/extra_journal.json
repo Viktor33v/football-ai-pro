@@ -26474,7 +26474,15 @@
     "index": 0,
     "created": "2026-12-27T04:55:09.722049+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 558476,
+    "kickoff": "2027-01-03T11:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "SportsEvents24"
+    },
+    "competition": "SA",
+    "kickoff_verified_at": "2026-12-29T23:19:45.900476+00:00"
   },
   "[\"corners\", \"ITA_1_serie-a\", \"2027-01-03\", \"Como\", \"Lecce\", 0, \"V33.1\"]": {
     "league": "ITA_1_serie-a",
@@ -26494,7 +26502,15 @@
     "index": 0,
     "created": "2026-12-27T04:55:09.722049+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 558470,
+    "kickoff": "2027-01-03T14:00:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "SportsEvents24"
+    },
+    "competition": "SA",
+    "kickoff_verified_at": "2026-12-29T23:19:45.900476+00:00"
   },
   "[\"corners\", \"ITA_1_serie-a\", \"2027-01-03\", \"Udinese\", \"Atalanta\", 0, \"V33.1\"]": {
     "league": "ITA_1_serie-a",
@@ -26617,7 +26633,15 @@
     "index": 1,
     "created": "2026-12-27T04:55:09.722049+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 564802,
+    "kickoff": "2027-01-03T17:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB"
+    },
+    "competition": "PD",
+    "kickoff_verified_at": "2026-12-29T23:19:45.900476+00:00"
   },
   "[\"cards\", \"POR_1_primeira-liga\", \"2027-01-03\", \"Moreirense FC\", \"Académico\", 1, \"V33.1\"]": {
     "league": "POR_1_primeira-liga",
