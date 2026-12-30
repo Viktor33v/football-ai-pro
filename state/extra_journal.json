@@ -26409,7 +26409,15 @@
     "index": 0,
     "created": "2026-12-27T04:55:09.722049+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 560728,
+    "kickoff": "2027-01-03T14:00:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB и OpenLigaDB"
+    },
+    "competition": "PL",
+    "kickoff_verified_at": "2026-12-30T23:30:35.434173+00:00"
   },
   "[\"corners\", \"ENG_1_premier-league\", \"2027-01-03\", \"Man City\", \"Spurs\", 0, \"V33.1\"]": {
     "league": "ENG_1_premier-league",
@@ -26429,7 +26437,15 @@
     "index": 0,
     "created": "2026-12-27T04:55:09.722049+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "fixture_id": 560731,
+    "kickoff": "2027-01-03T16:30:00Z",
+    "schedule": {
+      "status": "verified",
+      "source": "TheSportsDB и OpenLigaDB"
+    },
+    "competition": "PL",
+    "kickoff_verified_at": "2026-12-30T23:30:35.434173+00:00"
   },
   "[\"corners\", \"ESP_1_la-liga\", \"2027-01-03\", \"Real Madrid\", \"Getafe CF\", 0, \"V33.1\"]": {
     "league": "ESP_1_la-liga",
