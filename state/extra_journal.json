@@ -25900,7 +25900,8 @@
     "index": 1,
     "created": "2026-12-23T05:18:35.457482+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"cards\", \"POR_1_primeira-liga\", \"2026-12-30\", \"Estoril Praia\", \"FC Alverca\", 1, \"V33.1\"]": {
     "league": "POR_1_primeira-liga",
@@ -25921,7 +25922,8 @@
     "index": 1,
     "created": "2026-12-24T05:24:38.545671+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_2_championship\", \"2027-01-01\", \"Millwall\", \"Wolverhampton Wanderers\", 0, \"V33.1\"]": {
     "league": "ENG_2_championship",
@@ -26734,7 +26736,8 @@
     "index": 0,
     "created": "2026-12-28T05:22:04.949736+00:00",
     "result": null,
-    "model_version": "V33.1"
+    "model_version": "V33.1",
+    "settlement_issue": "fixture_not_found"
   },
   "[\"corners\", \"ENG_1_premier-league\", \"2027-01-02\", \"Brentford\", \"Crystal Palace\", 0, \"V33.1\"]": {
     "league": "ENG_1_premier-league",
@@ -26956,6 +26959,26 @@
     "selected": true,
     "index": 0,
     "created": "2026-12-30T05:33:52.716584+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"ITA_1_serie-a\", \"2027-01-07\", \"Napoli\", \"Cagliari\", 0, \"V33.1\"]": {
+    "league": "ITA_1_serie-a",
+    "date": "2027-01-07",
+    "home": "Napoli",
+    "away": "Cagliari",
+    "p": 0.6739081801637965,
+    "baseline": 0.6419753086419753,
+    "expected": 10.40728021978022,
+    "sample": [
+      16,
+      16
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2026-12-31T05:36:44.117043+00:00",
     "result": null,
     "model_version": "V33.1"
   }
