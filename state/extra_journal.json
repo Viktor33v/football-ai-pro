@@ -26998,5 +26998,66 @@
     "created": "2026-12-31T05:36:44.117043+00:00",
     "result": null,
     "model_version": "V33.1"
+  },
+  "[\"corners\", \"GER_1_bundesliga\", \"2027-01-08\", \"Borussia Dortmund\", \"1. FSV Mainz 05\", 0, \"V33.1\"]": {
+    "league": "GER_1_bundesliga",
+    "date": "2027-01-08",
+    "home": "Borussia Dortmund",
+    "away": "1. FSV Mainz 05",
+    "p": 0.716763597385452,
+    "baseline": 0.703125,
+    "expected": 10.466720779220779,
+    "sample": [
+      14,
+      14
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2027-01-01T05:56:45.961697+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"corners\", \"NED_1_eredivisie\", \"2027-01-08\", \"FC Twente\", \"Fortuna Sittard\", 0, \"V33.1\"]": {
+    "league": "NED_1_eredivisie",
+    "date": "2027-01-08",
+    "home": "FC Twente",
+    "away": "Fortuna Sittard",
+    "p": 0.6770744777836559,
+    "baseline": 0.6797385620915033,
+    "expected": 9.922864819004525,
+    "sample": [
+      16,
+      17
+    ],
+    "group": "corners",
+    "market": "Угловые ТБ 8.5",
+    "selected": true,
+    "index": 0,
+    "created": "2027-01-01T05:56:45.961697+00:00",
+    "result": null,
+    "model_version": "V33.1"
+  },
+  "[\"cards\", \"ESP_1_la-liga\", \"2027-01-08\", \"Elche CF\", \"Getafe CF\", 1, \"V33.1\"]": {
+    "league": "ESP_1_la-liga",
+    "date": "2027-01-08",
+    "home": "Elche CF",
+    "away": "Getafe CF",
+    "p": 0.732716794013308,
+    "baseline": 0.6724137931034483,
+    "expected": 5.130505607887309,
+    "sample": [
+      17,
+      17
+    ],
+    "fouls": 27.764705882352942,
+    "group": "cards",
+    "market": "ЖК ТБ 3.5",
+    "selected": true,
+    "index": 1,
+    "created": "2027-01-01T05:56:45.961697+00:00",
+    "result": null,
+    "model_version": "V33.1"
   }
 }
